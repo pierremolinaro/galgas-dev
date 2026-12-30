@@ -140,7 +140,7 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <lexical_output_effective_argument> (!@lexicalRoutineOrFunctionFormalInputArgumentAST outEffectiveArgument) {
-    $'char'$ (?let @lchar character)
+    $'char'$ (?let  character)
     outEffectiveArgument = @lexicalCharacterInputArgumentAST (character)
   }
 
@@ -232,12 +232,12 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <lexical_factor> (!@lexicalExpressionAST outExpression) {
-    $'char'$ (?let @lchar character)
+    $'char'$ (?let  character)
     select
       outExpression = @lexicalCharacterMatchAST (character)
     or
       $->$
-      $'char'$ (?let @lchar upperBound)
+      $'char'$ (?let  upperBound)
       outExpression = @lexicalCharacterIntervalMatchAST (character, upperBound)
     end
   }

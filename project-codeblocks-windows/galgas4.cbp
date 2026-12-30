@@ -211,7 +211,7 @@
    <Unit filename="../libpm/galgas/GGS_bigint.cpp" />
    <Unit filename="../libpm/galgas/GGS_binaryset.cpp" />
    <Unit filename="../libpm/galgas/GGS_Bool.cpp" />
-   <Unit filename="../libpm/galgas/GGS_char.cpp" />
+   <Unit filename="../libpm/galgas/GGS_Char.cpp" />
    <Unit filename="../libpm/galgas/GGS_data.cpp" />
    <Unit filename="../libpm/galgas/GGS_f64.cpp" />
    <Unit filename="../libpm/galgas/GGS_filewrapper.cpp" />

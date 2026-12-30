@@ -8924,15 +8924,15 @@ class cPtr_S_36__34_TypeDeclarationAST : public cPtr_semanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @charTypeDeclarationAST reference class
+// Phase 1: @CharTypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_charTypeDeclarationAST : public GGS_semanticDeclarationAST {
+class GGS_CharTypeDeclarationAST : public GGS_semanticDeclarationAST {
 //--------------------------------- Default constructor
-  public: GGS_charTypeDeclarationAST (void) ;
+  public: GGS_CharTypeDeclarationAST (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_charTypeDeclarationAST (const class cPtr_charTypeDeclarationAST * inSourcePtr) ;
+  public: GGS_CharTypeDeclarationAST (const class cPtr_CharTypeDeclarationAST * inSourcePtr) ;
 
 //--------------------------------- Property access
 
@@ -8940,12 +8940,12 @@ class GGS_charTypeDeclarationAST : public GGS_semanticDeclarationAST {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_charTypeDeclarationAST init_21_isPredefined (const class GGS_Bool & inOperand0,
+  public: static GGS_CharTypeDeclarationAST init_21_isPredefined (const class GGS_Bool & inOperand0,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_charTypeDeclarationAST & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_CharTypeDeclarationAST & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -8962,13 +8962,13 @@ class GGS_charTypeDeclarationAST : public GGS_semanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @charTypeDeclarationAST class
+// Phase 2: pointer class for @CharTypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_charTypeDeclarationAST : public cPtr_semanticDeclarationAST {
+class cPtr_CharTypeDeclarationAST : public cPtr_semanticDeclarationAST {
 
 //--------------------------------- Initializers
-  public: void charTypeDeclarationAST_init_21_isPredefined (const class GGS_Bool & inOperand0,
+  public: void CharTypeDeclarationAST_init_21_isPredefined (const class GGS_Bool & inOperand0,
                                                             Compiler * inCompiler) ;
 
 
@@ -9014,10 +9014,10 @@ class cPtr_charTypeDeclarationAST : public cPtr_semanticDeclarationAST {
 
 
 //--- Default constructor
-  public: cPtr_charTypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_CharTypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_charTypeDeclarationAST (const GGS_Bool & in_isPredefined,
+  public: cPtr_CharTypeDeclarationAST (const GGS_Bool & in_isPredefined,
                                        Compiler * inCompiler
                                        COMMA_LOCATION_ARGS) ;
 
@@ -9025,7 +9025,7 @@ class cPtr_charTypeDeclarationAST : public cPtr_semanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@charTypeDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "@CharTypeDeclarationAST" ; }
 
 
 
@@ -11775,14 +11775,14 @@ class GGS_lexicalCharacterMatchAST : public GGS_lexicalExpressionAST {
   public: GGS_lexicalCharacterMatchAST (const class cPtr_lexicalCharacterMatchAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-  public: class GGS_lchar readProperty_mCharacter (void) const ;
+  public: class GGS_lChar readProperty_mCharacter (void) const ;
 
 
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_lexicalCharacterMatchAST init_21_ (const class GGS_lchar & inOperand0,
+  public: static GGS_lexicalCharacterMatchAST init_21_ (const class GGS_lChar & inOperand0,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) ;
 
@@ -11810,7 +11810,7 @@ class GGS_lexicalCharacterMatchAST : public GGS_lexicalExpressionAST {
 class cPtr_lexicalCharacterMatchAST : public cPtr_lexicalExpressionAST {
 
 //--------------------------------- Initializers
-  public: void lexicalCharacterMatchAST_init_21_ (const class GGS_lchar & inOperand0,
+  public: void lexicalCharacterMatchAST_init_21_ (const class GGS_lChar & inOperand0,
                                                   Compiler * inCompiler) ;
 
 
@@ -11828,14 +11828,14 @@ class cPtr_lexicalCharacterMatchAST : public cPtr_lexicalExpressionAST {
 
 
 //--- Properties
-  public: GGS_lchar mProperty_mCharacter ;
+  public: GGS_lChar mProperty_mCharacter ;
 
 
 //--- Default constructor
   public: cPtr_lexicalCharacterMatchAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_lexicalCharacterMatchAST (const GGS_lchar & in_mCharacter,
+  public: cPtr_lexicalCharacterMatchAST (const GGS_lChar & in_mCharacter,
                                          Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) ;
 
@@ -11862,17 +11862,17 @@ class GGS_lexicalCharacterIntervalMatchAST : public GGS_lexicalExpressionAST {
   public: GGS_lexicalCharacterIntervalMatchAST (const class cPtr_lexicalCharacterIntervalMatchAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-  public: class GGS_lchar readProperty_mLowerBound (void) const ;
+  public: class GGS_lChar readProperty_mLowerBound (void) const ;
 
-  public: class GGS_lchar readProperty_mUpperBound (void) const ;
+  public: class GGS_lChar readProperty_mUpperBound (void) const ;
 
 
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_lexicalCharacterIntervalMatchAST init_21__21_ (const class GGS_lchar & inOperand0,
-                                                                    const class GGS_lchar & inOperand1,
+  public: static GGS_lexicalCharacterIntervalMatchAST init_21__21_ (const class GGS_lChar & inOperand0,
+                                                                    const class GGS_lChar & inOperand1,
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) ;
 
@@ -11900,8 +11900,8 @@ class GGS_lexicalCharacterIntervalMatchAST : public GGS_lexicalExpressionAST {
 class cPtr_lexicalCharacterIntervalMatchAST : public cPtr_lexicalExpressionAST {
 
 //--------------------------------- Initializers
-  public: void lexicalCharacterIntervalMatchAST_init_21__21_ (const class GGS_lchar & inOperand0,
-                                                              const class GGS_lchar & inOperand1,
+  public: void lexicalCharacterIntervalMatchAST_init_21__21_ (const class GGS_lChar & inOperand0,
+                                                              const class GGS_lChar & inOperand1,
                                                               Compiler * inCompiler) ;
 
 
@@ -11919,16 +11919,16 @@ class cPtr_lexicalCharacterIntervalMatchAST : public cPtr_lexicalExpressionAST {
 
 
 //--- Properties
-  public: GGS_lchar mProperty_mLowerBound ;
-  public: GGS_lchar mProperty_mUpperBound ;
+  public: GGS_lChar mProperty_mLowerBound ;
+  public: GGS_lChar mProperty_mUpperBound ;
 
 
 //--- Default constructor
   public: cPtr_lexicalCharacterIntervalMatchAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_lexicalCharacterIntervalMatchAST (const GGS_lchar & in_mLowerBound,
-                                                 const GGS_lchar & in_mUpperBound,
+  public: cPtr_lexicalCharacterIntervalMatchAST (const GGS_lChar & in_mLowerBound,
+                                                 const GGS_lChar & in_mUpperBound,
                                                  Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) ;
 

@@ -196,7 +196,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?classFunctionMap,
       !?ioTypeMap,
       !name:"CppChar",
-      !argTypeName:"char",
+      !argTypeName:"Char",
       !argName:"inChar",
       !resultTypeName:"string",
       !hasLexiqueArg:false
@@ -219,7 +219,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap,
       !name:"stringWithSequenceOfCharacters",
       !argLabel1: "",
-      !argTypeName1:"char",
+      !argTypeName1:"Char",
       !argName1:"inChar",
       !argLabel2: "",
       !argTypeName2:"u32",
@@ -289,7 +289,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "lastCharacter",
-      !returnedTypeName: "char",
+      !returnedTypeName: "Char",
       !hasCompilerArgument: true
     )
     enterBaseGetterWithArgument (
@@ -628,7 +628,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName: "firstCharacterOrNul",
-      !returnedTypeName:"char",
+      !returnedTypeName:"Char",
       !hasCompilerArgument:false
     )
     enterBaseGetterWithoutArgument (
@@ -692,7 +692,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap,
       !getterName: "utf8RepresentationEnclosedWithin",
       !argSelector: "",
-      !argType: "char", !argName: "inCharacter",
+      !argType: "Char", !argName: "inCharacter",
       !returnedTypeName: "string",
       !hasCompilerArgument: false
     )
@@ -720,7 +720,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !getterName: "characterAtIndex",
       !argSelector: "",
       !argType: "u32", !argName: "inIndex",
-      !returnedTypeName:"char",
+      !returnedTypeName:"Char",
       !hasCompilerArgument:true
     )
     enterBaseGetterWithArgument (
@@ -728,7 +728,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap,
       !getterName: "containsCharacter",
       !argSelector: "",
-      !argType: "char", !argName: "inCharacter",
+      !argType: "Char", !argName: "inCharacter",
       !returnedTypeName:"Bool",
       !hasCompilerArgument:false
     )
@@ -737,10 +737,10 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap,
       !getterName: "containsCharacterInRange",
       !arg1Selector: "",
-      !arg1TypeName: "char",
+      !arg1TypeName: "Char",
       !arg1Name: "inFirstCharacter",
       !arg2Selector: "",
-      !arg2TypeName: "char",
+      !arg2TypeName: "Char",
       !arg2Name: "inLastCharacter",
       !returnedTypeName:"Bool",
       !hasCompilerArgument:false
@@ -820,7 +820,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap,
       !getterName: "leftPadding",
       !arg1Selector: "", !arg1TypeName: "u32", !arg1Name: "inPaddedStringLength",
-      !arg2Selector: "", !arg2TypeName: "char", !arg2Name: "inPaddingChar",
+      !arg2Selector: "", !arg2TypeName: "Char", !arg2Name: "inPaddingChar",
       !returnedTypeName:"string",
       !hasCompilerArgument:false
     )
@@ -829,7 +829,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap,
       !getterName: "rightPadding",
       !arg1Selector: "", !arg1TypeName: "u32", !arg1Name: "inPaddedStringLength",
-      !arg2Selector: "", !arg2TypeName: "char", !arg2Name: "inPaddingChar",
+      !arg2Selector: "", !arg2TypeName: "Char", !arg2Name: "inPaddingChar",
       !returnedTypeName:"string",
       !hasCompilerArgument:false
     )
@@ -838,7 +838,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
       !?ioTypeMap,
       !getterName: "leftAndRightPadding",
       !arg1Selector: "", !arg1TypeName: "u32", !arg1Name: "inPaddedStringLength",
-      !arg2Selector: "", !arg2TypeName: "char", !arg2Name: "inPaddingChar",
+      !arg2Selector: "", !arg2TypeName: "Char", !arg2Name: "inPaddingChar",
       !returnedTypeName:"string",
       !hasCompilerArgument:false
     )
@@ -934,7 +934,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
     enterModifierWith2InputArguments (
       !?setterMap,
       !?ioTypeMap,
-      !arg1TypeName:"char",
+      !arg1TypeName:"Char",
       !arg1Name:"inChar",
       !arg2TypeName:"u32",
       !arg2Name:"inIndex",
@@ -944,7 +944,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
     enterModifierWith2InputArguments (
       !?setterMap,
       !?ioTypeMap,
-      !arg1TypeName:"char",
+      !arg1TypeName:"Char",
       !arg1Name:"inChar",
       !arg2TypeName:"u32",
       !arg2Name:"inIndex",
@@ -954,7 +954,7 @@ final class @stringTypeDeclarationAST : @semanticDeclarationAST {
     enterModifierWithOutputAndInputArguments (
       !?setterMap,
       !?ioTypeMap,
-      !outputArgTypeName:"char",
+      !outputArgTypeName:"Char",
       !outputArgName:"outChar",
       !inputArgTypeName:"u32",
       !inputArgName:"inIndex",

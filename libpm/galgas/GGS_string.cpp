@@ -154,7 +154,7 @@ GGS_string GGS_string::class_func_newWithStdIn (UNUSED_LOCATION_ARGS) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_string::class_func_CppChar (const GGS_char & inCharacter
+GGS_string GGS_string::class_func_CppChar (const GGS_Char & inCharacter
                                                  COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ;
   if (inCharacter.isValid ()) {
@@ -223,7 +223,7 @@ GGS_string GGS_string::class_func_CppString (const GGS_string & inString
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_string::class_func_stringWithSequenceOfCharacters (const GGS_char & inCharacter,
+GGS_string GGS_string::class_func_stringWithSequenceOfCharacters (const GGS_Char & inCharacter,
                                                                         const GGS_u_33__32_ & inCount
                                                                         COMMA_UNUSED_LOCATION_ARGS) {
   GGS_string result ;
@@ -685,7 +685,7 @@ void GGS_string::setter_decIndentation (GGS_u_33__32_ inIndentation,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_string::setter_setCharacterAtIndex (GGS_char inCharacter,
+void GGS_string::setter_setCharacterAtIndex (GGS_Char inCharacter,
                                                 GGS_u_33__32_ inIndex,
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) {
@@ -707,7 +707,7 @@ void GGS_string::setter_setCharacterAtIndex (GGS_char inCharacter,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_string::setter_insertCharacterAtIndex (GGS_char inCharacter,
+void GGS_string::setter_insertCharacterAtIndex (GGS_Char inCharacter,
                                                    GGS_u_33__32_ inIndex,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) {
@@ -729,7 +729,7 @@ void GGS_string::setter_insertCharacterAtIndex (GGS_char inCharacter,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_string::setter_removeCharacterAtIndex (GGS_char & outChar,
+void GGS_string::setter_removeCharacterAtIndex (GGS_Char & outChar,
                                                    GGS_u_33__32_ inIndex,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) {
@@ -745,7 +745,7 @@ void GGS_string::setter_removeCharacterAtIndex (GGS_char & outChar,
       message.appendCString (")") ;
       inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;
     }else{
-      outChar = GGS_char (mString.charAtIndex (idx COMMA_HERE)) ;
+      outChar = GGS_Char (mString.charAtIndex (idx COMMA_HERE)) ;
       mString.removeCountFromIndex (1, idx COMMA_THERE) ;
     }
   }

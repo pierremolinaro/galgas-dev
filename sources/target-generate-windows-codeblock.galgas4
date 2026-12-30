@@ -273,7 +273,7 @@ end
    <Unit filename="#(!libpm_path)#/galgas/GGS_bigint.cpp" />
    <Unit filename="#(!libpm_path)#/galgas/GGS_binaryset.cpp" />
    <Unit filename="#(!libpm_path)#/galgas/GGS_Bool.cpp" />
-   <Unit filename="#(!libpm_path)#/galgas/GGS_char.cpp" />
+   <Unit filename="#(!libpm_path)#/galgas/GGS_Char.cpp" />
    <Unit filename="#(!libpm_path)#/galgas/GGS_data.cpp" />
    <Unit filename="#(!libpm_path)#/galgas/GGS_f64.cpp" />
    <Unit filename="#(!libpm_path)#/galgas/GGS_filewrapper.cpp" />

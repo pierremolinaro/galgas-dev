@@ -61,13 +61,13 @@ GGS_u_33__32_ GGS_Application::class_func_compilationMode (UNUSED_LOCATION_ARGS)
 
 //--------------------------------------------------------------------------------------------------
 
-//GGS_char GGS_Application::class_func_boolOptionInvocationCharacter (const GGS_string & inDomainName,
+//GGS_Char GGS_Application::class_func_boolOptionInvocationCharacter (const GGS_string & inDomainName,
 //                                                                    const GGS_string & inIdentifier
 //                                                                    COMMA_UNUSED_LOCATION_ARGS) {
-//  GGS_char result ;
+//  GGS_Char result ;
 //  if (inDomainName.isValid () && inIdentifier.isValid ()) {
 //    const utf32 c = BoolCommandLineOption::getBoolOptionInvocationLetter (inDomainName.stringValue (), inIdentifier.stringValue ()) ;
-//    result = GGS_char (c) ;
+//    result = GGS_Char (c) ;
 //  }
 //  return result ;
 //}
@@ -142,13 +142,13 @@ GGS_u_33__32_ GGS_Application::class_func_compilationMode (UNUSED_LOCATION_ARGS)
 //--------------------------------------------------------------------------------------------------
 
 
-//GGS_char GGS_Application::class_func_uintOptionInvocationCharacter (const GGS_string & inDomainName,
+//GGS_Char GGS_Application::class_func_uintOptionInvocationCharacter (const GGS_string & inDomainName,
 //                                                                    const GGS_string & inIdentifier
 //                                                                    COMMA_UNUSED_LOCATION_ARGS) {
-//  GGS_char result ;
+//  GGS_Char result ;
 //  if (inDomainName.isValid () && inIdentifier.isValid ()) {
 //    const utf32 c = UIntCommandLineOption::getUIntOptionInvocationLetter (inDomainName.stringValue (), inIdentifier.stringValue ()) ;
-//    result = GGS_char (c) ;
+//    result = GGS_Char (c) ;
 //  }
 //  return result ;
 //}
@@ -233,13 +233,13 @@ GGS_u_33__32_ GGS_Application::class_func_compilationMode (UNUSED_LOCATION_ARGS)
 
 //--------------------------------------------------------------------------------------------------
 
-//GGS_char GGS_Application::class_func_stringOptionInvocationCharacter (const GGS_string & inDomainName,
+//GGS_Char GGS_Application::class_func_stringOptionInvocationCharacter (const GGS_string & inDomainName,
 //                                                                      const GGS_string & inIdentifier
 //                                                                      COMMA_UNUSED_LOCATION_ARGS) {
-//  GGS_char result ;
+//  GGS_Char result ;
 //  if (inDomainName.isValid () && inIdentifier.isValid ()) {
 //    const utf32 c = StringCommandLineOption::getStringOptionInvocationLetter (inDomainName.stringValue (), inIdentifier.stringValue ()) ;
-//    result = GGS_char (c) ;
+//    result = GGS_Char (c) ;
 //  }
 //  return result ;
 //}

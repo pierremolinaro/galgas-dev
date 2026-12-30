@@ -1284,7 +1284,7 @@ void cPtr_classDeclarationAST::method_enterDeclarationInGraph (GGS_semanticTypeP
     GGS_lstring var_propertyKey_5660 = GGS_lstring::init_21__21_ (GGS_string ("@").add_operation (enumerator_5633.current (HERE).readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-type-class.galgas4", 147)), temp_8.readProperty_mSuperClassName ().readProperty_location (), inCompiler COMMA_HERE) ;
     GalgasBool test_9 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_9) {
-      test_9 = GGS_Bool (ComparisonKind::equal, enumerator_5633.current (HERE).readProperty_typeName ().readProperty_string ().getter_lastCharacter (inCompiler COMMA_SOURCE_FILE ("declaration-type-class.galgas4", 148)).objectCompare (GGS_char (utf32 (63)))).boolEnum () ;
+      test_9 = GGS_Bool (ComparisonKind::equal, enumerator_5633.current (HERE).readProperty_typeName ().readProperty_string ().getter_lastCharacter (inCompiler COMMA_SOURCE_FILE ("declaration-type-class.galgas4", 148)).objectCompare (GGS_Char (utf32 (63)))).boolEnum () ;
       if (GalgasBool::boolTrue == test_9) {
         {
         ioArgument_ioSemanticTypePrecedenceGraph.setter_noteNode (var_propertyKey_5660 COMMA_SOURCE_FILE ("declaration-type-class.galgas4", 149)) ;

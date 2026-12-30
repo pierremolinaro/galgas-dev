@@ -274,7 +274,7 @@ GGS_string GGS_u_33__32_::getter_hexString (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_u_33__32_::getter_hexStringSeparatedBy (const GGS_char & inSeparator,
+GGS_string GGS_u_33__32_::getter_hexStringSeparatedBy (const GGS_Char & inSeparator,
                                                   const GGS_u_33__32_ & inGroup,
                                                   Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) const {

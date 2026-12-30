@@ -186,7 +186,7 @@ final class @u32TypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"hexStringSeparatedBy",
-      "char",
+      "Char",
       "inSeparator",
       "u32",
       "inGroupCount",

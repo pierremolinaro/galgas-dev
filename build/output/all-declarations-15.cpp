@@ -265,7 +265,7 @@ void cPtr_filewrapperInExpressionAST::method_analyzeSemanticExpression (const GG
     GalgasBool test_4 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_4) {
       const GGS_filewrapperInExpressionAST temp_5 = this ;
-      test_4 = GGS_Bool (ComparisonKind::equal, temp_5.readProperty_mFilewrapperPath ().readProperty_string ().getter_firstCharacterOrNul (SOURCE_FILE ("expression-primary-filewrapper.galgas4", 70)).objectCompare (GGS_char (utf32 (47)))).boolEnum () ;
+      test_4 = GGS_Bool (ComparisonKind::equal, temp_5.readProperty_mFilewrapperPath ().readProperty_string ().getter_firstCharacterOrNul (SOURCE_FILE ("expression-primary-filewrapper.galgas4", 70)).objectCompare (GGS_Char (utf32 (47)))).boolEnum () ;
       if (GalgasBool::boolTrue == test_4) {
         const GGS_filewrapperInExpressionAST temp_6 = this ;
         GenericArray <FixItDescription> fixItArray7 ;

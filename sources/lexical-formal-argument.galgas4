@@ -95,7 +95,7 @@ final class @lexicalAttributeInputArgumentAST : @lexicalRoutineOrFunctionFormalI
 //--------------------------------------------------------------------------------------------------
 
 final class @lexicalCharacterInputArgumentAST : @lexicalRoutineOrFunctionFormalInputArgumentAST {
-  private let @lchar mCharacter
+  private let @lChar mCharacter
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -103,7 +103,7 @@ final class @lexicalCharacterInputArgumentAST : @lexicalRoutineOrFunctionFormalI
                                                    @lexicalTypeEnum inLexicalRoutineFormalArgumentType) {
   //--- Type check
     if @lexicalTypeEnum.lexicalType_char != inLexicalRoutineFormalArgumentType then
-      error self.mCharacter:"type error, a literal character has @char"
+      error self.mCharacter:"type error, a literal character has @Char"
       + " type, but lexical routine prototype requires an @"
       + inLexicalRoutineFormalArgumentType.lexicalTypeBaseName
       + " type value"
@@ -117,7 +117,7 @@ final class @lexicalCharacterInputArgumentAST : @lexicalRoutineOrFunctionFormalI
                                                     @lexicalTypeEnum inLexicalRoutineFormalArgumentType ) {
   //--- Type check
     if @lexicalTypeEnum.lexicalType_char != inLexicalRoutineFormalArgumentType then
-      error self.mCharacter:"type error, a literal character has @char"
+      error self.mCharacter:"type error, a literal character has @Char"
       + " type, but lexical routine prototype requires an @"
       + inLexicalRoutineFormalArgumentType.lexicalTypeBaseName
       + " type value"
@@ -182,7 +182,7 @@ final class @lexicalCurrentCharacterInputArgumentAST : @lexicalRoutineOrFunction
                                                    @lexicalTypeEnum inLexicalRoutineFormalArgumentType) {
   //--- Type check
     if @lexicalTypeEnum. lexicalType_char != inLexicalRoutineFormalArgumentType then
-      error self.mLocation:"type error, current character value has @char"
+      error self.mLocation:"type error, current character value has @Char"
       + " type, but lexical routine prototype requires an @"
       + inLexicalRoutineFormalArgumentType.lexicalTypeBaseName
       + " type value"
@@ -196,7 +196,7 @@ final class @lexicalCurrentCharacterInputArgumentAST : @lexicalRoutineOrFunction
                                                     @lexicalTypeEnum inLexicalRoutineFormalArgumentType ) {
   //--- Type check
     if @lexicalTypeEnum.lexicalType_char != inLexicalRoutineFormalArgumentType then
-      error self.mLocation:"type error, current character value has @char"
+      error self.mLocation:"type error, current character value has @Char"
       + " type, but lexical routine prototype requires an @"
       + inLexicalRoutineFormalArgumentType.lexicalTypeBaseName
       + " type value"

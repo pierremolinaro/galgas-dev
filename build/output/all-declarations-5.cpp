@@ -9951,7 +9951,7 @@ GGS_lexicalRoutineOrFunctionFormalInputArgumentAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_lexicalCharacterInputArgumentAST GGS_lexicalCharacterInputArgumentAST::
-init_21_ (const GGS_lchar & in_mCharacter,
+init_21_ (const GGS_lChar & in_mCharacter,
           Compiler * inCompiler
           COMMA_LOCATION_ARGS) {
   cPtr_lexicalCharacterInputArgumentAST * object = nullptr ;
@@ -9965,7 +9965,7 @@ init_21_ (const GGS_lchar & in_mCharacter,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_lexicalCharacterInputArgumentAST::
-lexicalCharacterInputArgumentAST_init_21_ (const GGS_lchar & in_mCharacter,
+lexicalCharacterInputArgumentAST_init_21_ (const GGS_lChar & in_mCharacter,
                                            Compiler * /* inCompiler */) {
   mProperty_mCharacter = in_mCharacter ;
 }
@@ -9978,9 +9978,9 @@ GGS_lexicalRoutineOrFunctionFormalInputArgumentAST (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lchar GGS_lexicalCharacterInputArgumentAST::readProperty_mCharacter (void) const {
+GGS_lChar GGS_lexicalCharacterInputArgumentAST::readProperty_mCharacter (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lchar () ;
+    return GGS_lChar () ;
   }else{
     cPtr_lexicalCharacterInputArgumentAST * p = (cPtr_lexicalCharacterInputArgumentAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_lexicalCharacterInputArgumentAST) ;
@@ -9999,7 +9999,7 @@ mProperty_mCharacter () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_lexicalCharacterInputArgumentAST::cPtr_lexicalCharacterInputArgumentAST (const GGS_lchar & in_mCharacter,
+cPtr_lexicalCharacterInputArgumentAST::cPtr_lexicalCharacterInputArgumentAST (const GGS_lChar & in_mCharacter,
                                                                               Compiler * inCompiler
                                                                               COMMA_LOCATION_ARGS) :
 cPtr_lexicalRoutineOrFunctionFormalInputArgumentAST (inCompiler COMMA_THERE),
@@ -11732,7 +11732,7 @@ GGS_string extensionGetter_lexicalTypeBaseName (const GGS_lexicalTypeEnum & inOb
     break ;
   case GGS_lexicalTypeEnum::Enumeration::enum_lexicalType_5F_char:
     {
-      result = GGS_string ("char") ;
+      result = GGS_string ("Char") ;
     }
     break ;
   case GGS_lexicalTypeEnum::Enumeration::enum_lexicalType_5F_u_33__32_:
@@ -14398,7 +14398,7 @@ GGS_semanticExpressionAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_literalCharExpressionAST GGS_literalCharExpressionAST::
-init_21_ (const GGS_lchar & in_mCharacter,
+init_21_ (const GGS_lChar & in_mCharacter,
           Compiler * inCompiler
           COMMA_LOCATION_ARGS) {
   cPtr_literalCharExpressionAST * object = nullptr ;
@@ -14412,7 +14412,7 @@ init_21_ (const GGS_lchar & in_mCharacter,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_literalCharExpressionAST::
-literalCharExpressionAST_init_21_ (const GGS_lchar & in_mCharacter,
+literalCharExpressionAST_init_21_ (const GGS_lChar & in_mCharacter,
                                    Compiler * /* inCompiler */) {
   mProperty_mCharacter = in_mCharacter ;
 }
@@ -14425,9 +14425,9 @@ GGS_semanticExpressionAST (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lchar GGS_literalCharExpressionAST::readProperty_mCharacter (void) const {
+GGS_lChar GGS_literalCharExpressionAST::readProperty_mCharacter (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lchar () ;
+    return GGS_lChar () ;
   }else{
     cPtr_literalCharExpressionAST * p = (cPtr_literalCharExpressionAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_literalCharExpressionAST) ;
@@ -14446,7 +14446,7 @@ mProperty_mCharacter () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_literalCharExpressionAST::cPtr_literalCharExpressionAST (const GGS_lchar & in_mCharacter,
+cPtr_literalCharExpressionAST::cPtr_literalCharExpressionAST (const GGS_lChar & in_mCharacter,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) :
 cPtr_semanticExpressionAST (inCompiler COMMA_THERE),
@@ -14493,7 +14493,7 @@ GGS_semanticExpressionForGeneration () {
 GGS_literalCharExpressionForGeneration GGS_literalCharExpressionForGeneration::
 init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
                   const GGS_location & in_mLocation,
-                  const GGS_char & in_mCharacter,
+                  const GGS_Char & in_mCharacter,
                   Compiler * inCompiler
                   COMMA_LOCATION_ARGS) {
   cPtr_literalCharExpressionForGeneration * object = nullptr ;
@@ -14509,7 +14509,7 @@ init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
 void cPtr_literalCharExpressionForGeneration::
 literalCharExpressionForGeneration_init_21__21__21_ (const GGS_unifiedTypeMapEntry & in_mResultType,
                                                      const GGS_location & in_mLocation,
-                                                     const GGS_char & in_mCharacter,
+                                                     const GGS_Char & in_mCharacter,
                                                      Compiler * /* inCompiler */) {
   mProperty_mResultType = in_mResultType ;
   mProperty_mLocation = in_mLocation ;
@@ -14524,9 +14524,9 @@ GGS_semanticExpressionForGeneration (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_char GGS_literalCharExpressionForGeneration::readProperty_mCharacter (void) const {
+GGS_Char GGS_literalCharExpressionForGeneration::readProperty_mCharacter (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_char () ;
+    return GGS_Char () ;
   }else{
     cPtr_literalCharExpressionForGeneration * p = (cPtr_literalCharExpressionForGeneration *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_literalCharExpressionForGeneration) ;
@@ -14547,7 +14547,7 @@ mProperty_mCharacter () {
 
 cPtr_literalCharExpressionForGeneration::cPtr_literalCharExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
                                                                                   const GGS_location & in_mLocation,
-                                                                                  const GGS_char & in_mCharacter,
+                                                                                  const GGS_Char & in_mCharacter,
                                                                                   Compiler * inCompiler
                                                                                   COMMA_LOCATION_ARGS) :
 cPtr_semanticExpressionForGeneration (in_mResultType, in_mLocation, inCompiler COMMA_THERE),

@@ -20,7 +20,7 @@
 //--------------------------------------------------------------------------------------------------
 
 final class @literalCharExpressionAST : @semanticExpressionAST {
-  private let @lchar mCharacter
+  private let @lChar mCharacter
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -31,7 +31,7 @@ syntax extension galgas4Syntax {
 
   rule <primary> (?!@galgasDeclarationAST _ioDeclarations,
                  !@semanticExpressionAST outExpression ) {
-    $'char'$ (?let @lchar literalChar)
+    $'char'$ (?let  literalChar)
     outExpression = @literalCharExpressionAST (literalChar)
   }
 
@@ -71,7 +71,7 @@ override proc @literalCharExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 final class @literalCharExpressionForGeneration : @semanticExpressionForGeneration {
-  private let @char mCharacter
+  private let @Char mCharacter
 }
 
 //································································································
@@ -82,7 +82,7 @@ override proc @literalCharExpressionForGeneration.generateExpression
   ?!@u32 _ioTemporaryVariableIndex,
   ?!@StringSet _ioUnusedVariableCppNameSet,
   !@string outCppExpression ) {
-  outCppExpression = "GGS_char (utf32 (" + self.mCharacter.u32.string + "))"
+  outCppExpression = "GGS_Char (utf32 (" + self.mCharacter.u32.string + "))"
 }
 
 

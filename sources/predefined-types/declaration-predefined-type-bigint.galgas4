@@ -144,7 +144,7 @@ final class @bigintTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"hexStringSeparatedBy",
-      "char",
+      "Char",
       "inSeparator",
       "u32",
       "inGroupCount",

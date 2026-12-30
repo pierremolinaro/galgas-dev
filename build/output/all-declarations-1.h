@@ -4289,7 +4289,7 @@ class Lexique_projectComponentScanner : public Lexique {
 
 //--- Assign from attribute
   public: GGS_lbigint synthetizedAttribute_bigintValue (void) const ;
-  public: GGS_lchar synthetizedAttribute_charValue (void) const ;
+  public: GGS_lChar synthetizedAttribute_charValue (void) const ;
   public: GGS_lstring synthetizedAttribute_tokenString (void) const ;
   public: GGS_lu_33__32_ synthetizedAttribute_uint_33__32_value (void) const ;
 
@@ -4334,8 +4334,8 @@ class GGS_projectBuildOption final {
     return mProperty_mIdentifier ;
   }
 
-  public: GGS_lchar mProperty_mInvocationChar ;
-  public: inline GGS_lchar readProperty_mInvocationChar (void) const {
+  public: GGS_lChar mProperty_mInvocationChar ;
+  public: inline GGS_lChar readProperty_mInvocationChar (void) const {
     return mProperty_mInvocationChar ;
   }
 
@@ -4361,7 +4361,7 @@ class GGS_projectBuildOption final {
     mProperty_mIdentifier = inValue ;
   }
 
-  public: inline void setter_setMInvocationChar (const GGS_lchar & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMInvocationChar (const GGS_lChar & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mInvocationChar = inValue ;
   }
 
@@ -4378,7 +4378,7 @@ class GGS_projectBuildOption final {
 
 //--------------------------------- Native constructor
   public: GGS_projectBuildOption (const GGS_lstring & in_mIdentifier,
-                                  const GGS_lchar & in_mInvocationChar,
+                                  const GGS_lChar & in_mInvocationChar,
                                   const GGS_lstring & in_mInvocationString,
                                   const GGS_lstring & in_mExplanationString) ;
 
@@ -4392,7 +4392,7 @@ class GGS_projectBuildOption final {
 
 //--------------------------------- Initializers
   public: static GGS_projectBuildOption init_21__21__21__21_ (const class GGS_lstring & inOperand0,
-                                                              const class GGS_lchar & inOperand1,
+                                                              const class GGS_lChar & inOperand1,
                                                               const class GGS_lstring & inOperand2,
                                                               const class GGS_lstring & inOperand3,
                                                               Compiler * inCompiler

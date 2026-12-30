@@ -104,7 +104,7 @@ final class @lexicalCharacterSetMatchAST : @lexicalExpressionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @lexicalCharacterMatchAST : @lexicalExpressionAST {
-  private let @lchar mCharacter
+  private let @lChar mCharacter
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -136,8 +136,8 @@ final class @lexicalCharacterMatchAST : @lexicalExpressionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class @lexicalCharacterIntervalMatchAST : @lexicalExpressionAST {
-  private let @lchar mLowerBound
-  private let @lchar mUpperBound
+  private let @lChar mLowerBound
+  private let @lChar mUpperBound
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

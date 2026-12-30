@@ -60,7 +60,7 @@ proc projectCreation (let @string inProjectPath ) {
     var @Bool ok = projectName.characterAtIndex (0).isalpha
     var @u32 idx = 1
     loop while (idx < projectName.count) & ok do
-      let @char c = projectName.characterAtIndex (idx)
+      let @Char c = projectName.characterAtIndex (idx)
       ok = c.isalnum | (c == '_')
       idx += 1
     end

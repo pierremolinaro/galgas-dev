@@ -49,7 +49,7 @@ map @lexicalStyleMap {
 
 struct @projectBuildOption {
   let @lstring mIdentifier
-  let @lchar mInvocationChar
+  let @lChar mInvocationChar
   let @lstring mInvocationString
   let @lstring mExplanationString
 }

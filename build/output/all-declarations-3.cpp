@@ -11226,10 +11226,10 @@ AbstractStrongPtrClass * cPtr_S_36__34_TypeDeclarationAST::duplicate (Compiler *
 }
 
 //--------------------------------------------------------------------------------------------------
-// @charTypeDeclarationAST reference class
+// @CharTypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
-ComparisonResult GGS_charTypeDeclarationAST::objectCompare (const GGS_charTypeDeclarationAST & inOperand) const {
+ComparisonResult GGS_CharTypeDeclarationAST::objectCompare (const GGS_CharTypeDeclarationAST & inOperand) const {
   ComparisonResult result = ComparisonResult::invalid ;
   if (isValid () && inOperand.isValid ()) {
     const size_t myObjectPtr = size_t (mObjectPtr) ;
@@ -11247,49 +11247,49 @@ ComparisonResult GGS_charTypeDeclarationAST::objectCompare (const GGS_charTypeDe
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_charTypeDeclarationAST::GGS_charTypeDeclarationAST (void) :
+GGS_CharTypeDeclarationAST::GGS_CharTypeDeclarationAST (void) :
 GGS_semanticDeclarationAST () {
 }
 
 //--- Synthetized initializer ----------------------------------------------------------------------
 
-GGS_charTypeDeclarationAST GGS_charTypeDeclarationAST::
+GGS_CharTypeDeclarationAST GGS_CharTypeDeclarationAST::
 init_21_isPredefined (const GGS_Bool & in_isPredefined,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
-  cPtr_charTypeDeclarationAST * object = nullptr ;
-  macroMyNew (object, cPtr_charTypeDeclarationAST (inCompiler COMMA_THERE)) ;
-  object->charTypeDeclarationAST_init_21_isPredefined (in_isPredefined, inCompiler) ;
-  const GGS_charTypeDeclarationAST result (object) ;
+  cPtr_CharTypeDeclarationAST * object = nullptr ;
+  macroMyNew (object, cPtr_CharTypeDeclarationAST (inCompiler COMMA_THERE)) ;
+  object->CharTypeDeclarationAST_init_21_isPredefined (in_isPredefined, inCompiler) ;
+  const GGS_CharTypeDeclarationAST result (object) ;
   macroDetachSharedObject (object) ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_charTypeDeclarationAST::
-charTypeDeclarationAST_init_21_isPredefined (const GGS_Bool & in_isPredefined,
+void cPtr_CharTypeDeclarationAST::
+CharTypeDeclarationAST_init_21_isPredefined (const GGS_Bool & in_isPredefined,
                                              Compiler * /* inCompiler */) {
   mProperty_isPredefined = in_isPredefined ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_charTypeDeclarationAST::GGS_charTypeDeclarationAST (const cPtr_charTypeDeclarationAST * inSourcePtr) :
+GGS_CharTypeDeclarationAST::GGS_CharTypeDeclarationAST (const cPtr_CharTypeDeclarationAST * inSourcePtr) :
 GGS_semanticDeclarationAST (inSourcePtr) {
-  macroNullOrValidSharedObject (inSourcePtr, cPtr_charTypeDeclarationAST) ;
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_CharTypeDeclarationAST) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @charTypeDeclarationAST class
+//Pointer class for @CharTypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
-cPtr_charTypeDeclarationAST::cPtr_charTypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_CharTypeDeclarationAST::cPtr_CharTypeDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
 cPtr_semanticDeclarationAST (inCompiler COMMA_THERE) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_charTypeDeclarationAST::cPtr_charTypeDeclarationAST (const GGS_Bool & in_isPredefined,
+cPtr_CharTypeDeclarationAST::cPtr_CharTypeDeclarationAST (const GGS_Bool & in_isPredefined,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) :
 cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE) {
@@ -11298,9 +11298,9 @@ cPtr_semanticDeclarationAST (in_isPredefined, inCompiler COMMA_THERE) {
 
 //--------------------------------------------------------------------------------------------------
 
-AbstractStrongPtrClass * cPtr_charTypeDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+AbstractStrongPtrClass * cPtr_CharTypeDeclarationAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
   AbstractStrongPtrClass * ptr = nullptr ;
-  macroMyNew (ptr, cPtr_charTypeDeclarationAST (mProperty_isPredefined, inCompiler COMMA_THERE)) ;
+  macroMyNew (ptr, cPtr_CharTypeDeclarationAST (mProperty_isPredefined, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
 
@@ -15681,7 +15681,7 @@ GGS_lexicalExpressionAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_lexicalCharacterMatchAST GGS_lexicalCharacterMatchAST::
-init_21_ (const GGS_lchar & in_mCharacter,
+init_21_ (const GGS_lChar & in_mCharacter,
           Compiler * inCompiler
           COMMA_LOCATION_ARGS) {
   cPtr_lexicalCharacterMatchAST * object = nullptr ;
@@ -15695,7 +15695,7 @@ init_21_ (const GGS_lchar & in_mCharacter,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_lexicalCharacterMatchAST::
-lexicalCharacterMatchAST_init_21_ (const GGS_lchar & in_mCharacter,
+lexicalCharacterMatchAST_init_21_ (const GGS_lChar & in_mCharacter,
                                    Compiler * /* inCompiler */) {
   mProperty_mCharacter = in_mCharacter ;
 }
@@ -15708,9 +15708,9 @@ GGS_lexicalExpressionAST (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lchar GGS_lexicalCharacterMatchAST::readProperty_mCharacter (void) const {
+GGS_lChar GGS_lexicalCharacterMatchAST::readProperty_mCharacter (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lchar () ;
+    return GGS_lChar () ;
   }else{
     cPtr_lexicalCharacterMatchAST * p = (cPtr_lexicalCharacterMatchAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_lexicalCharacterMatchAST) ;
@@ -15729,7 +15729,7 @@ mProperty_mCharacter () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_lexicalCharacterMatchAST::cPtr_lexicalCharacterMatchAST (const GGS_lchar & in_mCharacter,
+cPtr_lexicalCharacterMatchAST::cPtr_lexicalCharacterMatchAST (const GGS_lChar & in_mCharacter,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) :
 cPtr_lexicalExpressionAST (inCompiler COMMA_THERE),
@@ -15774,8 +15774,8 @@ GGS_lexicalExpressionAST () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_lexicalCharacterIntervalMatchAST GGS_lexicalCharacterIntervalMatchAST::
-init_21__21_ (const GGS_lchar & in_mLowerBound,
-              const GGS_lchar & in_mUpperBound,
+init_21__21_ (const GGS_lChar & in_mLowerBound,
+              const GGS_lChar & in_mUpperBound,
               Compiler * inCompiler
               COMMA_LOCATION_ARGS) {
   cPtr_lexicalCharacterIntervalMatchAST * object = nullptr ;
@@ -15789,8 +15789,8 @@ init_21__21_ (const GGS_lchar & in_mLowerBound,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_lexicalCharacterIntervalMatchAST::
-lexicalCharacterIntervalMatchAST_init_21__21_ (const GGS_lchar & in_mLowerBound,
-                                               const GGS_lchar & in_mUpperBound,
+lexicalCharacterIntervalMatchAST_init_21__21_ (const GGS_lChar & in_mLowerBound,
+                                               const GGS_lChar & in_mUpperBound,
                                                Compiler * /* inCompiler */) {
   mProperty_mLowerBound = in_mLowerBound ;
   mProperty_mUpperBound = in_mUpperBound ;
@@ -15804,9 +15804,9 @@ GGS_lexicalExpressionAST (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lchar GGS_lexicalCharacterIntervalMatchAST::readProperty_mLowerBound (void) const {
+GGS_lChar GGS_lexicalCharacterIntervalMatchAST::readProperty_mLowerBound (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lchar () ;
+    return GGS_lChar () ;
   }else{
     cPtr_lexicalCharacterIntervalMatchAST * p = (cPtr_lexicalCharacterIntervalMatchAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_lexicalCharacterIntervalMatchAST) ;
@@ -15816,9 +15816,9 @@ GGS_lchar GGS_lexicalCharacterIntervalMatchAST::readProperty_mLowerBound (void) 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lchar GGS_lexicalCharacterIntervalMatchAST::readProperty_mUpperBound (void) const {
+GGS_lChar GGS_lexicalCharacterIntervalMatchAST::readProperty_mUpperBound (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lchar () ;
+    return GGS_lChar () ;
   }else{
     cPtr_lexicalCharacterIntervalMatchAST * p = (cPtr_lexicalCharacterIntervalMatchAST *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_lexicalCharacterIntervalMatchAST) ;
@@ -15838,8 +15838,8 @@ mProperty_mUpperBound () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_lexicalCharacterIntervalMatchAST::cPtr_lexicalCharacterIntervalMatchAST (const GGS_lchar & in_mLowerBound,
-                                                                              const GGS_lchar & in_mUpperBound,
+cPtr_lexicalCharacterIntervalMatchAST::cPtr_lexicalCharacterIntervalMatchAST (const GGS_lChar & in_mLowerBound,
+                                                                              const GGS_lChar & in_mUpperBound,
                                                                               Compiler * inCompiler
                                                                               COMMA_LOCATION_ARGS) :
 cPtr_lexicalExpressionAST (inCompiler COMMA_THERE),

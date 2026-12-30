@@ -4703,14 +4703,14 @@ class GGS_lexicalCharacterInputArgumentAST : public GGS_lexicalRoutineOrFunction
   public: GGS_lexicalCharacterInputArgumentAST (const class cPtr_lexicalCharacterInputArgumentAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-  public: class GGS_lchar readProperty_mCharacter (void) const ;
+  public: class GGS_lChar readProperty_mCharacter (void) const ;
 
 
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_lexicalCharacterInputArgumentAST init_21_ (const class GGS_lchar & inOperand0,
+  public: static GGS_lexicalCharacterInputArgumentAST init_21_ (const class GGS_lChar & inOperand0,
                                                                 Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) ;
 
@@ -4738,7 +4738,7 @@ class GGS_lexicalCharacterInputArgumentAST : public GGS_lexicalRoutineOrFunction
 class cPtr_lexicalCharacterInputArgumentAST : public cPtr_lexicalRoutineOrFunctionFormalInputArgumentAST {
 
 //--------------------------------- Initializers
-  public: void lexicalCharacterInputArgumentAST_init_21_ (const class GGS_lchar & inOperand0,
+  public: void lexicalCharacterInputArgumentAST_init_21_ (const class GGS_lChar & inOperand0,
                                                           Compiler * inCompiler) ;
 
 
@@ -4760,14 +4760,14 @@ class cPtr_lexicalCharacterInputArgumentAST : public cPtr_lexicalRoutineOrFuncti
 
 
 //--- Properties
-  public: GGS_lchar mProperty_mCharacter ;
+  public: GGS_lChar mProperty_mCharacter ;
 
 
 //--- Default constructor
   public: cPtr_lexicalCharacterInputArgumentAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_lexicalCharacterInputArgumentAST (const GGS_lchar & in_mCharacter,
+  public: cPtr_lexicalCharacterInputArgumentAST (const GGS_lChar & in_mCharacter,
                                                  Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) ;
 
@@ -7033,14 +7033,14 @@ class GGS_literalCharExpressionAST : public GGS_semanticExpressionAST {
   public: GGS_literalCharExpressionAST (const class cPtr_literalCharExpressionAST * inSourcePtr) ;
 
 //--------------------------------- Property access
-  public: class GGS_lchar readProperty_mCharacter (void) const ;
+  public: class GGS_lChar readProperty_mCharacter (void) const ;
 
 
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_literalCharExpressionAST init_21_ (const class GGS_lchar & inOperand0,
+  public: static GGS_literalCharExpressionAST init_21_ (const class GGS_lChar & inOperand0,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) ;
 
@@ -7068,7 +7068,7 @@ class GGS_literalCharExpressionAST : public GGS_semanticExpressionAST {
 class cPtr_literalCharExpressionAST : public cPtr_semanticExpressionAST {
 
 //--------------------------------- Initializers
-  public: void literalCharExpressionAST_init_21_ (const class GGS_lchar & inOperand0,
+  public: void literalCharExpressionAST_init_21_ (const class GGS_lChar & inOperand0,
                                                   Compiler * inCompiler) ;
 
 
@@ -7088,14 +7088,14 @@ class cPtr_literalCharExpressionAST : public cPtr_semanticExpressionAST {
 
 
 //--- Properties
-  public: GGS_lchar mProperty_mCharacter ;
+  public: GGS_lChar mProperty_mCharacter ;
 
 
 //--- Default constructor
   public: cPtr_literalCharExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_literalCharExpressionAST (const GGS_lchar & in_mCharacter,
+  public: cPtr_literalCharExpressionAST (const GGS_lChar & in_mCharacter,
                                          Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) ;
 
@@ -7122,7 +7122,7 @@ class GGS_literalCharExpressionForGeneration : public GGS_semanticExpressionForG
   public: GGS_literalCharExpressionForGeneration (const class cPtr_literalCharExpressionForGeneration * inSourcePtr) ;
 
 //--------------------------------- Property access
-  public: class GGS_char readProperty_mCharacter (void) const ;
+  public: class GGS_Char readProperty_mCharacter (void) const ;
 
 
 
@@ -7131,7 +7131,7 @@ class GGS_literalCharExpressionForGeneration : public GGS_semanticExpressionForG
 //--------------------------------- Initializers
   public: static GGS_literalCharExpressionForGeneration init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
                                                                           const class GGS_location & inOperand1,
-                                                                          const class GGS_char & inOperand2,
+                                                                          const class GGS_Char & inOperand2,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) ;
 
@@ -7161,7 +7161,7 @@ class cPtr_literalCharExpressionForGeneration : public cPtr_semanticExpressionFo
 //--------------------------------- Initializers
   public: void literalCharExpressionForGeneration_init_21__21__21_ (const class GGS_unifiedTypeMapEntry & inOperand0,
                                                                     const class GGS_location & inOperand1,
-                                                                    const class GGS_char & inOperand2,
+                                                                    const class GGS_Char & inOperand2,
                                                                     Compiler * inCompiler) ;
 
 
@@ -7175,7 +7175,7 @@ class cPtr_literalCharExpressionForGeneration : public cPtr_semanticExpressionFo
 
 
 //--- Properties
-  public: GGS_char mProperty_mCharacter ;
+  public: GGS_Char mProperty_mCharacter ;
 
 
 //--- Default constructor
@@ -7184,7 +7184,7 @@ class cPtr_literalCharExpressionForGeneration : public cPtr_semanticExpressionFo
 //--- Constructor
   public: cPtr_literalCharExpressionForGeneration (const GGS_unifiedTypeMapEntry & in_mResultType,
                                                    const GGS_location & in_mLocation,
-                                                   const GGS_char & in_mCharacter,
+                                                   const GGS_Char & in_mCharacter,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) ;
 

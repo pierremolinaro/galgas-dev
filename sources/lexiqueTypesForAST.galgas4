@@ -163,7 +163,7 @@ map @lexicalTypeMap {
 let @lexicalTypeMap gLexicalTypeMap = {
   result = @()
   !?result.insertKey ("string".nowhere, .lexicalType_string)
-  !?result.insertKey ("char".nowhere, .lexicalType_char)
+  !?result.insertKey ("Char".nowhere, .lexicalType_char)
   !?result.insertKey ("u32".nowhere, .lexicalType_u32)
   !?result.insertKey ("U64".nowhere, .lexicalType_u64)
   !?result.insertKey ("S32".nowhere, .lexicalType_s32)

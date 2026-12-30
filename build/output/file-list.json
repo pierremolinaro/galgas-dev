@@ -135,7 +135,7 @@
     "GGS_bigint.cpp",
     "GGS_binaryset.cpp",
     "GGS_Bool.cpp",
-    "GGS_char.cpp",
+    "GGS_Char.cpp",
     "GGS_data.cpp",
     "GGS_f64.cpp",
     "GGS_filewrapper.cpp",

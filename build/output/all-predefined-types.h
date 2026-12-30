@@ -216,7 +216,7 @@ class GGS_U_36__34_ final {
 
   public: class GGS_string getter_hexString (LOCATION_ARGS) const ;
 
-  public: class GGS_string getter_hexStringSeparatedBy (const class GGS_char & constinOperand0,
+  public: class GGS_string getter_hexStringSeparatedBy (const class GGS_Char & constinOperand0,
                                                         const class GGS_u_33__32_ & constinOperand1,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) const ;
@@ -283,7 +283,7 @@ class GGS_string final {
                                                         COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- GALGAS class functions
-  public: static class GGS_string class_func_CppChar (const class GGS_char & inOperand0
+  public: static class GGS_string class_func_CppChar (const class GGS_Char & inOperand0
                                                       COMMA_LOCATION_ARGS) ;
 
   public: static class GGS_string class_func_CppLineComment (LOCATION_ARGS) ;
@@ -322,7 +322,7 @@ class GGS_string final {
   public: static class GGS_string class_func_stringWithEnvironmentVariableOrEmpty (const class GGS_string & inOperand0
                                                                                    COMMA_LOCATION_ARGS) ;
 
-  public: static class GGS_string class_func_stringWithSequenceOfCharacters (const class GGS_char & inOperand0,
+  public: static class GGS_string class_func_stringWithSequenceOfCharacters (const class GGS_Char & inOperand0,
                                                                              const class GGS_u_33__32_ & inOperand1
                                                                              COMMA_LOCATION_ARGS) ;
 
@@ -362,12 +362,12 @@ class GGS_string final {
                                       Compiler * inCompiler
                                       COMMA_LOCATION_ARGS) ;
 
-  public: void setter_insertCharacterAtIndex (class GGS_char constinArgument0,
+  public: void setter_insertCharacterAtIndex (class GGS_Char constinArgument0,
                                               class GGS_u_33__32_ constinArgument1,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) ;
 
-  public: void setter_removeCharacterAtIndex (class GGS_char & outArgument0,
+  public: void setter_removeCharacterAtIndex (class GGS_Char & outArgument0,
                                               class GGS_u_33__32_ constinArgument1,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) ;
@@ -376,7 +376,7 @@ class GGS_string final {
                                    Compiler * inCompiler
                                    COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setCharacterAtIndex (class GGS_char constinArgument0,
+  public: void setter_setCharacterAtIndex (class GGS_Char constinArgument0,
                                            class GGS_u_33__32_ constinArgument1,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) ;
@@ -468,7 +468,7 @@ class GGS_string final {
 
   public: class GGS_string getter_capitalizingFirstCharacter (LOCATION_ARGS) const ;
 
-  public: class GGS_char getter_characterAtIndex (const class GGS_u_33__32_ & constinOperand0,
+  public: class GGS_Char getter_characterAtIndex (const class GGS_u_33__32_ & constinOperand0,
                                                   Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) const ;
 
@@ -479,11 +479,11 @@ class GGS_string final {
   public: class GGS__5B_string_5D_ getter_componentsSeparatedByString (const class GGS_string & constinOperand0
                                                                        COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_Bool getter_containsCharacter (const class GGS_char & constinOperand0
+  public: class GGS_Bool getter_containsCharacter (const class GGS_Char & constinOperand0
                                                    COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_Bool getter_containsCharacterInRange (const class GGS_char & constinOperand0,
-                                                          const class GGS_char & constinOperand1
+  public: class GGS_Bool getter_containsCharacterInRange (const class GGS_Char & constinOperand0,
+                                                          const class GGS_Char & constinOperand1
                                                           COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
@@ -530,7 +530,7 @@ class GGS_string final {
 
   public: class GGS_string getter_fileNameRepresentation (LOCATION_ARGS) const ;
 
-  public: class GGS_char getter_firstCharacterOrNul (LOCATION_ARGS) const ;
+  public: class GGS_Char getter_firstCharacterOrNul (LOCATION_ARGS) const ;
 
   public: class GGS_Bool getter_hasPrefix (const class GGS_string & constinOperand0
                                            COMMA_LOCATION_ARGS) const ;
@@ -564,17 +564,17 @@ class GGS_string final {
 
   public: class GGS_Bool getter_isSymbolicLink (LOCATION_ARGS) const ;
 
-  public: class GGS_char getter_lastCharacter (Compiler * inCompiler
+  public: class GGS_Char getter_lastCharacter (Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_string getter_lastPathComponent (LOCATION_ARGS) const ;
 
   public: class GGS_string getter_leftAndRightPadding (const class GGS_u_33__32_ & constinOperand0,
-                                                       const class GGS_char & constinOperand1
+                                                       const class GGS_Char & constinOperand1
                                                        COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_string getter_leftPadding (const class GGS_u_33__32_ & constinOperand0,
-                                               const class GGS_char & constinOperand1
+                                               const class GGS_Char & constinOperand1
                                                COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_string getter_leftSubString (const class GGS_u_33__32_ & constinOperand0
@@ -621,7 +621,7 @@ class GGS_string final {
   public: class GGS_string getter_reversed (LOCATION_ARGS) const ;
 
   public: class GGS_string getter_rightPadding (const class GGS_u_33__32_ & constinOperand0,
-                                                const class GGS_char & constinOperand1
+                                                const class GGS_Char & constinOperand1
                                                 COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_string getter_rightSubString (const class GGS_u_33__32_ & constinOperand0
@@ -653,7 +653,7 @@ class GGS_string final {
 
   public: class GGS_string getter_utf_38_Representation (LOCATION_ARGS) const ;
 
-  public: class GGS_string getter_utf_38_RepresentationEnclosedWithin (const class GGS_char & constinOperand0
+  public: class GGS_string getter_utf_38_RepresentationEnclosedWithin (const class GGS_Char & constinOperand0
                                                                        COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_string getter_utf_38_RepresentationEscapingQuestionMark (LOCATION_ARGS) const ;
@@ -1193,7 +1193,7 @@ class GGS_bigint final {
 
   public: class GGS_string getter_hexString (LOCATION_ARGS) const ;
 
-  public: class GGS_string getter_hexStringSeparatedBy (const class GGS_char & constinOperand0,
+  public: class GGS_string getter_hexStringSeparatedBy (const class GGS_Char & constinOperand0,
                                                         const class GGS_u_33__32_ & constinOperand1,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) const ;
@@ -1625,10 +1625,10 @@ class GGS_Bool final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   @char type
+//   Char type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_char final {
+class GGS_Char final {
 //--------------------------------- Private data members
   private: bool mIsValid ;
   private: utf32 mCharValue ;
@@ -1639,26 +1639,26 @@ class GGS_char final {
   public: inline utf32 charValue (void) const { return mCharValue ; }
 
 //--------------------------------- Default constructor
-  public: GGS_char (void) ;
+  public: GGS_Char (void) ;
 
 //--------------------------------- Native constructor
-  public: GGS_char (const utf32 inValue) ;
+  public: GGS_Char (const utf32 inValue) ;
 //-- Start of type generic part
 
 //--------------------------------- Initializers
 //--------------------------------- GALGAS class functions
-  public: static class GGS_char class_func_nul (LOCATION_ARGS) ;
+  public: static class GGS_Char class_func_nul (LOCATION_ARGS) ;
 
-  public: static class GGS_char class_func_replacementCharacter (LOCATION_ARGS) ;
+  public: static class GGS_Char class_func_replacementCharacter (LOCATION_ARGS) ;
 
-  public: static class GGS_char class_func_unicodeCharacterWithUnsigned (const class GGS_u_33__32_ & inOperand0
+  public: static class GGS_Char class_func_unicodeCharacterWithUnsigned (const class GGS_u_33__32_ & inOperand0
                                                                          COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
   public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_char & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_Char & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -1700,9 +1700,9 @@ class GGS_char final {
 
   public: class GGS_string getter_unicodeName (LOCATION_ARGS) const ;
 
-  public: class GGS_char getter_unicodeToLower (LOCATION_ARGS) const ;
+  public: class GGS_Char getter_unicodeToLower (LOCATION_ARGS) const ;
 
-  public: class GGS_char getter_unicodeToUpper (LOCATION_ARGS) const ;
+  public: class GGS_Char getter_unicodeToUpper (LOCATION_ARGS) const ;
 
   public: class GGS_string getter_utf_33__32_CharConstantRepresentation (LOCATION_ARGS) const ;
 
@@ -2350,7 +2350,7 @@ class GGS_S_33__32_ final {
 
   public: class GGS_string getter_hexString (LOCATION_ARGS) const ;
 
-  public: class GGS_string getter_hexStringSeparatedBy (const class GGS_char & constinOperand0,
+  public: class GGS_string getter_hexStringSeparatedBy (const class GGS_Char & constinOperand0,
                                                         const class GGS_u_33__32_ & constinOperand1,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) const ;
@@ -2528,7 +2528,7 @@ class GGS_S_36__34_ final {
 
   public: class GGS_string getter_hexString (LOCATION_ARGS) const ;
 
-  public: class GGS_string getter_hexStringSeparatedBy (const class GGS_char & constinOperand0,
+  public: class GGS_string getter_hexStringSeparatedBy (const class GGS_Char & constinOperand0,
                                                         const class GGS_u_33__32_ & constinOperand1,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) const ;
@@ -2710,7 +2710,7 @@ class GGS_u_33__32_ final {
 
   public: class GGS_string getter_hexString (LOCATION_ARGS) const ;
 
-  public: class GGS_string getter_hexStringSeparatedBy (const class GGS_char & constinOperand0,
+  public: class GGS_string getter_hexStringSeparatedBy (const class GGS_Char & constinOperand0,
                                                         const class GGS_u_33__32_ & constinOperand1,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) const ;
@@ -4154,13 +4154,13 @@ class GGS_lbigint final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @lchar struct
+// Phase 1: @lChar struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_lchar final {
+class GGS_lChar final {
 //--------------------------------- Properties
-  public: GGS_char mProperty_char ;
-  public: inline GGS_char readProperty_char (void) const {
+  public: GGS_Char mProperty_char ;
+  public: inline GGS_Char readProperty_char (void) const {
     return mProperty_char ;
   }
 
@@ -4174,10 +4174,10 @@ class GGS_lchar final {
   public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_lchar (void) ;
+  public: GGS_lChar (void) ;
 
 //--------------------------------- Property setters
-  public: inline void setter_setChar (const GGS_char & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setChar (const GGS_Char & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_char = inValue ;
   }
 
@@ -4189,19 +4189,19 @@ class GGS_lchar final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_lchar (const GGS_char & in_char,
+  public: GGS_lChar (const GGS_Char & in_char,
                      const GGS_location & in_location) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_lchar (const GGS_lchar & inSource) ;
+  public: GGS_lChar (const GGS_lChar & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_lchar & operator = (const GGS_lchar & inSource) ;
+  public: GGS_lChar & operator = (const GGS_lChar & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_lchar init_21__21_ (const class GGS_char & inOperand0,
+  public: static GGS_lChar init_21__21_ (const class GGS_Char & inOperand0,
                                          const class GGS_location & inOperand1,
                                          Compiler * inCompiler
                                          COMMA_LOCATION_ARGS) ;
@@ -4210,7 +4210,7 @@ class GGS_lchar final {
   public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_lchar & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_lChar & inOperand) const ;
 
 //--------------------------------- Setters
 

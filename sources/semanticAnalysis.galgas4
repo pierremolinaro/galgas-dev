@@ -382,7 +382,7 @@ func buildPredefinedTypes (?let @unifiedTypeMap inTypeMap) -> @predefinedTypes {
   result = @(
     inTypeMap.typeMapEntryForLKey ("location".here),
     inTypeMap.typeMapEntryForLKey ("Bool".here),
-    inTypeMap.typeMapEntryForLKey ("char".here),
+    inTypeMap.typeMapEntryForLKey ("Char".here),
     inTypeMap.typeMapEntryForLKey ("string".here),
     inTypeMap.typeMapEntryForLKey ("u32".here),
     inTypeMap.typeMapEntryForLKey ("S32".here),
@@ -390,7 +390,7 @@ func buildPredefinedTypes (?let @unifiedTypeMap inTypeMap) -> @predefinedTypes {
     inTypeMap.typeMapEntryForLKey ("S64".here),
     inTypeMap.typeMapEntryForLKey ("F64".here),
     inTypeMap.typeMapEntryForLKey ("lBool".here),
-    inTypeMap.typeMapEntryForLKey ("lchar".here),
+    inTypeMap.typeMapEntryForLKey ("lChar".here),
     inTypeMap.typeMapEntryForLKey ("lstring".here),
     inTypeMap.typeMapEntryForLKey ("lu32".here),
     inTypeMap.typeMapEntryForLKey ("lS32".here),

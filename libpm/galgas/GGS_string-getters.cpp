@@ -225,7 +225,7 @@ GGS_string GGS_string::getter_cStringRepresentation (UNUSED_LOCATION_ARGS) const
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_string::getter_utf_38_RepresentationEnclosedWithin (const GGS_char & inCharacter
+GGS_string GGS_string::getter_utf_38_RepresentationEnclosedWithin (const GGS_Char & inCharacter
                                                                    COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   if (isValid () && inCharacter.isValid ()) {
@@ -412,9 +412,9 @@ GGS_string GGS_string::getter_relativePathFromPath (const GGS_string & inReferen
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_char GGS_string::getter_lastCharacter (Compiler * inCompiler
+GGS_Char GGS_string::getter_lastCharacter (Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) const {
-  GGS_char result ;
+  GGS_Char result ;
   if (isValid ()) {
     if (mString.length () == 0) {
       inCompiler->onTheFlyRunTimeError (
@@ -422,7 +422,7 @@ GGS_char GGS_string::getter_lastCharacter (Compiler * inCompiler
         COMMA_THERE
       ) ;
     }else{
-      result = GGS_char (mString.lastChar (THERE)) ;
+      result = GGS_Char (mString.lastChar (THERE)) ;
     }
   }
   return result ;
@@ -468,8 +468,8 @@ GGS_string GGS_string::getter_pathExtension (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_char GGS_string::getter_firstCharacterOrNul (UNUSED_LOCATION_ARGS) const {
-  return GGS_char (mString.readCharOrNul (0 COMMA_HERE)) ;
+GGS_Char GGS_string::getter_firstCharacterOrNul (UNUSED_LOCATION_ARGS) const {
+  return GGS_Char (mString.readCharOrNul (0 COMMA_HERE)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -527,7 +527,7 @@ GGS_u_33__32_ GGS_string::getter_currentColumn (UNUSED_LOCATION_ARGS) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_string::getter_leftPadding (const GGS_u_33__32_ & inPaddedStringLength,
-                                           const GGS_char & inPaddingChar
+                                           const GGS_Char & inPaddingChar
                                            COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   if ((inPaddedStringLength.isValid ()) && (inPaddingChar.isValid ())) {
@@ -547,7 +547,7 @@ GGS_string GGS_string::getter_leftPadding (const GGS_u_33__32_ & inPaddedStringL
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_string::getter_rightPadding (const GGS_u_33__32_ & inPaddedStringLength,
-                                            const GGS_char & inPaddingChar
+                                            const GGS_Char & inPaddingChar
                                             COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   if ((inPaddedStringLength.isValid ()) && (inPaddingChar.isValid ())) {
@@ -567,7 +567,7 @@ GGS_string GGS_string::getter_rightPadding (const GGS_u_33__32_ & inPaddedString
 //--------------------------------------------------------------------------------------------------
 
 GGS_string GGS_string::getter_leftAndRightPadding (const GGS_u_33__32_ & inPaddedStringLength,
-                                                   const GGS_char & inPaddingChar
+                                                   const GGS_Char & inPaddingChar
                                                    COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_string result ;
   if ((inPaddedStringLength.isValid ()) && (inPaddingChar.isValid ())) {
@@ -638,10 +638,10 @@ GGS_string GGS_string::getter_removingCharacterAtIndex (const GGS_u_33__32_ & in
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_char GGS_string::getter_characterAtIndex (const GGS_u_33__32_ & inIndex,
+GGS_Char GGS_string::getter_characterAtIndex (const GGS_u_33__32_ & inIndex,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) const {
-  GGS_char result ;
+  GGS_Char result ;
   if (isValid () && inIndex.isValid ()) {
     const int32_t idx = (int32_t) inIndex.u32 () ;
     const int32_t stringLength = mString.length () ;
@@ -653,7 +653,7 @@ GGS_char GGS_string::getter_characterAtIndex (const GGS_u_33__32_ & inIndex,
       message.appendCString (")") ;
       inCompiler->onTheFlyRunTimeError (message COMMA_THERE) ;
     }else{
-      result = GGS_char (mString.charAtIndex (idx COMMA_HERE)) ;
+      result = GGS_Char (mString.charAtIndex (idx COMMA_HERE)) ;
     }
   }
   return result ;
@@ -661,7 +661,7 @@ GGS_char GGS_string::getter_characterAtIndex (const GGS_u_33__32_ & inIndex,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Bool GGS_string::getter_containsCharacter (const GGS_char & inCharacter
+GGS_Bool GGS_string::getter_containsCharacter (const GGS_Char & inCharacter
                                                COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_Bool result ;
   if (isValid () && inCharacter.isValid ()) {
@@ -672,8 +672,8 @@ GGS_Bool GGS_string::getter_containsCharacter (const GGS_char & inCharacter
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Bool GGS_string::getter_containsCharacterInRange (const GGS_char & inFirstCharacter,
-                                                      const GGS_char & inLastCharacter
+GGS_Bool GGS_string::getter_containsCharacterInRange (const GGS_Char & inFirstCharacter,
+                                                      const GGS_Char & inLastCharacter
                                                       COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_Bool result ;
   if (isValid () && inFirstCharacter.isValid () && inLastCharacter.isValid ()) {

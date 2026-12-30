@@ -20225,12 +20225,12 @@ GGS_lbigint Lexique_galgasScanner_34_::synthetizedAttribute_bigintValue (void) c
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lchar Lexique_galgasScanner_34_::synthetizedAttribute_charValue (void) const {
+GGS_lChar Lexique_galgasScanner_34_::synthetizedAttribute_charValue (void) const {
   cTokenFor_galgasScanner_34_ * ptr = (cTokenFor_galgasScanner_34_ *) currentTokenPtr (HERE) ;
   macroValidSharedObject (ptr, cTokenFor_galgasScanner_34_) ;
   GGS_location currentLocation (ptr->mStartLocation, ptr->mEndLocation, sourceText ()) ;
-  GGS_char value (ptr->mLexicalAttribute_charValue) ;
-  GGS_lchar result (value, currentLocation) ;
+  GGS_Char value (ptr->mLexicalAttribute_charValue) ;
+  GGS_lChar result (value, currentLocation) ;
   return result ;
 }
 

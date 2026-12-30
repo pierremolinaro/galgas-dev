@@ -20,11 +20,11 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-private let @lstring char_type_name = "char".nowhere
+private let @lstring char_type_name = "Char".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
-final class @charTypeDeclarationAST : @semanticDeclarationAST {
+final class @CharTypeDeclarationAST : @semanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -77,7 +77,7 @@ final class @charTypeDeclarationAST : @semanticDeclarationAST {
       !?classFunctionMap,
       !?ioTypeMap,
       !name:"replacementCharacter",
-      !resultTypeName:"char",
+      !resultTypeName:"Char",
       !hasLexiqueArg:false
     )
     enterClassFunctionWithArgument (
@@ -86,14 +86,14 @@ final class @charTypeDeclarationAST : @semanticDeclarationAST {
       !name:"unicodeCharacterWithUnsigned",
       !argTypeName:"u32",
       !argName:"inValue",
-      !resultTypeName:"char",
+      !resultTypeName:"Char",
       !hasLexiqueArg:false
     )
     enterClassFunctionWithoutArgument (
       !?classFunctionMap,
       !?ioTypeMap,
       !name: "nul",
-      !resultTypeName: "char",
+      !resultTypeName: "Char",
       !hasLexiqueArg: false
     )
   //--- Getter map
@@ -235,14 +235,14 @@ final class @charTypeDeclarationAST : @semanticDeclarationAST {
       !?getterMap,
       !?ioTypeMap,
       !getterName:"unicodeToLower",
-      !returnedTypeName:"char",
+      !returnedTypeName:"Char",
       !hasCompilerArgument:false
     )
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
       !getterName:"unicodeToUpper",
-      !returnedTypeName:"char",
+      !returnedTypeName:"Char",
       !hasCompilerArgument:false
     )
   //--- Class Method map
@@ -343,10 +343,10 @@ final class @charTypeDeclarationAST : @semanticDeclarationAST {
 private func charCppDeclarationString () -> @string {
     result = """
 //--------------------------------------------------------------------------------------------------
-//   @char type
+//   Char type
 //--------------------------------------------------------------------------------------------------
 
-class GGS_char final {
+class GGS_Char final {
 //--------------------------------- Private data members
   private: bool mIsValid ;
   private: utf32 mCharValue ;
@@ -357,10 +357,10 @@ class GGS_char final {
   public: inline utf32 charValue (void) const { return mCharValue ; }
 
 //--------------------------------- Default constructor
-  public: GGS_char (void) ;
+  public: GGS_Char (void) ;
 
 //--------------------------------- Native constructor
-  public: GGS_char (const utf32 inValue) ;
+  public: GGS_Char (const utf32 inValue) ;
 
 """
   }

@@ -228,7 +228,7 @@ extern proc #usefull print (let @string inString)
       firstLetterSet ++= entry.lkey.string.characterAtIndex(0).string
     end
     var @string tableOfTypeString = ""
-    var @char currentFirstLetter = ' '
+    var @Char currentFirstLetter = ' '
     for entry in typeMap.mMapEx do
       if currentFirstLetter != entry.lkey.string.characterAtIndex (0) then
         currentFirstLetter = entry.lkey.string.characterAtIndex (0)

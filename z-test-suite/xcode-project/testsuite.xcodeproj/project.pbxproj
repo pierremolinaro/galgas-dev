@@ -583,31 +583,31 @@
     settings = {ATTRIBUTES = (); };
   };
 
-  74C28E489B44E954EC0B9BCA /* GGS_StringSet.cpp */ = {
+  74C28E489B44E954EC0B9BCA /* GGS_Char.cpp */ = {
     isa = PBXBuildFile;
     fileRef = 5662576BD1AC5AAF16B3FCA4 ;
     settings = {ATTRIBUTES = (); };
   };
 
-  920CF82AB059BFCCBD02BE6A /* GGS_application.cpp */ = {
+  920CF82AB059BFCCBD02BE6A /* GGS_StringSet.cpp */ = {
     isa = PBXBuildFile;
     fileRef = 3F546CB5436A10798E657D97 ;
     settings = {ATTRIBUTES = (); };
   };
 
-  DB7C962AA0D22AC97D69B793 /* GGS_bigint.cpp */ = {
+  DB7C962AA0D22AC97D69B793 /* GGS_application.cpp */ = {
     isa = PBXBuildFile;
     fileRef = BA5F5BB252D13F5F431E4BBB ;
     settings = {ATTRIBUTES = (); };
   };
 
-  AC1C7093BD25041881277658 /* GGS_binaryset.cpp */ = {
+  AC1C7093BD25041881277658 /* GGS_bigint.cpp */ = {
     isa = PBXBuildFile;
     fileRef = 1BE80AB57E1A2ECABB7DA330 ;
     settings = {ATTRIBUTES = (); };
   };
 
-  52C750899BB03D998E631860 /* GGS_char.cpp */ = {
+  52C750899BB03D998E631860 /* GGS_binaryset.cpp */ = {
     isa = PBXBuildFile;
     fileRef = 8F1455B3FA09A282E0D496F4 ;
     settings = {ATTRIBUTES = (); };
@@ -1391,7 +1391,16 @@
     sourceTree = "<group>";
   };
 
-  5662576BD1AC5AAF16B3FCA4 /* GGS_StringSet.cpp */ = {
+  5662576BD1AC5AAF16B3FCA4 /* GGS_Char.cpp */ = {
+    isa = PBXFileReference;
+    fileEncoding = 4;
+    lastKnownFileType = sourcecode.cpp.cpp;
+    name = "GGS_Char.cpp";
+    path = "GGS_Char.cpp";
+    sourceTree = "<group>";
+  };
+
+  3F546CB5436A10798E657D97 /* GGS_StringSet.cpp */ = {
     isa = PBXFileReference;
     fileEncoding = 4;
     lastKnownFileType = sourcecode.cpp.cpp;
@@ -1400,7 +1409,7 @@
     sourceTree = "<group>";
   };
 
-  3F546CB5436A10798E657D97 /* GGS_application.cpp */ = {
+  BA5F5BB252D13F5F431E4BBB /* GGS_application.cpp */ = {
     isa = PBXFileReference;
     fileEncoding = 4;
     lastKnownFileType = sourcecode.cpp.cpp;
@@ -1409,7 +1418,7 @@
     sourceTree = "<group>";
   };
 
-  BA5F5BB252D13F5F431E4BBB /* GGS_bigint.cpp */ = {
+  1BE80AB57E1A2ECABB7DA330 /* GGS_bigint.cpp */ = {
     isa = PBXFileReference;
     fileEncoding = 4;
     lastKnownFileType = sourcecode.cpp.cpp;
@@ -1418,21 +1427,12 @@
     sourceTree = "<group>";
   };
 
-  1BE80AB57E1A2ECABB7DA330 /* GGS_binaryset.cpp */ = {
+  8F1455B3FA09A282E0D496F4 /* GGS_binaryset.cpp */ = {
     isa = PBXFileReference;
     fileEncoding = 4;
     lastKnownFileType = sourcecode.cpp.cpp;
     name = "GGS_binaryset.cpp";
     path = "GGS_binaryset.cpp";
-    sourceTree = "<group>";
-  };
-
-  8F1455B3FA09A282E0D496F4 /* GGS_char.cpp */ = {
-    isa = PBXFileReference;
-    fileEncoding = 4;
-    lastKnownFileType = sourcecode.cpp.cpp;
-    name = "GGS_char.cpp";
-    path = "GGS_char.cpp";
     sourceTree = "<group>";
   };
 
