@@ -23,13 +23,13 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <primary> (?!@GalgasDeclarationAST ioDeclarations,
-                 !@SemanticExpressionAST outExpression ) {
-    $identifier$ (?let @LocatedString functionName) indexing (functionCall)
+  rule <primary> (?!GalgasDeclarationAST ioDeclarations,
+                 !SemanticExpressionAST outExpression ) {
+    $identifier$ (?let LocatedString functionName) indexing (functionCall)
     $($
-    <output_expression_list> (!?ioDeclarations, ?let [@ActualOutputArgumentAST] expressionList)
+    <output_expression_list> (!?ioDeclarations, ?let [ActualOutputArgumentAST] expressionList)
     $)$
-    outExpression = @FunctionCallExpressionAST (functionName, expressionList)
+    outExpression = FunctionCallExpressionAST (functionName, expressionList)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -40,14 +40,14 @@ syntax extension galgas4Syntax {
 //!   @functionCallExpressionAST
 //--------------------------------------------------------------------------------------------------
 
-final class @FunctionCallExpressionAST : @SemanticExpressionAST {
-  private let @LocatedString mFunctionName
-  private let [@ActualOutputArgumentAST] mExpressionList
+final class FunctionCallExpressionAST : SemanticExpressionAST {
+  private let LocatedString mFunctionName
+  private let [ActualOutputArgumentAST] mExpressionList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterExpressionInSemanticContext
-    (?!@UnifiedTypeMap ioTypeMap
+    (?!UnifiedTypeMap ioTypeMap
   ) {
     for expression in self.mExpressionList do
       expression.mExpression.enterExpressionInSemanticContext (!?ioTypeMap)
@@ -56,21 +56,21 @@ final class @FunctionCallExpressionAST : @SemanticExpressionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
-                                           ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                           ?inferenceType: let @UnifiedTypeMapEntry _inType,
-                                           let @AnalysisContext inAnalysisContext,
-                                           ?!@UnifiedTypeMap ioTypeMap,
-                                           ?!@LocalVarManager ioVariableMap,
-                                           !@SemanticExpressionForGeneration outExpression) {
+  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let LocatedString inUsefulnessCallerEntityName,
+                                           ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                                           ?inferenceType: let UnifiedTypeMapEntry _inType,
+                                           let AnalysisContext inAnalysisContext,
+                                           ?!UnifiedTypeMap ioTypeMap,
+                                           ?!LocalVarManager ioVariableMap,
+                                           !SemanticExpressionForGeneration outExpression) {
     let usefulnessName = functionNameForUsefulEntitiesGraph (self.mFunctionName)
     !?ioUsefulEntitiesGraph.addEdge (!from: inUsefulnessCallerEntityName, !to: usefulnessName)
   //--- Retrieve function features
     inAnalysisContext.semanticContext.mFunctionMap.searchKey (
       self.mFunctionName,
-      ?let [@FunctionSignatureElement] functionSignature,
-      ?let @UnifiedTypeMapEntry resultType,
-      ?let @Bool isInternal
+      ?let [FunctionSignatureElement] functionSignature,
+      ?let UnifiedTypeMapEntry resultType,
+      ?let Bool isInternal
     )
   //--- Check internal
     if isInternal then
@@ -87,7 +87,7 @@ final class @FunctionCallExpressionAST : @SemanticExpressionAST {
         + " effective argument(s)"
       spoil outExpression
     else
-      var semanticExpressionListForGeneration = [@SemanticExpressionForGeneration] ()
+      var semanticExpressionListForGeneration = [SemanticExpressionForGeneration] ()
       for formalArg in functionSignature, actualArg in self.mExpressionList do
         actualArg.mExpression.analyzeSemanticExpression
           (!usefulnessCallerEntityName: inUsefulnessCallerEntityName,
@@ -96,7 +96,7 @@ final class @FunctionCallExpressionAST : @SemanticExpressionAST {
           inAnalysisContext,
           !?ioTypeMap,
           !?ioVariableMap,
-          ?@SemanticExpressionForGeneration expression
+          ?SemanticExpressionForGeneration expression
         )
         checkAssignmentTypeWithImplicitGetterCall (
           !targetType: formalArg.mFormalArgumentType,
@@ -105,7 +105,7 @@ final class @FunctionCallExpressionAST : @SemanticExpressionAST {
           !?expression
         )
         if formalArg.mFormalSelector.string != actualArg.mActualSelector.string then
-          let @String s = "!" + if formalArg.mFormalSelector.string != ""
+          let String s = "!" + if formalArg.mFormalSelector.string != ""
             then formalArg.mFormalSelector.string + ":"
             else ""
           end
@@ -114,7 +114,7 @@ final class @FunctionCallExpressionAST : @SemanticExpressionAST {
         end
         semanticExpressionListForGeneration ++= expression
       end
-      outExpression = @FunctionCallExpressionForGeneration (
+      outExpression = FunctionCallExpressionForGeneration (
         resultType,
         self.mFunctionName.location,
         self.mFunctionName.string,
@@ -131,23 +131,23 @@ final class @FunctionCallExpressionAST : @SemanticExpressionAST {
 //! CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @FunctionCallExpressionForGeneration : @SemanticExpressionForGeneration {
-  private let @String mFunctionName
-  private let [@SemanticExpressionForGeneration] mExpressions
+final class FunctionCallExpressionForGeneration : SemanticExpressionForGeneration {
+  private let String mFunctionName
+  private let [SemanticExpressionForGeneration] mExpressions
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateExpression (?!@String ioGeneratedCode,
-                                      ?!@StringSet ioInclusionSet,
-                                      ?!@U32 ioTemporaryVariableIndex,
-                                      ?!@StringSet ioUnusedVariableCppNameSet,
-                                      !@String outCppExpression ) {
+  override proc generateExpression (?!String ioGeneratedCode,
+                                      ?!StringSet ioInclusionSet,
+                                      ?!U32 ioTemporaryVariableIndex,
+                                      ?!StringSet ioUnusedVariableCppNameSet,
+                                      !String outCppExpression ) {
   //--- Add return type header
     self.mResultType.addHeaderFileName (!?ioInclusionSet)
   //--- Add function header
     ioInclusionSet ++= "func-" + self.mFunctionName.fileNameRepresentation
   //---
-    var parameterList = [@String] ()
+    var parameterList = [String] ()
     for exp in self.mExpressions do
       exp.generateExpression (!?ioGeneratedCode, !?ioInclusionSet, !?ioTemporaryVariableIndex, !?ioUnusedVariableCppNameSet, ?let parameter)
       parameterList ++= parameter

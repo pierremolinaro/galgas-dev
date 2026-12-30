@@ -23,22 +23,22 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction> (?!@GalgasDeclarationAST ioDeclarations,
-                               !@SemanticInstructionAST outInstruction) {
+  rule <semantic_instruction> (?!GalgasDeclarationAST ioDeclarations,
+                               !SemanticInstructionAST outInstruction) {
     $loop$
-    let instructionLocation = @Location.here
-    <semantic_instruction_list> (!?ioDeclarations, ?let [@SemanticInstructionAST] firstInstructions)
+    let instructionLocation = Location.here
+    <semantic_instruction_list> (!?ioDeclarations, ?let [SemanticInstructionAST] firstInstructions)
   //---
-    let endOfFirstInstructions = @Location.here
+    let endOfFirstInstructions = Location.here
     $while$
     <comma_separated_expression> (!?ioDeclarations, ?let loopExpression)
-    let endOfLoopExpression = @Location.here
+    let endOfLoopExpression = Location.here
     $do$
-    <semantic_instruction_list> (!?ioDeclarations, ?let [@SemanticInstructionAST] secondInstructions)
-    let endOfSecondInstructions = @Location.here
+    <semantic_instruction_list> (!?ioDeclarations, ?let [SemanticInstructionAST] secondInstructions)
+    let endOfSecondInstructions = Location.here
     $end$
-    let endOfLoopInstruction = @Location.here
-    outInstruction = @LoopInstructionWithoutVariantAST (
+    let endOfLoopInstruction = Location.here
+    outInstruction = LoopInstructionWithoutVariantAST (
       instructionLocation,
       firstInstructions,
       endOfFirstInstructions,
@@ -58,18 +58,18 @@ syntax extension galgas4Syntax {
 //! AST
 //--------------------------------------------------------------------------------------------------
 
-final class @LoopInstructionWithoutVariantAST : @SemanticInstructionAST {
-  private let [@SemanticInstructionAST] mFirstInstructions
-  private let @Location mEndOfFirstInstructions
-  private let [@CommaSeparatedExpressionElement] mLoopExpression
-  private let @Location mEndOfLoopExpression
-  private let [@SemanticInstructionAST] mSecondInstructions
-  private let @Location mEndOfSecondInstructions
-  private let @Location mEndOfLoopInstruction
+final class LoopInstructionWithoutVariantAST : SemanticInstructionAST {
+  private let [SemanticInstructionAST] mFirstInstructions
+  private let Location mEndOfFirstInstructions
+  private let [CommaSeparatedExpressionElement] mLoopExpression
+  private let Location mEndOfLoopExpression
+  private let [SemanticInstructionAST] mSecondInstructions
+  private let Location mEndOfSecondInstructions
+  private let Location mEndOfLoopInstruction
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInstructionInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
+  override proc enterInstructionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
     self.mLoopExpression.enterExpressionListInSemanticContext (!?ioTypeMap)
     self.mFirstInstructions.enterInstructionListInSemanticContext (!?ioTypeMap)
     self.mSecondInstructions.enterInstructionListInSemanticContext (!?ioTypeMap)
@@ -78,12 +78,12 @@ final class @LoopInstructionWithoutVariantAST : @SemanticInstructionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticInstruction  (
-                        let @LocatedString inUsefulnessCallerEntityName,
-                        ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                        let @AnalysisContext inAnalysisContext,
-                        ?!@UnifiedTypeMap ioTypeMap,
-                        ?![@SemanticInstructionForGeneration] ioInstructionListForGeneration,
-                        ?!@LocalVarManager ioVariableMap) {
+                        let LocatedString inUsefulnessCallerEntityName,
+                        ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                        let AnalysisContext inAnalysisContext,
+                        ?!UnifiedTypeMap ioTypeMap,
+                        ?![SemanticInstructionForGeneration] ioInstructionListForGeneration,
+                        ?!LocalVarManager ioVariableMap) {
   //--- Loop expression
    self.mLoopExpression.analyzeSemanticExpressionList
      (inUsefulnessCallerEntityName,
@@ -91,7 +91,7 @@ final class @LoopInstructionWithoutVariantAST : @SemanticInstructionAST {
      inAnalysisContext,
      !?ioTypeMap,
      !?ioVariableMap,
-     ?let [@CommaSeparatedExpressionElementForGeneration] testListForGeneration
+     ?let [CommaSeparatedExpressionElementForGeneration] testListForGeneration
    )
   //--- Begin override for analyze loop instruction list
     !?ioVariableMap.openOverrideForRepeatBlock ()
@@ -122,7 +122,7 @@ final class @LoopInstructionWithoutVariantAST : @SemanticInstructionAST {
   //--- End override
     !?ioVariableMap.closeOverride (self.mEndOfLoopInstruction)
   //--- Generate instruction
-    ioInstructionListForGeneration ++= @LoopInstructionWithoutVariantForGeneration (
+    ioInstructionListForGeneration ++= LoopInstructionWithoutVariantForGeneration (
       self.mInstructionLocation,
       first_instructionList,
       testListForGeneration,
@@ -138,19 +138,19 @@ final class @LoopInstructionWithoutVariantAST : @SemanticInstructionAST {
 //! GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @LoopInstructionWithoutVariantForGeneration : @SemanticInstructionForGeneration {
-  private let @Location mInstructionLocation
-  private let [@SemanticInstructionForGeneration] mFirstInstructions
-  private let [@CommaSeparatedExpressionElementForGeneration] mLoopExpression
-  private let [@SemanticInstructionForGeneration] mSecondInstructions
+final class LoopInstructionWithoutVariantForGeneration : SemanticInstructionForGeneration {
+  private let Location mInstructionLocation
+  private let [SemanticInstructionForGeneration] mFirstInstructions
+  private let [CommaSeparatedExpressionElementForGeneration] mLoopExpression
+  private let [SemanticInstructionForGeneration] mSecondInstructions
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateInstruction (?!@StringSet ioInclusionSet,
-                                       ?!@U32 ioTemporaryVariableIndex,
-                                       ?!@StringSet ioUnusedVariableCppNameSet,
-                                       let @Bool inGenerateSyntaxDirectedTranslationString,
-                                       ?!@String ioGeneratedCode) {
+  override proc generateInstruction (?!StringSet ioInclusionSet,
+                                       ?!U32 ioTemporaryVariableIndex,
+                                       ?!StringSet ioUnusedVariableCppNameSet,
+                                       let Bool inGenerateSyntaxDirectedTranslationString,
+                                       ?!String ioGeneratedCode) {
     let loopVar = "loop_" + self.mInstructionLocation.startLocationIndex
     ioGeneratedCode += "bool " + loopVar + " = true ;\n"
     ioGeneratedCode += "while (" + loopVar + ") {\n"

@@ -22,12 +22,12 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-proc enterInstanceMethodWithoutArgument (?!@InstanceMethodMap ioInstanceMethodMap,
-  ?methodName:let @String inInstanceMethodName,
-  let @Bool inHasCompilerArgument) {
+proc enterInstanceMethodWithoutArgument (?!InstanceMethodMap ioInstanceMethodMap,
+  ?methodName:let String inInstanceMethodName,
+  let Bool inHasCompilerArgument) {
   !?ioInstanceMethodMap.insertKey (
     inInstanceMethodName.nowhere,
-    @MethodKind.definedAsMember,
+    MethodKind.definedAsMember,
     @(),
     .nowhere,
     inHasCompilerArgument,
@@ -37,18 +37,18 @@ proc enterInstanceMethodWithoutArgument (?!@InstanceMethodMap ioInstanceMethodMa
 
 //--------------------------------------------------------------------------------------------------
 
-proc enterInstanceMethodWithInputArgument (?!@InstanceMethodMap ioInstanceMethodMap,
-                                           ?!@UnifiedTypeMap ioUnifiedTypeMap,
-                                           ?inputArgTypeName:let @String inInputArgumentTypeName,
-                                           ?inputArgName:let @String inInputArgumentName,
-                                           ?methodName:let @String inInstanceMethodName,
-                                           let @Bool inHasCompilerArgument) {
+proc enterInstanceMethodWithInputArgument (?!InstanceMethodMap ioInstanceMethodMap,
+                                           ?!UnifiedTypeMap ioUnifiedTypeMap,
+                                           ?inputArgTypeName:let String inInputArgumentTypeName,
+                                           ?inputArgName:let String inInputArgumentName,
+                                           ?methodName:let String inInstanceMethodName,
+                                           let Bool inHasCompilerArgument) {
   !?ioUnifiedTypeMap.makeEntryFromString (inInputArgumentTypeName, ?let argumentTypeIndex)
-  var [@FormalParameterSignatureElement] argList = @()
-  argList ++= @("".nowhere, argumentTypeIndex, @FormalArgumentPassingModeAST. argumentConstantIn, inInputArgumentName)
+  var [FormalParameterSignatureElement] argList = @()
+  argList ++= @("".nowhere, argumentTypeIndex, FormalArgumentPassingModeAST. argumentConstantIn, inInputArgumentName)
   !?ioInstanceMethodMap.insertKey (
     inInstanceMethodName.nowhere,
-    @MethodKind. definedAsMember,
+    MethodKind. definedAsMember,
     argList,
     .nowhere,
     inHasCompilerArgument,

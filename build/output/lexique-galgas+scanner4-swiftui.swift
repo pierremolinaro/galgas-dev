@@ -1019,20 +1019,6 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
       tokenCode = galgasScanner4_1__26_
     }else if scanningOk && self.testForInputString ("%", advance: true) {
       tokenCode = galgasScanner4_1__25_
-    }else if scanningOk && (self.testForInputChar (64)) {
-      if scanningOk && (self.testForInput (fromChar: 65, toChar:90)) {
-        while (loop && scanningOk) {
-          self.routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, self.previousChar)
-          if scanningOk && (self.testForInput (fromChar: 97, toChar:122) || self.testForInput (fromChar: 65, toChar:90) || self.testForInputChar (45) || self.testForInputChar (95) || self.testForInput (fromChar: 48, toChar:57)) {
-          }else{
-            loop = false
-          }
-        }
-        loop = true
-      }else{
-        scanningOk = false
-      }
-      tokenCode = galgasScanner4_1__40_type
     }else if scanningOk && (self.testForChar_isUpperCaseUnicodeLetter ()) {
       while (loop && scanningOk) {
         self.routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, self.previousChar)

@@ -5,6 +5,6 @@
 //  grammar logo_grammar () in inSourceFile
 //}
 
-proc buildProject (?sourceFilePath: @String _inSourceFile) {
+proc buildProject (?sourceFilePath: String _inSourceFile) {
 }
 

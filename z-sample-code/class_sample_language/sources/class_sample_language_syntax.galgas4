@@ -1,19 +1,19 @@
 syntax class_sample_language_syntax : class_sample_language_lexique {
 
-rule <start_symbol> (![@DeclarationAST] outDeclarationListAST
+rule <start_symbol> (![DeclarationAST] outDeclarationListAST
 
-)rule <start_symbol> (![@DeclarationAST] outDeclarationListAST ) {
+)rule <start_symbol> (![DeclarationAST] outDeclarationListAST ) {
   outDeclarationListAST = @()
   repeat
   while
     $class$
-    $identifier$ (?let @LocatedString className )indexing (classDefinition)
+    $identifier$ (?let LocatedString className )indexing (classDefinition)
     select
-      outDeclarationListAST ++= @ClassWithoutSuperClassAST (className)
+      outDeclarationListAST ++= ClassWithoutSuperClassAST (className)
     or
       $:$
-      $identifier$ (?let @LocatedString superClassName )indexing (superClassReference)
-      outDeclarationListAST ++= @ClassWithSuperClassAST (className, superClassName)
+      $identifier$ (?let LocatedString superClassName )indexing (superClassReference)
+      outDeclarationListAST ++= ClassWithSuperClassAST (className, superClassName)
     end
     $;$
   end

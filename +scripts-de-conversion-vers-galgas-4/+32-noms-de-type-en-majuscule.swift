@@ -102,7 +102,7 @@ protocol Correcteur : AnyObject {
 //----------------------------------------------------------------------------------------
 
 class PasserPremierCaractèreTypeEnMajuscule : Correcteur {
-  var messageErreur : Set <String> { ["semantic error #1: type is undefined"] }
+  var messageErreur : Set <String> { ["lexical warning #1: Lower case !!!"] }
 
   func corriger (_ lignesDuFichier : inout [String],
                  _ ligne : Int,
@@ -111,17 +111,16 @@ class PasserPremierCaractèreTypeEnMajuscule : Correcteur {
     let ligneConcernée = lignesDuFichier [ligne - 1]
     print ("  line concernée '\(ligneConcernée)'")
     var préfixe = ligneConcernée
-    préfixe.removeLast (ligneConcernée.count - premierCaractère - 1)
+    préfixe.removeLast (ligneConcernée.count - premierCaractère + 1)
     print ("  Préfixe '\(préfixe)'")
     var suffixe = ligneConcernée
-    suffixe.removeFirst (dernierCaractère + 1)
+    suffixe.removeFirst (dernierCaractère)
     print ("  Suffixe '\(suffixe)'")
-    var nomDeType = ligneConcernée
-    nomDeType.removeFirst (premierCaractère + 1)
-    nomDeType.removeLast (ligneConcernée.count - dernierCaractère - 1)
-    print ("  Nom de type '\(nomDeType)'")
-    let nomDeTypeModifié = String (nomDeType.first!.uppercased ()) + nomDeType.dropFirst ()
-    let ligneModifiée = préfixe + nomDeTypeModifié + suffixe
+    var premièreLettre = ligneConcernée
+    premièreLettre.removeFirst (premierCaractère - 1)
+    premièreLettre.removeLast (ligneConcernée.count - premierCaractère)
+    print ("  Première lettre '\(premièreLettre)'")
+    let ligneModifiée = préfixe + premièreLettre.uppercased () + suffixe
     print ("  ligne modifiée '\(ligneModifiée)'")
     lignesDuFichier [ligne - 1] = ligneModifiée
   }

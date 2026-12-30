@@ -88,11 +88,11 @@ lexique galgasScanner4 {
   //!   PROPERTIES
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  var @U32 uint32value
-  var @Char charValue
-  var @String tokenString
-  var @F64 floatValue
-  var @BigInt bigintValue
+  var U32 uint32value
+  var Char charValue
+  var String tokenString
+  var F64 floatValue
+  var BigInt bigintValue
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   //!   IDENTIFIER AND KEYWORDS
@@ -530,28 +530,20 @@ lexique galgasScanner4 {
 
   case $@type$ !tokenString style typeNameStyle #errorMessage "a type name (@...)"
   
-  #errorMessage incorrectTypeNameError : "in a type name, a letter, a digit or the underscore character should follow the '@' character"
+//  #errorMessage incorrectTypeNameError : "in a type name, a letter, a digit or the underscore character should follow the '@' character"
   
-  rule '@' {
-    select
-    case 'A'->'Z' :
-      repeat
-        enterCharacterIntoString (!?tokenString !*)
-      while 'a'->'z' | 'A'->'Z' | '-' | '_' | '0'->'9' :
-      end
-//    case 'a'->'z' :
-//      warning lowerCase
-//      enterCharacterIntoString (!?tokenString !toUpper (!*))
-//  //    enterCharacterIntoString (!?tokenString !*)
+//  rule '@' {
+//    select
+//    case 'A'->'Z' :
 //      repeat
-//      while 'a'->'z' | 'A'->'Z' | '-' | '_' | '0'->'9' :
 //        enterCharacterIntoString (!?tokenString !*)
+//      while 'a'->'z' | 'A'->'Z' | '-' | '_' | '0'->'9' :
 //      end
-    default
-      error incorrectTypeNameError
-    end
-    send $@type$
-  }
+//    default
+//      error incorrectTypeNameError
+//    end
+//    send $@type$
+//  }
 
 
 //  #errorMessage lowerCase : "Lower case !!!"

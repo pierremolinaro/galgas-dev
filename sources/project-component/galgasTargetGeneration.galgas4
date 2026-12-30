@@ -17,29 +17,29 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-private let @String gSwiftLexicalStyleFileName = "LexicalStyles.swift"
+private let String gSwiftLexicalStyleFileName = "LexicalStyles.swift"
 
 //--------------------------------------------------------------------------------------------------
 
-enum @XcodeProject #comparable {
+enum XcodeProject #comparable {
   case none
   case swiftApp
 }
 
 //--------------------------------------------------------------------------------------------------
 
-proc updateGalgasTargets (?absoluteBuildDir: let @String inAbsoluteBuildDirectory,
-                          ?buildDirName: let @String inBuildDirectoryName,
-                          let @String inProjectSourceFilePath,
-                          let @ProjectSettings inProjectSettings,
-                          let [@String] inToolCppFileList,
-                          let [@String] inToolHeaderFileList,
-                          ?appProductFileList: let [@String] inAppProductFileList,
-                          ?swiftAppProductFileList: let [@String] inSwiftAppProductFileList,
-                          let [@String] inHandCodedSourceToolFileList,
-                          let @String inHandCodedSourceDirectory,
-                          let @StringSet inHandledExtensionSet,
-                          ?!@StringSet ioAllProductFileSet) {
+proc updateGalgasTargets (?absoluteBuildDir: let String inAbsoluteBuildDirectory,
+                          ?buildDirName: let String inBuildDirectoryName,
+                          let String inProjectSourceFilePath,
+                          let ProjectSettings inProjectSettings,
+                          let [String] inToolCppFileList,
+                          let [String] inToolHeaderFileList,
+                          ?appProductFileList: let [String] inAppProductFileList,
+                          ?swiftAppProductFileList: let [String] inSwiftAppProductFileList,
+                          let [String] inHandCodedSourceToolFileList,
+                          let String inHandCodedSourceDirectory,
+                          let StringSet inHandledExtensionSet,
+                          ?!StringSet ioAllProductFileSet) {
   let versionString = inProjectSettings.majorVersion.bigint.string
     + "." + inProjectSettings.minorVersion.bigint
     + "." + inProjectSettings.revision.bigint
@@ -53,7 +53,7 @@ proc updateGalgasTargets (?absoluteBuildDir: let @String inAbsoluteBuildDirector
   )
   ioAllProductFileSet ++= "project_header.h"
 //---------------------------------------------------------- macCodeSign
-  let @LocatedString macCodeSign
+  let LocatedString macCodeSign
   if inProjectSettings.macAppCodeSign.string != "" then
     macCodeSign = inProjectSettings.macAppCodeSign
   else
@@ -62,7 +62,7 @@ proc updateGalgasTargets (?absoluteBuildDir: let @String inAbsoluteBuildDirector
 //---------------------------------------------------------- MacOSDeployment
   let macosx_deployment_target = "27.0"
 //---------------------------------------------------------- LIBPM path
-  let @String libpmPath
+  let String libpmPath
   if inProjectSettings.libpmCustomPath.string != "" then
     libpmPath = inProjectSettings.libpmCustomPath
   else
@@ -70,7 +70,7 @@ proc updateGalgasTargets (?absoluteBuildDir: let @String inAbsoluteBuildDirector
     libpmPath = "../" + inBuildDirectoryName + "/libpm"
   end
 //--- Check xcode target architectures
-  var xcodeProject = @XcodeProject.none
+  var xcodeProject = XcodeProject.none
   if inProjectSettings.targets.contains (.macSwiftApp) then
     xcodeProject = .swiftApp
   end
@@ -137,13 +137,13 @@ proc updateGalgasTargets (?absoluteBuildDir: let @String inAbsoluteBuildDirector
     )
   end
 //--- Update json file list
-  var [@String] handCodedSourceToolFileList = @()
+  var [String] handCodedSourceToolFileList = @()
   for value in inHandCodedSourceToolFileList do
     if value.pathExtension != "h" then
       handCodedSourceToolFileList ++= value.lastPathComponent
     end
   end
-  var handCodedSourceDirectorySet = @StringSet ()
+  var handCodedSourceDirectorySet = StringSet ()
   for sourcePath in inHandCodedSourceToolFileList do
     let subDir = sourcePath.deletingLastPathComponent
     if subDir == "" then
@@ -164,7 +164,7 @@ proc updateGalgasTargets (?absoluteBuildDir: let @String inAbsoluteBuildDirector
   jsonFileListContents.writeToFileWhenDifferentContents (jsonFileListPath, ?*)
   ioAllProductFileSet ++= "file-list.json"
 //--- Generate Swift lexical styles file
-  var @SortedLexicalStyleArray sortedLexicalStyleArray = @()
+  var SortedLexicalStyleArray sortedLexicalStyleArray = @()
   for (name, comment, index) in inProjectSettings.lexicalStyleMap do
     sortedLexicalStyleArray ++= @(name.string, comment.string, index)
   end
@@ -179,7 +179,7 @@ proc updateGalgasTargets (?absoluteBuildDir: let @String inAbsoluteBuildDirector
     let dir = projectDirectory + "/xcode-project"
     dir.makeDirectory ()
   //--- Info.plist
-    let @String applicationBundleBase
+    let String applicationBundleBase
     if inProjectSettings.macAppBundleBaseName.string != "" then
       applicationBundleBase = inProjectSettings.macAppBundleBaseName.string
     else
@@ -227,7 +227,7 @@ proc updateGalgasTargets (?absoluteBuildDir: let @String inAbsoluteBuildDirector
     let newIntermediateFilePath = inAbsoluteBuildDirectory + "/output/file-list-for-xcode-project.txt"
     ioAllProductFileSet ++= "file-list-for-xcode-project.txt"
   //------------------------------------------------------- Xcode project generation
-    var xcodeProject = @XcodeProjectDescriptor ()
+    var xcodeProject = XcodeProjectDescriptor ()
     xcodeProject.mApplicationBundleName = applicationBundleBase
     xcodeProject.mProjectName = inTargetName
     var headerSearchPaths = "HEADER_SEARCH_PATHS = (\"../"
@@ -237,7 +237,7 @@ proc updateGalgasTargets (?absoluteBuildDir: let @String inAbsoluteBuildDirector
     headerSearchPaths += ", \"" + inHandCodedSourceDirectory + "\""
     headerSearchPaths += ")"
   //--- Default build configuration
-    var [@String] xcodeSettingList = [
+    var [String] xcodeSettingList = [
       "ALWAYS_SEARCH_USER_PATHS = NO",
       "CLANG_CXX_LANGUAGE_STANDARD = \"c++17\"",
       "CLANG_ENABLE_OBJC_ARC = YES",
@@ -318,11 +318,11 @@ proc updateGalgasTargets (?absoluteBuildDir: let @String inAbsoluteBuildDirector
     end
     !?xcodeProject.addSettingsToDefaultConfiguration (!settingList: xcodeSettingList)
   //--- Mach O target
-    var [@String] buildCFileRefListForTool = @()
-    var [@String] buildCppFileRefListForTool = @()
-    var [@String] swift_FileRefList = @()
-    var [@String] frameworksFileRefList = @()
-    var [@String] resourceFileBuildRefs = @()
+    var [String] buildCFileRefListForTool = @()
+    var [String] buildCppFileRefListForTool = @()
+    var [String] swift_FileRefList = @()
+    var [String] frameworksFileRefList = @()
+    var [String] resourceFileBuildRefs = @()
   //--- Add "Hand coded sources (Tool)" group
     if inHandCodedSourceToolFileList.count > 0 then
       !?xcodeProject.addGroupWithFiles (
@@ -334,7 +334,7 @@ proc updateGalgasTargets (?absoluteBuildDir: let @String inAbsoluteBuildDirector
         !?swiftFileRefs: swift_FileRefList,
         !?frameworkFileRefs:frameworksFileRefList,
         !?resourceFileRefs:resourceFileBuildRefs,
-        ?groupRef:let @String groupRef
+        ?groupRef:let String groupRef
       )
       !?xcodeProject.placeGroupAsMainGroup (!groupRef:groupRef)
     end
@@ -350,10 +350,10 @@ proc updateGalgasTargets (?absoluteBuildDir: let @String inAbsoluteBuildDirector
       !?swiftFileRefs: swift_FileRefList,
       !?frameworkFileRefs:frameworksFileRefList,
       !?resourceFileRefs:resourceFileBuildRefs,
-      ?groupRef:var @String groupRef
+      ?groupRef:var String groupRef
     )
     !?xcodeProject.placeGroupAsMainGroup (!groupRef:groupRef)
-    var [@String] libpmReferenceGroupList = @()
+    var [String] libpmReferenceGroupList = @()
   //--- Add "BDD" group
     !?xcodeProject.addGroupWithFiles (
       !groupName: "Binary Decision Diagrams",
@@ -722,7 +722,7 @@ proc updateGalgasTargets (?absoluteBuildDir: let @String inAbsoluteBuildDirector
     )
     libpmReferenceGroupList ++= groupRef
   //--- Add "LIBPM" group
-    !?xcodeProject.addGroup (!groupName:"libpm", !groupPath:"../" + inBuildDirectoryName + "/libpm", !childrenRefs:libpmReferenceGroupList, ?groupRef:let @String libpmGroupRef)
+    !?xcodeProject.addGroup (!groupName:"libpm", !groupPath:"../" + inBuildDirectoryName + "/libpm", !childrenRefs:libpmReferenceGroupList, ?groupRef:let String libpmGroupRef)
     !?xcodeProject.placeGroupAsMainGroup (!groupRef:libpmGroupRef)
   //--- Add "Resources" group
     !?xcodeProject.addGroupWithFiles (
@@ -734,7 +734,7 @@ proc updateGalgasTargets (?absoluteBuildDir: let @String inAbsoluteBuildDirector
       !?swiftFileRefs: swift_FileRefList,
       !?frameworkFileRefs:frameworksFileRefList,
       !?resourceFileRefs:resourceFileBuildRefs,
-      ?groupRef:let @String resourcesGroupRef
+      ?groupRef:let String resourcesGroupRef
     )
     !?xcodeProject.placeGroupAsMainGroup (!groupRef:resourcesGroupRef)
   //--- Add "User Resources" group
@@ -747,7 +747,7 @@ proc updateGalgasTargets (?absoluteBuildDir: let @String inAbsoluteBuildDirector
       !?swiftFileRefs: swift_FileRefList,
       !?frameworkFileRefs: frameworksFileRefList,
       !?resourceFileRefs: resourceFileBuildRefs,
-      ?groupRef:let @String userResourcesGroupRef
+      ?groupRef:let String userResourcesGroupRef
     )
     !?xcodeProject.placeGroupAsMainGroup (!groupRef:userResourcesGroupRef)
   //--- Add "Frameworks for App" group
@@ -763,11 +763,11 @@ proc updateGalgasTargets (?absoluteBuildDir: let @String inAbsoluteBuildDirector
       !?swiftFileRefs: swift_FileRefList,
       !?frameworkFileRefs: frameworksFileRefList,
       !?resourceFileRefs: resourceFileBuildRefs,
-      ?groupRef:let @String frameworkGroupRef
+      ?groupRef:let String frameworkGroupRef
     )
     !?xcodeProject.placeGroupAsMainGroup (!groupRef:frameworkGroupRef)
   //--- Code signing identity
-    let [@String] codeSigningSettingList
+    let [String] codeSigningSettingList
     if macCodeSign.string == "" then
       codeSigningSettingList = ["CODE_SIGN_IDENTITY = \"-\""]
     else
@@ -786,7 +786,7 @@ proc updateGalgasTargets (?absoluteBuildDir: let @String inAbsoluteBuildDirector
       end
     end
   //--- Add Mach O release target
-    var [@String] settingList = [
+    var [String] settingList = [
       "GCC_OPTIMIZATION_LEVEL = 2",
       "GCC_PREPROCESSOR_DEFINITIONS = (DO_NOT_GENERATE_CHECKINGS)",
       "GCC_WARN_UNUSED_PARAMETER = YES",
@@ -819,7 +819,7 @@ proc updateGalgasTargets (?absoluteBuildDir: let @String inAbsoluteBuildDirector
       ?productFileRef:let debugProductFileRef
     )
   //--- Add Cocoa target
-    let [@String] cocoaConfigurationSettingList = [
+    let [String] cocoaConfigurationSettingList = [
       "GCC_OPTIMIZATION_LEVEL = 0",
       "GCC_PREPROCESSOR_DEFINITIONS = ()"
     ] + codeSigningSettingList
@@ -844,17 +844,17 @@ proc updateGalgasTargets (?absoluteBuildDir: let @String inAbsoluteBuildDirector
 
 //--------------------------------------------------------------------------------------------------
 
-struct @SortedLexicalStyle {
-  let @String name
-  let @String comment
-  let @U32 index
+struct SortedLexicalStyle {
+  let String name
+  let String comment
+  let U32 index
 }
 
-sortedarray @SortedLexicalStyleArray : @SortedLexicalStyle { index < }
+sortedarray SortedLexicalStyleArray : SortedLexicalStyle { index < }
 
 //--------------------------------------------------------------------------------------------------
 
-private func swiftUILexicalStyles (@SortedLexicalStyleArray lexical_style_sorted_array) -> @String {
+private func swiftUILexicalStyles (SortedLexicalStyleArray lexical_style_sorted_array) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //   EDITOR SETTING VIEW
@@ -1160,7 +1160,7 @@ struct LexicalStyleSnapShot {
 
 //--------------------------------------------------------------------------------------------------
 
-private func project_header (?@String version_string) -> @String {
+private func project_header (?String version_string) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //     Project common header file
@@ -1179,11 +1179,11 @@ private func project_header (?@String version_string) -> @String {
 
 //--------------------------------------------------------------------------------------------------
 
-private func makefile_info_plist (@String project_name,
-                                  @String application_bundle_base,
-                                  @String version_string,
-                                  @StringSet handled_extension_set,
-                                  @String macosx_deployment_target) -> @String {
+private func makefile_info_plist (String project_name,
+                                  String application_bundle_base,
+                                  String version_string,
+                                  StringSet handled_extension_set,
+                                  String macosx_deployment_target) -> String {
   result = """
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -1266,12 +1266,12 @@ private func makefile_info_plist (@String project_name,
 
 //--------------------------------------------------------------------------------------------------
 
-private func json_file_list (@StringSet hand_coded_source_dir_set,
-                             [@String] hand_coded_source_file_list,
-                             [@String] makefile_file_list,
-                             [@String] tool_link_list,
-                             @String libpm_directory_path,
-                             @String relative_build_dir) -> @String {
+private func json_file_list (StringSet hand_coded_source_dir_set,
+                             [String] hand_coded_source_file_list,
+                             [String] makefile_file_list,
+                             [String] tool_link_list,
+                             String libpm_directory_path,
+                             String relative_build_dir) -> String {
   result = """
 { "LIBPM_DIRECTORY_PATH" : "#(!libpm_directory_path)#",
   "SOURCES_DIR" : [

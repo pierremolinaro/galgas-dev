@@ -3,7 +3,7 @@
 proc testsuite_bigint_type() {
   println ("*************************************** begin of @LocatedBigInt test")
   println ("--- construction")
-  println (@BigInt.zero.string)
+  println (BigInt.zero.string)
   println ((1234).string)
   println ((-1234).string)
   println ((1234).s32.string)
@@ -18,7 +18,7 @@ proc testsuite_bigint_type() {
   println ((-123_456_789_012_345_678).spacedString (3))
   println ("--- extract8ForUnsignedRepresentation")
 // Parcours dans le sens des indices croissants : little endian
-  var [@U32] a = (0xFF_EEDD_CCBB_AA99_8877_6655_4433_2211).extract8ForUnsignedRepresentation
+  var [U32] a = (0xFF_EEDD_CCBB_AA99_8877_6655_4433_2211).extract8ForUnsignedRepresentation
   var s = ""
   for n in a
     do s += n.hexString
@@ -127,7 +127,7 @@ proc testsuite_bigint_type() {
   println (s) // 0xFFFFFFAA 0xBBCCDDEF
   println ("--- extract64ForUnsignedRepresentation")
   // Parcours dans le sens des indices croissants : little endian
-  var [@U64] aa = (0xFF_EEDD_CCBB_AA99_8877_6655_4433_2211).extract64ForUnsignedRepresentation
+  var [U64] aa = (0xFF_EEDD_CCBB_AA99_8877_6655_4433_2211).extract64ForUnsignedRepresentation
   s = ""
   for n in aa
     do s += n.hexString
@@ -203,8 +203,8 @@ proc testsuite_bigint_type() {
   println (((-2000) % (-183)).string) // -170
   println ((2000 % (-183)).string) // 170
   println ("--- divideBy")
-  var @BigInt quotient
-  var @BigInt remainder
+  var BigInt quotient
+  var BigInt remainder
   let cst1 = 9876543210_9876543210 ; cst1.divideBy (
     1234567890,
     ?quotient:quotient,

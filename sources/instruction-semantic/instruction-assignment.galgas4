@@ -24,17 +24,17 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction> (?!@GalgasDeclarationAST ioDeclarations,
-                               !@SemanticInstructionAST outInstruction) {
+  rule <semantic_instruction> (?!GalgasDeclarationAST ioDeclarations,
+                               !SemanticInstructionAST outInstruction) {
     $identifier$ (?let mTargetVariableName)
-    let @AssignmentSupplementAST supplement
+    let AssignmentSupplementAST supplement
     select
       supplement = .none
     or
       $[$
       <non_empty_output_expression_list> (
         !?ioDeclarations,
-        ?let [@ActualOutputArgumentAST] subcriptsArguments
+        ?let [ActualOutputArgumentAST] subcriptsArguments
       )
       supplement = .subcript (!subscriptArgs: subcriptsArguments, !errorLocation: .here)
       $]$
@@ -44,8 +44,8 @@ syntax extension galgas4Syntax {
       supplement = .property (!name: propertyName)
     end
     $=$
-    <expression> (!?ioDeclarations, ?let @SemanticExpressionAST mSourceExpression)
-    outInstruction = @AssignmentInstructionAST (
+    <expression> (!?ioDeclarations, ?let SemanticExpressionAST mSourceExpression)
+    outInstruction = AssignmentInstructionAST (
       mTargetVariableName.location,
       mTargetVariableName,
       supplement,
@@ -55,19 +55,19 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction> (?!@GalgasDeclarationAST ioDeclarations,
-                               !@SemanticInstructionAST outInstruction) {
+  rule <semantic_instruction> (?!GalgasDeclarationAST ioDeclarations,
+                               !SemanticInstructionAST outInstruction) {
     $self$
     $.$
     $identifier$ (?let mTargetVariableName)
-    let @AssignmentSupplementAST supplement
+    let AssignmentSupplementAST supplement
     select
       supplement = .none
     or
       $[$
       <non_empty_output_expression_list> (
         !?ioDeclarations,
-        ?let [@ActualOutputArgumentAST] subcriptsArguments
+        ?let [ActualOutputArgumentAST] subcriptsArguments
       )
       supplement = .subcript (!subscriptArgs: subcriptsArguments, !errorLocation: .here)
       $]$
@@ -77,8 +77,8 @@ syntax extension galgas4Syntax {
       supplement = .property (!name: propertyName)
     end
     $=$
-    <expression> (!?ioDeclarations, ?let @SemanticExpressionAST mSourceExpression)
-    outInstruction = @SelfPropertyAssignmentInstructionAST (
+    <expression> (!?ioDeclarations, ?let SemanticExpressionAST mSourceExpression)
+    outInstruction = SelfPropertyAssignmentInstructionAST (
       mTargetVariableName.location,
       mTargetVariableName,
       supplement,
@@ -94,38 +94,38 @@ syntax extension galgas4Syntax {
 //! @assignmentInstructionAST
 //--------------------------------------------------------------------------------------------------
 
-enum @AssignmentSupplementAST {
+enum AssignmentSupplementAST {
   case none
-  case property (@LocatedString name)
-  case subcript ([@ActualOutputArgumentAST] subscriptArgs, @Location errorLocation)
+  case property (LocatedString name)
+  case subcript ([ActualOutputArgumentAST] subscriptArgs, Location errorLocation)
 }
 
 //--------------------------------------------------------------------------------------------------
 
-final class @AssignmentInstructionAST : @SemanticInstructionAST {
-  private let @LocatedString mTargetVariableName
-  private let @AssignmentSupplementAST mSupplement
-  private let @SemanticExpressionAST mSourceExpression
+final class AssignmentInstructionAST : SemanticInstructionAST {
+  private let LocatedString mTargetVariableName
+  private let AssignmentSupplementAST mSupplement
+  private let SemanticExpressionAST mSourceExpression
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInstructionInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
+  override proc enterInstructionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
     self.mSourceExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticInstruction (
-                        let @LocatedString inUsefulnessCallerEntityName,
-                        ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                        let @AnalysisContext inAnalysisContext,
-                        ?!@UnifiedTypeMap ioTypeMap,
-                        ?![@SemanticInstructionForGeneration] ioInstructionListForGeneration,
-                        ?!@LocalVarManager ioVariableMap) {
+                        let LocatedString inUsefulnessCallerEntityName,
+                        ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                        let AnalysisContext inAnalysisContext,
+                        ?!UnifiedTypeMap ioTypeMap,
+                        ?![SemanticInstructionForGeneration] ioInstructionListForGeneration,
+                        ?!LocalVarManager ioVariableMap) {
   //--- Get target variable type
     !?ioVariableMap.neutralAccess (self.mTargetVariableName, ?let receiverType, ?*, ?*)
     var targetType = receiverType
-    let @AssignmentSupplementIR supplementIR
+    let AssignmentSupplementIR supplementIR
     switch self.mSupplement
     case none :
       supplementIR = .none
@@ -139,9 +139,9 @@ final class @AssignmentInstructionAST : @SemanticInstructionAST {
       end
     case subcript (subcriptArgs, errorLocation) :
       let writeSubcriptMap = targetType.definition.writeSubscriptMap
-      let lkey = @LocatedString (subcriptArgs.subcriptSignature, errorLocation)
+      let lkey = LocatedString (subcriptArgs.subcriptSignature, errorLocation)
       writeSubcriptMap.searchKey (lkey, ?let formalArgs, ?targetType)
-      var [@CollectionValueElementForGeneration] expressionListForGeneration
+      var [CollectionValueElementForGeneration] expressionListForGeneration
       if subcriptArgs.count != formalArgs.count then
         error errorLocation : formalArgs.count.string + "arguments are required" spoil expressionListForGeneration
       else
@@ -176,7 +176,7 @@ final class @AssignmentInstructionAST : @SemanticInstructionAST {
       inAnalysisContext,
       !?ioTypeMap,
       !?ioVariableMap,
-      ?@SemanticExpressionForGeneration expression
+      ?SemanticExpressionForGeneration expression
     )
   //--- Check assignment type compatibility
     checkAssignmentTypeWithImplicitGetterCall (
@@ -186,8 +186,8 @@ final class @AssignmentInstructionAST : @SemanticInstructionAST {
       !?expression
     )
   //--- Get target variable
-    let @String targetVariableCppName
-    let @String nameForCheckingFormalParameterUsing
+    let String targetVariableCppName
+    let String nameForCheckingFormalParameterUsing
     switch self.mSupplement
     case none :
       !?ioVariableMap.searchForWriteAccess (
@@ -212,7 +212,7 @@ final class @AssignmentInstructionAST : @SemanticInstructionAST {
       )
     end
   //--- Generate instruction
-    ioInstructionListForGeneration ++= @AssignmentInstructionForGeneration (
+    ioInstructionListForGeneration ++= AssignmentInstructionForGeneration (
       receiverType,
       targetType,
       targetVariableCppName,
@@ -231,26 +231,26 @@ final class @AssignmentInstructionAST : @SemanticInstructionAST {
 //! @selfPropertyAssignmentInstructionAST
 //--------------------------------------------------------------------------------------------------
 
-final class @SelfPropertyAssignmentInstructionAST : @SemanticInstructionAST {
-  private let @LocatedString mTargetSelfPropertyName
-  private let @AssignmentSupplementAST mSupplement
-  private let @SemanticExpressionAST mSourceExpression
+final class SelfPropertyAssignmentInstructionAST : SemanticInstructionAST {
+  private let LocatedString mTargetSelfPropertyName
+  private let AssignmentSupplementAST mSupplement
+  private let SemanticExpressionAST mSourceExpression
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInstructionInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
+  override proc enterInstructionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
     self.mSourceExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticInstruction (
-                        let @LocatedString inUsefulnessCallerEntityName,
-                        ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                        let @AnalysisContext inAnalysisContext,
-                        ?!@UnifiedTypeMap ioTypeMap,
-                        ?![@SemanticInstructionForGeneration] ioInstructionListForGeneration,
-                        ?!@LocalVarManager ioVariableMap) {
+                        let LocatedString inUsefulnessCallerEntityName,
+                        ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                        let AnalysisContext inAnalysisContext,
+                        ?!UnifiedTypeMap ioTypeMap,
+                        ?![SemanticInstructionForGeneration] ioInstructionListForGeneration,
+                        ?!LocalVarManager ioVariableMap) {
     if let selfAvailable = inAnalysisContext.selfAvailability as? available then
       if not selfAvailable.selfMutability.propertiesAreMutable then
         error self.mInstructionLocation : "'self' property not mutable in this context"
@@ -263,7 +263,7 @@ final class @SelfPropertyAssignmentInstructionAST : @SemanticInstructionAST {
       let targetVariableCppName = inAnalysisContext.selfObjectCppPrefixForAccessingProperty
          + "mProperty_"+ self.mTargetSelfPropertyName.string.identifierRepresentation
     //--- Get target variable type
-      let @AssignmentSupplementIR supplementIR
+      let AssignmentSupplementIR supplementIR
       switch self.mSupplement
       case none :
         supplementIR = .none
@@ -277,9 +277,9 @@ final class @SelfPropertyAssignmentInstructionAST : @SemanticInstructionAST {
         end
       case subcript (subcriptArgs, errorLocation) :
         let writeSubcriptMap = targetType.definition.writeSubscriptMap
-        let lkey = @LocatedString (subcriptArgs.subcriptSignature, errorLocation)
+        let lkey = LocatedString (subcriptArgs.subcriptSignature, errorLocation)
         writeSubcriptMap.searchKey (lkey, ?let formalArgs, ?targetType)
-        var [@CollectionValueElementForGeneration] expressionListForGeneration
+        var [CollectionValueElementForGeneration] expressionListForGeneration
         if subcriptArgs.count != formalArgs.count then
           error errorLocation : formalArgs.count.string + "arguments are required" spoil expressionListForGeneration
         else
@@ -314,7 +314,7 @@ final class @SelfPropertyAssignmentInstructionAST : @SemanticInstructionAST {
         inAnalysisContext,
         !?ioTypeMap,
         !?ioVariableMap,
-        ?@SemanticExpressionForGeneration expression
+        ?SemanticExpressionForGeneration expression
       )
     //---
       !?ioVariableMap.searchForWriteAccess
@@ -323,7 +323,7 @@ final class @SelfPropertyAssignmentInstructionAST : @SemanticInstructionAST {
     //--- Check assignment type compatibility
       checkAssignmentTypeWithImplicitGetterCall (!targetType: targetType, !sourceType: expression.mResultType, self.mInstructionLocation, !?expression)
     //--- Generate instruction
-      ioInstructionListForGeneration ++= @AssignmentInstructionForGeneration (
+      ioInstructionListForGeneration ++= AssignmentInstructionForGeneration (
         selfAvailable.type,
         targetType,
         targetVariableCppName,
@@ -345,30 +345,30 @@ final class @SelfPropertyAssignmentInstructionAST : @SemanticInstructionAST {
 //! @assignmentInstructionForGeneration
 //--------------------------------------------------------------------------------------------------
 
-enum @AssignmentSupplementIR {
+enum AssignmentSupplementIR {
   case none
-  case property (@String name)
-  case subcript ([@CollectionValueElementForGeneration] expressions, @String subcriptSignature)
+  case property (String name)
+  case subcript ([CollectionValueElementForGeneration] expressions, String subcriptSignature)
 }
 
 //--------------------------------------------------------------------------------------------------
 
-class @AssignmentInstructionForGeneration : @SemanticInstructionForGeneration {
-  private let @UnifiedTypeMapEntry mReceiverType
-  private let @UnifiedTypeMapEntry mTargetType
-  private let @String mTargetCppName
-  private let @String mNameForCheckingFormalParameterUsing
-  private let @AssignmentSupplementIR mSupplement
-  private let @SemanticExpressionForGeneration mSourceExpression
-  private let @Location mSourceLocation
+class AssignmentInstructionForGeneration : SemanticInstructionForGeneration {
+  private let UnifiedTypeMapEntry mReceiverType
+  private let UnifiedTypeMapEntry mTargetType
+  private let String mTargetCppName
+  private let String mNameForCheckingFormalParameterUsing
+  private let AssignmentSupplementIR mSupplement
+  private let SemanticExpressionForGeneration mSourceExpression
+  private let Location mSourceLocation
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateInstruction (?!@StringSet ioInclusionSet,
-                                     ?!@U32 ioTemporaryVariableIndex,
-                                     ?!@StringSet ioUnusedVariableCppNameSet,
-                                     let @Bool _inGenerateSyntaxDirectedTranslationString,
-                                     ?!@String ioGeneratedCode) {
+  override proc generateInstruction (?!StringSet ioInclusionSet,
+                                     ?!U32 ioTemporaryVariableIndex,
+                                     ?!StringSet ioUnusedVariableCppNameSet,
+                                     let Bool _inGenerateSyntaxDirectedTranslationString,
+                                     ?!String ioGeneratedCode) {
     self.mSourceExpression.generateExpression (
       !?ioGeneratedCode,
       !?ioInclusionSet,
@@ -393,7 +393,7 @@ class @AssignmentInstructionForGeneration : @SemanticInstructionForGeneration {
         ioGeneratedCode += " = " + sourceVar + " ;\n"
       end
     case subcript (expressions, subcriptSignature) :
-      var [@String] cppVarNameList = []
+      var [String] cppVarNameList = []
       for exp in expressions do
         exp.expression.generateExpression (
           !?ioGeneratedCode,

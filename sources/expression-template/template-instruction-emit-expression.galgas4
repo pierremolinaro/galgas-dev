@@ -29,12 +29,12 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <template_string_instruction> (?!@GalgasDeclarationAST ioDeclarations,
-                                      !@TemplateStringAbstractInstructionAST outInstruction) {
+  rule <template_string_instruction> (?!GalgasDeclarationAST ioDeclarations,
+                                      !TemplateStringAbstractInstructionAST outInstruction) {
     $!$
-    let loc = @Location.here
+    let loc = Location.here
     <expression> (!?ioDeclarations, ?let expression)
-    outInstruction = @TemplateEmitExpressionAST (expression, loc)
+    outInstruction = TemplateEmitExpressionAST (expression, loc)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -43,24 +43,24 @@ syntax extension galgas4Syntax {
 
 //--------------------------------------------------------------------------------------------------
 
-final class @TemplateEmitExpressionAST : @TemplateStringAbstractInstructionAST {
-  private let @SemanticExpressionAST mExpression
-  private let @Location mLocation
+final class TemplateEmitExpressionAST : TemplateStringAbstractInstructionAST {
+  private let SemanticExpressionAST mExpression
+  private let Location mLocation
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterExpressionInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
+  override proc enterExpressionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
     self.mExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc templateInstructionAnalysis (let @LocatedString inUsefulnessCallerEntityName,
-                                             ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                             let @AnalysisContext inAnalysisContext,
-                                             ?!@UnifiedTypeMap ioTypeMap,
-                                             ?!@LocalVarManager ioVariableMap,
-                                             ?![@TemplateStringInstructionForGeneration] ioInstructionList) {
+  override proc templateInstructionAnalysis (let LocatedString inUsefulnessCallerEntityName,
+                                             ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                                             let AnalysisContext inAnalysisContext,
+                                             ?!UnifiedTypeMap ioTypeMap,
+                                             ?!LocalVarManager ioVariableMap,
+                                             ?![TemplateStringInstructionForGeneration] ioInstructionList) {
     self.mExpression.analyzeSemanticExpression (
       !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
       !?ioUsefulEntitiesGraph,
@@ -68,12 +68,12 @@ final class @TemplateEmitExpressionAST : @TemplateStringAbstractInstructionAST {
       inAnalysisContext,
       !?ioTypeMap,
       !?ioVariableMap,
-      ?let @SemanticExpressionForGeneration expression
+      ?let SemanticExpressionForGeneration expression
     )
     if expression.mResultType.definition.typeName.string != "String" then
       error self.mLocation : "expression type should be 'String' (it is an '" + expression.mResultType.definition.typeName.string + "')"
     end
-    ioInstructionList ++= @TemplateEmitExpressionForGeneration (expression)
+    ioInstructionList ++= TemplateEmitExpressionForGeneration (expression)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -82,18 +82,18 @@ final class @TemplateEmitExpressionAST : @TemplateStringAbstractInstructionAST {
 
 //--------------------------------------------------------------------------------------------------
 
-final class @TemplateEmitExpressionForGeneration : @TemplateStringInstructionForGeneration {
-  private let @SemanticExpressionForGeneration mExpression
+final class TemplateEmitExpressionForGeneration : TemplateStringInstructionForGeneration {
+  private let SemanticExpressionForGeneration mExpression
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc templateCodeGeneration (@String inTargetVarCppName,
-                                        @String _inColumnVarCppName,
-                                        ?!@String ioGeneratedCode,
-                                        ?!@StringSet ioInclusionSet,
-                                        ?!@U32 ioTemporaryVariableIndex,
-                                        ?!@StringSet ioUnusedVariableCppNameSet,
-                                        ?!@Bool _ioUseColumnMarker) {
+  override proc templateCodeGeneration (String inTargetVarCppName,
+                                        String _inColumnVarCppName,
+                                        ?!String ioGeneratedCode,
+                                        ?!StringSet ioInclusionSet,
+                                        ?!U32 ioTemporaryVariableIndex,
+                                        ?!StringSet ioUnusedVariableCppNameSet,
+                                        ?!Bool _ioUseColumnMarker) {
     self.mExpression.generateExpression (
       !?ioGeneratedCode,
       !?ioInclusionSet,

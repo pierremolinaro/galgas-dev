@@ -1,7 +1,7 @@
 //--------------------------------------------------------------------------------------------------
 
-func svgGeneration (@String title,
-                    @String drawings) -> @String {
+func svgGeneration (String title,
+                    String drawings) -> String {
   result = """
 <?xml version="1.0" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
@@ -16,93 +16,93 @@ xmlns="http://www.w3.org/2000/svg">
 
 //--------------------------------------------------------------------------------------------------
 
-map @RoutineMap {
-  public let [@Instruction] mInstructionList
+map RoutineMap {
+  public let [Instruction] mInstructionList
   #insertSetter insertKey #errorMessage "the '%K' routine has been already declared"
   #searchMethod searchKey #errorMessage "the '%K' routine is not declared"
 }
 
 //--------------------------------------------------------------------------------------------------
 
-abstract class @Instruction {
+abstract class Instruction {
 
-  abstract proc codeDisplay (?!@Bool ioPenDown,
-                             ?!@F64 _ioX,
-                             ?!@F64 _ioY,
-                             ?!@F64 _ioAngle,
-                             ?!@String _SVG)
+  abstract proc codeDisplay (?!Bool ioPenDown,
+                             ?!F64 _ioX,
+                             ?!F64 _ioY,
+                             ?!F64 _ioAngle,
+                             ?!String _SVG)
 
 }
 
 //--------------------------------------------------------------------------------------------------
 
-final class @PenUp : @Instruction {
+final class PenUp : Instruction {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-override proc @PenUp.codeDisplay
-  (?!@Bool ioPenDown,
-  ?!@F64 _ioX,
-  ?!@F64 _ioY,
-  ?!@F64 _ioAngle,
-  ?!@String _SVG
+override proc PenUp.codeDisplay
+  (?!Bool ioPenDown,
+  ?!F64 _ioX,
+  ?!F64 _ioY,
+  ?!F64 _ioAngle,
+  ?!String _SVG
 ) {
   ioPenDown = false
 }
 
 //--------------------------------------------------------------------------------------------------
 
-final class @PenDown : @Instruction {
+final class PenDown : Instruction {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-override proc @PenDown.codeDisplay
-  (?!@Bool ioPenDown,
-  ?!@F64 _ioX,
-  ?!@F64 _ioY,
-  ?!@F64 _ioAngle,
-  ?!@String _SVG
+override proc PenDown.codeDisplay
+  (?!Bool ioPenDown,
+  ?!F64 _ioX,
+  ?!F64 _ioY,
+  ?!F64 _ioAngle,
+  ?!String _SVG
 ) {
   ioPenDown = true
 }
 
 //--------------------------------------------------------------------------------------------------
 
-final class @Rotate : @Instruction {
-  public let @LocatedU32 mAngle
+final class Rotate : Instruction {
+  public let LocatedU32 mAngle
 }
 
 //--------------------------------------------------------------------------------------------------
 
-override proc @Rotate.codeDisplay
-  (?!@Bool _ioPenDown,
-  ?!@F64 _ioX,
-  ?!@F64 _ioY,
-  ?!@F64 ioAngle,
-  ?!@String _SVG
+override proc Rotate.codeDisplay
+  (?!Bool _ioPenDown,
+  ?!F64 _ioX,
+  ?!F64 _ioY,
+  ?!F64 ioAngle,
+  ?!String _SVG
 ) {
   ioAngle = ioAngle + self.mAngle.u32.f64
 }
 
 //--------------------------------------------------------------------------------------------------
 
-final class @Forward : @Instruction {
-  public let @LocatedU32 mLength
+final class Forward : Instruction {
+  public let LocatedU32 mLength
 }
 
 //--------------------------------------------------------------------------------------------------
 
-override proc @Forward.codeDisplay
-  (?!@Bool ioPenDown,
-  ?!@F64 ioX,
-  ?!@F64 ioY,
-  ?!@F64 ioAngle,
-  ?!@String svg
+override proc Forward.codeDisplay
+  (?!Bool ioPenDown,
+  ?!F64 ioX,
+  ?!F64 ioY,
+  ?!F64 ioAngle,
+  ?!String svg
 ) {
-  let @F64 x = ioX + self.mLength.u32.f64 * ioAngle.cosDegree
-  let @F64 y = ioY + self.mLength.u32.f64 * ioAngle.sinDegree
+  let F64 x = ioX + self.mLength.u32.f64 * ioAngle.cosDegree
+  let F64 y = ioY + self.mLength.u32.f64 * ioAngle.sinDegree
   if ioPenDown then
     svg += "<line x1=\"" + ioX + "\" y1=\"" + ioY + "\" x2=\"" + x + "\" y2=\""
         + y + "\" style=\"stroke:#1F56D2\" stroke-linecap=\"round\" />\n"

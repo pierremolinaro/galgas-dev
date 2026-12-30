@@ -23,13 +23,13 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <comma_separated_expression> (?!@GalgasDeclarationAST ioDeclarations,
-                                     ![@CommaSeparatedExpressionElement] outExpressionList) {
+  rule <comma_separated_expression> (?!GalgasDeclarationAST ioDeclarations,
+                                     ![CommaSeparatedExpressionElement] outExpressionList) {
     outExpressionList = @()
     repeat
       select
-        let @LocatedString varName
-        let @Bool isConstant
+        let LocatedString varName
+        let Bool isConstant
         select
           $var$
           $identifier$ (?varName)
@@ -46,7 +46,7 @@ syntax extension galgas4Syntax {
         end
         $=$
         <expression_or> (!?ioDeclarations, ?let expression)
-        let endOfReceiverExpression = @Location.here
+        let endOfReceiverExpression = Location.here
         select
           outExpressionList ++= .letVarExpClassCast (
             !varName: varName,
@@ -57,7 +57,7 @@ syntax extension galgas4Syntax {
           )
         or
           $as$
-          if @String.separatorString != "" then
+          if String.separatorString != "" then
             error .here : "no separator allowed between 'as' and '?'"
           end
           $?$
@@ -98,28 +98,28 @@ syntax extension galgas4Syntax {
 //! AST
 //--------------------------------------------------------------------------------------------------
 
-enum @CommaSeparatedExpressionElement {
-  case regularExpression (@SemanticExpressionAST exp, @Location endOfExp)
-  case letVarExpClassCast (@LocatedString varName,
-                  @Bool isConstant,
-                  @SemanticExpressionAST exp,
-                  @Location endOfExp,
-                  @LocatedString typeName)
-  case letVarExpEnumCast (@LocatedString varName,
-                          @Bool isConstant,
-                          @SemanticExpressionAST expression,
-                          @Location endOfExpression,
-                          @LocatedString enumConstantName)
+enum CommaSeparatedExpressionElement {
+  case regularExpression (SemanticExpressionAST exp, Location endOfExp)
+  case letVarExpClassCast (LocatedString varName,
+                  Bool isConstant,
+                  SemanticExpressionAST exp,
+                  Location endOfExp,
+                  LocatedString typeName)
+  case letVarExpEnumCast (LocatedString varName,
+                          Bool isConstant,
+                          SemanticExpressionAST expression,
+                          Location endOfExpression,
+                          LocatedString enumConstantName)
 }
 
 //--------------------------------------------------------------------------------------------------
 
-proc [@CommaSeparatedExpressionElement].enterExpressionListInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
+proc [CommaSeparatedExpressionElement].enterExpressionListInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
   for entry in self do
     switch entry
     case regularExpression (expression, *) :
       expression.enterExpressionInSemanticContext (!?ioTypeMap)
-    case letVarExpClassCast (2*, expression, *, @LocatedString typeName) :
+    case letVarExpClassCast (2*, expression, *, LocatedString typeName) :
       expression.enterExpressionInSemanticContext (!?ioTypeMap)
       !?ioTypeMap.makeEntry (typeName, ?*)
     case letVarExpEnumCast (2*, expression, 2*) :
@@ -130,12 +130,12 @@ proc [@CommaSeparatedExpressionElement].enterExpressionListInSemanticContext (?!
 
 //--------------------------------------------------------------------------------------------------
 
-proc [@CommaSeparatedExpressionElement].analyzeSemanticExpressionList (let @LocatedString inUsefulnessCallerEntityName,
-                                     ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                     let @AnalysisContext inAnalysisContext,
-                                     ?!@UnifiedTypeMap ioTypeMap,
-                                     ?!@LocalVarManager ioVariableMap,
-                                     ![@CommaSeparatedExpressionElementForGeneration] outTestListForGeneration) {
+proc [CommaSeparatedExpressionElement].analyzeSemanticExpressionList (let LocatedString inUsefulnessCallerEntityName,
+                                     ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                                     let AnalysisContext inAnalysisContext,
+                                     ?!UnifiedTypeMap ioTypeMap,
+                                     ?!LocalVarManager ioVariableMap,
+                                     ![CommaSeparatedExpressionElementForGeneration] outTestListForGeneration) {
   outTestListForGeneration = @()
   for entry in self do
     switch entry
@@ -227,7 +227,7 @@ proc [@CommaSeparatedExpressionElement].analyzeSemanticExpressionList (let @Loca
       else
         error endOfExpression : "expression should be an instance of an enum type" spoil outTestListForGeneration
       end
-    case letVarExpClassCast (varName, isConstant, exp, *, @LocatedString typeName) :
+    case letVarExpClassCast (varName, isConstant, exp, *, LocatedString typeName) :
       exp.analyzeSemanticExpression (
         !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
         !?ioUsefulEntitiesGraph,
@@ -237,8 +237,8 @@ proc [@CommaSeparatedExpressionElement].analyzeSemanticExpressionList (let @Loca
         !?ioVariableMap,
         ?let analyzedExpression
       )
-      var castType = @UnifiedTypeMapEntry.null
-      var testType = @UnifiedTypeMapEntry.null
+      var castType = UnifiedTypeMapEntry.null
+      var testType = UnifiedTypeMapEntry.null
     //--- Check result type is an optional
       let unwrappedType = analyzedExpression.mResultType.definition.unwrappedType
       if unwrappedType != .null then
@@ -280,8 +280,8 @@ proc [@CommaSeparatedExpressionElement].analyzeSemanticExpressionList (let @Loca
           castType = ioTypeMap.typeMapEntryForLKey (typeName)
           testType = castType
         //--- Check expression type is a descendant of named type
-          var @UnifiedTypeMapEntry t = castType
-          var @Bool found = t == analyzedExpression.mResultType
+          var UnifiedTypeMapEntry t = castType
+          var Bool found = t == analyzedExpression.mResultType
           loop
           while (not found) & t.definition.superType != .null do
             t = t.definition.superType
@@ -337,32 +337,32 @@ proc [@CommaSeparatedExpressionElement].analyzeSemanticExpressionList (let @Loca
 //! GENERATION
 //--------------------------------------------------------------------------------------------------
 
-enum @CommaSeparatedExpressionElementForGeneration {
-  case regular (@SemanticExpressionForGeneration exp)
-  case letVarExpClassCast (@String targetVarCppName,
-                  @SemanticExpressionForGeneration exp,
-                  @UnifiedTypeMapEntry targetType,
-                  @UnifiedTypeMapEntry testType)
-  case optionalExp (@String targetVarCppName,
-                    @Bool isConstant,
-                    @SemanticExpressionForGeneration exp,
-                    @UnifiedTypeMapEntry targetType)
-  case letVarExpEnumCast (@String unwrappedTargetVariableCppName,
-                          @Bool isConstant,
-                          @String wrappedTargetVariableCppName,
-                          @UnifiedTypeMapEntry wrappedType,
-                          @UnifiedTypeMapEntry unwrappedType,
-                          @SemanticExpressionForGeneration expression,
-                          @String enumConstantName)
+enum CommaSeparatedExpressionElementForGeneration {
+  case regular (SemanticExpressionForGeneration exp)
+  case letVarExpClassCast (String targetVarCppName,
+                  SemanticExpressionForGeneration exp,
+                  UnifiedTypeMapEntry targetType,
+                  UnifiedTypeMapEntry testType)
+  case optionalExp (String targetVarCppName,
+                    Bool isConstant,
+                    SemanticExpressionForGeneration exp,
+                    UnifiedTypeMapEntry targetType)
+  case letVarExpEnumCast (String unwrappedTargetVariableCppName,
+                          Bool isConstant,
+                          String wrappedTargetVariableCppName,
+                          UnifiedTypeMapEntry wrappedType,
+                          UnifiedTypeMapEntry unwrappedType,
+                          SemanticExpressionForGeneration expression,
+                          String enumConstantName)
 }
 
 //--------------------------------------------------------------------------------------------------
 
-proc [@CommaSeparatedExpressionElementForGeneration].generateInstruction (?!@StringSet ioInclusionSet,
-                            ?!@U32 ioTemporaryVariableIndex,
-                            ?!@StringSet ioUnusedVariableCppNameSet,
-                            ?!@String ioGeneratedCode,
-                            !@String outTestVar) {
+proc [CommaSeparatedExpressionElementForGeneration].generateInstruction (?!StringSet ioInclusionSet,
+                            ?!U32 ioTemporaryVariableIndex,
+                            ?!StringSet ioUnusedVariableCppNameSet,
+                            ?!String ioGeneratedCode,
+                            !String outTestVar) {
 //--- Generate test expression
   outTestVar = "test_" + ioTemporaryVariableIndex.string
   ioTemporaryVariableIndex += 1

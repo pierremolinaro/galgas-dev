@@ -1,58 +1,58 @@
 //-----------------------------------------------------------------------------------------------
 
-class @ClasseA {
-  public let @U32 x
+class ClasseA {
+  public let U32 x
 }
 
 //-----------------------------------------------------------------------------------------------
 
-final class @ClasseB {
-  private let @U32 x
+final class ClasseB {
+  private let U32 x
 
-  init (?@U32 inX) { self.x = inX }
-  init (?x: let @U32 inX) { self.x = inX }
+  init (?U32 inX) { self.x = inX }
+  init (?x: let U32 inX) { self.x = inX }
 }
 
 //-----------------------------------------------------------------------------------------------
 
-class @ClasseC {
-  public var @U32 x = 7
+class ClasseC {
+  public var U32 x = 7
 }
 
 //-----------------------------------------------------------------------------------------------
 
-final class @ClasseD {
-  public let @U32 x = 9
+final class ClasseD {
+  public let U32 x = 9
 
-  init (?let @U32 inX) { self.x = inX }
-  init (?x: let @U32 inX) { self.x = inX }
+  init (?let U32 inX) { self.x = inX }
+  init (?x: let U32 inX) { self.x = inX }
 }
 
 //-----------------------------------------------------------------------------------------------
 
-class @ClasseE : @ClasseA {
-  private let @U32 y
+class ClasseE : ClasseA {
+  private let U32 y
 
 }
 
 //-----------------------------------------------------------------------------------------------
 
-final class @ClasseF : @ClasseC {
-  private let @U32 y
+final class ClasseF : ClasseC {
+  private let U32 y
 }
 
 //-----------------------------------------------------------------------------------------------
 
-final class @ClasseG : @ClasseC {
-  private let @U32 y = 67
+final class ClasseG : ClasseC {
+  private let U32 y = 67
 }
 
 //-----------------------------------------------------------------------------------------------
 
-final class @ClasseH : @ClasseA {
-  public let @U32 y
+final class ClasseH : ClasseA {
+  public let U32 y
 
-  init (?let @U32 inX, ?let @U32 inY) {
+  init (?let U32 inX, ?let U32 inY) {
     self.y = inY
     super.init (inX)
   }
@@ -60,11 +60,11 @@ final class @ClasseH : @ClasseA {
 
 //-----------------------------------------------------------------------------------------------
 
-final class @ClasseI : @ClasseC {
-  public let @U32 y
-  public var @ClasseH? z = nil
+final class ClasseI : ClasseC {
+  public let U32 y
+  public var ClasseH? z = nil
 
-  init (let @U32 inY) {
+  init (let U32 inY) {
     self.y = inY
     super.init ()
   }
@@ -74,11 +74,11 @@ final class @ClasseI : @ClasseC {
 
 proc testsuite_reference_class () {
   println ("*************************************** begin of reference classe test")
-  var a = @ClasseI (5)
+  var a = ClasseI (5)
   println (a.x)
   println (a.y)
-  a.z = @ClasseH (9, 11)
-  var @ClasseH? b = @ClasseH (13, 17)
+  a.z = ClasseH (9, 11)
+  var ClasseH? b = ClasseH (13, 17)
   a.z = b
   a.z = nil
   b = a.z

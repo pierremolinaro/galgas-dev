@@ -26,7 +26,7 @@
 grammar projectComponentGrammar "LL1" {
   syntax projectComponentSyntax
 
-  <project_component_start_symbol> (!@ProjectSettings outProject)
+  <project_component_start_symbol> (!ProjectSettings outProject)
 
 }
 

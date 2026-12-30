@@ -1,7 +1,7 @@
 
 
 proc testsuite_foreach_instruction() {
-  var strList = [@String] []
+  var strList = [String] []
   !?strList.append ("a")
   !?strList.append ("b")
   !?strList.append ("c")
@@ -30,7 +30,7 @@ proc testsuite_foreach_instruction() {
     println ("  after")
   end
   println ("--- begin of foreach instruction test 3")
-  var @U32 n = 0
+  var U32 n = 0
   for s in strList
   while n < 2
   before
@@ -71,7 +71,7 @@ proc testsuite_foreach_instruction() {
     println ("  do '" + s + "' (idx: " + idx.string + ")")
   end
   println ("--- begin of foreach instruction test 7")
-  var @StringSet set = []
+  var StringSet set = []
   !?set.insert ("A")
   !?set.insert ("B")
   !?set.insert ("C")
@@ -90,7 +90,7 @@ proc testsuite_foreach_instruction() {
     println ("  do '" + key + "' (idx: " + idx.string + ")")
   end
   println ("--- begin of foreach instruction test 9")
-  var myData = @Data ()
+  var myData = Data ()
   !?myData.appendU8 (1)
   !?myData.appendU8 (2)
   !?myData.appendU8 (3)

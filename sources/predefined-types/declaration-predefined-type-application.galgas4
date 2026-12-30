@@ -20,15 +20,15 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-private let @LocatedString application_type_name = "Application".nowhere
+private let LocatedString application_type_name = "Application".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
-final class @ApplicationTypeDeclarationAST : @SemanticDeclarationAST {
+final class ApplicationTypeDeclarationAST : SemanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc declareType (?!@UnifiedTypeMap ioTypeMap) {
+  override proc declareType (?!UnifiedTypeMap ioTypeMap) {
     !?ioTypeMap.declareNewType (
       !typeName: application_type_name,
       !isPredefined: self.isPredefined,
@@ -44,36 +44,36 @@ final class @ApplicationTypeDeclarationAST : @SemanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInGraph
-    (?!@SemanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
-    ?!@EquatableExtensionMap _ioEquatableExtensionMap,
-    ?!@ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
-    ?!@ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
-    ?!@ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
-    ?!@ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
-    ?![@SemanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @LocatedString ("@" + application_type_name.string, .nowhere)
+    (?!SemanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
+    ?!EquatableExtensionMap _ioEquatableExtensionMap,
+    ?!ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
+    ?!ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
+    ?!ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
+    ?!ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
+    ?![SemanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
+    let key = LocatedString ("@" + application_type_name.string, .nowhere)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func keyRepresentation () ->@String {
+  override func keyRepresentation () ->String {
     result = "@" + application_type_name
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterDeclarationInSemanticContext (?!@EquatableExtensionMap _ioEquatableExtensionMap,
-                                   @ExtensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
-                                   @ExtensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
-                                   @ExtensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
-                                   @ExtensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
-                                   ?!@UnifiedTypeMap ioTypeMap,
-                                   ?!@SemanticContext ioSemanticContext) {
+  override proc enterDeclarationInSemanticContext (?!EquatableExtensionMap _ioEquatableExtensionMap,
+                                   ExtensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
+                                   ExtensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
+                                   ExtensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
+                                   ExtensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
+                                   ?!UnifiedTypeMap ioTypeMap,
+                                   ?!SemanticContext ioSemanticContext) {
   //--- Features
-    let features = @TypeFeatures ()
+    let features = TypeFeatures ()
   //--- Class func map
-    var @ClassFunctionMap classFunctionMap = @()
+    var ClassFunctionMap classFunctionMap = @()
     enterClassFunctionWithoutArgument (
       !?classFunctionMap,
       !?ioTypeMap,
@@ -148,9 +148,9 @@ final class @ApplicationTypeDeclarationAST : @SemanticDeclarationAST {
       !hasLexiqueArg:false
     )
   //--- Getter map
-    var @GetterMap getterMap = @()
+    var GetterMap getterMap = @()
   //--- Class Method map
-    var @ClassMethodMap classMethodMap = @()
+    var ClassMethodMap classMethodMap = @()
     enterClassMethodWithInputArgument (
       !?classMethodMap,
       !?ioTypeMap,
@@ -160,11 +160,11 @@ final class @ApplicationTypeDeclarationAST : @SemanticDeclarationAST {
       !compilerArgument:false
     )
   //--- Setter Map
-    var @SetterMap setterMap = @()
+    var SetterMap setterMap = @()
   //--- Instance method map
-    var @InstanceMethodMap instanceMethodMap = @()
+    var InstanceMethodMap instanceMethodMap = @()
   //--- Initializer map
-    var @InitializerMap initializerMap = @()
+    var InitializerMap initializerMap = @()
   //--- Add extensions
     addExtensions (
       inExtensionInitializerMapForBuildingContext,
@@ -182,7 +182,7 @@ final class @ApplicationTypeDeclarationAST : @SemanticDeclarationAST {
       !acceptSetters: true
     )
   //--- Enter type in type map
-    let typeDefinition = @UnifiedTypeDefinition (
+    let typeDefinition = UnifiedTypeDefinition (
       !typeName: application_type_name,
       !isPredefined: self.isPredefined,
       !isConcrete: true,
@@ -215,13 +215,13 @@ final class @ApplicationTypeDeclarationAST : @SemanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@LocatedString] ioUsefulnessRootEntities,
-                                  ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  let @String _inProductDirectory,
-                                  let @SemanticContext _inSemanticContext,
-                                  ?!@UnifiedTypeMap ioTypeMap,
-                                  let @PredefinedTypes _inPredefinedTypes,
-                                  ?![@SemanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
+  override proc semanticAnalysis (?![LocatedString] ioUsefulnessRootEntities,
+                                  ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                                  let String _inProductDirectory,
+                                  let SemanticContext _inSemanticContext,
+                                  ?!UnifiedTypeMap ioTypeMap,
+                                  let PredefinedTypes _inPredefinedTypes,
+                                  ?![SemanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
    let selfType = ioTypeMap.typeMapEntryForLKey (application_type_name)
   //--- Useful entities graph
     let nameForUsefulness = typeNameForUsefulEntitiesGraph (application_type_name)
@@ -237,7 +237,7 @@ final class @ApplicationTypeDeclarationAST : @SemanticDeclarationAST {
       ioUsefulnessRootEntities ++= initializerNameForUsefulness
     end
   //---
-    ioSemanticDeclarationListForGeneration ++= @PrimitiveTypeForGeneration (
+    ioSemanticDeclarationListForGeneration ++= PrimitiveTypeForGeneration (
       !infoMessage: "Predefined type " + application_type_name,
       selfType,
       application_type_name,
@@ -252,7 +252,7 @@ final class @ApplicationTypeDeclarationAST : @SemanticDeclarationAST {
 
 //--------------------------------------------------------------------------------------------------
 
-private func applicationCppDeclarationString () -> @String {
+private func applicationCppDeclarationString () -> String {
     result = """
 //--------------------------------------------------------------------------------------------------
 // @Application package

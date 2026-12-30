@@ -23,12 +23,12 @@
 //--------------------------------------------------------------------------------------------------
 
 proc groupSyntaxComponentsGalgas3
-  (let [@SyntaxComponentAST] inAllSyntaxComponents,
-  let @SyntaxExtensions inSyntaxExtensions,
-  ?![@SemanticDeclarationAST] ioDeclarationList
+  (let [SyntaxComponentAST] inAllSyntaxComponents,
+  let SyntaxExtensions inSyntaxExtensions,
+  ?![SemanticDeclarationAST] ioDeclarationList
 ) {
 //--- Add extensions to syntax list
-  var @StringSet componentNameSet = @()
+  var StringSet componentNameSet = @()
   for component in inAllSyntaxComponents do
     componentNameSet ++= component.mSyntaxComponentName.string
     var nonterminalDeclarationList = component.mNonterminalDeclarationList
@@ -37,7 +37,7 @@ proc groupSyntaxComponentsGalgas3
       nonterminalDeclarationList += syntaxExtension.mNonterminalDeclarationList
       ruleList += syntaxExtension.mRuleList
     end
-    ioDeclarationList ++= @Galgas3SyntaxComponentAST (
+    ioDeclarationList ++= Galgas3SyntaxComponentAST (
       !isPredefined: false,
       component.mSyntaxComponentName,
       component.mImportedLexiqueFilePath,

@@ -21,41 +21,41 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <primary> (?!@GalgasDeclarationAST ioDeclarations,
-                 !@SemanticExpressionAST outExpression ) {
-    let startLocation = @Location.here
+  rule <primary> (?!GalgasDeclarationAST ioDeclarations,
+                 !SemanticExpressionAST outExpression ) {
+    let startLocation = Location.here
     $[$
-    var [@CollectionValueElementAST] expressionList = @()
+    var [CollectionValueElementAST] expressionList = @()
     select
     or
       repeat
-        <expression> (!?ioDeclarations, ?let @SemanticExpressionAST expression)
+        <expression> (!?ioDeclarations, ?let SemanticExpressionAST expression)
         expressionList ++= @(expression, .here)
       while
         $,$
       end
     end
-    outExpression = @CollectionValueAST (@("", startLocation), expressionList, .here)
+    outExpression = CollectionValueAST (@("", startLocation), expressionList, .here)
     $]$
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <primary_beginning_by_type> (let @LocatedString inTypeName,
-                                    ?!@GalgasDeclarationAST ioDeclarations,
-                                    !@SemanticExpressionAST outExpression ) {
+  rule <primary_beginning_by_type> (let LocatedString inTypeName,
+                                    ?!GalgasDeclarationAST ioDeclarations,
+                                    !SemanticExpressionAST outExpression ) {
     $[$
-    var [@CollectionValueElementAST] expressionList = @()
+    var [CollectionValueElementAST] expressionList = @()
     select
     or
       repeat
-        <expression> (!?ioDeclarations, ?let @SemanticExpressionAST expression)
+        <expression> (!?ioDeclarations, ?let SemanticExpressionAST expression)
         expressionList ++= @(expression, .here)
       while
         $,$
       end
     end
-    outExpression = @CollectionValueAST (inTypeName, expressionList, .here)
+    outExpression = CollectionValueAST (inTypeName, expressionList, .here)
     $]$
   }
 
@@ -65,21 +65,21 @@ syntax extension galgas4Syntax {
 
 //--------------------------------------------------------------------------------------------------
 
-struct @CollectionValueElementAST {
-  public let @SemanticExpressionAST mExpression
-  public let @Location location
+struct CollectionValueElementAST {
+  public let SemanticExpressionAST mExpression
+  public let Location location
 }
 
 //--------------------------------------------------------------------------------------------------
 
-final class @CollectionValueAST : @SemanticExpressionAST {
-  public let @LocatedString mTypeName // Empty string if infered
-  public let [@CollectionValueElementAST] mExpressionList
-  public let @Location mEndOfCollectionValue
+final class CollectionValueAST : SemanticExpressionAST {
+  public let LocatedString mTypeName // Empty string if infered
+  public let [CollectionValueElementAST] mExpressionList
+  public let Location mEndOfCollectionValue
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterExpressionInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
+  override proc enterExpressionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
     for expression in self.mExpressionList do
       expression.mExpression.enterExpressionInSemanticContext (!?ioTypeMap)
     end
@@ -87,22 +87,22 @@ final class @CollectionValueAST : @SemanticExpressionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
-                                           ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                           ?inferenceType: let @UnifiedTypeMapEntry inType,
-                                           let @AnalysisContext inAnalysisContext,
-                                           ?!@UnifiedTypeMap ioTypeMap,
-                                           ?!@LocalVarManager ioVariableMap,
-                                           !@SemanticExpressionForGeneration outExpression) {
+  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let LocatedString inUsefulnessCallerEntityName,
+                                           ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                                           ?inferenceType: let UnifiedTypeMapEntry inType,
+                                           let AnalysisContext inAnalysisContext,
+                                           ?!UnifiedTypeMap ioTypeMap,
+                                           ?!LocalVarManager ioVariableMap,
+                                           !SemanticExpressionForGeneration outExpression) {
   //--- Type
-    let @UnifiedTypeMapEntry targetType
+    let UnifiedTypeMapEntry targetType
     if self.mTypeName.string == "" then
       targetType = inType
     else
       targetType = ioTypeMap.typeMapEntryForLKey (self.mTypeName)
     end
   //---
-    let @Bool defaultInitializerHasCompilerArgument
+    let Bool defaultInitializerHasCompilerArgument
     if targetType == .null then
       error self.mTypeName : "Cannot infer type" spoil outExpression, defaultInitializerHasCompilerArgument
     elsif not targetType.definition.supportArrayLiteral then
@@ -111,7 +111,7 @@ final class @CollectionValueAST : @SemanticExpressionAST {
       + " type does not array literal value" spoil outExpression, defaultInitializerHasCompilerArgument
     else
       let initializerMap = targetType.definition.initializerMap
-      let [@FunctionSignatureElement] emptyArgumentList = @()
+      let [FunctionSignatureElement] emptyArgumentList = @()
       if let initializer = initializerMap [emptyArgumentList.initializerSignature] then
         defaultInitializerHasCompilerArgument = initializer.hasCompilerArgument
       else
@@ -128,7 +128,7 @@ final class @CollectionValueAST : @SemanticExpressionAST {
       !?ioUsefulEntitiesGraph.addEdge (!from: inUsefulnessCallerEntityName, !to: nameForUsefulness)
     //---
       let elementType = targetType.definition.typeForEnumeratedElement
-      var [@CollectionValueElementForGeneration] expressionListForGeneration = @()
+      var [CollectionValueElementForGeneration] expressionListForGeneration = @()
       for exp in self.mExpressionList do
         exp.mExpression.analyzeSemanticExpression (
           !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
@@ -148,7 +148,7 @@ final class @CollectionValueAST : @SemanticExpressionAST {
         )
         expressionListForGeneration ++= @(expressionForGeneration, exp.location)
       end
-      outExpression = @ExpressionCollectionForGeneration (
+      outExpression = ExpressionCollectionForGeneration (
         targetType,
         self.mEndOfCollectionValue,
         expressionListForGeneration,
@@ -166,24 +166,24 @@ final class @CollectionValueAST : @SemanticExpressionAST {
 
 //--------------------------------------------------------------------------------------------------
 
-struct @CollectionValueElementForGeneration {
-  public let @SemanticExpressionForGeneration expression
-  public let @Location location
+struct CollectionValueElementForGeneration {
+  public let SemanticExpressionForGeneration expression
+  public let Location location
 }
 
 //--------------------------------------------------------------------------------------------------
 
-final class @ExpressionCollectionForGeneration : @SemanticExpressionForGeneration {
-  public let [@CollectionValueElementForGeneration] expressionList
-  public let @Bool hasCompilerArgument
+final class ExpressionCollectionForGeneration : SemanticExpressionForGeneration {
+  public let [CollectionValueElementForGeneration] expressionList
+  public let Bool hasCompilerArgument
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateExpression (?!@String ioGeneratedCode,
-                                      ?!@StringSet ioInclusionSet,
-                                      ?!@U32 ioTemporaryVariableIndex,
-                                      ?!@StringSet ioUnusedVariableCppNameSet,
-                                      !@String outCppExpression ) {
+  override proc generateExpression (?!String ioGeneratedCode,
+                                      ?!StringSet ioInclusionSet,
+                                      ?!U32 ioTemporaryVariableIndex,
+                                      ?!StringSet ioUnusedVariableCppNameSet,
+                                      !String outCppExpression ) {
   //---
     self.mResultType.addHeaderFileName (!?ioInclusionSet)
   //--- Create temporary variable variable

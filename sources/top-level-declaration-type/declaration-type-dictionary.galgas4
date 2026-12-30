@@ -19,13 +19,13 @@
 //   DICTIONARY TYPE NAME UTILITIES
 //--------------------------------------------------------------------------------------------------
 
-func makeDictionaryTypeName (?let @String inKeyTypeName, ?let @String inValueTypeName) -> @String {
+func makeDictionaryTypeName (?let String inKeyTypeName, ?let String inValueTypeName) -> String {
   result = "[" + inKeyTypeName + ":" + inValueTypeName + "]"
 }
 
 //--------------------------------------------------------------------------------------------------
 
-func makeDictionaryTypeLName (?let @LocatedString inKeyTypeName, ?let @LocatedString inValueTypeName) -> @LocatedString {
+func makeDictionaryTypeLName (?let LocatedString inKeyTypeName, ?let LocatedString inValueTypeName) -> LocatedString {
   result = @(
     makeDictionaryTypeName (inKeyTypeName, inValueTypeName),
     inKeyTypeName.location.union (inValueTypeName)
@@ -36,15 +36,15 @@ func makeDictionaryTypeLName (?let @LocatedString inKeyTypeName, ?let @LocatedSt
 //   AST
 //--------------------------------------------------------------------------------------------------
 
-final class @DictionaryDeclarationAST : @SemanticDeclarationAST {
-  private let @LocatedString dictionaryTypeName #initArgLabel
-  private let @LocatedString keyTypeName #initArgLabel
-  private let @LocatedString valueTypeName #initArgLabel
-  private let @Bool equatable #initArgLabel
+final class DictionaryDeclarationAST : SemanticDeclarationAST {
+  private let LocatedString dictionaryTypeName #initArgLabel
+  private let LocatedString keyTypeName #initArgLabel
+  private let LocatedString valueTypeName #initArgLabel
+  private let Bool equatable #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc declareType (?!@UnifiedTypeMap ioTypeMap) {
+  override proc declareType (?!UnifiedTypeMap ioTypeMap) {
     !?ioTypeMap.declareNewType (
       !typeName: self.dictionaryTypeName,
       !isPredefined: self.isPredefined,
@@ -59,13 +59,13 @@ final class @DictionaryDeclarationAST : @SemanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func keyRepresentation () ->@String {
+  override func keyRepresentation () ->String {
     result = "dictionary " + self.dictionaryTypeName
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc addAssociatedElement (?!@GalgasDeclarationAST ioDeclarations) {
+  override proc addAssociatedElement (?!GalgasDeclarationAST ioDeclarations) {
   //--- Add optional element
     !?ioDeclarations.getOptionalTypeName (?*, !forTypeNamed: self.valueTypeName, !isPredefined: false)
   }
@@ -73,38 +73,38 @@ final class @DictionaryDeclarationAST : @SemanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInGraph
-    (?!@SemanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
-    ?!@EquatableExtensionMap _ioEquatableExtensionMap,
-    ?!@ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
-    ?!@ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
-    ?!@ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
-    ?!@ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
-    ?![@SemanticDeclarationAST] _ioExtensionOverrideDefinitionList
+    (?!SemanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
+    ?!EquatableExtensionMap _ioEquatableExtensionMap,
+    ?!ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
+    ?!ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
+    ?!ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
+    ?!ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
+    ?![SemanticDeclarationAST] _ioExtensionOverrideDefinitionList
    ) {
-    let key = @LocatedString ("@" + self.dictionaryTypeName, self.dictionaryTypeName.location)
+    let key = LocatedString ("@" + self.dictionaryTypeName, self.dictionaryTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
-    !?ioSemanticTypePrecedenceGraph.noteNode (@LocatedString ("@" + self.keyTypeName, self.keyTypeName))
-    !?ioSemanticTypePrecedenceGraph.noteNode (@LocatedString ("@" + self.valueTypeName, self.valueTypeName))
+    !?ioSemanticTypePrecedenceGraph.noteNode (LocatedString ("@" + self.keyTypeName, self.keyTypeName))
+    !?ioSemanticTypePrecedenceGraph.noteNode (LocatedString ("@" + self.valueTypeName, self.valueTypeName))
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInSemanticContext (
-    ?!@EquatableExtensionMap ioEquatableExtensionMap,
-    let @ExtensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
-    let @ExtensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
-    let @ExtensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
-    let @ExtensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
-    ?!@UnifiedTypeMap ioTypeMap,
-    ?!@SemanticContext ioSemanticContext) {
+    ?!EquatableExtensionMap ioEquatableExtensionMap,
+    let ExtensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
+    let ExtensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
+    let ExtensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
+    let ExtensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
+    ?!UnifiedTypeMap ioTypeMap,
+    ?!SemanticContext ioSemanticContext) {
   //--- key type
     !?ioTypeMap.makeEntryFromString (self.keyTypeName, ?let keyType)
   //--- value type
     !?ioTypeMap.makeEntryFromString (self.valueTypeName, ?let valueType)
   //--- Enumeration description
-    let enumerationDescriptor = [@EnumerationDescriptor] [@(keyType, "key"), @(valueType, "value")]
+    let enumerationDescriptor = [EnumerationDescriptor] [@(keyType, "key"), @(valueType, "value")]
   //---
-    commonGetterMapForAllTypes (!?ioTypeMap, ?var @GetterMap getterMap )
+    commonGetterMapForAllTypes (!?ioTypeMap, ?var GetterMap getterMap )
   //--- Getters
     enterBaseGetterWithArgument (
       !?getterMap,
@@ -122,24 +122,24 @@ final class @DictionaryDeclarationAST : @SemanticDeclarationAST {
       !hasCompilerArgument:false
     )
   //--- Handle remove mutating proc
-    var @SetterMap setterMap = @()
+    var SetterMap setterMap = @()
     !?setterMap.insertKey (
       @("remove", self.dictionaryTypeName.location),
-      @MethodKind.definedAsMember,
+      MethodKind.definedAsMember,
       [@("key".nowhere, keyType, .argumentConstantIn, "inKey")],
       true,
-      @MethodQualifier.isBasic
+      MethodQualifier.isBasic
     )
   //--- Add initializer without argument
-    var @InitializerMap initializerMap = @()
-    let [@FunctionSignatureElement] emptyArgumentList = @()
+    var InitializerMap initializerMap = @()
+    let [FunctionSignatureElement] emptyArgumentList = @()
     !?initializerMap.insertKey (
       @(emptyArgumentList.initializerSignature, self.dictionaryTypeName),
       emptyArgumentList,
       !hasCompilerArgument: true
     )
   //--- Add extensions
-    var @InstanceMethodMap instanceMethodMap = @()
+    var InstanceMethodMap instanceMethodMap = @()
     addExtensions (
       inExtensionInitializerMapForBuildingContext,
       inExtensionMethodMapForBuildingContext,
@@ -156,7 +156,7 @@ final class @DictionaryDeclarationAST : @SemanticDeclarationAST {
       !acceptSetters: true
     )
   //--- Features
-    var features = @TypeFeatures.doNotGenererateObjectCompare | .generateDescriptionGetterDeclaration
+    var features = TypeFeatures.doNotGenererateObjectCompare | .generateDescriptionGetterDeclaration
     if self.equatable then
       features |= .equatable
     end
@@ -169,16 +169,16 @@ final class @DictionaryDeclarationAST : @SemanticDeclarationAST {
     )
   //--- Optional Element type index
     let optionalElementTypeName = makeOptionalTypeLName (!forTypeNamed: self.valueTypeName)
-    !?ioTypeMap.makeEntry (optionalElementTypeName, ?let @UnifiedTypeMapEntry optionalElementType)
+    !?ioTypeMap.makeEntry (optionalElementTypeName, ?let UnifiedTypeMapEntry optionalElementType)
   //--- Read subcripts
-    var @ReadSubscriptMap readSubscriptMap = @()
-    let [@FunctionSignatureElement] firstArgumentTypeList = [@("".nowhere, keyType, "inKey", true)]
+    var ReadSubscriptMap readSubscriptMap = @()
+    let [FunctionSignatureElement] firstArgumentTypeList = [@("".nowhere, keyType, "inKey", true)]
     !?readSubscriptMap.insertKey (
       firstArgumentTypeList.subcriptSignature.nowhere,
       firstArgumentTypeList,
       optionalElementType
     )
-    let [@FunctionSignatureElement] secondArgumentTypeList = [
+    let [FunctionSignatureElement] secondArgumentTypeList = [
        @("".nowhere, keyType, "inKey", true),
        @("default".nowhere, valueType, "inDefaultValue", true)
     ]
@@ -187,7 +187,7 @@ final class @DictionaryDeclarationAST : @SemanticDeclarationAST {
       secondArgumentTypeList,
       valueType
     )
-    let [@FunctionSignatureElement] thirdArgumentTypeList = [
+    let [FunctionSignatureElement] thirdArgumentTypeList = [
        @("unwrap".nowhere, keyType, "inKey", true)
     ]
     !?readSubscriptMap.insertKey (
@@ -196,13 +196,13 @@ final class @DictionaryDeclarationAST : @SemanticDeclarationAST {
       valueType
     )
   //--- Write subcript
-    var @WriteSubscriptMap writeSubcriptMap = @()
+    var WriteSubscriptMap writeSubcriptMap = @()
     !?writeSubcriptMap.insertKey (
       firstArgumentTypeList.subcriptSignature.nowhere,
       firstArgumentTypeList,
       valueType
     )
-    let [@FunctionSignatureElement] writeUnique_ArgumentTypeList = [
+    let [FunctionSignatureElement] writeUnique_ArgumentTypeList = [
        @("unique".nowhere, keyType, "inKey", true)
     ]
     !?writeSubcriptMap.insertKey (
@@ -211,7 +211,7 @@ final class @DictionaryDeclarationAST : @SemanticDeclarationAST {
       valueType
     )
   //--- Enter in type map
-    let typeDefinition = @UnifiedTypeDefinition (
+    let typeDefinition = UnifiedTypeDefinition (
       !typeName: self.dictionaryTypeName,
       !isPredefined: self.isPredefined,
       !isConcrete: true,
@@ -244,13 +244,13 @@ final class @DictionaryDeclarationAST : @SemanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@LocatedString] ioUsefulnessRootEntities,
-                                  ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  @String _inProductDirectory,
-                                  @SemanticContext _inSemanticContext,
-                                  ?!@UnifiedTypeMap ioTypeMap,
-                                  @PredefinedTypes _inPredefinedTypes,
-                                  ?![@SemanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
+  override proc semanticAnalysis (?![LocatedString] ioUsefulnessRootEntities,
+                                  ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                                  String _inProductDirectory,
+                                  SemanticContext _inSemanticContext,
+                                  ?!UnifiedTypeMap ioTypeMap,
+                                  PredefinedTypes _inPredefinedTypes,
+                                  ?![SemanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
   //--- Check key is comparable
     let keyType = ioTypeMap.typeMapEntryForLKey (self.keyTypeName)
     if not keyType.definition.features.contains (.comparable) then
@@ -275,7 +275,7 @@ final class @DictionaryDeclarationAST : @SemanticDeclarationAST {
   //--- Useful entities graph for initializer without any argument
     let initializerNameForUsefulness = initializerNameForUsefulEntitiesGraph (
       self.dictionaryTypeName,
-      [@FormalInputParameterAST] ().initializerSignature
+      [FormalInputParameterAST] ().initializerSignature
     )
     !?ioUsefulEntitiesGraph.addNode (initializerNameForUsefulness, initializerNameForUsefulness)
     if self.isPredefined then
@@ -285,7 +285,7 @@ final class @DictionaryDeclarationAST : @SemanticDeclarationAST {
     let optionalElementTypeName = makeOptionalTypeLName (!forTypeNamed: self.valueTypeName)
     let optionalElementType = ioTypeMap.typeMapEntryForLKey (optionalElementTypeName)
   //--- Enter map declaration
-    ioSemanticDeclarationListForGeneration ++= @DictionaryTypeForGeneration (
+    ioSemanticDeclarationListForGeneration ++= DictionaryTypeForGeneration (
       !infoMessage: "dictionary " + self.dictionaryTypeName,
       ioTypeMap.typeMapEntryForLKey (self.dictionaryTypeName),
       !valueType: ioTypeMap.typeMapEntryForLKey (self.valueTypeName),
@@ -302,15 +302,15 @@ final class @DictionaryDeclarationAST : @SemanticDeclarationAST {
 //   CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @DictionaryTypeForGeneration : @SemanticTypeForGeneration {
-  private let @UnifiedTypeMapEntry valueType #initArgLabel
-  private let @UnifiedTypeMapEntry keyType #initArgLabel
-  private let @UnifiedTypeMapEntry optionalValueType #initArgLabel
+final class DictionaryTypeForGeneration : SemanticTypeForGeneration {
+  private let UnifiedTypeMapEntry valueType #initArgLabel
+  private let UnifiedTypeMapEntry keyType #initArgLabel
+  private let UnifiedTypeMapEntry optionalValueType #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendDeclaration1 (?!@StringSet ioInclusionSet,
-                                     !@String outHeader ) {
+  override proc appendDeclaration1 (?!StringSet ioInclusionSet,
+                                     !String outHeader ) {
     self.valueType.addHeaderFileName1 (!?ioInclusionSet)
     self.optionalValueType.addHeaderFileName1 (!?ioInclusionSet)
     let selfTypeDefinition = self.mSelfTypeEntry.definition
@@ -339,9 +339,9 @@ final class @DictionaryTypeForGeneration : @SemanticTypeForGeneration {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendSpecificImplementation (let @UnifiedTypeMap _inTypeMap,
-                                              ?!@StringSet ioInclusionSet,
-                                              !@String outImplementation ) {
+  override proc appendSpecificImplementation (let UnifiedTypeMap _inTypeMap,
+                                              ?!StringSet ioInclusionSet,
+                                              !String outImplementation ) {
     self.mSelfTypeEntry.addHeaderFileName (!?ioInclusionSet)
     let selfTypeDefinition = self.mSelfTypeEntry.definition
     outImplementation = dictTypeSpecificImplementation (
@@ -359,10 +359,10 @@ final class @DictionaryTypeForGeneration : @SemanticTypeForGeneration {
 
 //--------------------------------------------------------------------------------------------------
 
-private func dictTypeHeader1 (@String type_identifier,
-                              ?[@EnumerationDescriptor] enumeration_descriptor_list,
-                              ?@String key_type_identifier,
-                              ?@String element_type_identifier) -> @String {
+private func dictTypeHeader1 (String type_identifier,
+                              ?[EnumerationDescriptor] enumeration_descriptor_list,
+                              ?String key_type_identifier,
+                              ?String element_type_identifier) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //#(!" Phase 1: @" + type_identifier + " dictionary")#
@@ -459,11 +459,11 @@ class GGS_#(!type_identifier)# final : public GenericDictionary <GGS_#(!key_type
 
 //--------------------------------------------------------------------------------------------------
 
-private func dictTypeSpecificImplementation (@String type_identifier,
-                                             ?[@EnumerationDescriptor] enumeration_descriptor_list,
-                                             ?@String key_type_identifier,
-                                             ?@String element_type_identifier,
-                                             ?@String optional_element_type_identifier) -> @String {
+private func dictTypeSpecificImplementation (String type_identifier,
+                                             ?[EnumerationDescriptor] enumeration_descriptor_list,
+                                             ?String key_type_identifier,
+                                             ?String element_type_identifier,
+                                             ?String optional_element_type_identifier) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
 

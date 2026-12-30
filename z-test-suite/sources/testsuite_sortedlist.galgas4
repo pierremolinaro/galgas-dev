@@ -1,15 +1,15 @@
 
 
-struct @MySorted {
-  let @String mValue
+struct MySorted {
+  let String mValue
 }
 
-sortedarray @MySortedArray : @MySorted {
+sortedarray MySortedArray : MySorted {
   mValue >
 }
 
 proc testsuite_sortedlist() {
-  var strList = @MySortedArray []
+  var strList = MySortedArray []
   strList ++= @("b")
   strList ++= @("a")
   strList ++= @("d")

@@ -27,41 +27,41 @@
 //--------------------------------------------------------------------------------------------------
 
 proc compileBeforeClauseGalgas3
-  (?![@LocatedString] ioUsefulnessRootEntities,
-  ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
-  let @AnalysisContext inAnalysisContext,
-                                ?!@UnifiedTypeMap ioTypeMap,
-  let [@PrologueEpilogueAST] inPrologueList,
-  ?![@SemanticDeclarationForGeneration] ioDecoratedDeclarationListForGeneration
+  (?![LocatedString] ioUsefulnessRootEntities,
+  ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
+  let AnalysisContext inAnalysisContext,
+                                ?!UnifiedTypeMap ioTypeMap,
+  let [PrologueEpilogueAST] inPrologueList,
+  ?![SemanticDeclarationForGeneration] ioDecoratedDeclarationListForGeneration
 ) {
   let usefulnessName = beforeNameForUsefulEntitiesGraph (.here)
   !?ioUsefulEntitiesGraph.addNode (usefulnessName, usefulnessName)
   ioUsefulnessRootEntities ++= usefulnessName
 //--- Compile 'before' routines
-  var semanticInstructionListForGeneration = [@SemanticInstructionForGeneration] ()
+  var semanticInstructionListForGeneration = [SemanticInstructionForGeneration] ()
   for prologue in inPrologueList do
     analyzeRoutineBody (
       usefulnessName,
       !?ioUsefulEntitiesGraph,
       inAnalysisContext,
       !?ioTypeMap,
-      [@FormalParameterAST] (), // Routine signature : no argument
+      [FormalParameterAST] (), // Routine signature : no argument
       prologue.mInstructionList,
       prologue.mEndOfInstructionList,
-      ?let [@SemanticInstructionForGeneration] blockSemanticInstructionListForGeneration,
+      ?let [SemanticInstructionForGeneration] blockSemanticInstructionListForGeneration,
       ?*
     )
-    semanticInstructionListForGeneration ++= @SemanticBlockInstructionForGeneration (
+    semanticInstructionListForGeneration ++= SemanticBlockInstructionForGeneration (
       blockSemanticInstructionListForGeneration
     )
   end
 //---
-  ioDecoratedDeclarationListForGeneration ++= @RoutineImplementationForGeneration (
+  ioDecoratedDeclarationListForGeneration ++= RoutineImplementationForGeneration (
     !infoMessage: "routine-implementation",
     !generateHeader: false,
     !implementationCppFileName: "proc-before",
     !routineMangledName:"before",
-    [@FormalParameterForGeneration] (),
+    [FormalParameterForGeneration] (),
     true, // Generate static
     semanticInstructionListForGeneration
   )
@@ -69,13 +69,13 @@ proc compileBeforeClauseGalgas3
 
 //--------------------------------------------------------------------------------------------------
 
-struct @BuildRuleGeneration {
-  let @String mSourceFileExtension
-  let @String mGrammarName
-  let @Bool mGrammarHasTranslateFeature
-  let @Bool mPerformParsing
-  let @String mRoutineMangledName
-  let [@FormalParameterSignatureElement] mStartSymbolFormalArguments
+struct BuildRuleGeneration {
+  let String mSourceFileExtension
+  let String mGrammarName
+  let Bool mGrammarHasTranslateFeature
+  let Bool mPerformParsing
+  let String mRoutineMangledName
+  let [FormalParameterSignatureElement] mStartSymbolFormalArguments
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -84,16 +84,16 @@ struct @BuildRuleGeneration {
 //
 //--------------------------------------------------------------------------------------------------
 
-proc compileProgramComponentGalgas3 (?![@LocatedString] ioUsefulnessRootEntities,
-                                     ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                     let [@PrologueEpilogueAST] inPrologueList,
-                                     let @SemanticContext inSemanticContext,
-                                     let @ProjectSettings inProjectSettings,
-                                     ?!@UnifiedTypeMap ioTypeMap,
-                                     let @String inProjectVersionString,
-                                     !@ProgramComponentForGeneration outProgramComponentForGeneration) {
+proc compileProgramComponentGalgas3 (?![LocatedString] ioUsefulnessRootEntities,
+                                     ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                                     let [PrologueEpilogueAST] inPrologueList,
+                                     let SemanticContext inSemanticContext,
+                                     let ProjectSettings inProjectSettings,
+                                     ?!UnifiedTypeMap ioTypeMap,
+                                     let String inProjectVersionString,
+                                     !ProgramComponentForGeneration outProgramComponentForGeneration) {
 //--- Analysis context
-  let analysisContext = @AnalysisContext (
+  let analysisContext = AnalysisContext (
     inSemanticContext,
     buildPredefinedTypes (ioTypeMap),
     !selfObjectCppName: "",
@@ -101,7 +101,7 @@ proc compileProgramComponentGalgas3 (?![@LocatedString] ioUsefulnessRootEntities
     !selfObjectCppPrefixForAccessingProperty: ""
   )
 //--- Analyse 'before' instructions
-  var [@SemanticDeclarationForGeneration] decoratedDeclarationListForGeneration = @()
+  var [SemanticDeclarationForGeneration] decoratedDeclarationListForGeneration = @()
   compileBeforeClauseGalgas3 (
     !?ioUsefulnessRootEntities,
     !?ioUsefulEntitiesGraph,
@@ -111,9 +111,9 @@ proc compileProgramComponentGalgas3 (?![@LocatedString] ioUsefulnessRootEntities
     !?decoratedDeclarationListForGeneration
   )
 //----- Check sources to build
-  var [@BuildRuleGeneration] buildRuleGenerationArray = []
-  var @StringSet sourceExtensions = @()
-  if @Application.errorCount == 0 then
+  var [BuildRuleGeneration] buildRuleGenerationArray = []
+  var StringSet sourceExtensions = @()
+  if Application.errorCount == 0 then
     for src in inProjectSettings.projectBuildSourceArray do
     //--- Check extension
       if sourceExtensions.contains (src.mSourceExtension.string) then
@@ -121,8 +121,8 @@ proc compileProgramComponentGalgas3 (?![@LocatedString] ioUsefulnessRootEntities
       end
       sourceExtensions ++= src.mSourceExtension.string
     //--- Check grammar
-      var [@FormalParameterSignatureElement] formalParameterList = []
-      inSemanticContext.mGrammarMap.searchKey (src.mGrammar, ?let labelMap, ?*, ?let @Bool hasTranslateFeature)
+      var [FormalParameterSignatureElement] formalParameterList = []
+      inSemanticContext.mGrammarMap.searchKey (src.mGrammar, ?let labelMap, ?*, ?let Bool hasTranslateFeature)
       labelMap.searchKey ("".nowhere, ?let startSymbolFormalArgumentList)
       if src.mPerformParsing then
         for startSymbolFormalArgument in startSymbolFormalArgumentList do
@@ -168,11 +168,11 @@ proc compileProgramComponentGalgas3 (?![@LocatedString] ioUsefulnessRootEntities
     end
   end
 //----------- Build Implementation File
-  var @StringSet inclusionSet = @()
+  var StringSet inclusionSet = @()
   var beforeAfterRulesString = ""
   for entry in decoratedDeclarationListForGeneration do
     beforeAfterRulesString += entry.appendTypeGenericImplementation
-    entry.appendSpecificImplementation (ioTypeMap, !?inclusionSet, ?let @String code)
+    entry.appendSpecificImplementation (ioTypeMap, !?inclusionSet, ?let String code)
     beforeAfterRulesString += code
   end
   for prgmRule in buildRuleGenerationArray do
@@ -188,7 +188,7 @@ proc compileProgramComponentGalgas3 (?![@LocatedString] ioUsefulnessRootEntities
     inProjectVersionString
   )
 //---
-  outProgramComponentForGeneration = @ProgramComponentForGeneration (
+  outProgramComponentForGeneration = ProgramComponentForGeneration (
     !infoMessage: "main-file",
     !generateHeader: false,
     !implementationCppFileName: "program",
@@ -201,9 +201,9 @@ proc compileProgramComponentGalgas3 (?![@LocatedString] ioUsefulnessRootEntities
 //           G E N E R A T I O N    F I L E W R A P P E R S
 //--------------------------------------------------------------------------------------------------
 
-private func programFileImplementation (?@String before_after_rule_implementation_string,
-                                        [@BuildRuleGeneration] build_rule_array,
-                                        ?@String project_version_string) -> @String {
+private func programFileImplementation (?String before_after_rule_implementation_string,
+                                        [BuildRuleGeneration] build_rule_array,
+                                        ?String project_version_string) -> String {
   result = """
 #include "project_header.h"
 #include "F_mainForLIBPM.h"

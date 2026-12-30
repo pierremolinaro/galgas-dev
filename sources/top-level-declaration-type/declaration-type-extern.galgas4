@@ -23,16 +23,16 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <declaration> (?!@GalgasDeclarationAST ioDeclarations) {
+  rule <declaration> (?!GalgasDeclarationAST ioDeclarations) {
     $extern$
-    $@type$ (?let @LocatedString externTypeName) indexing (externTypeDefinition)
+    $@type$ (?let LocatedString externTypeName) indexing (externTypeDefinition)
     <externtype_cpp_predeclaration> (?let cppPredeclarationCode)
     <externtype_cpp_classdeclaration> (?let cppClassCode)
     ${$
-    var [[@TypeNameFormalParameterName]] externTypeConstructorList = @()
-    var [@ExternTypeGetter] externTypeGetterList = @()
-    var [@ExternTypeSetter] externTypeSetterList = @()
-    var [@ExternTypeMethod] externTypeMethodList = @()
+    var [[TypeNameFormalParameterName]] externTypeConstructorList = @()
+    var [ExternTypeGetter] externTypeGetterList = @()
+    var [ExternTypeSetter] externTypeSetterList = @()
+    var [ExternTypeMethod] externTypeMethodList = @()
     repeat
     while
       <externtype_constructor> (!?ioDeclarations, !?externTypeConstructorList)
@@ -44,7 +44,7 @@ syntax extension galgas4Syntax {
       <externtype_method> (!?ioDeclarations, !?externTypeMethodList)
     end
     $}$
-    ioDeclarations.mDeclarationList ++= @ExternTypeDeclarationAST (
+    ioDeclarations.mDeclarationList ++= ExternTypeDeclarationAST (
       !isPredefined: false,
       externTypeName,
       cppPredeclarationCode,
@@ -58,12 +58,12 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <externtype_cpp_predeclaration>  (!@String outCppPredeclarationCode) {
+  rule <externtype_cpp_predeclaration>  (!String outCppPredeclarationCode) {
     ${$
     outCppPredeclarationCode = ""
     repeat
     while
-      $literal-string$ (?let @LocatedString cppPredeclarationCodeElement)
+      $literal-string$ (?let LocatedString cppPredeclarationCodeElement)
       outCppPredeclarationCode += cppPredeclarationCodeElement.string
     end
     $}$
@@ -71,12 +71,12 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <externtype_cpp_classdeclaration> (!@String outCppClassCode) {
+  rule <externtype_cpp_classdeclaration> (!String outCppClassCode) {
     ${$
     outCppClassCode = ""
     repeat
     while
-      $literal-string$ (?let @LocatedString cppPredeclarationCodeElement)
+      $literal-string$ (?let LocatedString cppPredeclarationCodeElement)
       outCppClassCode += cppPredeclarationCodeElement.string
     end
     $}$
@@ -84,11 +84,11 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <externtype_constructor> (?!@GalgasDeclarationAST ioDeclarations,
-                                ?![[@TypeNameFormalParameterName]] ioExternTypeConstructorList) {
+  rule <externtype_constructor> (?!GalgasDeclarationAST ioDeclarations,
+                                ?![[TypeNameFormalParameterName]] ioExternTypeConstructorList) {
     $init$
     $($
-    var [@TypeNameFormalParameterName] argumentTypeList = @()
+    var [TypeNameFormalParameterName] argumentTypeList = @()
     select
     or
       repeat
@@ -119,19 +119,19 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <externtype_getter> (?!@GalgasDeclarationAST ioDeclarations,
-                           ?![@ExternTypeGetter] ioExternTypeGetterList) {
+  rule <externtype_getter> (?!GalgasDeclarationAST ioDeclarations,
+                           ?![ExternTypeGetter] ioExternTypeGetterList) {
     $func$
-    $identifier$ (?let @LocatedString getterName)
+    $identifier$ (?let LocatedString getterName)
     $($
-    var [@TypeNameFormalParameterName] argumentTypeList = @()
+    var [TypeNameFormalParameterName] argumentTypeList = @()
     select
     or
       repeat
         select
           $?selector:$ (?let selector)
           <type_definition> (!?ioDeclarations, ?let argumentTypeName)
-          $identifier$ (?let @LocatedString argumentName)
+          $identifier$ (?let LocatedString argumentName)
           argumentTypeList ++= @(selector, argumentTypeName, argumentName)
     //    or // §
     //      $?$
@@ -142,7 +142,7 @@ syntax extension galgas4Syntax {
         or
           let selector = "".here
           <type_definition> (!?ioDeclarations, ?let argumentTypeName)
-          $identifier$ (?let @LocatedString argumentName)
+          $identifier$ (?let LocatedString argumentName)
           argumentTypeList ++= @(selector, argumentTypeName, argumentName)
         end
       while
@@ -157,22 +157,22 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <externtype_setter> (?!@GalgasDeclarationAST ioDeclarations,
-                            ?![@ExternTypeSetter] ioExternTypeSetterList) {
+  rule <externtype_setter> (?!GalgasDeclarationAST ioDeclarations,
+                            ?![ExternTypeSetter] ioExternTypeSetterList) {
     $mutating$
     $proc$
-    $identifier$ (?let @LocatedString setterName)
-    <formal_parameter_list> (!?ioDeclarations, ?let [@FormalParameterAST] formalParameterList)
+    $identifier$ (?let LocatedString setterName)
+    <formal_parameter_list> (!?ioDeclarations, ?let [FormalParameterAST] formalParameterList)
     ioExternTypeSetterList ++= @(setterName, formalParameterList)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <externtype_method> (?!@GalgasDeclarationAST ioDeclarations,
-                           ?![@ExternTypeMethod] ioExternTypeMethodList) {
+  rule <externtype_method> (?!GalgasDeclarationAST ioDeclarations,
+                           ?![ExternTypeMethod] ioExternTypeMethodList) {
     $proc$
-    $identifier$ (?let @LocatedString methodName)
-    <formal_parameter_list> (!?ioDeclarations, ?let [@FormalParameterAST] formalParameterList)
+    $identifier$ (?let LocatedString methodName)
+    <formal_parameter_list> (!?ioDeclarations, ?let [FormalParameterAST] formalParameterList)
     ioExternTypeMethodList ++= @(methodName, formalParameterList, .here)
   }
 
@@ -182,15 +182,15 @@ syntax extension galgas4Syntax {
 
 //--------------------------------------------------------------------------------------------------
 
-struct @TypeNameFormalParameterName {
-  public let @LocatedString mFormalSelector
-  public let @LocatedString mFormalParameterTypeName
-  public let @LocatedString mFormalParameterName
+struct TypeNameFormalParameterName {
+  public let LocatedString mFormalSelector
+  public let LocatedString mFormalParameterTypeName
+  public let LocatedString mFormalParameterName
 }
 
 //--------------------------------------------------------------------------------------------------
 
-func [@TypeNameFormalParameterName].initializerSignature () -> @String {
+func [TypeNameFormalParameterName].initializerSignature () -> String {
   result = "init"
   for formalArg in self do
     result += "!" + formalArg.mFormalSelector
@@ -199,41 +199,41 @@ func [@TypeNameFormalParameterName].initializerSignature () -> @String {
 
 //--------------------------------------------------------------------------------------------------
 
-struct @ExternTypeGetter {
-  public let @LocatedString mGetterName
-  public let @LocatedString mResultTypeName
-  public let [@TypeNameFormalParameterName] mParameterList
+struct ExternTypeGetter {
+  public let LocatedString mGetterName
+  public let LocatedString mResultTypeName
+  public let [TypeNameFormalParameterName] mParameterList
 }
 
 //--------------------------------------------------------------------------------------------------
 
-struct @ExternTypeSetter {
-  public let @LocatedString mSetterName
-  public let [@FormalParameterAST] mFormalParameterList
+struct ExternTypeSetter {
+  public let LocatedString mSetterName
+  public let [FormalParameterAST] mFormalParameterList
 }
 
 //--------------------------------------------------------------------------------------------------
 
-struct @ExternTypeMethod {
-  public let @LocatedString mMethodName
-  public let [@FormalParameterAST] mFormalParameterList
-  public let @Location mDeclarationLocation
+struct ExternTypeMethod {
+  public let LocatedString mMethodName
+  public let [FormalParameterAST] mFormalParameterList
+  public let Location mDeclarationLocation
 }
 
 //--------------------------------------------------------------------------------------------------
 
-final class @ExternTypeDeclarationAST : @SemanticDeclarationAST {
-  private let @LocatedString mExternTypeName
-  private let @String mCppPreDeclarationCode
-  private let @String mCppClassCode
-  private let [[@TypeNameFormalParameterName]] externTypeInitializerList
-  private let [@ExternTypeGetter] mExternTypeGetterList
-  private let [@ExternTypeSetter] mExternTypeSetterList
-  private let [@ExternTypeMethod] mExternTypeMethodList
+final class ExternTypeDeclarationAST : SemanticDeclarationAST {
+  private let LocatedString mExternTypeName
+  private let String mCppPreDeclarationCode
+  private let String mCppClassCode
+  private let [[TypeNameFormalParameterName]] externTypeInitializerList
+  private let [ExternTypeGetter] mExternTypeGetterList
+  private let [ExternTypeSetter] mExternTypeSetterList
+  private let [ExternTypeMethod] mExternTypeMethodList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc declareType (?!@UnifiedTypeMap ioTypeMap) {
+  override proc declareType (?!UnifiedTypeMap ioTypeMap) {
     !?ioTypeMap.declareNewType (
       !typeName: self.mExternTypeName,
       !isPredefined: self.isPredefined,
@@ -249,56 +249,56 @@ final class @ExternTypeDeclarationAST : @SemanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInGraph
-    (?!@SemanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
-    ?!@EquatableExtensionMap _ioEquatableExtensionMap,
-    ?!@ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
-    ?!@ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
-    ?!@ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
-    ?!@ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
-    ?![@SemanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @LocatedString ("@" + self.mExternTypeName, self.mExternTypeName.location)
+    (?!SemanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
+    ?!EquatableExtensionMap _ioEquatableExtensionMap,
+    ?!ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
+    ?!ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
+    ?!ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
+    ?!ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
+    ?![SemanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
+    let key = LocatedString ("@" + self.mExternTypeName, self.mExternTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func keyRepresentation () ->@String {
+  override func keyRepresentation () ->String {
     result = "extern @" + self.mExternTypeName
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInSemanticContext
-    (?!@EquatableExtensionMap ioEquatableExtensionMap,
-    let @ExtensionInitializerForBuildingContext _inExtensionInitializerMapForBuildingContext,
-    let @ExtensionMethodMapForBuildingContext _inExtensionMethodMapForBuildingContext,
-    let @ExtensionGetterMapForBuildingContext _inExtensionGetterMapForBuildingContext,
-    let @ExtensionSetterMapForBuildingContext _inExtensionSetterMapForBuildingContext,
-    ?!@UnifiedTypeMap ioTypeMap,
-    ?!@SemanticContext _ioSemanticContext) {
+    (?!EquatableExtensionMap ioEquatableExtensionMap,
+    let ExtensionInitializerForBuildingContext _inExtensionInitializerMapForBuildingContext,
+    let ExtensionMethodMapForBuildingContext _inExtensionMethodMapForBuildingContext,
+    let ExtensionGetterMapForBuildingContext _inExtensionGetterMapForBuildingContext,
+    let ExtensionSetterMapForBuildingContext _inExtensionSetterMapForBuildingContext,
+    ?!UnifiedTypeMap ioTypeMap,
+    ?!SemanticContext _ioSemanticContext) {
   //---
-    commonGetterMapForAllTypes (!?ioTypeMap, ?var @GetterMap getterMap )
+    commonGetterMapForAllTypes (!?ioTypeMap, ?var GetterMap getterMap )
 //    var @classFunctionMap classFunctionMap = @()
-    var @SetterMap setterMap = @()
-    var @InstanceMethodMap instanceMethodMap = @()
+    var SetterMap setterMap = @()
+    var InstanceMethodMap instanceMethodMap = @()
   //--- Initializers
-    var @InitializerMap initializerMap = @()
+    var InitializerMap initializerMap = @()
     for initializer in self.externTypeInitializerList do
     //---
-      var [@FunctionSignatureElement] arguments = @()
+      var [FunctionSignatureElement] arguments = @()
       for parameter in initializer do
         !?ioTypeMap.makeEntry (parameter.mFormalParameterTypeName, ?let argumentTypeEntry)
         arguments ++= @(parameter.mFormalSelector, argumentTypeEntry, parameter.mFormalParameterName.string, true)
       end
     //---
-      let initializerName = @LocatedString (initializer.initializerSignature, self.mExternTypeName)
+      let initializerName = LocatedString (initializer.initializerSignature, self.mExternTypeName)
       !?initializerMap.insertKey (initializerName, arguments, !hasCompilerArgument: true)
     end
   //--- Getters
     for aGetter in self.mExternTypeGetterList do
       !?ioTypeMap.makeEntry (aGetter.mResultTypeName, ?let returnedTypeEntry)
     //---
-      var [@FunctionSignatureElement] arguments = @()
+      var [FunctionSignatureElement] arguments = @()
       for parameter in aGetter.mParameterList do
         !?ioTypeMap.makeEntry (parameter.mFormalParameterTypeName, ?let argumentTypeEntry)
         arguments ++= @(parameter.mFormalSelector, argumentTypeEntry, parameter.mFormalParameterName.string, true)
@@ -306,28 +306,28 @@ final class @ExternTypeDeclarationAST : @SemanticDeclarationAST {
     //---
       !?getterMap.insertKey (
         aGetter.mGetterName,
-        @MethodKind.definedAsMember,
+        MethodKind.definedAsMember,
         arguments,
-        @Location.here,
+        Location.here,
         true, //inHasLexiqueAndLocationArguments
         returnedTypeEntry,
-        @MethodQualifier.isBasicFinal
+        MethodQualifier.isBasicFinal
       )
     end
   //--- Modifiers
     for aSetter in self.mExternTypeSetterList do
-      var [@FormalParameterSignatureElement] routineSignature = @()
+      var [FormalParameterSignatureElement] routineSignature = @()
       for parameter in aSetter.mFormalParameterList do
         !?ioTypeMap.makeEntry (
           parameter.mFormalArgumentTypeName,
-          ?let @UnifiedTypeMapEntry parameterTypeIndex
+          ?let UnifiedTypeMapEntry parameterTypeIndex
         )
         routineSignature ++= @(parameter.mFormalSelector, parameterTypeIndex, parameter.mFormalArgumentPassingMode, parameter.mFormalArgumentName.string)
       end
     //---
       !?setterMap.insertKey (
         aSetter.mSetterName,
-        @MethodKind.definedAsMember,
+        MethodKind.definedAsMember,
         routineSignature,
         true, //inHasLexiqueAndLocationArguments
         .isBasicFinal
@@ -335,7 +335,7 @@ final class @ExternTypeDeclarationAST : @SemanticDeclarationAST {
     end
   //--- Methods
     for aMethod in self.mExternTypeMethodList do
-      var routineSignature = [@FormalParameterSignatureElement] ()
+      var routineSignature = [FormalParameterSignatureElement] ()
       for parameter in aMethod.mFormalParameterList do
         !?ioTypeMap.makeEntry (
           parameter.mFormalArgumentTypeName,
@@ -346,14 +346,14 @@ final class @ExternTypeDeclarationAST : @SemanticDeclarationAST {
     //---
       !?instanceMethodMap.insertKey (
         aMethod.mMethodName,
-        @MethodKind.definedAsMember,
+        MethodKind.definedAsMember,
         routineSignature,
         aMethod.mDeclarationLocation,
         true, //inHasLexiqueAndLocationArguments
-        @MethodQualifier.isBasicFinal
+        MethodQualifier.isBasicFinal
       )
     end
-    var features = @TypeFeatures.generateDescriptionGetterDeclaration
+    var features = TypeFeatures.generateDescriptionGetterDeclaration
     handleEquatableComparableExtension (
       !?ioEquatableExtensionMap,
       self.mExternTypeName,
@@ -362,7 +362,7 @@ final class @ExternTypeDeclarationAST : @SemanticDeclarationAST {
       !acceptComparable: false
     )
   //--- Enter type in type map
-    let typeDefinition = @UnifiedTypeDefinition (
+    let typeDefinition = UnifiedTypeDefinition (
       !typeName: self.mExternTypeName,
       !isPredefined: self.isPredefined,
       !isConcrete: true,
@@ -395,13 +395,13 @@ final class @ExternTypeDeclarationAST : @SemanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@LocatedString] ioUsefulnessRootEntities,
-                                  ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  let @String _inProductDirectory,
-                                  let @SemanticContext _inSemanticContext,
-                                  ?!@UnifiedTypeMap ioTypeMap,
-                                  let @PredefinedTypes _inPredefinedTypes,
-                                  ?![@SemanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
+  override proc semanticAnalysis (?![LocatedString] ioUsefulnessRootEntities,
+                                  ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                                  let String _inProductDirectory,
+                                  let SemanticContext _inSemanticContext,
+                                  ?!UnifiedTypeMap ioTypeMap,
+                                  let PredefinedTypes _inPredefinedTypes,
+                                  ?![SemanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
   //--- Useful entities graph
     let nameForUsefulness = typeNameForUsefulEntitiesGraph (self.mExternTypeName)
     !?ioUsefulEntitiesGraph.addNode (nameForUsefulness, nameForUsefulness)
@@ -418,7 +418,7 @@ final class @ExternTypeDeclarationAST : @SemanticDeclarationAST {
       !?ioUsefulEntitiesGraph.addEdge (!from: initializerNameForUsefulness, !to: nameForUsefulness)
     end
   //---
-    ioSemanticDeclarationListForGeneration ++= @ExternTypeDeclarationForGeneration (
+    ioSemanticDeclarationListForGeneration ++= ExternTypeDeclarationForGeneration (
       !infoMessage: "extern type " + self.mExternTypeName,
       ioTypeMap.typeMapEntryForLKey (self.mExternTypeName),
       self.mExternTypeName.string,
@@ -435,15 +435,15 @@ final class @ExternTypeDeclarationAST : @SemanticDeclarationAST {
 //   CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @ExternTypeDeclarationForGeneration : @SemanticTypeForGeneration {
-  private let @String mExternTypeName
-  private let @String mCppPreDeclarationCode
-  private let @String mCppClassCode
+final class ExternTypeDeclarationForGeneration : SemanticTypeForGeneration {
+  private let String mExternTypeName
+  private let String mCppPreDeclarationCode
+  private let String mCppClassCode
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendDeclaration1 (?!@StringSet _ioInclusionSet,
-                                    !@String outHeader) {
+  override proc appendDeclaration1 (?!StringSet _ioInclusionSet,
+                                    !String outHeader) {
     let selfTypeDefinition = self.mSelfTypeEntry.definition
     outHeader = externTypeHeader1 (
       selfTypeDefinition.typeName.string,
@@ -474,10 +474,10 @@ final class @ExternTypeDeclarationForGeneration : @SemanticTypeForGeneration {
 
 //--------------------------------------------------------------------------------------------------
 
-private func externTypeHeader1 (@String type_name,
-                                ?@String type_identifier,
-                                ?@String pre_declaration,
-                                ?@String code) -> @String {
+private func externTypeHeader1 (String type_name,
+                                ?String type_identifier,
+                                ?String pre_declaration,
+                                ?String code) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //  Phase 1: @#(!type_name)# extern type

@@ -3,20 +3,20 @@ syntax slr_expression_syntax : slr_expression_lexique {
 rule <StartSymbol> ()
 
 rule <Expression>
-  (!@CExpression outExpressionTree,
-  !@U32 outValue)
+  (!CExpression outExpressionTree,
+  !U32 outValue)
 
 rule <Terme>
-  (!@CExpression outExpressionTree,
-  !@U32 outValue)
+  (!CExpression outExpressionTree,
+  !U32 outValue)
 
 rule <Facteur>
-  (!@CExpression outExpressionTree,
-  !@U32 outValue)
+  (!CExpression outExpressionTree,
+  !U32 outValue)
 
 rule <Constant>
-  (!@CExpression outExpressionTree,
-  !@U32 outValue)
+  (!CExpression outExpressionTree,
+  !U32 outValue)
 
 rule <StartSymbol> () {
   <Expression> (?let _expressionTree, ?let value)
@@ -24,44 +24,44 @@ rule <StartSymbol> () {
 }
 
 rule <Constant>
-  (!@CExpression outExpressionTree,
-  !@U32 outValue ) {
+  (!CExpression outExpressionTree,
+  !U32 outValue ) {
   $number$ (?let cst)
-  outExpressionTree = @CConst ( cst)
+  outExpressionTree = CConst ( cst)
   outValue = cst.u32
 }
 
 rule <Expression>
-  (!@CExpression outExpressionTree,
-  !@U32 outValue ) {
+  (!CExpression outExpressionTree,
+  !U32 outValue ) {
   select
     <Terme> (?outExpressionTree, ?outValue)
   or
     <Expression> (?outExpressionTree, ?outValue)
     $+$
     <Terme> (?let rightOperand, ?let v)
-    outExpressionTree = @CAdd (  outExpressionTree , rightOperand)
+    outExpressionTree = CAdd (  outExpressionTree , rightOperand)
     outValue = outValue + v
   end
 }
 
 rule <Terme>
-  (!@CExpression outExpressionTree,
-  !@U32 outValue ) {
+  (!CExpression outExpressionTree,
+  !U32 outValue ) {
   select
     <Facteur> (?outExpressionTree, ?outValue)
   or
     <Terme> (?outExpressionTree, ?outValue)
     $*$
     <Facteur> (?let rightOperand, ?let v)
-    outExpressionTree = @CAdd (  outExpressionTree , rightOperand)
+    outExpressionTree = CAdd (  outExpressionTree , rightOperand)
     outValue = outValue * v
   end
 }
 
 rule <Facteur>
-  (!@CExpression outExpressionTree,
-  !@U32 outValue ) {
+  (!CExpression outExpressionTree,
+  !U32 outValue ) {
   select
     $($
     <Expression> (?outExpressionTree, ?outValue)

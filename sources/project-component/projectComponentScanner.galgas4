@@ -28,10 +28,10 @@ lexique projectComponentScanner {
   //   PROPERTIES
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  var @Char charValue
-  var @String tokenString
-  var @BigInt bigintValue
-  var @U32 uint32value
+  var Char charValue
+  var String tokenString
+  var BigInt bigintValue
+  var U32 uint32value
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   //   IDENTIFIERS

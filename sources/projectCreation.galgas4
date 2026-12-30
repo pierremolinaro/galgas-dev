@@ -23,12 +23,12 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-proc performProjectCreation (let @String inProjectPath ) {
-  let @String projectName = inProjectPath.lastPathComponent
+proc performProjectCreation (let String inProjectPath ) {
+  let String projectName = inProjectPath.lastPathComponent
   let s1 = projectCreation_project (projectName)
   s1.writeToFile (inProjectPath +"/+" +projectName +".galgas4project")
 //--- galgas_sources
-  let @String galgas_sources_DIR = inProjectPath + "/sources"
+  let String galgas_sources_DIR = inProjectPath + "/sources"
   galgas_sources_DIR.makeDirectory ()
   let s2 = projectCreation_cocoa (projectName)
   s2.writeToFile (galgas_sources_DIR +"/" +projectName +"-cocoa.galgas4")
@@ -43,24 +43,24 @@ proc performProjectCreation (let @String inProjectPath ) {
   let s8 = projectCreation_syntax (projectName)
   s8.writeToFile (galgas_sources_DIR +"/" +projectName +"-syntax.galgas4")
 //---
-  if not @BuildOptionValue.quiet then
+  if not BuildOptionValue.quiet then
     println ("*** DONE ***")
   end
 }
 
 //--------------------------------------------------------------------------------------------------
 
-proc projectCreation (let @String inProjectPath ) {
+proc projectCreation (let String inProjectPath ) {
   if inProjectPath.count > 0 then
-    if not @BuildOptionValue.quiet then
+    if not BuildOptionValue.quiet then
       println ("*** PERFORM PROJECT CREATION (--create-project=" + inProjectPath +" option) ***")
     end
   //--- First check the project name is correct (not empty, only letters, digits and '_')
-    let @String projectName = inProjectPath.lastPathComponent
-    var @Bool ok = projectName.characterAtIndex (0).isalpha
-    var @U32 idx = 1
+    let String projectName = inProjectPath.lastPathComponent
+    var Bool ok = projectName.characterAtIndex (0).isalpha
+    var U32 idx = 1
     loop while (idx < projectName.count) & ok do
-      let @Char c = projectName.characterAtIndex (idx)
+      let Char c = projectName.characterAtIndex (idx)
       ok = c.isalnum | (c == '_')
       idx += 1
     end
@@ -87,7 +87,7 @@ proc projectCreation (let @String inProjectPath ) {
 //
 //--------------------------------------------------------------------------------------------------
 
-private func projectCreation_project (@String project_name) -> @String {
+private func projectCreation_project (String project_name) -> String {
   result = """
 #productName : #(!project_name.utf8RepresentationEscapingQuestionMark)#
 #version : 0.0.1
@@ -119,7 +119,7 @@ private func projectCreation_project (@String project_name) -> @String {
 
 //--------------------------------------------------------------------------------------------------
 
-private func projectCreation_cocoa (@String project_name) -> @String {
+private func projectCreation_cocoa (String project_name) -> String {
   result = """
 gui cocoa {
 
@@ -135,7 +135,7 @@ gui cocoa {
 
 //--------------------------------------------------------------------------------------------------
 
-private func projectCreation_grammar (@String project_name) -> @String {
+private func projectCreation_grammar (String project_name) -> String {
   result = """
 grammar #(!project_name)#_grammar "LL1" {
   syntax #(!project_name)#_syntax
@@ -147,7 +147,7 @@ grammar #(!project_name)#_grammar "LL1" {
 
 //--------------------------------------------------------------------------------------------------
 
-private func projectCreation_lexique (@String project_name) -> @String {
+private func projectCreation_lexique (String project_name) -> String {
   result = """
 lexique #(!project_name)#_lexique {
 
@@ -253,7 +253,7 @@ rule '\\u{1}' -> ' ' {
 
 //--------------------------------------------------------------------------------------------------
 
-private func projectCreation_program () -> @String {
+private func projectCreation_program () -> String {
   result = """
 
 proc buildProject (?sourceFilePath: @String _inSourcePath) {
@@ -265,7 +265,7 @@ proc buildProject (?sourceFilePath: @String _inSourcePath) {
 
 //--------------------------------------------------------------------------------------------------
 
-private func projectCreation_semantics () -> @String {
+private func projectCreation_semantics () -> String {
   result = """
 
 // ADD YOUR CODE
@@ -275,7 +275,7 @@ private func projectCreation_semantics () -> @String {
 
 //--------------------------------------------------------------------------------------------------
 
-private func projectCreation_syntax (@String project_name) -> @String {
+private func projectCreation_syntax (String project_name) -> String {
   result = """
 syntax #(!project_name)#_syntax : #(!project_name)#_lexique {
 

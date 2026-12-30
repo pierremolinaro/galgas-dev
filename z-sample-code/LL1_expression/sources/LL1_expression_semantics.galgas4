@@ -1,19 +1,19 @@
 
 
-abstract class @CExpression {
+abstract class CExpression {
 }
 
-final class @CConst : @CExpression {
-  public let @LocatedU32 mValue
+final class CConst : CExpression {
+  public let LocatedU32 mValue
 }
 
-final class @CAdd : @CExpression {
-  public let @CExpression mLeftExpression
-  public let @CExpression mRightExpression
+final class CAdd : CExpression {
+  public let CExpression mLeftExpression
+  public let CExpression mRightExpression
 }
 
-final class @CMult : @CExpression {
-  public let @CExpression mLeftExpression
-  public let @CExpression mRightExpression
+final class CMult : CExpression {
+  public let CExpression mLeftExpression
+  public let CExpression mRightExpression
 }
 

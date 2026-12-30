@@ -25,40 +25,40 @@
 //     R O U T I N E    O R    F U N C T I O N    A R G U M E N T
 //--------------------------------------------------------------------------------------------------
 
-extension @LexicalRoutineOrFunctionFormalInputArgumentAST {
-  abstract func generateRoutineOrFunctionArgument () -> @String
+extension LexicalRoutineOrFunctionFormalInputArgumentAST {
+  abstract func generateRoutineOrFunctionArgument () -> String
 }
 
 //--------------------------------------------------------------------------------------------------
 
-override func @LexicalAttributeInputArgumentAST.generateRoutineOrFunctionArgument
-  () -> @String {
+override func LexicalAttributeInputArgumentAST.generateRoutineOrFunctionArgument
+  () -> String {
   result = "token.mLexicalAttribute_" + self.mAttributeName.string.identifierRepresentation
 }
 
 //--------------------------------------------------------------------------------------------------
 
-override func @LexicalCharacterInputArgumentAST.generateRoutineOrFunctionArgument
-  () -> @String {
+override func LexicalCharacterInputArgumentAST.generateRoutineOrFunctionArgument
+  () -> String {
   result = self.mCharacter.char.utf32CharConstantRepresentation
 }
 
 //--------------------------------------------------------------------------------------------------
 
-override func @LexicalUnsignedInputArgumentAST.generateRoutineOrFunctionArgument () -> @String {
+override func LexicalUnsignedInputArgumentAST.generateRoutineOrFunctionArgument () -> String {
   result = self.mUnsigned.bigint.string
 }
 
 //--------------------------------------------------------------------------------------------------
 
-override func @LexicalCurrentCharacterInputArgumentAST.generateRoutineOrFunctionArgument
-  () -> @String {
+override func LexicalCurrentCharacterInputArgumentAST.generateRoutineOrFunctionArgument
+  () -> String {
   result = "previousChar ()"
 }
 
 //--------------------------------------------------------------------------------------------------
 
-override func @LexicalFunctionInputArgumentAST.generateRoutineOrFunctionArgument () -> @String {
+override func LexicalFunctionInputArgumentAST.generateRoutineOrFunctionArgument () -> String {
   result = "func_" + self.mFunctionName + " ("
   var first = true
   for entry in self.mFunctionActualArgumentList do
@@ -76,24 +76,24 @@ override func @LexicalFunctionInputArgumentAST.generateRoutineOrFunctionArgument
 //  L E X I C A L    S E N D  I N S T R U C T I O N    D E F A U L T
 //--------------------------------------------------------------------------------------------------
 
-extension @LexicalSendDefaultActionAST {
-  abstract func generateDefaultSendCode (?let @String inScannerClassName) -> @String
+extension LexicalSendDefaultActionAST {
+  abstract func generateDefaultSendCode (?let String inScannerClassName) -> String
 }
 
 //--------------------------------------------------------------------------------------------------
 
-override func @LexicalSendTerminalByDefaultAST.generateDefaultSendCode
-  (?let @String _inScannerClassName
-  ) -> @String
+override func LexicalSendTerminalByDefaultAST.generateDefaultSendCode
+  (?let String _inScannerClassName
+  ) -> String
 {
   result = "token.mTokenCode = kToken_" + self.mDefaultSentTerminal.string.identifierRepresentation + " ;\n"
 }
 
 //--------------------------------------------------------------------------------------------------
 
-override func @LexicalErrorByDefaultAST.generateDefaultSendCode
-  (?let @String inScannerClassName
-  ) -> @String {
+override func LexicalErrorByDefaultAST.generateDefaultSendCode
+  (?let String inScannerClassName
+  ) -> String {
   result = "lexicalError (gLexicalMessage_" + inScannerClassName + "_" + self.mDefaultErrorMessageName + " COMMA_LINE_AND_SOURCE_FILE) ;\n"
 }
 

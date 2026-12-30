@@ -23,7 +23,7 @@ syntax extension galgas4Syntax {
   //    E X T E R N    R O U T I N E    D E C L A R A T I O N
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <declaration> (?!@GalgasDeclarationAST ioDeclarations) {
+  rule <declaration> (?!GalgasDeclarationAST ioDeclarations) {
     $extern$
     $proc$
     var isUsefull = false
@@ -35,9 +35,9 @@ syntax extension galgas4Syntax {
       end
       isUsefull = true
     end
-    $identifier$ (?let @LocatedString mActionName) indexing (routineDefinition)
-    <formal_parameter_list> (!?ioDeclarations, ?let [@FormalParameterAST] mFormalParameterList)
-    ioDeclarations.mDeclarationList ++= @ExternProcedureDeclarationAST (
+    $identifier$ (?let LocatedString mActionName) indexing (routineDefinition)
+    <formal_parameter_list> (!?ioDeclarations, ?let [FormalParameterAST] mFormalParameterList)
+    ioDeclarations.mDeclarationList ++= ExternProcedureDeclarationAST (
       !isPredefined: false,
       !isFilePrivate: false,
       mActionName,
@@ -52,42 +52,42 @@ syntax extension galgas4Syntax {
 
 //--------------------------------------------------------------------------------------------------
 
-class @ExternProcedureDeclarationAST : @SemanticDeclarationAST {
-  protected let @Bool isFilePrivate #initArgLabel
-  protected let @LocatedString mRoutineName
-  protected let [@FormalParameterAST] mFormalArgumentListAST
-  protected let @Bool usefullProcedure #initArgLabel
+class ExternProcedureDeclarationAST : SemanticDeclarationAST {
+  protected let Bool isFilePrivate #initArgLabel
+  protected let LocatedString mRoutineName
+  protected let [FormalParameterAST] mFormalArgumentListAST
+  protected let Bool usefullProcedure #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInGraph (
-    ?!@SemanticTypePrecedenceGraph _ioSemanticTypePrecedenceGraph,
-    ?!@EquatableExtensionMap _ioEquatableExtensionMap,
-    ?!@ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
-    ?!@ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
-    ?!@ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
-    ?!@ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
-    ?![@SemanticDeclarationAST] ioExtensionOverrideDefinitionList) {
+    ?!SemanticTypePrecedenceGraph _ioSemanticTypePrecedenceGraph,
+    ?!EquatableExtensionMap _ioEquatableExtensionMap,
+    ?!ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
+    ?!ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
+    ?!ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
+    ?!ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
+    ?![SemanticDeclarationAST] ioExtensionOverrideDefinitionList) {
     ioExtensionOverrideDefinitionList ++= self
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func keyRepresentation () -> @String {
+  override func keyRepresentation () -> String {
     result = "routine " + self.mRoutineName + self.mFormalArgumentListAST.keyRepresentation
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterDeclarationInSemanticContext (?!@EquatableExtensionMap _ioEquatableExtensionMap,
-            let @ExtensionInitializerForBuildingContext _inExtensionInitializerMapForBuildingContext,
-            let @ExtensionMethodMapForBuildingContext _inExtensionMethodMapForBuildingContext,
-            let @ExtensionGetterMapForBuildingContext _inExtensionGetterMapForBuildingContext,
-            let @ExtensionSetterMapForBuildingContext _inExtensionSetterMapForBuildingContext,
-            ?!@UnifiedTypeMap ioTypeMap,
-            ?!@SemanticContext ioSemanticContext) {
+  override proc enterDeclarationInSemanticContext (?!EquatableExtensionMap _ioEquatableExtensionMap,
+            let ExtensionInitializerForBuildingContext _inExtensionInitializerMapForBuildingContext,
+            let ExtensionMethodMapForBuildingContext _inExtensionMethodMapForBuildingContext,
+            let ExtensionGetterMapForBuildingContext _inExtensionGetterMapForBuildingContext,
+            let ExtensionSetterMapForBuildingContext _inExtensionSetterMapForBuildingContext,
+            ?!UnifiedTypeMap ioTypeMap,
+            ?!SemanticContext ioSemanticContext) {
     //--- Build signature
-    var routineSignature = [@FormalParameterSignatureElement] ()
+    var routineSignature = [FormalParameterSignatureElement] ()
     for argument in self.mFormalArgumentListAST do
       !?ioTypeMap.makeEntry (argument.mFormalArgumentTypeName, ?let parameterTypeIndex)
       routineSignature ++= @(
@@ -107,16 +107,16 @@ class @ExternProcedureDeclarationAST : @SemanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@LocatedString] ioUsefulnessRootEntities,
-                                  ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  let @String _inProductDirectory,
-                                  let @SemanticContext _inSemanticContext,
-                                  ?!@UnifiedTypeMap ioTypeMap,
-                                  let @PredefinedTypes _inPredefinedTypes,
-                                  ?![@SemanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
+  override proc semanticAnalysis (?![LocatedString] ioUsefulnessRootEntities,
+                                  ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                                  let String _inProductDirectory,
+                                  let SemanticContext _inSemanticContext,
+                                  ?!UnifiedTypeMap ioTypeMap,
+                                  let PredefinedTypes _inPredefinedTypes,
+                                  ?![SemanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
   //---
-    var formalArgumentList = [@FormalParameterForGeneration] ()
-    var routineSignature = [@FormalParameterSignatureElement] ()
+    var formalArgumentList = [FormalParameterForGeneration] ()
+    var routineSignature = [FormalParameterSignatureElement] ()
     for argument in self.mFormalArgumentListAST do
       let parameterType = ioTypeMap.typeMapEntryForLKey (argument.mFormalArgumentTypeName)
       formalArgumentList ++= @(
@@ -141,7 +141,7 @@ class @ExternProcedureDeclarationAST : @SemanticDeclarationAST {
       ioUsefulnessRootEntities ++= nameForUsefulness
     end
   //---
-    ioSemanticDeclarationListForGeneration ++= @RoutinePrototypeDeclarationForGeneration (
+    ioSemanticDeclarationListForGeneration ++= RoutinePrototypeDeclarationForGeneration (
       !infoMessage: "proc " + mangledName,
       !generateHeader: true,
       !implementationCppFileName: "proc-" + mangledName.string.fileNameRepresentation,
@@ -158,20 +158,20 @@ class @ExternProcedureDeclarationAST : @SemanticDeclarationAST {
 //! GENERATION
 //--------------------------------------------------------------------------------------------------
 
-class @RoutinePrototypeDeclarationForGeneration : @SemanticDeclarationWithHeaderForGeneration {
-  protected let @String routineMangledName #initArgLabel
-  protected let [@FormalParameterForGeneration] mFormalArgumentList
+class RoutinePrototypeDeclarationForGeneration : SemanticDeclarationWithHeaderForGeneration {
+  protected let String routineMangledName #initArgLabel
+  protected let [FormalParameterForGeneration] mFormalArgumentList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func headerKind () -> @HeaderKind {
+  override func headerKind () -> HeaderKind {
     result = .oneHeader
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendDeclaration1 (?!@StringSet _ioInclusionSet,
-                                    !@String outHeader) {
+  override proc appendDeclaration1 (?!StringSet _ioInclusionSet,
+                                    !String outHeader) {
 //    outHeader = @semanticComponentGenerationTemplate.routineDeclaration (
 //      self.routineMangledName,
 //      self.mFormalArgumentList

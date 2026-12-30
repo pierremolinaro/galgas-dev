@@ -17,9 +17,9 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-mutating proc @XcodeProjectDescriptor.addICNS_file
-  (?fileName:let @String inFileName,
-  !fileRef:@String outFileRef
+mutating proc XcodeProjectDescriptor.addICNS_file
+  (?fileName:let String inFileName,
+  !fileRef:String outFileRef
 ) {
   !?self.getReferenceKey (?ref:outFileRef)
   self.mICNS_fileList ++= @(outFileRef, inFileName)
@@ -27,45 +27,45 @@ mutating proc @XcodeProjectDescriptor.addICNS_file
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc @XcodeProjectDescriptor.addTIFF_file
-  (?fileName:let @String inFileName,
-  !fileRef:@String outFileRef) {
+mutating proc XcodeProjectDescriptor.addTIFF_file
+  (?fileName:let String inFileName,
+  !fileRef:String outFileRef) {
   !?self.getReferenceKey (?ref:outFileRef)
   self.mTIFF_fileList ++= @(outFileRef, inFileName)
 }
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc @XcodeProjectDescriptor.addInfoPlistFile
-  (?fileName:let @String inFileName,
-  !fileRef:@String outFileRef) {
+mutating proc XcodeProjectDescriptor.addInfoPlistFile
+  (?fileName:let String inFileName,
+  !fileRef:String outFileRef) {
   !?self.getReferenceKey (?ref:outFileRef)
   self.mInfoPlistFileList ++= @(outFileRef, inFileName)
 }
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc @XcodeProjectDescriptor.addXIBFile
-  (?fileName:let @String inFileName,
-  !fileRef:@String outFileRef) {
+mutating proc XcodeProjectDescriptor.addXIBFile
+  (?fileName:let String inFileName,
+  !fileRef:String outFileRef) {
   !?self.getReferenceKey (?ref:outFileRef)
   self.mXIB_fileList ++= @(outFileRef, inFileName)
 }
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc @XcodeProjectDescriptor.addFrameworkFile
-  (?fileName:let @String inFileName,
-  !fileRef:@String outFileRef) {
+mutating proc XcodeProjectDescriptor.addFrameworkFile
+  (?fileName:let String inFileName,
+  !fileRef:String outFileRef) {
   !?self.getReferenceKey (?ref:outFileRef)
   self.mFrameworkFileList ++= @(outFileRef, inFileName)
 }
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc @XcodeProjectDescriptor.addSwiftFile
-  (?fileName:let @String inFileName,
-  !fileRef:@String outFileRef) {
+mutating proc XcodeProjectDescriptor.addSwiftFile
+  (?fileName:let String inFileName,
+  !fileRef:String outFileRef) {
   !?self.getReferenceKey (?ref:outFileRef)
   self.m_Swift_FileList ++= @(outFileRef, inFileName)
 }
@@ -90,51 +90,51 @@ mutating proc @XcodeProjectDescriptor.addSwiftFile
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc @XcodeProjectDescriptor.addCppFile
-  (?fileName:let @String inFileName,
-  !fileRef:@String outFileRef) {
+mutating proc XcodeProjectDescriptor.addCppFile
+  (?fileName:let String inFileName,
+  !fileRef:String outFileRef) {
   !?self.getReferenceKey (?ref:outFileRef)
   self.mCppFileList ++= @(outFileRef, inFileName)
 }
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc @XcodeProjectDescriptor.addCFile
-  (?fileName:let @String inFileName,
-  !fileRef:@String outFileRef) {
+mutating proc XcodeProjectDescriptor.addCFile
+  (?fileName:let String inFileName,
+  !fileRef:String outFileRef) {
   !?self.getReferenceKey (?ref:outFileRef)
   self.mCFileList ++= @(outFileRef, inFileName)
 }
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc @XcodeProjectDescriptor.addHeaderFile
-  (?fileName:let @String inFileName,
-  !fileRef:@String outFileRef) {
+mutating proc XcodeProjectDescriptor.addHeaderFile
+  (?fileName:let String inFileName,
+  !fileRef:String outFileRef) {
   !?self.getReferenceKey (?ref: outFileRef)
   self.mHeaderFileList ++= @(outFileRef, inFileName)
 }
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc @XcodeProjectDescriptor.addBuildFile
-  (?fileRef:let @String inFileReference,
-  ?fileName:let @String inFileName,
-  !buildRef:@String outBuildRef) {
+mutating proc XcodeProjectDescriptor.addBuildFile
+  (?fileRef:let String inFileReference,
+  ?fileName:let String inFileName,
+  !buildRef:String outBuildRef) {
   !?self.getReferenceKey (?ref: outBuildRef)
   self.mBuildFileList ++= @(inFileReference, inFileName, outBuildRef)
 }
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc @XcodeProjectDescriptor.addToolTarget
-  (?targetName:let @String inTargetName,
-  ?productFileName:let @String inProductFileName,
-  ?sources:let [@String] inSourceList,
-  ?frameworkRefs:let [@String] inToolFrameworksFileRefList,
-  ?buildConfigurationSettingList:let [@String] inBuildConfigurationSettingList,
-  !targetRef:@String outTargetRef,
-  !productFileRef:@String outProductFileRef) {
+mutating proc XcodeProjectDescriptor.addToolTarget
+  (?targetName:let String inTargetName,
+  ?productFileName:let String inProductFileName,
+  ?sources:let [String] inSourceList,
+  ?frameworkRefs:let [String] inToolFrameworksFileRefList,
+  ?buildConfigurationSettingList:let [String] inBuildConfigurationSettingList,
+  !targetRef:String outTargetRef,
+  !productFileRef:String outProductFileRef) {
   !?self.getReferenceKey (?ref: outProductFileRef)
   !?self.getReferenceKey (?ref: let buildPhaseRef)
   !?self.getReferenceKey (?ref: outTargetRef)
@@ -157,16 +157,16 @@ mutating proc @XcodeProjectDescriptor.addToolTarget
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc @XcodeProjectDescriptor.addAppTarget
-  (?targetName:let @String inTargetName,
-  ?productFileName:let @String inProductFileName,
-  ?sources:let [@String] inSourceList,
-  ?frameworkFileRefs:let [@String] inFrameworksFileRefList,
-  ?resourceFileRefs:let [@String] inResourceFileBuildRefs,
-  ?buildConfigurationSettingList:let [@String] inBuildConfigurationSettingList,
-  ?dependantTargetList:let [@String] inDependentTargetRefList,
-  ?productCopyList:let [@StringString] inProductCopyList,
-  !productFileRef:@String outProductFileRef) {
+mutating proc XcodeProjectDescriptor.addAppTarget
+  (?targetName:let String inTargetName,
+  ?productFileName:let String inProductFileName,
+  ?sources:let [String] inSourceList,
+  ?frameworkFileRefs:let [String] inFrameworksFileRefList,
+  ?resourceFileRefs:let [String] inResourceFileBuildRefs,
+  ?buildConfigurationSettingList:let [String] inBuildConfigurationSettingList,
+  ?dependantTargetList:let [String] inDependentTargetRefList,
+  ?productCopyList:let [StringString] inProductCopyList,
+  !productFileRef:String outProductFileRef) {
   !?self.getReferenceKey (?ref: outProductFileRef)
   !?self.getReferenceKey (?ref: let buildPhaseRef)
   !?self.getReferenceKey (?ref: let targetRef)
@@ -174,14 +174,14 @@ mutating proc @XcodeProjectDescriptor.addAppTarget
   !?self.getReferenceKey (?ref: let buildConfigurationRef)
   !?self.getReferenceKey (?ref: let frameworkBuildRef)
   !?self.getReferenceKey (?ref: let resourceBuildRef)
-  var [@StringString] dependentTargets = @()
+  var [StringString] dependentTargets = @()
   for entry in inDependentTargetRefList do
     !?self.getReferenceKey (?ref: let dependencyBuildRef)
     dependentTargets ++= @(dependencyBuildRef, entry)
   end
-  var [@String] resourceFileBuildRefs = inResourceFileBuildRefs
+  var [String] resourceFileBuildRefs = inResourceFileBuildRefs
   for entry in inProductCopyList do
-    !?self.addBuildFile (!fileRef: entry.left, !fileName: entry.right, ?buildRef:let @String buildRef)
+    !?self.addBuildFile (!fileRef: entry.left, !fileName: entry.right, ?buildRef:let String buildRef)
     resourceFileBuildRefs ++= buildRef
   end
   self.mAppTargetList ++= @(
@@ -203,11 +203,11 @@ mutating proc @XcodeProjectDescriptor.addAppTarget
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc @XcodeProjectDescriptor.addGroup
-  (?groupName:let @String inGroupName,
-  ?groupPath:let @String inGroupPath,
-  ?childrenRefs:let [@String] inChildrenRefs,
-  !groupRef:@String outGroupRef
+mutating proc XcodeProjectDescriptor.addGroup
+  (?groupName:let String inGroupName,
+  ?groupPath:let String inGroupPath,
+  ?childrenRefs:let [String] inChildrenRefs,
+  !groupRef:String outGroupRef
 ) {
   if self.mDefaultConfigurationRef == "" then
     !?self.getReferenceKey (?ref:  self.mDefaultConfigurationRef)
@@ -224,16 +224,16 @@ mutating proc @XcodeProjectDescriptor.addGroup
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc @XcodeProjectDescriptor.addGroupWithFiles
-  (?groupName:let @String inGroupName,
-  ?groupPath:let @String inGroupPath,
-  ?fileNames:let @StringSet inFileNames,
-  ?!cFileRefs:[@String] ioCFileBuildRefs,
-  ?!cppFileRefs:[@String] ioCppFileBuildRefs,
-  ?!swiftFileRefs:[@String] ioSwiftFileBuildRefs,
-  ?!frameworkFileRefs:[@String] ioFrameWorkFileBuildRefs,
-  ?!resourceFileRefs:[@String] ioResourceFileBuildRefs,
-  !groupRef:@String outGroupRef) {
+mutating proc XcodeProjectDescriptor.addGroupWithFiles
+  (?groupName:let String inGroupName,
+  ?groupPath:let String inGroupPath,
+  ?fileNames:let StringSet inFileNames,
+  ?!cFileRefs:[String] ioCFileBuildRefs,
+  ?!cppFileRefs:[String] ioCppFileBuildRefs,
+  ?!swiftFileRefs:[String] ioSwiftFileBuildRefs,
+  ?!frameworkFileRefs:[String] ioFrameWorkFileBuildRefs,
+  ?!resourceFileRefs:[String] ioResourceFileBuildRefs,
+  !groupRef:String outGroupRef) {
   if self.mDefaultConfigurationRef == "" then
     !?self.getReferenceKey (?ref: self.mDefaultConfigurationRef)
   end
@@ -245,51 +245,51 @@ mutating proc @XcodeProjectDescriptor.addGroupWithFiles
   end
   !?self.getReferenceKey (?ref: outGroupRef)
 //---
-  var [@String] childrenRefs = @()
+  var [String] childrenRefs = @()
   for key in inFileNames do
     if key.pathExtension == "c" then
-      !?self.addCFile (!fileName: key, ?fileRef:let @String cFileRef)
+      !?self.addCFile (!fileName: key, ?fileRef:let String cFileRef)
       childrenRefs ++= cFileRef
-      !?self.addBuildFile (!fileRef:cFileRef, !fileName: key, ?buildRef:let @String buildRef)
+      !?self.addBuildFile (!fileRef:cFileRef, !fileName: key, ?buildRef:let String buildRef)
       ioCFileBuildRefs ++= buildRef
     elsif key.pathExtension == "cpp" then
-      !?self.addCppFile (!fileName: key, ?fileRef:let @String cppFileRef)
+      !?self.addCppFile (!fileName: key, ?fileRef:let String cppFileRef)
       childrenRefs ++= cppFileRef
-      !?self.addBuildFile (!fileRef:cppFileRef, !fileName: key, ?buildRef:let @String buildRef)
+      !?self.addBuildFile (!fileRef:cppFileRef, !fileName: key, ?buildRef:let String buildRef)
       ioCppFileBuildRefs ++= buildRef
     elsif key.pathExtension == "h" then
-      !?self.addHeaderFile (!fileName: key, ?fileRef:let @String headerFileRef)
+      !?self.addHeaderFile (!fileName: key, ?fileRef:let String headerFileRef)
       childrenRefs ++= headerFileRef
     elsif key.pathExtension == "framework" then
-      !?self.addFrameworkFile (!fileName: key, ?fileRef:let @String framework_FileRef)
-      !?self.addBuildFile (!fileRef:framework_FileRef, !fileName: key, ?buildRef:let @String buildRef)
+      !?self.addFrameworkFile (!fileName: key, ?fileRef:let String framework_FileRef)
+      !?self.addBuildFile (!fileRef:framework_FileRef, !fileName: key, ?buildRef:let String buildRef)
       childrenRefs ++= framework_FileRef
       ioFrameWorkFileBuildRefs ++= buildRef
     elsif key.pathExtension == "plist" then
-      !?self.addInfoPlistFile (!fileName: key, ?fileRef:let @String resource_FileRef)
+      !?self.addInfoPlistFile (!fileName: key, ?fileRef:let String resource_FileRef)
       childrenRefs ++= resource_FileRef
     elsif key.pathExtension == "xib" then
-      !?self.addXIBFile (!fileName: key, ?fileRef:let @String resource_FileRef)
+      !?self.addXIBFile (!fileName: key, ?fileRef:let String resource_FileRef)
       childrenRefs ++= resource_FileRef
-      !?self.addBuildFile (!fileRef:resource_FileRef, !fileName: key, ?buildRef:let @String buildRef)
+      !?self.addBuildFile (!fileRef:resource_FileRef, !fileName: key, ?buildRef:let String buildRef)
       ioResourceFileBuildRefs ++= buildRef
     elsif key.pathExtension == "tiff" then
-      !?self.addTIFF_file (!fileName: key, ?fileRef:let @String resource_FileRef)
+      !?self.addTIFF_file (!fileName: key, ?fileRef:let String resource_FileRef)
       childrenRefs ++= resource_FileRef
-      !?self.addBuildFile (!fileRef:resource_FileRef, !fileName: key, ?buildRef:let @String buildRef)
+      !?self.addBuildFile (!fileRef:resource_FileRef, !fileName: key, ?buildRef:let String buildRef)
       ioResourceFileBuildRefs ++= buildRef
     elsif key.pathExtension == "icns" then
-      !?self.addICNS_file (!fileName: key, ?fileRef:let @String resource_FileRef)
+      !?self.addICNS_file (!fileName: key, ?fileRef:let String resource_FileRef)
       childrenRefs ++= resource_FileRef
-      !?self.addBuildFile (!fileRef:resource_FileRef, !fileName: key, ?buildRef:let @String buildRef)
+      !?self.addBuildFile (!fileRef:resource_FileRef, !fileName: key, ?buildRef:let String buildRef)
       ioResourceFileBuildRefs ++= buildRef
     elsif key.pathExtension == "swift" then
-      !?self.addSwiftFile (!fileName: key, ?fileRef:let @String swiftFileRef)
-      !?self.addBuildFile (!fileRef:swiftFileRef, !fileName: key, ?buildRef:let @String buildRef)
+      !?self.addSwiftFile (!fileName: key, ?fileRef:let String swiftFileRef)
+      !?self.addBuildFile (!fileRef:swiftFileRef, !fileName: key, ?buildRef:let String buildRef)
       childrenRefs ++= swiftFileRef
       ioSwiftFileBuildRefs ++= buildRef
     else
-      error @Location.nowhere : "unhandled extension for file '" + key + "'"
+      error Location.nowhere : "unhandled extension for file '" + key + "'"
     end
   end
   self.mGroupList ++= @(outGroupRef, inGroupName, inGroupPath, childrenRefs)
@@ -297,74 +297,74 @@ mutating proc @XcodeProjectDescriptor.addGroupWithFiles
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc @XcodeProjectDescriptor.placeGroupAsMainGroup
-  (?groupRef:let @String inGroupRef) {
+mutating proc XcodeProjectDescriptor.placeGroupAsMainGroup
+  (?groupRef:let String inGroupRef) {
   self.mMainGroupChildrenRefs ++= inGroupRef
 }
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc @XcodeProjectDescriptor.addSettingsToDefaultConfiguration
-               (?settingList:let [@String] inSettingList) {
+mutating proc XcodeProjectDescriptor.addSettingsToDefaultConfiguration
+               (?settingList:let [String] inSettingList) {
   self.mDefaultConfigurationSettingList += inSettingList
 }
 
 //--------------------------------------------------------------------------------------------------
 
-struct @XCodeGroup {
-  public let @String mGroupReference
-  public let @String mGroupName
-  public let @String mGroupPath
-  public let [@String] mChildrenRefs
+struct XCodeGroup {
+  public let String mGroupReference
+  public let String mGroupName
+  public let String mGroupPath
+  public let [String] mChildrenRefs
 }
 
 //--------------------------------------------------------------------------------------------------
 
-struct @XCodeToolTarget {
-  public let @String mTargetRef
-  public let @String mTargetName
-  public let @String mProductFileReference
-  public let @String mProductFileName
-  public let [@String] mBuildPhaseRefList
-  public let @String mBuildPhaseRef
-  public let @String mBuildConfigurationListRef
-  public let [@String] mBuildConfigurationSettingList
-  public let @String mBuildConfigurationRef
-  public let [@String] mFrameworksFileRefList
-  public let @String mFrameworkBuildPhaseRef
+struct XCodeToolTarget {
+  public let String mTargetRef
+  public let String mTargetName
+  public let String mProductFileReference
+  public let String mProductFileName
+  public let [String] mBuildPhaseRefList
+  public let String mBuildPhaseRef
+  public let String mBuildConfigurationListRef
+  public let [String] mBuildConfigurationSettingList
+  public let String mBuildConfigurationRef
+  public let [String] mFrameworksFileRefList
+  public let String mFrameworkBuildPhaseRef
 }
 
 //--------------------------------------------------------------------------------------------------
 
-struct @XCodeAppTarget {
-  public let @String mTargetRef
-  public let @String mTargetName
-  public let @String mProductFileReference
-  public let @String mProductFileName
-  public let [@String] mBuildPhaseRefList
-  public let @String mBuildPhaseRef
-  public let @String mBuildConfigurationListRef
-  public let [@String] mBuildConfigurationSettingList
-  public let @String mBuildConfigurationRef
-  public let [@String] mFrameworksFileRefList
-  public let @String mFrameworkBuildPhaseRef
-  public let [@StringString] mDependentTargets
-  public let @String mResourceBuildRef
-  public let [@String] mResourceFileBuildRefs
+struct XCodeAppTarget {
+  public let String mTargetRef
+  public let String mTargetName
+  public let String mProductFileReference
+  public let String mProductFileName
+  public let [String] mBuildPhaseRefList
+  public let String mBuildPhaseRef
+  public let String mBuildConfigurationListRef
+  public let [String] mBuildConfigurationSettingList
+  public let String mBuildConfigurationRef
+  public let [String] mFrameworksFileRefList
+  public let String mFrameworkBuildPhaseRef
+  public let [StringString] mDependentTargets
+  public let String mResourceBuildRef
+  public let [String] mResourceFileBuildRefs
 }
 
 //--------------------------------------------------------------------------------------------------
 
-struct @BuildFile {
-  public let @String mFileReference
-  public let @String mFileName
-  public let @String mBuildReference
+struct BuildFile {
+  public let String mFileReference
+  public let String mFileName
+  public let String mBuildReference
 }
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc @XcodeProjectDescriptor.getReferenceKey
-  (!ref:@String outRef) {
+mutating proc XcodeProjectDescriptor.getReferenceKey
+  (!ref:String outRef) {
   if self.mProjectObjectReference == "" then
     self.mProjectObjectReference = self.mSequenceNumber.string.md5.rightSubString (24)
     self.mSequenceNumber += 1
@@ -375,39 +375,39 @@ mutating proc @XcodeProjectDescriptor.getReferenceKey
 
 //--------------------------------------------------------------------------------------------------
 
-struct @XcodeProjectDescriptor {
-  public var @U32 mSequenceNumber = 0
-  public let @String mMainGroupReference = ""
-  public var [@String] mMainGroupChildrenRefs = @()
-  public var @String mProjectObjectReference = ""
-  public var [@XCodeGroup] mGroupList = @()
-  public var [@XCodeToolTarget] mToolTargetList = @()
-  public var [@XCodeAppTarget] mAppTargetList = @()
-  public var [@StringString] mCFileList = @()
-  public var [@StringString] mCppFileList = @()
-  public var [@StringString] m_Swift_FileList = @()
-  public var [@StringString] mFrameworkFileList = @()
-  public var [@StringString] mHeaderFileList = @()
-  public var [@BuildFile] mBuildFileList = @()
+struct XcodeProjectDescriptor {
+  public var U32 mSequenceNumber = 0
+  public let String mMainGroupReference = ""
+  public var [String] mMainGroupChildrenRefs = @()
+  public var String mProjectObjectReference = ""
+  public var [XCodeGroup] mGroupList = @()
+  public var [XCodeToolTarget] mToolTargetList = @()
+  public var [XCodeAppTarget] mAppTargetList = @()
+  public var [StringString] mCFileList = @()
+  public var [StringString] mCppFileList = @()
+  public var [StringString] m_Swift_FileList = @()
+  public var [StringString] mFrameworkFileList = @()
+  public var [StringString] mHeaderFileList = @()
+  public var [BuildFile] mBuildFileList = @()
 //--- Default configuration
-  public let @String mDefaultConfigurationRef = ""
-  public var [@String] mDefaultConfigurationSettingList = @()
-  public let @String mProjectBuildConfigurationRef = ""
+  public let String mDefaultConfigurationRef = ""
+  public var [String] mDefaultConfigurationSettingList = @()
+  public let String mProjectBuildConfigurationRef = ""
 //--- Resource files
-  public var [@StringString] mInfoPlistFileList = @()
-  public var [@StringString] mXIB_fileList = @()
-  public var [@StringString] mTIFF_fileList = @()
-  public var [@StringString] mICNS_fileList = @()
+  public var [StringString] mInfoPlistFileList = @()
+  public var [StringString] mXIB_fileList = @()
+  public var [StringString] mTIFF_fileList = @()
+  public var [StringString] mICNS_fileList = @()
 //--- Project
-  public var @String mApplicationBundleName = ""
-  public var @String mProjectName = ""
+  public var String mApplicationBundleName = ""
+  public var String mProjectName = ""
 }
 
 //--------------------------------------------------------------------------------------------------
 
-proc @XcodeProjectDescriptor.generateAtPath (
-  ?xcodeprojPath:let @String inPath,
-  ?cacheFilePath:let @String inCacheFilePath) {
+proc XcodeProjectDescriptor.generateAtPath (
+  ?xcodeprojPath:let String inPath,
+  ?cacheFilePath:let String inCacheFilePath) {
   let contents = xcodeproj (
     self.mProjectObjectReference,
     self.mMainGroupReference,
@@ -434,7 +434,7 @@ proc @XcodeProjectDescriptor.generateAtPath (
     self.mProjectName
   )
   let projectCoreFile = inPath + "/project.pbxproj"
-  if (not projectCoreFile.fileExists) || (not inCacheFilePath.fileExists) || (@String. stringWithContentsOfFile (inCacheFilePath) != contents) then
+  if (not projectCoreFile.fileExists) || (not inCacheFilePath.fileExists) || (String. stringWithContentsOfFile (inCacheFilePath) != contents) then
     contents.writeToFileWhenDifferentContents (inCacheFilePath, ?*)
     contents.makeDirectoryAndWriteToFile (projectCoreFile)
   end
@@ -442,27 +442,27 @@ proc @XcodeProjectDescriptor.generateAtPath (
 
 //--------------------------------------------------------------------------------------------------
 
-private func xcodeproj (?@String project_ref,
-          	              ?@String main_group_ref,
-                        ?[@XCodeGroup] groups,
-                        ?[@String] main_group_children_refs,
-                        ?[@XCodeToolTarget] tool_target_list,
-                        ?[@XCodeAppTarget] app_target_list,
-                        ?[@StringString] c_file_list,
-                        ?[@StringString] cpp_file_list,
-                        ?[@StringString] swift_file_list,
-                        ?[@StringString] framework_file_list,
-                        ?[@StringString] header_file_list,
-                        ?[@StringString] plist_file_list,
-                        ?[@StringString] tiff_file_list,
-                        ?[@StringString] icns_file_list,
-                        ?[@StringString] xib_file_list,
-                        ?[@BuildFile] build_file_list,
-                        ?@String default_configuration_ref,
-                        ?[@String] default_configuration_setting_list,
-                        ?@String project_build_default_configuration_ref,
-                        ?@String application_bundle_base,
-                        ?@String project_name) -> @String {
+private func xcodeproj (?String project_ref,
+          	              ?String main_group_ref,
+                        ?[XCodeGroup] groups,
+                        ?[String] main_group_children_refs,
+                        ?[XCodeToolTarget] tool_target_list,
+                        ?[XCodeAppTarget] app_target_list,
+                        ?[StringString] c_file_list,
+                        ?[StringString] cpp_file_list,
+                        ?[StringString] swift_file_list,
+                        ?[StringString] framework_file_list,
+                        ?[StringString] header_file_list,
+                        ?[StringString] plist_file_list,
+                        ?[StringString] tiff_file_list,
+                        ?[StringString] icns_file_list,
+                        ?[StringString] xib_file_list,
+                        ?[BuildFile] build_file_list,
+                        ?String default_configuration_ref,
+                        ?[String] default_configuration_setting_list,
+                        ?String project_build_default_configuration_ref,
+                        ?String application_bundle_base,
+                        ?String project_name) -> String {
   result = """
 // !$*UTF8*$!
 {

@@ -27,17 +27,17 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-abstract class @AbstractSyntaxInstructionForGrammarAnalysis #generatedInSeparateFile {
-  public let @Location mStartLocation
+abstract class AbstractSyntaxInstructionForGrammarAnalysis #generatedInSeparateFile {
+  public let Location mStartLocation
 
-  abstract proc tikzNodeForSyntaxInstruction (?![@Row] ioRowList,
-                                              ?fromRow:let @U32 inRow,
-                                              ?!column:@U32 ioColumn,
-                                              ?!node: @String ioCurrentNode,
-                                              ?!arrowShape: @String ioArrowShape,
-                                              ?!arrows:@String ioArrows,
-                                              ?!@U32 ioMaxUsedRowIndex,
-                                              ?debug:let @Bool inDebug)
+  abstract proc tikzNodeForSyntaxInstruction (?![Row] ioRowList,
+                                              ?fromRow:let U32 inRow,
+                                              ?!column:U32 ioColumn,
+                                              ?!node: String ioCurrentNode,
+                                              ?!arrowShape: String ioArrowShape,
+                                              ?!arrows:String ioArrows,
+                                              ?!U32 ioMaxUsedRowIndex,
+                                              ?debug:let Bool inDebug)
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -46,17 +46,17 @@ abstract class @AbstractSyntaxInstructionForGrammarAnalysis #generatedInSeparate
 //
 //--------------------------------------------------------------------------------------------------
 
-struct @ProductionRuleForGrammarAnalysis {
-  public let @LocatedString mLeftNonterminalSymbol
-  public let @U32 mLeftNonterminalSymbolIndex
-  public let [@AbstractSyntaxInstructionForGrammarAnalysis] mInstructionList
-  public let @U32 mProductionIndex
+struct ProductionRuleForGrammarAnalysis {
+  public let LocatedString mLeftNonterminalSymbol
+  public let U32 mLeftNonterminalSymbolIndex
+  public let [AbstractSyntaxInstructionForGrammarAnalysis] mInstructionList
+  public let U32 mProductionIndex
 }
 
 //--------------------------------------------------------------------------------------------------
 
-map @UnusedNonTerminalSymbolMapForGrammarAnalysis {
-  public let @U32 mNonTerminalIndex
+map UnusedNonTerminalSymbolMapForGrammarAnalysis {
+  public let U32 mNonTerminalIndex
   #insertSetter insertKey #errorMessage "the '<%K>' non terminal symbol has already been declared as unused in %L"
 }
 
@@ -66,13 +66,13 @@ map @UnusedNonTerminalSymbolMapForGrammarAnalysis {
 //
 //--------------------------------------------------------------------------------------------------
 
-struct @SortedNonTerminalSymbolForGrammarAnalysis {
-  let @LocatedString mNonTerminalSymbol
-  let @U32 mNonTerminalIndex
-  let @NonterminalSymbolLabelMapForGrammarAnalysis mNonterminalSymbolParametersMap
+struct SortedNonTerminalSymbolForGrammarAnalysis {
+  let LocatedString mNonTerminalSymbol
+  let U32 mNonTerminalIndex
+  let NonterminalSymbolLabelMapForGrammarAnalysis mNonterminalSymbolParametersMap
 }
 
-sortedarray @NonTerminalSymbolSortedArrayForGrammarAnalysis : @SortedNonTerminalSymbolForGrammarAnalysis {
+sortedarray NonTerminalSymbolSortedArrayForGrammarAnalysis : SortedNonTerminalSymbolForGrammarAnalysis {
   mNonTerminalIndex <
 }
 
@@ -82,20 +82,10 @@ sortedarray @NonTerminalSymbolSortedArrayForGrammarAnalysis : @SortedNonTerminal
 //
 //--------------------------------------------------------------------------------------------------
 
-final class @NonTerminalInstructionForGrammarAnalysis : @AbstractSyntaxInstructionForGrammarAnalysis {
-  public let @LocatedString mNonterminalSymbolName
-  public let @U32 mNonterminalSymbolIndex
+final class NonTerminalInstructionForGrammarAnalysis : AbstractSyntaxInstructionForGrammarAnalysis {
+  public let LocatedString mNonterminalSymbolName
+  public let U32 mNonterminalSymbolIndex
 }
-
-//--------------------------------------------------------------------------------------------------
-//
-// Liste of branches of a 'select' or 'repeat' instruction
-//
-//--------------------------------------------------------------------------------------------------
-
-//struct @branchForGrammarAnalysis {
-//  public let [@abstractSyntaxInstructionForGrammarAnalysis] mSyntaxInstructionList
-//}
 
 //--------------------------------------------------------------------------------------------------
 //
@@ -103,9 +93,9 @@ final class @NonTerminalInstructionForGrammarAnalysis : @AbstractSyntaxInstructi
 //
 //--------------------------------------------------------------------------------------------------
 
-final class @SelectInstructionForGrammarAnalysis : @AbstractSyntaxInstructionForGrammarAnalysis {
-  public let [[@AbstractSyntaxInstructionForGrammarAnalysis]] mSelectBranchList
-  public let @U32 mAddedNonTerminalSymbolIndex
+final class SelectInstructionForGrammarAnalysis : AbstractSyntaxInstructionForGrammarAnalysis {
+  public let [[AbstractSyntaxInstructionForGrammarAnalysis]] mSelectBranchList
+  public let U32 mAddedNonTerminalSymbolIndex
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -114,9 +104,9 @@ final class @SelectInstructionForGrammarAnalysis : @AbstractSyntaxInstructionFor
 //
 //--------------------------------------------------------------------------------------------------
 
-final class @RepeatInstructionForGrammarAnalysis : @AbstractSyntaxInstructionForGrammarAnalysis {
-  public let [[@AbstractSyntaxInstructionForGrammarAnalysis]] mRepeatBranchList
-  public let @U32 mAddedNonTerminalSymbolIndex
+final class RepeatInstructionForGrammarAnalysis : AbstractSyntaxInstructionForGrammarAnalysis {
+  public let [[AbstractSyntaxInstructionForGrammarAnalysis]] mRepeatBranchList
+  public let U32 mAddedNonTerminalSymbolIndex
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -125,9 +115,9 @@ final class @RepeatInstructionForGrammarAnalysis : @AbstractSyntaxInstructionFor
 //
 //--------------------------------------------------------------------------------------------------
 
-struct @SyntaxComponentForGrammarAnalysis {
-  public let [@ProductionRuleForGrammarAnalysis] mProductionRulesList
-  public let @LocatedString mSyntaxComponentName
+struct SyntaxComponentForGrammarAnalysis {
+  public let [ProductionRuleForGrammarAnalysis] mProductionRulesList
+  public let LocatedString mSyntaxComponentName
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -136,8 +126,8 @@ struct @SyntaxComponentForGrammarAnalysis {
 //
 //--------------------------------------------------------------------------------------------------
 
-map @TerminalSymbolsMapForGrammarAnalysis {
-  public let @U32 mTerminalIndex
+map TerminalSymbolsMapForGrammarAnalysis {
+  public let U32 mTerminalIndex
   #insertSetter insertKey #errorMessage "the terminal symbol '$%K$' is already declared in %L"
   #searchMethod searchKey #errorMessage "the terminal symbol '$%K$' is not declared"
 }

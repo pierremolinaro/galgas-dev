@@ -1,16 +1,16 @@
 
-struct @StructTest {
-  public var @String mString
-  public let @U32 mInt = 34
+struct StructTest {
+  public var String mString
+  public let U32 mInt = 34
 
-  init (?let @String inString) {
+  init (?let String inString) {
     self.mString = inString
   }
 }
 
 proc testsuite_struct() {
   println ("*************************************** begin of struct logging")
-  let s = @StructTest ("az")
+  let s = StructTest ("az")
   println (s.description)
 }
 

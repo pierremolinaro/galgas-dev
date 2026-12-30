@@ -19,11 +19,11 @@
 //!   AST
 //--------------------------------------------------------------------------------------------------
 
-final class @IfExpressionAST : @SemanticExpressionAST {
-  public let @Location mOperatorLocation
-  public let @SemanticExpressionAST mIfExpression
-  public let @SemanticExpressionAST mThenExpression
-  public let @SemanticExpressionAST mElseExpression
+final class IfExpressionAST : SemanticExpressionAST {
+  public let Location mOperatorLocation
+  public let SemanticExpressionAST mIfExpression
+  public let SemanticExpressionAST mThenExpression
+  public let SemanticExpressionAST mElseExpression
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -62,17 +62,17 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <primary> (?!@GalgasDeclarationAST ioDeclarations,
-                 !@SemanticExpressionAST outExpression ) {
+  rule <primary> (?!GalgasDeclarationAST ioDeclarations,
+                 !SemanticExpressionAST outExpression ) {
     $if$
     <expression> (!?ioDeclarations, ?let ifExpression)
-    let operatorLocation = @Location.here
+    let operatorLocation = Location.here
     $then$
     <expression> (!?ioDeclarations, ?let thenExpression)
     $else$
     <expression> (!?ioDeclarations, ?let elseExpression)
     $end$
-    outExpression = @IfExpressionAST (
+    outExpression = IfExpressionAST (
       operatorLocation,
       ifExpression,
       thenExpression,
@@ -109,8 +109,8 @@ syntax extension galgas4Syntax {
 //! SEMANTICS
 //--------------------------------------------------------------------------------------------------
 
-override proc @IfExpressionAST.enterExpressionInSemanticContext
-  (?!@UnifiedTypeMap ioTypeMap
+override proc IfExpressionAST.enterExpressionInSemanticContext
+  (?!UnifiedTypeMap ioTypeMap
 ) {
   self.mIfExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   self.mThenExpression.enterExpressionInSemanticContext (!?ioTypeMap)
@@ -119,14 +119,14 @@ override proc @IfExpressionAST.enterExpressionInSemanticContext
 
 //································································································
 
-override proc @IfExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
-  ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
-  ?inferenceType: let @UnifiedTypeMapEntry inType,
-  let @AnalysisContext inAnalysisContext,
-                                ?!@UnifiedTypeMap ioTypeMap,
-  ?!@LocalVarManager ioVariableMap,
-  !@SemanticExpressionForGeneration outExpression
+override proc IfExpressionAST.analyzeSemanticExpression
+  (?usefulnessCallerEntityName: let LocatedString inUsefulnessCallerEntityName,
+  ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
+  ?inferenceType: let UnifiedTypeMapEntry inType,
+  let AnalysisContext inAnalysisContext,
+                                ?!UnifiedTypeMap ioTypeMap,
+  ?!LocalVarManager ioVariableMap,
+  !SemanticExpressionForGeneration outExpression
 ) {
 //--- 'if' expression analysis
   self.mIfExpression.analyzeSemanticExpression
@@ -136,7 +136,7 @@ override proc @IfExpressionAST.analyzeSemanticExpression
     inAnalysisContext,
     !?ioTypeMap,
     !?ioVariableMap,
-    ?let @SemanticExpressionForGeneration if_expression
+    ?let SemanticExpressionForGeneration if_expression
   )
 //--- 'then' expression analysis
   self.mThenExpression.analyzeSemanticExpression
@@ -169,7 +169,7 @@ override proc @IfExpressionAST.analyzeSemanticExpression
     spoil outExpression
   else
   //--- Generate expression
-    outExpression = @IfExpressionForGeneration (
+    outExpression = IfExpressionForGeneration (
       then_expression.mResultType,
       self.mOperatorLocation,
       if_expression,
@@ -183,20 +183,20 @@ override proc @IfExpressionAST.analyzeSemanticExpression
 //! CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @IfExpressionForGeneration : @SemanticExpressionForGeneration {
-  public let @SemanticExpressionForGeneration mIfExpression
-  public let @SemanticExpressionForGeneration mThenExpression
-  public let @SemanticExpressionForGeneration mElseExpression
+final class IfExpressionForGeneration : SemanticExpressionForGeneration {
+  public let SemanticExpressionForGeneration mIfExpression
+  public let SemanticExpressionForGeneration mThenExpression
+  public let SemanticExpressionForGeneration mElseExpression
 }
 
 //································································································
 
-override proc @IfExpressionForGeneration.generateExpression
-  (?!@String ioGeneratedCode,
-  ?!@StringSet ioInclusionSet,
-  ?!@U32 ioTemporaryVariableIndex,
-  ?!@StringSet ioUnusedVariableCppNameSet,
-  !@String outCppExpression
+override proc IfExpressionForGeneration.generateExpression
+  (?!String ioGeneratedCode,
+  ?!StringSet ioInclusionSet,
+  ?!U32 ioTemporaryVariableIndex,
+  ?!StringSet ioUnusedVariableCppNameSet,
+  !String outCppExpression
 ) {
 //--- 'if' expression
   self.mIfExpression.generateExpression

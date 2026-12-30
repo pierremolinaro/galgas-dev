@@ -29,10 +29,10 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <template_string_instruction> (?!@GalgasDeclarationAST ioDeclarations,
-                                      !@TemplateStringAbstractInstructionAST outInstruction) {
+  rule <template_string_instruction> (?!GalgasDeclarationAST ioDeclarations,
+                                      !TemplateStringAbstractInstructionAST outInstruction) {
     $block$
-    <expression> (!?ioDeclarations, ?let @SemanticExpressionAST expression)
+    <expression> (!?ioDeclarations, ?let SemanticExpressionAST expression)
     $:$
   //--- Instruction list
     <template_string_instruction_list> (!?ioDeclarations, ?let blockInstructionList)
@@ -45,7 +45,7 @@ syntax extension galgas4Syntax {
 //    end
   //---
     $end$
-    outInstruction = @TemplateStringBlockInstructionAST (expression, .here, blockInstructionList)
+    outInstruction = TemplateStringBlockInstructionAST (expression, .here, blockInstructionList)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -56,26 +56,26 @@ syntax extension galgas4Syntax {
 // AST
 //--------------------------------------------------------------------------------------------------
 
-final class @TemplateStringBlockInstructionAST : @TemplateStringAbstractInstructionAST {
+final class TemplateStringBlockInstructionAST : TemplateStringAbstractInstructionAST {
 
-  private let @SemanticExpressionAST mExpression
-  private let @Location mLocation
-  private let [@TemplateStringAbstractInstructionAST] mBlockInstructionList
+  private let SemanticExpressionAST mExpression
+  private let Location mLocation
+  private let [TemplateStringAbstractInstructionAST] mBlockInstructionList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterExpressionInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
+  override proc enterExpressionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
     self.mExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc templateInstructionAnalysis (let @LocatedString inUsefulnessCallerEntityName,
-                                             ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                             let @AnalysisContext inAnalysisContext,
-                                             ?!@UnifiedTypeMap ioTypeMap,
-                                             ?!@LocalVarManager ioVariableMap,
-                                             ?![@TemplateStringInstructionForGeneration] ioInstructionList) {
+  override proc templateInstructionAnalysis (let LocatedString inUsefulnessCallerEntityName,
+                                             ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                                             let AnalysisContext inAnalysisContext,
+                                             ?!UnifiedTypeMap ioTypeMap,
+                                             ?!LocalVarManager ioVariableMap,
+                                             ?![TemplateStringInstructionForGeneration] ioInstructionList) {
     self.mExpression.analyzeSemanticExpression (
       !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
       !?ioUsefulEntitiesGraph,
@@ -83,10 +83,10 @@ final class @TemplateStringBlockInstructionAST : @TemplateStringAbstractInstruct
       inAnalysisContext,
       !?ioTypeMap,
       !?ioVariableMap,
-      ?var @SemanticExpressionForGeneration expression
+      ?var SemanticExpressionForGeneration expression
     )
     if expression.mResultType.definition.typeName.string == "BigInt" then
-      let conversionExpression = @GetterCallExpressionForGeneration (
+      let conversionExpression = GetterCallExpressionForGeneration (
         expression.mResultType,
         expression.mLocation,
         .definedAsMember,
@@ -110,7 +110,7 @@ final class @TemplateStringBlockInstructionAST : @TemplateStringAbstractInstruct
       !?ioVariableMap,
       ?let blockInstructionList
     )
-    ioInstructionList ++= @TemplateStringBlockInstructionForGeneration (expression, self.mLocation, blockInstructionList)
+    ioInstructionList ++= TemplateStringBlockInstructionForGeneration (expression, self.mLocation, blockInstructionList)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -121,21 +121,21 @@ final class @TemplateStringBlockInstructionAST : @TemplateStringAbstractInstruct
 // CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @TemplateStringBlockInstructionForGeneration : @TemplateStringInstructionForGeneration {
+final class TemplateStringBlockInstructionForGeneration : TemplateStringInstructionForGeneration {
 
-  private let @SemanticExpressionForGeneration mExpression
-  private let @Location mLocation
-  private let [@TemplateStringInstructionForGeneration] mBlockInstructionList
+  private let SemanticExpressionForGeneration mExpression
+  private let Location mLocation
+  private let [TemplateStringInstructionForGeneration] mBlockInstructionList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc templateCodeGeneration (@String inTargetVarCppName,
-                                        @String inColumnVarCppName,
-                                        ?!@String ioGeneratedCode,
-                                        ?!@StringSet ioInclusionSet,
-                                        ?!@U32 ioTemporaryVariableIndex,
-                                        ?!@StringSet ioUnusedVariableCppNameSet,
-                                        ?!@Bool ioUseColumnMarker) {
+  override proc templateCodeGeneration (String inTargetVarCppName,
+                                        String inColumnVarCppName,
+                                        ?!String ioGeneratedCode,
+                                        ?!StringSet ioInclusionSet,
+                                        ?!U32 ioTemporaryVariableIndex,
+                                        ?!StringSet ioUnusedVariableCppNameSet,
+                                        ?!Bool ioUseColumnMarker) {
   //--- Expression
     self.mExpression.generateExpression (!?ioGeneratedCode, !?ioInclusionSet, !?ioTemporaryVariableIndex, !?ioUnusedVariableCppNameSet, ?let indendationVarCppName)
     ioGeneratedCode += "if (" + indendationVarCppName + ".isValid ()) {\n"

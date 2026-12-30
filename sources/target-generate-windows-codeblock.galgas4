@@ -21,16 +21,16 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-proc generateGalgasCodeBlocksWindowsTarget (let @String inProjectDirectory,
-                                            ?buildDirName: let @String inBuildDirectoryName,
-                                            let @String inProjectName,
-                                            let [@String] inToolCppFileList,
-                                            ?libpmPath: let @String inLIBPMpath,
-                                            [@String] inHandCodedSourceToolFileList,
-                                            @String inHandCodedSourceDirectory) {
-  let @String dir = inProjectDirectory + "/project-codeblocks-windows"
+proc generateGalgasCodeBlocksWindowsTarget (let String inProjectDirectory,
+                                            ?buildDirName: let String inBuildDirectoryName,
+                                            let String inProjectName,
+                                            let [String] inToolCppFileList,
+                                            ?libpmPath: let String inLIBPMpath,
+                                            [String] inHandCodedSourceToolFileList,
+                                            String inHandCodedSourceDirectory) {
+  let String dir = inProjectDirectory + "/project-codeblocks-windows"
   dir.makeDirectory ()
-  let @String s = codeblocks_project (
+  let String s = codeblocks_project (
     inProjectName,
     inToolCppFileList,
     inLIBPMpath,
@@ -45,16 +45,16 @@ proc generateGalgasCodeBlocksWindowsTarget (let @String inProjectDirectory,
 
 //--------------------------------------------------------------------------------------------------
 
-proc generateGalgasCodeBlocksLinuxI686Target (let @String inProjectDirectory,
-                                              ?buildDirName: let @String inBuildDirectoryName,
-                                              let @String inProjectName,
-                                              let [@String] inToolCppFileList,
-                                              let @String inLIBPMpath,
-                                              let [@String] inHandCodedSourceToolFileList,
-                                              let @String inHandCodedSourceDirectory) {
-  let @String dir = inProjectDirectory + "/project-codeblocks-linux32"
+proc generateGalgasCodeBlocksLinuxI686Target (let String inProjectDirectory,
+                                              ?buildDirName: let String inBuildDirectoryName,
+                                              let String inProjectName,
+                                              let [String] inToolCppFileList,
+                                              let String inLIBPMpath,
+                                              let [String] inHandCodedSourceToolFileList,
+                                              let String inHandCodedSourceDirectory) {
+  let String dir = inProjectDirectory + "/project-codeblocks-linux32"
   dir.makeDirectory ()
-  let @String s = codeblocks_project (
+  let String s = codeblocks_project (
     inProjectName,
     inToolCppFileList,
     inLIBPMpath,
@@ -69,16 +69,16 @@ proc generateGalgasCodeBlocksLinuxI686Target (let @String inProjectDirectory,
 
 //--------------------------------------------------------------------------------------------------
 
-proc generateGalgasCodeBlocksLinuxX86_64Target (@String inProjectDirectory,
-                                                ?buildDirName: let @String inBuildDirectoryName,
-                                                @String inProjectName,
-                                                [@String] inToolCppFileList,
-                                                @String inLIBPMpath,
-                                                [@String] inHandCodedSourceToolFileList,
-                                                @String inHandCodedSourceDirectory) {
-  let @String dir = inProjectDirectory + "/project-codeblocks-linux64"
+proc generateGalgasCodeBlocksLinuxX86_64Target (String inProjectDirectory,
+                                                ?buildDirName: let String inBuildDirectoryName,
+                                                String inProjectName,
+                                                [String] inToolCppFileList,
+                                                String inLIBPMpath,
+                                                [String] inHandCodedSourceToolFileList,
+                                                String inHandCodedSourceDirectory) {
+  let String dir = inProjectDirectory + "/project-codeblocks-linux64"
   dir.makeDirectory ()
-  let @String s = codeblocks_project (
+  let String s = codeblocks_project (
     inProjectName,
     inToolCppFileList,
     inLIBPMpath,
@@ -93,14 +93,14 @@ proc generateGalgasCodeBlocksLinuxX86_64Target (@String inProjectDirectory,
 
 //--------------------------------------------------------------------------------------------------
 
-private func codeblocks_project (@String project_name,
-                                 [@String] tool_cpp_file_list,
-                                 @String libpm_path,
-                                 [@String] hand_coded_source_tool_file_list,
-                                 @String hand_coded_source_tool_directory,
-                                 ?windows: @Bool generate_for_windows,
-                                 ?platform: @String platform,
-                                 ?buildDirName: @String build_dir_name) -> @String {
+private func codeblocks_project (String project_name,
+                                 [String] tool_cpp_file_list,
+                                 String libpm_path,
+                                 [String] hand_coded_source_tool_file_list,
+                                 String hand_coded_source_tool_directory,
+                                 ?windows: Bool generate_for_windows,
+                                 ?platform: String platform,
+                                 ?buildDirName: String build_dir_name) -> String {
   result = """
 <?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
 <CodeBlocks_project_file>

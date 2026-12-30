@@ -4,9 +4,9 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-struct @LStringLString {
-  let @LocatedString mValue0
-  let @LocatedString mValue1
+struct LStringLString {
+  let LocatedString mValue0
+  let LocatedString mValue1
 }
 
 //--------------------------------------------------------------------------------------------------

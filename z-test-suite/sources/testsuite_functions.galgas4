@@ -1,20 +1,20 @@
 
 
 func functionTest(
-  ?@U32 inArg1,
-  ?@U32 inArg2)
--> @U32 {
+  ?U32 inArg1,
+  ?U32 inArg2)
+-> U32 {
   result = inArg1 + inArg2
 }
 
 extern func externTestFunction (
-  ?@U32 inArg1,
-  ?let @U32 inArg2)
--> @U32
+  ?U32 inArg1,
+  ?let U32 inArg2)
+-> U32
 
 proc testsuite_functions() {
   println ("*************************************** begin of function test")
-  var @U32 r = functionTest (2, 3)
+  var U32 r = functionTest (2, 3)
   println (r.description)
   r = externTestFunction (2, 3)
   println (r.description)

@@ -2,23 +2,23 @@
 
 //--------------------------------------------------------------------------*
 
-extern @Complex {
+extern Complex {
   "// No Predeclaration\n"
 }{
   "  private : bool mIsValid ;\n"
   "  private : double mReal ;\n"
   "  private : double mImaginary ;\n"
 }{
-  init (@F64 real, @F64 imaginary)
-  func real () -> @F64
-  func imaginary () -> @F64
+  init (F64 real, F64 imaginary)
+  func real () -> F64
+  func imaginary () -> F64
 }
 
 //--------------------------------------------------------------------------*
 
 proc testsuite_extern_type() {
   println ("*************************************** begin of extern type test")
-  let complex = @Complex (1.0, -1.0)
+  let complex = Complex (1.0, -1.0)
   println (complex.description)
   print ("real ") ; println (complex.real.description)
   print ("imaginary ") ; println (complex.imaginary.description)

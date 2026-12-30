@@ -21,10 +21,10 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-proc generateMakefileUnixTarget (let @String inProjectDirectory,
-                                 ?buildDirName: let @String inBuildDirectoryName,
-                                 let @String inProjectName) {
-  let @String dir = inProjectDirectory + "/makefile-unix"
+proc generateMakefileUnixTarget (let String inProjectDirectory,
+                                 ?buildDirName: let String inBuildDirectoryName,
+                                 let String inProjectName) {
+  let String dir = inProjectDirectory + "/makefile-unix"
   dir.makeDirectory ()
   let s1 = build_unix (inProjectName, inBuildDirectoryName)
   s1.writeToExecutableFileWhenDifferentContents (dir +"/build.py", ?*)
@@ -40,12 +40,12 @@ proc generateMakefileUnixTarget (let @String inProjectDirectory,
   s6.writeToExecutableFileWhenDifferentContents (dir +"/install.py", ?*)
   let s7 = clean_unix ()
   s7.writeToExecutableFileWhenDifferentContents (dir +"/clean.py", ?*)
-  @String.deleteFileIfExists (dir + "/makefile")
+  String.deleteFileIfExists (dir + "/makefile")
 }
 
 //--------------------------------------------------------------------------------------------------
 
-private func clean_unix () -> @String {
+private func clean_unix () -> String {
   result = """
 #! /usr/bin/python3
 # -*- coding: UTF-8 -*-
@@ -80,7 +80,7 @@ if childProcess.returncode != 0 :
 
 //--------------------------------------------------------------------------------------------------
 
-private func build_unix (?@String project_name, ?@String build_dir_name) -> @String {
+private func build_unix (?String project_name, ?String build_dir_name) -> String {
   result = """
 #! /usr/bin/python3
 # -*- coding: UTF-8 -*-
@@ -119,7 +119,7 @@ buildForUnix (dictionary, jsonFilePath, "#(!project_name)#", "#(!build_dir_name)
 
 //--------------------------------------------------------------------------------------------------
 
-private func build_verbose_unix () -> @String {
+private func build_verbose_unix () -> String {
   result = """
 #! /usr/bin/python3
 # -*- coding: UTF-8 -*-
@@ -154,7 +154,7 @@ if childProcess.returncode != 0 :
 
 //--------------------------------------------------------------------------------------------------
 
-private func build_debug_unix () -> @String {
+private func build_debug_unix () -> String {
   result = """
 #! /usr/bin/python3
 # -*- coding: UTF-8 -*-
@@ -189,7 +189,7 @@ if childProcess.returncode != 0 :
 
 //--------------------------------------------------------------------------------------------------
 
-private func build_release_unix () -> @String {
+private func build_release_unix () -> String {
   result = """
 #! /usr/bin/python3
 # -*- coding: UTF-8 -*-
@@ -224,7 +224,7 @@ if childProcess.returncode != 0 :
 
 //--------------------------------------------------------------------------------------------------
 
-private func build_lto_unix () -> @String {
+private func build_lto_unix () -> String {
   result = """
 #! /usr/bin/python3
 # -*- coding: UTF-8 -*-
@@ -259,7 +259,7 @@ if childProcess.returncode != 0 :
 
 //--------------------------------------------------------------------------------------------------
 
-private func install_unix () -> @String {
+private func install_unix () -> String {
   result = """
 #! /usr/bin/python3
 # -*- coding: UTF-8 -*-

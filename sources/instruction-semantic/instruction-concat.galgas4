@@ -23,15 +23,15 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction> (?!@GalgasDeclarationAST ioDeclarations,
-                               !@SemanticInstructionAST outInstruction) {
+  rule <semantic_instruction> (?!GalgasDeclarationAST ioDeclarations,
+                               !SemanticInstructionAST outInstruction) {
     <semantic_instruction_beginning_with_identifier> (!?ioDeclarations, !prefixedBySelf: false, ?outInstruction)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction> (?!@GalgasDeclarationAST ioDeclarations,
-                               !@SemanticInstructionAST outInstruction) {
+  rule <semantic_instruction> (?!GalgasDeclarationAST ioDeclarations,
+                               !SemanticInstructionAST outInstruction) {
     $self$
     $.$
     <semantic_instruction_beginning_with_identifier> (!?ioDeclarations, !prefixedBySelf: true, ?outInstruction)
@@ -39,12 +39,12 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction_beginning_with_identifier> (?!@GalgasDeclarationAST ioDeclarations,
-                                                         ?prefixedBySelf: let @Bool inHasSelfPrefix,
-                                                         !@SemanticInstructionAST outInstruction) {
-    $identifier$ (?let @LocatedString receiverName)
-    let instructionLocation = @Location.here
-    var [@LocatedString] propertyList = @()
+  rule <semantic_instruction_beginning_with_identifier> (?!GalgasDeclarationAST ioDeclarations,
+                                                         ?prefixedBySelf: let Bool inHasSelfPrefix,
+                                                         !SemanticInstructionAST outInstruction) {
+    $identifier$ (?let LocatedString receiverName)
+    let instructionLocation = Location.here
+    var [LocatedString] propertyList = @()
     repeat
     while
       $.$
@@ -54,8 +54,8 @@ syntax extension galgas4Syntax {
   //---
     select
       $-=$
-      <expression> (!?ioDeclarations, ?let @SemanticExpressionAST expression)
-      outInstruction = @OpAssignExpressionInstructionAST (
+      <expression> (!?ioDeclarations, ?let SemanticExpressionAST expression)
+      outInstruction = OpAssignExpressionInstructionAST (
         instructionLocation,
         inHasSelfPrefix,
         receiverName,
@@ -65,8 +65,8 @@ syntax extension galgas4Syntax {
       )
     or
       $+=$
-      <expression> (!?ioDeclarations, ?let @SemanticExpressionAST expression)
-      outInstruction = @OpAssignExpressionInstructionAST (
+      <expression> (!?ioDeclarations, ?let SemanticExpressionAST expression)
+      outInstruction = OpAssignExpressionInstructionAST (
         instructionLocation,
         inHasSelfPrefix,
         receiverName,
@@ -76,8 +76,8 @@ syntax extension galgas4Syntax {
       )
     or
       $++=$
-      <expression> (!?ioDeclarations, ?let @SemanticExpressionAST expression)
-      outInstruction = @PlusPlusEqualElementInstructionAST (
+      <expression> (!?ioDeclarations, ?let SemanticExpressionAST expression)
+      outInstruction = PlusPlusEqualElementInstructionAST (
         instructionLocation,
         inHasSelfPrefix,
         receiverName,
@@ -86,8 +86,8 @@ syntax extension galgas4Syntax {
       )
     or
       $*=$
-      <expression> (!?ioDeclarations, ?let @SemanticExpressionAST expression)
-      outInstruction = @OpAssignExpressionInstructionAST (
+      <expression> (!?ioDeclarations, ?let SemanticExpressionAST expression)
+      outInstruction = OpAssignExpressionInstructionAST (
         instructionLocation,
         inHasSelfPrefix,
         receiverName,
@@ -97,8 +97,8 @@ syntax extension galgas4Syntax {
       )
     or
       $&=$
-      <expression> (!?ioDeclarations, ?let @SemanticExpressionAST expression)
-      outInstruction = @OpAssignExpressionInstructionAST (
+      <expression> (!?ioDeclarations, ?let SemanticExpressionAST expression)
+      outInstruction = OpAssignExpressionInstructionAST (
         instructionLocation,
         inHasSelfPrefix,
         receiverName,
@@ -108,8 +108,8 @@ syntax extension galgas4Syntax {
       )
     or
       $|=$
-      <expression> (!?ioDeclarations, ?let @SemanticExpressionAST expression)
-      outInstruction = @OpAssignExpressionInstructionAST (
+      <expression> (!?ioDeclarations, ?let SemanticExpressionAST expression)
+      outInstruction = OpAssignExpressionInstructionAST (
         instructionLocation,
         inHasSelfPrefix,
         receiverName,
@@ -119,8 +119,8 @@ syntax extension galgas4Syntax {
       )
     or
       $^=$
-      <expression> (!?ioDeclarations, ?let @SemanticExpressionAST expression)
-      outInstruction = @OpAssignExpressionInstructionAST (
+      <expression> (!?ioDeclarations, ?let SemanticExpressionAST expression)
+      outInstruction = OpAssignExpressionInstructionAST (
         instructionLocation,
         inHasSelfPrefix,
         receiverName,
@@ -130,8 +130,8 @@ syntax extension galgas4Syntax {
       )
     or
       $/=$
-      <expression> (!?ioDeclarations, ?let @SemanticExpressionAST expression)
-      outInstruction = @OpAssignExpressionInstructionAST (
+      <expression> (!?ioDeclarations, ?let SemanticExpressionAST expression)
+      outInstruction = OpAssignExpressionInstructionAST (
         instructionLocation,
         inHasSelfPrefix,
         receiverName,
@@ -140,23 +140,23 @@ syntax extension galgas4Syntax {
         expression
       )
     or
-      <actual_parameter_list_with_parenthesis> (!?ioDeclarations, ?let [@ActualParameterAST] actualParameterList)
+      <actual_parameter_list_with_parenthesis> (!?ioDeclarations, ?let [ActualParameterAST] actualParameterList)
       if inHasSelfPrefix then
         if propertyList.count == 0 then
-          outInstruction = @MethodCallInstructionAST (
+          outInstruction = MethodCallInstructionAST (
             instructionLocation,
-            @SelfInExpressionAST (instructionLocation),
+            SelfInExpressionAST (instructionLocation),
             receiverName,
             actualParameterList
           )
         else
           !?propertyList.removeLast (?let methodName)
-          var @SemanticExpressionAST receiverExpression = @SelfInExpressionAST (@Location.here)
-          receiverExpression = @StructPropertyAccessExpressionAST (receiverName.location, receiverExpression, receiverName)
+          var SemanticExpressionAST receiverExpression = SelfInExpressionAST (Location.here)
+          receiverExpression = StructPropertyAccessExpressionAST (receiverName.location, receiverExpression, receiverName)
           for entry in propertyList do
-            receiverExpression = @StructPropertyAccessExpressionAST (entry.location, receiverExpression, entry)
+            receiverExpression = StructPropertyAccessExpressionAST (entry.location, receiverExpression, entry)
           end
-          outInstruction = @MethodCallInstructionAST (
+          outInstruction = MethodCallInstructionAST (
             instructionLocation,
             receiverExpression,
             methodName,
@@ -164,18 +164,18 @@ syntax extension galgas4Syntax {
           )
         end
       elsif propertyList.count == 0 then
-        outInstruction = @ProcCallInstructionAST (
+        outInstruction = ProcCallInstructionAST (
           receiverName.location,
           receiverName,
           actualParameterList
         )
       else
         !?propertyList.removeLast (?let methodName)
-        var @SemanticExpressionAST receiverExpression = @VarInExpressionAST (receiverName)
+        var SemanticExpressionAST receiverExpression = VarInExpressionAST (receiverName)
         for entry in propertyList do
-          receiverExpression = @StructPropertyAccessExpressionAST (entry.location, receiverExpression, entry)
+          receiverExpression = StructPropertyAccessExpressionAST (entry.location, receiverExpression, entry)
         end
-        outInstruction = @MethodCallInstructionAST (
+        outInstruction = MethodCallInstructionAST (
           instructionLocation,
           receiverExpression,
           methodName,
@@ -191,7 +191,7 @@ syntax extension galgas4Syntax {
 
 //--------------------------------------------------------------------------------------------------
 
-enum @OpAssignmentOperator {
+enum OpAssignmentOperator {
   case andAssign // &=
   case orAssign // &=
   case xorAssign // ^=
@@ -202,7 +202,7 @@ enum @OpAssignmentOperator {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func features () -> @TypeFeatures {
+  func features () -> TypeFeatures {
     switch self
     case orAssign  : result = .orAssignOperatorWithExpression // var |= exp ;
     case xorAssign  : result = .xorAssignOperatorWithExpression // var ^= exp ;
@@ -216,7 +216,7 @@ enum @OpAssignmentOperator {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func string () -> @String {
+  func string () -> String {
     switch self
     case orAssign  : result = "|="
     case xorAssign  : result = "^="
@@ -230,7 +230,7 @@ enum @OpAssignmentOperator {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func cppFunctionName () -> @String {
+  func cppFunctionName () -> String {
     switch self
     case orAssign  : result = "orAssignOperation"
     case xorAssign  : result = "xorAssignOperation"
@@ -248,32 +248,32 @@ enum @OpAssignmentOperator {
 
 //--------------------------------------------------------------------------------------------------
 
-final class @OpAssignExpressionInstructionAST : @SemanticInstructionAST {
-  private let @Bool mPrefixedBySelf
-  private let @LocatedString mReceiverName
-  private let [@LocatedString] mStructAttributeList
-  private let @OpAssignmentOperator mOperator
-  private let @SemanticExpressionAST mExpression
+final class OpAssignExpressionInstructionAST : SemanticInstructionAST {
+  private let Bool mPrefixedBySelf
+  private let LocatedString mReceiverName
+  private let [LocatedString] mStructAttributeList
+  private let OpAssignmentOperator mOperator
+  private let SemanticExpressionAST mExpression
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInstructionInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
+  override proc enterInstructionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
     self.mExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticInstruction (
-                        let @LocatedString inUsefulnessCallerEntityName,
-                        ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                        let @AnalysisContext inAnalysisContext,
-                        ?!@UnifiedTypeMap ioTypeMap,
-                        ?![@SemanticInstructionForGeneration] ioInstructionListForGeneration,
-                        ?!@LocalVarManager ioVariableMap) {
+                        let LocatedString inUsefulnessCallerEntityName,
+                        ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                        let AnalysisContext inAnalysisContext,
+                        ?!UnifiedTypeMap ioTypeMap,
+                        ?![SemanticInstructionForGeneration] ioInstructionListForGeneration,
+                        ?!LocalVarManager ioVariableMap) {
   //--- Check target variable, or self.property
-    var @UnifiedTypeMapEntry targetType
-    let @String targetVariableCppName
-    let @String nameForCheckingFormalParameterUsing
+    var UnifiedTypeMapEntry targetType
+    let String targetVariableCppName
+    let String nameForCheckingFormalParameterUsing
     if self.mPrefixedBySelf then
       if let selfAvailable = inAnalysisContext.selfAvailability as? available then
         if not selfAvailable.selfMutability.propertiesAreMutable then
@@ -326,12 +326,12 @@ final class @OpAssignExpressionInstructionAST : @SemanticInstructionAST {
       inAnalysisContext,
       !?ioTypeMap,
       !?ioVariableMap,
-      ?@SemanticExpressionForGeneration expression
+      ?SemanticExpressionForGeneration expression
     )
   //--- Check assignment type compatibility
     checkAssignmentTypeWithImplicitGetterCall (!targetType: targetType, !sourceType: expression.mResultType, self.mInstructionLocation, !?expression)
   //--- Generate instruction
-    ioInstructionListForGeneration ++= @OpAssignInstructionForGeneration (
+    ioInstructionListForGeneration ++= OpAssignInstructionForGeneration (
       self.mInstructionLocation,
       targetType,
       targetVariableCppName,
@@ -348,31 +348,31 @@ final class @OpAssignExpressionInstructionAST : @SemanticInstructionAST {
 
 //--------------------------------------------------------------------------------------------------
 
-final class @PlusPlusEqualElementInstructionAST : @SemanticInstructionAST {
-  private let @Bool mPrefixedBySelf
-  private let @LocatedString mReceiverName
-  private let [@LocatedString] mStructAttributeList
-  private let @SemanticExpressionAST mExpression
+final class PlusPlusEqualElementInstructionAST : SemanticInstructionAST {
+  private let Bool mPrefixedBySelf
+  private let LocatedString mReceiverName
+  private let [LocatedString] mStructAttributeList
+  private let SemanticExpressionAST mExpression
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInstructionInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
+  override proc enterInstructionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
     self.mExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticInstruction (
-                        let @LocatedString inUsefulnessCallerEntityName,
-                        ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                        let @AnalysisContext inAnalysisContext,
-                        ?!@UnifiedTypeMap ioTypeMap,
-                        ?![@SemanticInstructionForGeneration] ioInstructionListForGeneration,
-                        ?!@LocalVarManager ioVariableMap) {
+                        let LocatedString inUsefulnessCallerEntityName,
+                        ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                        let AnalysisContext inAnalysisContext,
+                        ?!UnifiedTypeMap ioTypeMap,
+                        ?![SemanticInstructionForGeneration] ioInstructionListForGeneration,
+                        ?!LocalVarManager ioVariableMap) {
   //--- Check target variable, or self.property
-    var @UnifiedTypeMapEntry targetType
-    let @String targetVariableCppName
-    let @String nameForCheckingFormalParameterUsing
+    var UnifiedTypeMapEntry targetType
+    let String targetVariableCppName
+    let String nameForCheckingFormalParameterUsing
     if self.mPrefixedBySelf then
       if let selfAvailable = inAnalysisContext.selfAvailability as? available then
         let propertyMap = selfAvailable.type.definition.propertyMap
@@ -423,7 +423,7 @@ final class @PlusPlusEqualElementInstructionAST : @SemanticInstructionAST {
       inAnalysisContext,
       !?ioTypeMap,
       !?ioVariableMap,
-      ?@SemanticExpressionForGeneration expression
+      ?SemanticExpressionForGeneration expression
     )
   //--- Check assignment type compatibility
     checkAssignmentTypeWithImplicitGetterCall (
@@ -433,7 +433,7 @@ final class @PlusPlusEqualElementInstructionAST : @SemanticInstructionAST {
       !?expression
     )
   //--- Generate instruction
-    ioInstructionListForGeneration ++= @PlusPlusAssignInstructionForGeneration (
+    ioInstructionListForGeneration ++= PlusPlusAssignInstructionForGeneration (
       self.mInstructionLocation,
       targetType,
       targetVariableCppName,
@@ -451,29 +451,29 @@ final class @PlusPlusEqualElementInstructionAST : @SemanticInstructionAST {
 //! GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @OpAssignInstructionForGeneration : @SemanticInstructionForGeneration {
-  private let @Location mInstructionLocation
-  private let @UnifiedTypeMapEntry mTargetType
-  private let @String mTargetVariableCppName
-  private let @String mNameForCheckingFormalParameterUsing
-  private let [@LocatedString] mStructAttributeList
-  private let @SemanticExpressionForGeneration mSourceExpression
-  private let @String mGeneratedMethod
+final class OpAssignInstructionForGeneration : SemanticInstructionForGeneration {
+  private let Location mInstructionLocation
+  private let UnifiedTypeMapEntry mTargetType
+  private let String mTargetVariableCppName
+  private let String mNameForCheckingFormalParameterUsing
+  private let [LocatedString] mStructAttributeList
+  private let SemanticExpressionForGeneration mSourceExpression
+  private let String mGeneratedMethod
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateInstruction (?!@StringSet ioInclusionSet,
-    ?!@U32 ioTemporaryVariableIndex,
-    ?!@StringSet ioUnusedVariableCppNameSet,
-    let @Bool _inGenerateSyntaxDirectedTranslationString,
-    ?!@String ioGeneratedCode) {
+  override proc generateInstruction (?!StringSet ioInclusionSet,
+    ?!U32 ioTemporaryVariableIndex,
+    ?!StringSet ioUnusedVariableCppNameSet,
+    let Bool _inGenerateSyntaxDirectedTranslationString,
+    ?!String ioGeneratedCode) {
     self.mTargetType.addHeaderFileName (!?ioInclusionSet)
     self.mSourceExpression.generateExpression
       (!?ioGeneratedCode,
       !?ioInclusionSet,
       !?ioTemporaryVariableIndex,
       !?ioUnusedVariableCppNameSet,
-      ?let @String sourceVar
+      ?let String sourceVar
     )
     !?ioUnusedVariableCppNameSet.removeKey (self.mNameForCheckingFormalParameterUsing)
     ioGeneratedCode += self.mTargetVariableCppName
@@ -493,28 +493,28 @@ final class @OpAssignInstructionForGeneration : @SemanticInstructionForGeneratio
 
 //--------------------------------------------------------------------------------------------------
 
-final class @PlusPlusAssignInstructionForGeneration : @SemanticInstructionForGeneration {
-  private let @Location mInstructionLocation
-  private let @UnifiedTypeMapEntry mTargetType
-  private let @String mTargetVariableCppName
-  private let @String mNameForCheckingFormalParameterUsing
-  private let [@LocatedString] mStructAttributeList
-  private let @SemanticExpressionForGeneration mSourceExpression
+final class PlusPlusAssignInstructionForGeneration : SemanticInstructionForGeneration {
+  private let Location mInstructionLocation
+  private let UnifiedTypeMapEntry mTargetType
+  private let String mTargetVariableCppName
+  private let String mNameForCheckingFormalParameterUsing
+  private let [LocatedString] mStructAttributeList
+  private let SemanticExpressionForGeneration mSourceExpression
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateInstruction (?!@StringSet ioInclusionSet,
-    ?!@U32 ioTemporaryVariableIndex,
-    ?!@StringSet ioUnusedVariableCppNameSet,
-    let @Bool _inGenerateSyntaxDirectedTranslationString,
-    ?!@String ioGeneratedCode) {
+  override proc generateInstruction (?!StringSet ioInclusionSet,
+    ?!U32 ioTemporaryVariableIndex,
+    ?!StringSet ioUnusedVariableCppNameSet,
+    let Bool _inGenerateSyntaxDirectedTranslationString,
+    ?!String ioGeneratedCode) {
     self.mTargetType.addHeaderFileName (!?ioInclusionSet)
     self.mSourceExpression.generateExpression
       (!?ioGeneratedCode,
       !?ioInclusionSet,
       !?ioTemporaryVariableIndex,
       !?ioUnusedVariableCppNameSet,
-      ?let @String sourceVar
+      ?let String sourceVar
     )
     !?ioUnusedVariableCppNameSet.removeKey (self.mNameForCheckingFormalParameterUsing)
     ioGeneratedCode += self.mTargetVariableCppName

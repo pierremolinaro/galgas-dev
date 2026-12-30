@@ -2,32 +2,32 @@ syntax logo_syntax : logo_lexique {
 
   //----------------------------------------------------------------------------------------------
 
-  rule <pen_direction> (?![@Instruction] il ) {
+  rule <pen_direction> (?![Instruction] il ) {
     select
       $UP$
-      let @Instruction ins = @PenUp ()
+      let Instruction ins = PenUp ()
       il ++= ins
     or
       $DOWN$
-      let @Instruction ins = @PenDown ()
+      let Instruction ins = PenDown ()
       il ++= ins
     end
   }
 
   //----------------------------------------------------------------------------------------------
 
-  rule <instruction> (?!@RoutineMap ioTableRoutines ,?![@Instruction] il ) {
+  rule <instruction> (?!RoutineMap ioTableRoutines ,?![Instruction] il ) {
     select
       $FORWARD$
-      $integer$ (?let @LocatedU32 param)
-      let @Instruction ins = @Forward (param)
+      $integer$ (?let LocatedU32 param)
+      let Instruction ins = Forward (param)
       il ++= ins
       $;$
     or
       $ROTATE$
-      $integer$ (?let @LocatedU32 param)
+      $integer$ (?let LocatedU32 param)
       $;$
-      let @Instruction ins = @Rotate (param)
+      let Instruction ins = Rotate (param)
       il ++= ins
     or
       $PEN$
@@ -35,7 +35,7 @@ syntax logo_syntax : logo_lexique {
       $;$
     or
       $CALL$
-      $identifier$ (?let @LocatedString routineName )indexing (routineCall)
+      $identifier$ (?let LocatedString routineName )indexing (routineCall)
       ioTableRoutines.searchKey (routineName, ?let routineContent)
       for i in routineContent do
         il ++= i
@@ -46,7 +46,7 @@ syntax logo_syntax : logo_lexique {
 
   //----------------------------------------------------------------------------------------------
 
-  rule <instruction_list> (?!@RoutineMap ioTableRoutines ,?![@Instruction] il ) {
+  rule <instruction_list> (?!RoutineMap ioTableRoutines ,?![Instruction] il ) {
     repeat
     while
       <instruction> (!? ioTableRoutines, !? il)
@@ -55,11 +55,11 @@ syntax logo_syntax : logo_lexique {
 
   //----------------------------------------------------------------------------------------------
 
-  rule <routine_definition> (?!@RoutineMap ioTableRoutines ) {
+  rule <routine_definition> (?!RoutineMap ioTableRoutines ) {
     $ROUTINE$
-    $identifier$ (?let @LocatedString routineName )indexing (routineDefinition)
+    $identifier$ (?let LocatedString routineName )indexing (routineDefinition)
     $BEGIN$
-    var [@Instruction] il = @()
+    var [Instruction] il = @()
     <instruction_list> (!? ioTableRoutines, !? il)
     $END$
   //--- Insertion dans la table
@@ -71,8 +71,8 @@ syntax logo_syntax : logo_lexique {
   rule <start_symbol> () {
   //-- Définition des routines
     $PROGRAM$
-    var @RoutineMap tableRoutines = @()
-    var [@Instruction] instructions = @()
+    var RoutineMap tableRoutines = @()
+    var [Instruction] instructions = @()
     repeat
     while
       <routine_definition> (!? tableRoutines)
@@ -83,17 +83,17 @@ syntax logo_syntax : logo_lexique {
     $END$
     $.$
   //--- Compute SVG instructions
-    var @Bool pendown = false
-    var @F64 x = 0.0
-    var @F64 y = 0.0
-    var @F64 angle = 0.0 // Angle en degrés
-    var @String svg = ""
+    var Bool pendown = false
+    var F64 x = 0.0
+    var F64 y = 0.0
+    var F64 angle = 0.0 // Angle en degrés
+    var String svg = ""
     for i in instructions do
       i.codeDisplay (!?pendown, !?x, !?y, !?angle, !?svg)
     end
   //--- Output file
-    let @String sourceFilePath = @String.stringWithSourceFilePath
-    let @String code = svgGeneration (
+    let String sourceFilePath = String.stringWithSourceFilePath
+    let String code = svgGeneration (
       sourceFilePath.lastPathComponent,
       svg
     )

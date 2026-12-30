@@ -9,20 +9,20 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <declaration> (?!@GalgasDeclarationAST ioDeclarations) {
+  rule <declaration> (?!GalgasDeclarationAST ioDeclarations) {
     $sortedarray$
     $@type$ (?let sortedArrayTypeName)
     $:$
     $@type$ (?let elementTypeName)
     ${$
-    var [@SortedArraySortDescriptorAST] sortDescriptorList = @()
+    var [SortedArraySortDescriptorAST] sortDescriptorList = @()
     repeat
       <sorted_array_sort_descriptor> (!? sortDescriptorList)
     while
       $,$
     end
     $}$
-    ioDeclarations.mDeclarationList ++= @SortedArrayTypeDeclarationAST (
+    ioDeclarations.mDeclarationList ++= SortedArrayTypeDeclarationAST (
       !isPredefined: false,
       !sortedArrayTypeName: sortedArrayTypeName,
       !elementTypeName: elementTypeName,
@@ -32,9 +32,9 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <sorted_array_sort_descriptor> (?![@SortedArraySortDescriptorAST] ioSortedListSortDescriptorList) {
-    $identifier$ (?let @LocatedString propertyName)
-    let @Bool ascending
+  rule <sorted_array_sort_descriptor> (?![SortedArraySortDescriptorAST] ioSortedListSortDescriptorList) {
+    $identifier$ (?let LocatedString propertyName)
+    let Bool ascending
     select
       $<$
       ascending = true
@@ -52,27 +52,27 @@ syntax extension galgas4Syntax {
 //  AST
 //--------------------------------------------------------------------------------------------------
 
-struct @SortedArraySortDescriptorAST {
-  public let @LocatedString mSortedAttributeName
-  public let @Bool mAscending
+struct SortedArraySortDescriptorAST {
+  public let LocatedString mSortedAttributeName
+  public let Bool mAscending
 }
 
 //--------------------------------------------------------------------------------------------------
 
-final class @SortedArrayTypeDeclarationAST : @SemanticDeclarationAST {
-  private let @LocatedString sortedArrayTypeName #initArgLabel
-  private let @LocatedString elementTypeName #initArgLabel
-  private let [@SortedArraySortDescriptorAST] sortDescriptorList #initArgLabel
+final class SortedArrayTypeDeclarationAST : SemanticDeclarationAST {
+  private let LocatedString sortedArrayTypeName #initArgLabel
+  private let LocatedString elementTypeName #initArgLabel
+  private let [SortedArraySortDescriptorAST] sortDescriptorList #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func keyRepresentation () ->@String {
+  override func keyRepresentation () ->String {
     result = "sorted array [@" + self.sortedArrayTypeName + "]"
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc declareType (?!@UnifiedTypeMap ioTypeMap) {
+  override proc declareType (?!UnifiedTypeMap ioTypeMap) {
     !?ioTypeMap.declareNewType (
       !typeName: self.sortedArrayTypeName,
       !isPredefined: self.isPredefined,
@@ -88,16 +88,16 @@ final class @SortedArrayTypeDeclarationAST : @SemanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInGraph (
-                    ?!@SemanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
-                    ?!@EquatableExtensionMap _ioEquatableExtensionMap,
-                    ?!@ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
-                    ?!@ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
-                    ?!@ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
-                    ?!@ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
-                    ?![@SemanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @LocatedString ("@" + self.sortedArrayTypeName, self.sortedArrayTypeName.location)
+                    ?!SemanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
+                    ?!EquatableExtensionMap _ioEquatableExtensionMap,
+                    ?!ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
+                    ?!ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
+                    ?!ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
+                    ?!ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
+                    ?![SemanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
+    let key = LocatedString ("@" + self.sortedArrayTypeName, self.sortedArrayTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
-    let elementKey = @LocatedString ("@" + self.elementTypeName, self.elementTypeName.location)
+    let elementKey = LocatedString ("@" + self.elementTypeName, self.elementTypeName.location)
     !?ioSemanticTypePrecedenceGraph.noteNode (@("@" + self.elementTypeName, self.elementTypeName))
     !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: elementKey)
   }
@@ -105,19 +105,19 @@ final class @SortedArrayTypeDeclarationAST : @SemanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInSemanticContext (
-      ?!@EquatableExtensionMap ioEquatableExtensionMap,
-      let @ExtensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
-      let @ExtensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
-      let @ExtensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
-      let @ExtensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
-      ?!@UnifiedTypeMap ioTypeMap,
-      ?!@SemanticContext ioSemanticContext) {
+      ?!EquatableExtensionMap ioEquatableExtensionMap,
+      let ExtensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
+      let ExtensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
+      let ExtensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
+      let ExtensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
+      ?!UnifiedTypeMap ioTypeMap,
+      ?!SemanticContext ioSemanticContext) {
   //--- uint type
     !?ioTypeMap.makeEntryFromString ("U32", ?let uintType)
   //--- Element type
     !?ioTypeMap.makeEntry (self.elementTypeName, ?let elementType)
   //--- Getters
-    commonGetterMapForAllTypes (!?ioTypeMap, ?var @GetterMap getterMap)
+    commonGetterMapForAllTypes (!?ioTypeMap, ?var GetterMap getterMap)
     enterBaseGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
@@ -157,9 +157,9 @@ final class @SortedArrayTypeDeclarationAST : @SemanticDeclarationAST {
       !hasCompilerArgument: true
     )
   //------------------------ Instance methods
-    var @InstanceMethodMap instanceMethodMap = @()
+    var InstanceMethodMap instanceMethodMap = @()
   //---------------------------------------- Setters
-    var @SetterMap setterMap = @()
+    var SetterMap setterMap = @()
     !?setterMap.insertKey (
       "removeAll".here,
       .definedAsMember,
@@ -198,16 +198,16 @@ final class @SortedArrayTypeDeclarationAST : @SemanticDeclarationAST {
       .isBasic
     )
   //--- Add initializer without argument
-    var @InitializerMap initializerMap = @()
-    let [@FunctionSignatureElement] emptyArgumentList = @()
+    var InitializerMap initializerMap = @()
+    let [FunctionSignatureElement] emptyArgumentList = @()
     !?initializerMap.insertKey (
       @(emptyArgumentList.initializerSignature, self.sortedArrayTypeName),
       emptyArgumentList,
       !hasCompilerArgument: false
     )
   //--- Read subcripts
-    var @ReadSubscriptMap readSubscriptMap = @()
-    let [@FunctionSignatureElement] argumentTypeList = [@("".nowhere, uintType, "inIndex", true)]
+    var ReadSubscriptMap readSubscriptMap = @()
+    let [FunctionSignatureElement] argumentTypeList = [@("".nowhere, uintType, "inIndex", true)]
     !?readSubscriptMap.insertKey (
       argumentTypeList.subcriptSignature.nowhere,
       argumentTypeList,
@@ -230,7 +230,7 @@ final class @SortedArrayTypeDeclarationAST : @SemanticDeclarationAST {
       !acceptSetters: true
     )
   //--- features
-    var features = @TypeFeatures.infixAddOperator | .plusAssignOperatorWithExpression
+    var features = TypeFeatures.infixAddOperator | .plusAssignOperatorWithExpression
       | .generateDescriptionGetterDeclaration
     handleEquatableComparableExtension (
       !?ioEquatableExtensionMap,
@@ -240,7 +240,7 @@ final class @SortedArrayTypeDeclarationAST : @SemanticDeclarationAST {
       !acceptComparable: false
     )
   //--- Enter in type map
-    let typeDefinition = @UnifiedTypeDefinition (
+    let typeDefinition = UnifiedTypeDefinition (
       !typeName: self.sortedArrayTypeName,
       !isPredefined: self.isPredefined,
       !isConcrete: true,
@@ -273,18 +273,18 @@ final class @SortedArrayTypeDeclarationAST : @SemanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc addAssociatedElement (?!@GalgasDeclarationAST _ioDeclarations) {
+  override proc addAssociatedElement (?!GalgasDeclarationAST _ioDeclarations) {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@LocatedString] ioUsefulnessRootEntities,
-                                  ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  let @String _inProductDirectory,
-                                  let @SemanticContext _inSemanticContext,
-                                  ?!@UnifiedTypeMap ioTypeMap,
-                                  let @PredefinedTypes _inPredefinedTypes,
-                                  ?![@SemanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
+  override proc semanticAnalysis (?![LocatedString] ioUsefulnessRootEntities,
+                                  ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                                  let String _inProductDirectory,
+                                  let SemanticContext _inSemanticContext,
+                                  ?!UnifiedTypeMap ioTypeMap,
+                                  let PredefinedTypes _inPredefinedTypes,
+                                  ?![SemanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
   //--- Useful entities graph
     let nameForUsefulness = typeNameForUsefulEntitiesGraph (self.sortedArrayTypeName)
     !?ioUsefulEntitiesGraph.addNode (nameForUsefulness, nameForUsefulness)
@@ -299,7 +299,7 @@ final class @SortedArrayTypeDeclarationAST : @SemanticDeclarationAST {
   //--- Useful entities graph for initializer without any argument
     let initializerNameForUsefulness = initializerNameForUsefulEntitiesGraph (
       self.sortedArrayTypeName,
-      [@FormalInputParameterAST] ().initializerSignature
+      [FormalInputParameterAST] ().initializerSignature
     )
     !?ioUsefulEntitiesGraph.addNode (initializerNameForUsefulness, initializerNameForUsefulness)
     if self.isPredefined then
@@ -312,9 +312,9 @@ final class @SortedArrayTypeDeclarationAST : @SemanticDeclarationAST {
       error self.elementTypeName : "this type should be a struct"
     end
   //--- Enumeration description
-    var [@SortedArraySortProperty] typedSortPropertyList = @()
+    var [SortedArraySortProperty] typedSortPropertyList = @()
     for property in self.sortDescriptorList do
-      elementType.definition.propertyMap.searchKey (property.mSortedAttributeName, ?*, ?*, ?let @UnifiedTypeMapEntry propertyType)
+      elementType.definition.propertyMap.searchKey (property.mSortedAttributeName, ?*, ?*, ?let UnifiedTypeMapEntry propertyType)
       if not propertyType.definition.features.contains (.comparable) then
         error property.mSortedAttributeName : "this property should be comparable"
       end   
@@ -322,7 +322,7 @@ final class @SortedArrayTypeDeclarationAST : @SemanticDeclarationAST {
     end
   //---
     let selfType = ioTypeMap.typeMapEntryForLKey (self.sortedArrayTypeName)
-    ioSemanticDeclarationListForGeneration ++= @SortedArrayTypeForGeneration (
+    ioSemanticDeclarationListForGeneration ++= SortedArrayTypeForGeneration (
       !infoMessage: "sorted array type " + self.sortedArrayTypeName,
       selfType,
       elementType,
@@ -338,22 +338,22 @@ final class @SortedArrayTypeDeclarationAST : @SemanticDeclarationAST {
 //   CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-struct @SortedArraySortProperty {
-  let @Bool ascending
-  let @String name
-  let @UnifiedTypeMapEntry type
+struct SortedArraySortProperty {
+  let Bool ascending
+  let String name
+  let UnifiedTypeMapEntry type
 }
 
 //--------------------------------------------------------------------------------------------------
 
-final class @SortedArrayTypeForGeneration : @SemanticTypeForGeneration {
-  private let @UnifiedTypeMapEntry elementType
-  private let [@SortedArraySortProperty] typedSortPropertyList
+final class SortedArrayTypeForGeneration : SemanticTypeForGeneration {
+  private let UnifiedTypeMapEntry elementType
+  private let [SortedArraySortProperty] typedSortPropertyList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendDeclaration1 (?!@StringSet ioInclusionSet,
-                                    !@String outHeader) {
+  override proc appendDeclaration1 (?!StringSet ioInclusionSet,
+                                    !String outHeader) {
     let selfTypeDefinition = self.mSelfTypeEntry.definition
     self.elementType.addHeaderFileName1 (!?ioInclusionSet)
     outHeader = sortedArrayTypeHeader1 (
@@ -380,9 +380,9 @@ final class @SortedArrayTypeForGeneration : @SemanticTypeForGeneration {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendSpecificImplementation (let @UnifiedTypeMap _inTypeMap,
-                                              ?!@StringSet ioInclusionSet,
-                                              !@String outImplementation) {
+  override proc appendSpecificImplementation (let UnifiedTypeMap _inTypeMap,
+                                              ?!StringSet ioInclusionSet,
+                                              !String outImplementation) {
     self.elementType.addHeaderFileName (!?ioInclusionSet)
     self.mSelfTypeEntry.addHeaderFileName (!?ioInclusionSet)
     let selfTypeDefinition = self.mSelfTypeEntry.definition
@@ -401,9 +401,9 @@ final class @SortedArrayTypeForGeneration : @SemanticTypeForGeneration {
 
 //--------------------------------------------------------------------------------------------------
 
-private func sortedArrayTypeHeader1 (@String type_name,
-                                     ?@String type_identifier,
-                                     ?@String element_type_identifier) -> @String {
+private func sortedArrayTypeHeader1 (String type_name,
+                                     ?String type_identifier,
+                                     ?String element_type_identifier) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //#(!" Phase 1: " + type_name + " array")#
@@ -492,11 +492,11 @@ class GGS_#(!type_identifier)# final {
 
 //--------------------------------------------------------------------------------------------------
 
-private func sortedArrayTypeSpecificImplementation (@String type_name,
-                                                    ?@String type_identifier,
-                                                    ?@String element_type_identifier,
-                                                    ?@Bool generate_comparison,
-                                                    ?[@SortedArraySortProperty] sort_property_array) -> @String {
+private func sortedArrayTypeSpecificImplementation (String type_name,
+                                                    ?String type_identifier,
+                                                    ?String element_type_identifier,
+                                                    ?Bool generate_comparison,
+                                                    ?[SortedArraySortProperty] sort_property_array) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //#(!"Class for element of '@" + type_name + "' array")#

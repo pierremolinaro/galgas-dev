@@ -17,7 +17,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-filewrapper @LibpmFileWrapper : "../libpm" {
+filewrapper LibpmFileWrapper : "../libpm" {
   #textFileExtension "h"
   #textFileExtension "cpp"
   #textFileExtension "c"
@@ -33,15 +33,15 @@ filewrapper @LibpmFileWrapper : "../libpm" {
 
 //--------------------------------------------------------------------------------------------------
 
-proc updateLIBPMatPath (let @String inLIBPMPath ) {
-  let fw = @LibpmFileWrapper.contents ()
+proc updateLIBPMatPath (let String inLIBPMPath ) {
+  let fw = LibpmFileWrapper.contents ()
 //--- Create directories
   for value in fw.allDirectoryPaths do
-    let @String actualDirectory = inLIBPMPath + value
+    let String actualDirectory = inLIBPMPath + value
     actualDirectory.makeDirectory ()
   end
 //--- Update text files
-  var @StringSet allNeededFileSet = @()
+  var StringSet allNeededFileSet = @()
   for value in fw.allTextFilePaths do
     let contents = fw.textFileContentsAtPath (value)
     let actualFilePath = inLIBPMPath + value
@@ -60,13 +60,13 @@ proc updateLIBPMatPath (let @String inLIBPMPath ) {
     allNeededFileSet ++= value
   end
 //--- Remove useless files
-  var @StringSet allActualFileSet = @()
+  var StringSet allActualFileSet = @()
   for value in inLIBPMPath.regularFiles (true) do
     allActualFileSet ++= "/" + value
   end
   let uselessFileSet = allActualFileSet - allNeededFileSet
   for key in uselessFileSet do
-    @String.deleteFile (inLIBPMPath + key)
+    String.deleteFile (inLIBPMPath + key)
   end
 }
 

@@ -24,7 +24,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <acces_control> (!@AccessControlAST outAccessControl) {
+  rule <acces_control> (!AccessControlAST outAccessControl) {
     select
       outAccessControl = .publicAccess
     or
@@ -78,18 +78,18 @@ syntax extension galgas4Syntax {
 
 //--------------------------------------------------------------------------------------------------
 
-enum @AccessControlAST {
+enum AccessControlAST {
   case publicAccess
   case protectedAccess
   case protectedSetAccess
   case privateAccess
   case privateSetAccess
-  case fileprivateAccess (@Location declarationLocation)
-  case fileprivateSetAccess (@Location declarationLocation)
+  case fileprivateAccess (Location declarationLocation)
+  case fileprivateSetAccess (Location declarationLocation)
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  proc checkCompatibilityWithLet (let @Location inLocation) {
+  proc checkCompatibilityWithLet (let Location inLocation) {
     switch self
     case publicAccess :
     case protectedAccess :
@@ -106,7 +106,7 @@ enum @AccessControlAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func accessControl (?forDeclaringType: let @UnifiedTypeMapEntry inDeclaringType) -> @AccessControl {
+  func accessControl (?forDeclaringType: let UnifiedTypeMapEntry inDeclaringType) -> AccessControl {
     switch self
     case publicAccess :
       result = .publicAccess
@@ -131,19 +131,19 @@ enum @AccessControlAST {
 
 //--------------------------------------------------------------------------------------------------
 
-enum @AccessControl {
+enum AccessControl {
   case publicAccess
-  case protectedAccess (@UnifiedTypeMapEntry declaringType)
-  case protectedSetAccess (@UnifiedTypeMapEntry declaringType)
-  case privateAccess (@UnifiedTypeMapEntry declaringType)
-  case privateSetAccess (@UnifiedTypeMapEntry declaringType)
-  case fileprivateAccess (@Location declarationLocation)
-  case fileprivateSetAccess (@Location declarationLocation)
+  case protectedAccess (UnifiedTypeMapEntry declaringType)
+  case protectedSetAccess (UnifiedTypeMapEntry declaringType)
+  case privateAccess (UnifiedTypeMapEntry declaringType)
+  case privateSetAccess (UnifiedTypeMapEntry declaringType)
+  case fileprivateAccess (Location declarationLocation)
+  case fileprivateSetAccess (Location declarationLocation)
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  proc checkSetAccess (let @SelfAvailability inOptionalCurrentType,
-                       let @Location inErrorLocation) {
+  proc checkSetAccess (let SelfAvailability inOptionalCurrentType,
+                       let Location inErrorLocation) {
     switch self
     case publicAccess :
     case protectedAccess (declaringType) :
@@ -207,8 +207,8 @@ enum @AccessControl {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  proc checkGetAccess (let @SelfAvailability inOptionalCurrentType,
-                       let @Location inErrorLocation) {
+  proc checkGetAccess (let SelfAvailability inOptionalCurrentType,
+                       let Location inErrorLocation) {
     switch self
     case publicAccess :
     case protectedSetAccess (*) :

@@ -18,26 +18,26 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-abstract class @LexicalInstructionAST {
+abstract class LexicalInstructionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  abstract proc checkLexicalInstruction (?!@LexiqueAnalysisContext ioLexiqueAnalysisContext,
-                                         ?!@LexicalTagMap _ioTagMap)
+  abstract proc checkLexicalInstruction (?!LexiqueAnalysisContext ioLexiqueAnalysisContext,
+                                         ?!LexicalTagMap _ioTagMap)
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  abstract func generateLexicalInstructionCode (?let @String inScannerClassName,
-                                                ?let @LexiqueAnalysisContext inLexiqueAnalysisContext) -> @String
+  abstract func generateLexicalInstructionCode (?let String inScannerClassName,
+                                                ?let LexiqueAnalysisContext inLexiqueAnalysisContext) -> String
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  abstract func lexicalInstructionUsesLoopLocalVariable () -> @Bool
+  abstract func lexicalInstructionUsesLoopLocalVariable () -> Bool
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-   abstract func generateSwiftInstructionCode (?let @String inScannerClassName,
-                                               ?let @LexiqueAnalysisContext inLexiqueAnalysisContext) -> @String
+   abstract func generateSwiftInstructionCode (?let String inScannerClassName,
+                                               ?let LexiqueAnalysisContext inLexiqueAnalysisContext) -> String
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

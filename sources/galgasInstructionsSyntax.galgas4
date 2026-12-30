@@ -26,19 +26,19 @@ syntax extension galgas4Syntax {
   //    S E M A N T I C    I N S T R U C T I O N    L I S T
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction_list> (?!@GalgasDeclarationAST ioDeclarations,
-                                   ![@SemanticInstructionAST] outInstructionsList ) {
-    outInstructionsList = [@SemanticInstructionAST] ()
+  rule <semantic_instruction_list> (?!GalgasDeclarationAST ioDeclarations,
+                                   ![SemanticInstructionAST] outInstructionsList ) {
+    outInstructionsList = [SemanticInstructionAST] ()
     select
     or
       repeat
-        <semantic_instruction> (!?ioDeclarations, ?let @SemanticInstructionAST instruction)
+        <semantic_instruction> (!?ioDeclarations, ?let SemanticInstructionAST instruction)
         outInstructionsList ++= instruction
       while
         select
           $;$
         or
-          let separator = @String.separatorString
+          let separator = String.separatorString
           if not separator.containsCharacter ('\n') then
             error .separator : "instructions on same line should be separated by ';'"
           end
@@ -48,15 +48,15 @@ syntax extension galgas4Syntax {
     select
     or
       $guard$
-      let instructionLocation = @Location.here
+      let instructionLocation = Location.here
       <comma_separated_expression> (!?ioDeclarations, ?let testExpression)
       $else$
       <semantic_instruction_list> (!?ioDeclarations, ?let else_instructionList)
-      let endOf_else_branch = @Location.here
+      let endOf_else_branch = Location.here
       $end$
       <semantic_instruction_list> (!?ioDeclarations, ?let then_instructionList)
-      let endOf_then_branch = @Location.here
-      let instruction = @IfInstructionAST (
+      let endOf_then_branch = Location.here
+      let instruction = IfInstructionAST (
         instructionLocation,
         testExpression,
         then_instructionList,
@@ -72,39 +72,39 @@ syntax extension galgas4Syntax {
   //    M E T H O D    C A L L    I N S T R U C T I O N
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <actual_parameter_list_with_parenthesis> (?!@GalgasDeclarationAST ioDeclarations,
-                                                 ![@ActualParameterAST] outActualParameterList)
+  rule <actual_parameter_list_with_parenthesis> (?!GalgasDeclarationAST ioDeclarations,
+                                                 ![ActualParameterAST] outActualParameterList)
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <syntax_directed_translation_result> (?!@GalgasDeclarationAST ioDeclarations,
-                                            !@AbstractGrammarInstructionSyntaxDirectedTranslationResult result ) {
+  rule <syntax_directed_translation_result> (?!GalgasDeclarationAST ioDeclarations,
+                                            !AbstractGrammarInstructionSyntaxDirectedTranslationResult result ) {
     $($
     $?$
     select
       $*$
-      result = @GrammarInstructionSyntaxDirectedTranslationDropResult (@Location.here)
+      result = GrammarInstructionSyntaxDirectedTranslationDropResult (Location.here)
     or
-      <type_definition> (!?ioDeclarations, ?let @LocatedString actualParameterTypeName)
+      <type_definition> (!?ioDeclarations, ?let LocatedString actualParameterTypeName)
       $identifier$ (?let actualParameterName)
-      result = @GrammarInstructionSyntaxDirectedTranslationResultInDeclaredVar (actualParameterTypeName, actualParameterName)
+      result = GrammarInstructionSyntaxDirectedTranslationResultInDeclaredVar (actualParameterTypeName, actualParameterName)
     or
       $let$
-      <type_definition> (!?ioDeclarations, ?let @LocatedString actualParameterTypeName)
+      <type_definition> (!?ioDeclarations, ?let LocatedString actualParameterTypeName)
       $identifier$ (?let actualParameterName)
-      result = @GrammarInstructionSyntaxDirectedTranslationResultInDeclaredConst (actualParameterTypeName, actualParameterName)
+      result = GrammarInstructionSyntaxDirectedTranslationResultInDeclaredConst (actualParameterTypeName, actualParameterName)
     or
       $identifier$ (?let actualParameterName)
-      result = @GrammarInstructionSyntaxDirectedTranslationResultInVar (actualParameterName)
+      result = GrammarInstructionSyntaxDirectedTranslationResultInVar (actualParameterName)
     end
     $)$
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <actual_input_parameter_list> (?!@GalgasDeclarationAST ioDeclarations,
-                                     ![@ActualInputParameterAST] outActualInputParameterList ) {
-    outActualInputParameterList = [@ActualInputParameterAST] ()
+  rule <actual_input_parameter_list> (?!GalgasDeclarationAST ioDeclarations,
+                                     ![ActualInputParameterAST] outActualInputParameterList ) {
+    outActualInputParameterList = [ActualInputParameterAST] ()
     select
     or
       $($
@@ -113,15 +113,15 @@ syntax extension galgas4Syntax {
           $?$
           let selector = "".here
           $*$
-          outActualInputParameterList ++= @(selector, @InputParameterAnonymousVariable ())
+          outActualInputParameterList ++= @(selector, InputParameterAnonymousVariable ())
         or
           $?selector:$ (?let selector)
           $*$
-          outActualInputParameterList ++= @(selector, @InputParameterAnonymousVariable ())
+          outActualInputParameterList ++= @(selector, InputParameterAnonymousVariable ())
         or
           $?selector:$ (?let selector)
           $var$
-          let @LocatedString actualParameterTypeName
+          let LocatedString actualParameterTypeName
           select
             actualParameterTypeName = "".nowhere
           or
@@ -130,12 +130,12 @@ syntax extension galgas4Syntax {
           $identifier$ (?let actualParameterName)
           outActualInputParameterList ++= @(
             selector,
-            @InputParameterDeclaredVariable (actualParameterTypeName, actualParameterName))
+            InputParameterDeclaredVariable (actualParameterTypeName, actualParameterName))
         or
           $?$
           let selector = "".here
           $var$
-          let @LocatedString actualParameterTypeName
+          let LocatedString actualParameterTypeName
           select
             actualParameterTypeName = "".nowhere
           or
@@ -144,11 +144,11 @@ syntax extension galgas4Syntax {
           $identifier$ (?let actualParameterName)
           outActualInputParameterList ++= @(
             selector,
-            @InputParameterDeclaredVariable (actualParameterTypeName, actualParameterName))
+            InputParameterDeclaredVariable (actualParameterTypeName, actualParameterName))
         or
           $?selector:$ (?let selector)
           $let$
-          let @LocatedString actualParameterTypeName
+          let LocatedString actualParameterTypeName
           select
             actualParameterTypeName = "".nowhere
           or
@@ -157,12 +157,12 @@ syntax extension galgas4Syntax {
           $identifier$ (?let actualParameterName)
           outActualInputParameterList ++= @(
             selector,
-            @InputParameterDeclaredConstant (actualParameterTypeName, actualParameterName))
+            InputParameterDeclaredConstant (actualParameterTypeName, actualParameterName))
         or
           $?$
           let selector = "".here
           $let$
-          let @LocatedString actualParameterTypeName
+          let LocatedString actualParameterTypeName
           select
             actualParameterTypeName = "".nowhere
           or
@@ -171,16 +171,16 @@ syntax extension galgas4Syntax {
           $identifier$ (?let actualParameterName)
           outActualInputParameterList ++= @(
             selector,
-            @InputParameterDeclaredConstant (actualParameterTypeName, actualParameterName))
+            InputParameterDeclaredConstant (actualParameterTypeName, actualParameterName))
         or
           $?selector:$ (?let selector)
           $identifier$ (?let actualParameterName)
-          outActualInputParameterList ++= @(selector, @InputParameterVariable (actualParameterName))
+          outActualInputParameterList ++= @(selector, InputParameterVariable (actualParameterName))
         or
           $?$
           let selector = "".here
           $identifier$ (?let actualParameterName)
-          outActualInputParameterList ++= @(selector, @InputParameterVariable (actualParameterName))
+          outActualInputParameterList ++= @(selector, InputParameterVariable (actualParameterName))
         end
       while
         $,$

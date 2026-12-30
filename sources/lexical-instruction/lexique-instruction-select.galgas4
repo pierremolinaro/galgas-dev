@@ -22,14 +22,14 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_instruction> (?![@LexicalInstructionAST] ioInstructionList) {
+  rule <lexical_instruction> (?![LexicalInstructionAST] ioInstructionList) {
     $select$
-    var [@LexicalSelectBranchAST] lexicalWhileBranchList = @()
+    var [LexicalSelectBranchAST] lexicalWhileBranchList = @()
     repeat
       $case$
-      <lexical_expression> (?let @LexicalExpressionAST selectExpression)
+      <lexical_expression> (?let LexicalExpressionAST selectExpression)
       $:$
-      var [@LexicalInstructionAST] selectInstructionList = @()
+      var [LexicalInstructionAST] selectInstructionList = @()
       repeat
       while
         <lexical_instruction> (!?selectInstructionList)
@@ -38,13 +38,13 @@ syntax extension galgas4Syntax {
     while
     end
     $default$
-    var [@LexicalInstructionAST] defaultInstructionList = @()
+    var [LexicalInstructionAST] defaultInstructionList = @()
     repeat
     while
       <lexical_instruction> (!?defaultInstructionList)
     end
     $end$
-    ioInstructionList ++= @LexicalSelectInstructionAST (
+    ioInstructionList ++= LexicalSelectInstructionAST (
       lexicalWhileBranchList,
       defaultInstructionList
     )
@@ -58,22 +58,22 @@ syntax extension galgas4Syntax {
 //! AST
 //--------------------------------------------------------------------------------------------------
 
-final class @LexicalSelectInstructionAST : @LexicalInstructionAST {
-  private let [@LexicalSelectBranchAST] mLexicalSelectBranchList
-  private let [@LexicalInstructionAST] mDefaultInstructionList
+final class LexicalSelectInstructionAST : LexicalInstructionAST {
+  private let [LexicalSelectBranchAST] mLexicalSelectBranchList
+  private let [LexicalInstructionAST] mDefaultInstructionList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalInstruction (?!@LexiqueAnalysisContext ioLexiqueAnalysisContext,
-                                         ?!@LexicalTagMap ioTagMap)  {
+  override proc checkLexicalInstruction (?!LexiqueAnalysisContext ioLexiqueAnalysisContext,
+                                         ?!LexicalTagMap ioTagMap)  {
     for lexicalSelectBranch in self.mLexicalSelectBranchList do
       lexicalSelectBranch.mSelectExpression.checkLexicalExpression (!?ioLexiqueAnalysisContext)
-      var tagMap = @LexicalTagMap (!overridenMap: ioTagMap)
+      var tagMap = LexicalTagMap (!overridenMap: ioTagMap)
       for entry in lexicalSelectBranch.mSelectInstructionList do
         entry.checkLexicalInstruction (!?ioLexiqueAnalysisContext, !?tagMap)
       end
     end
-    var tagMap = @LexicalTagMap (!overridenMap: ioTagMap)
+    var tagMap = LexicalTagMap (!overridenMap: ioTagMap)
     for entry in self.mDefaultInstructionList do
       entry.checkLexicalInstruction (!?ioLexiqueAnalysisContext, !?tagMap)
     end
@@ -81,8 +81,8 @@ final class @LexicalSelectInstructionAST : @LexicalInstructionAST {
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  override func generateSwiftInstructionCode (?let @String inScannerClassName,
-                                              ?let @LexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
+  override func generateSwiftInstructionCode (?let String inScannerClassName,
+                                              ?let LexiqueAnalysisContext inLexiqueAnalysisContext) -> String {
     result = ""
   //---
     for lexicalSelectBranch in self.mLexicalSelectBranchList
@@ -112,7 +112,7 @@ final class @LexicalSelectInstructionAST : @LexicalInstructionAST {
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  override func lexicalInstructionUsesLoopLocalVariable () -> @Bool {
+  override func lexicalInstructionUsesLoopLocalVariable () -> Bool {
     result = false
     for entry in self.mLexicalSelectBranchList while not result do
       for inst in entry.mSelectInstructionList while not result do
@@ -126,8 +126,8 @@ final class @LexicalSelectInstructionAST : @LexicalInstructionAST {
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  override func generateLexicalInstructionCode (?let @String inScannerClassName,
-                                  ?let @LexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
+  override func generateLexicalInstructionCode (?let String inScannerClassName,
+                                  ?let LexiqueAnalysisContext inLexiqueAnalysisContext) -> String {
     result = ""
   //---
     for lexicalSelectBranch in self.mLexicalSelectBranchList

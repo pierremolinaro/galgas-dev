@@ -26,13 +26,13 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <primary> (?!@GalgasDeclarationAST ioDeclarations,
-                 !@SemanticExpressionAST outExpression) {
+  rule <primary> (?!GalgasDeclarationAST ioDeclarations,
+                 !SemanticExpressionAST outExpression) {
     $"""string#($ (?let openingString)
     <template_string_instruction> (!?ioDeclarations, ?let firstInstruction)
     <template_string_instruction_list> (!?ioDeclarations, ?let followingInstructionList)
     $)#string"""$ (?let closingString)
-    outExpression = @TemplateStringExpressionAST (openingString, [firstInstruction] + followingInstructionList, closingString)
+    outExpression = TemplateStringExpressionAST (openingString, [firstInstruction] + followingInstructionList, closingString)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -43,14 +43,14 @@ syntax extension galgas4Syntax {
 //!   AST
 //--------------------------------------------------------------------------------------------------
 
-final class @TemplateStringExpressionAST : @SemanticExpressionAST {
-  private let @LocatedString mOpeningString
-  private let [@TemplateStringAbstractInstructionAST] mInstructionList
-  private let @LocatedString mClosingString
+final class TemplateStringExpressionAST : SemanticExpressionAST {
+  private let LocatedString mOpeningString
+  private let [TemplateStringAbstractInstructionAST] mInstructionList
+  private let LocatedString mClosingString
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterExpressionInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
+  override proc enterExpressionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
     for instruction in self.mInstructionList do
       instruction.enterExpressionInSemanticContext (!?ioTypeMap)
     end
@@ -58,20 +58,20 @@ final class @TemplateStringExpressionAST : @SemanticExpressionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
-                                           ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                           ?inferenceType: let @UnifiedTypeMapEntry _inType,
-                                           let @AnalysisContext inAnalysisContext,
-                                           ?!@UnifiedTypeMap ioTypeMap,
-                                           ?!@LocalVarManager ioVariableMap,
-                                           !@SemanticExpressionForGeneration outExpression) {
+  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let LocatedString inUsefulnessCallerEntityName,
+                                           ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                                           ?inferenceType: let UnifiedTypeMapEntry _inType,
+                                           let AnalysisContext inAnalysisContext,
+                                           ?!UnifiedTypeMap ioTypeMap,
+                                           ?!LocalVarManager ioVariableMap,
+                                           !SemanticExpressionForGeneration outExpression) {
    let lines = self.mOpeningString.string.componentsSeparatedByString ('\n')
    if lines.count < 2 then
      error self.mOpeningString : "a template opening string should contain almost 2 lines" spoil outExpression
    elsif lines [0] != "" then
      error self.mOpeningString : "no character allowed after the opening \"\"\"" spoil outExpression
    end
-   var [@TemplateStringInstructionForGeneration] instructionListIR = []
+   var [TemplateStringInstructionForGeneration] instructionListIR = []
    for instruction in self.mInstructionList do
      instruction.templateInstructionAnalysis (
         inUsefulnessCallerEntityName,
@@ -82,7 +82,7 @@ final class @TemplateStringExpressionAST : @SemanticExpressionAST {
         !?instructionListIR
       )
     end
-    outExpression = @TemplateStringExpressionForGeneration (
+    outExpression = TemplateStringExpressionForGeneration (
       inAnalysisContext.predefinedTypes.mStringType,
       self.mOpeningString.location,
       self.mOpeningString.string.removingFirst (1), // Remove heading '\n'
@@ -99,18 +99,18 @@ final class @TemplateStringExpressionAST : @SemanticExpressionAST {
 //! CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @TemplateStringExpressionForGeneration : @SemanticExpressionForGeneration {
-  private let @String mOpeningString
-  private let [@TemplateStringInstructionForGeneration] mInstructionList
-  private let @String mClosingString
+final class TemplateStringExpressionForGeneration : SemanticExpressionForGeneration {
+  private let String mOpeningString
+  private let [TemplateStringInstructionForGeneration] mInstructionList
+  private let String mClosingString
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateExpression (?!@String ioGeneratedCode,
-                                    ?!@StringSet ioInclusionSet,
-                                    ?!@U32 ioTemporaryVariableIndex,
-                                    ?!@StringSet ioUnusedVariableCppNameSet,
-                                    !@String outCppExpression) {
+  override proc generateExpression (?!String ioGeneratedCode,
+                                    ?!StringSet ioInclusionSet,
+                                    ?!U32 ioTemporaryVariableIndex,
+                                    ?!StringSet ioUnusedVariableCppNameSet,
+                                    !String outCppExpression) {
     !?ioUnusedVariableCppNameSet.removeKey (gCompilerCppName)
     let varName = "str" + ioTemporaryVariableIndex.string
     let columnVarName = "column" + ioTemporaryVariableIndex.string

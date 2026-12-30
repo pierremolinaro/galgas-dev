@@ -21,10 +21,10 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <primary> (?!@GalgasDeclarationAST _ioDeclarations,
-                 !@SemanticExpressionAST outExpression ) {
+  rule <primary> (?!GalgasDeclarationAST _ioDeclarations,
+                 !SemanticExpressionAST outExpression ) {
     $identifier$ (?let identifier)
-    outExpression = @VarInExpressionAST (identifier)
+    outExpression = VarInExpressionAST (identifier)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -35,31 +35,31 @@ syntax extension galgas4Syntax {
 //!   AST
 //--------------------------------------------------------------------------------------------------
 
-final class @VarInExpressionAST : @SemanticExpressionAST {
-  private let @LocatedString mVarName
+final class VarInExpressionAST : SemanticExpressionAST {
+  private let LocatedString mVarName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterExpressionInSemanticContext (?!@UnifiedTypeMap _ioTypeMap) {
+  override proc enterExpressionInSemanticContext (?!UnifiedTypeMap _ioTypeMap) {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticExpression (
-        ?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
-        ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
-        ?inferenceType: let @UnifiedTypeMapEntry _inType,
-        let @AnalysisContext _inAnalysisContext,
-        ?!@UnifiedTypeMap _ioTypeMap,
-        ?!@LocalVarManager ioVariableMap,
-        !@SemanticExpressionForGeneration outExpression ) {
+        ?usefulnessCallerEntityName: let LocatedString inUsefulnessCallerEntityName,
+        ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
+        ?inferenceType: let UnifiedTypeMapEntry _inType,
+        let AnalysisContext _inAnalysisContext,
+        ?!UnifiedTypeMap _ioTypeMap,
+        ?!LocalVarManager ioVariableMap,
+        !SemanticExpressionForGeneration outExpression ) {
     !?ioVariableMap.searchForReadAccess (
       self.mVarName,
-      ?let @UnifiedTypeMapEntry type,
-      ?let @String sourceVariableCppName,
-      ?let @String nameForCheckingFormalParameterUsing
+      ?let UnifiedTypeMapEntry type,
+      ?let String sourceVariableCppName,
+      ?let String nameForCheckingFormalParameterUsing
     )
-    outExpression = @VarInExpressionForGeneration (
+    outExpression = VarInExpressionForGeneration (
       type,
       self.mVarName.location,
       sourceVariableCppName,
@@ -80,17 +80,17 @@ final class @VarInExpressionAST : @SemanticExpressionAST {
 //! CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @VarInExpressionForGeneration : @SemanticExpressionForGeneration {
-  public let @String mCppVarName
-  public let @String mNameForCheckingFormalParameterUsing
+final class VarInExpressionForGeneration : SemanticExpressionForGeneration {
+  public let String mCppVarName
+  public let String mNameForCheckingFormalParameterUsing
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateExpression (?!@String _ioGeneratedCode,
-                                    ?!@StringSet ioInclusionSet,
-                                    ?!@U32 _ioTemporaryVariableIndex,
-                                    ?!@StringSet ioUnusedVariableCppNameSet,
-                                    !@String outCppExpression) {
+  override proc generateExpression (?!String _ioGeneratedCode,
+                                    ?!StringSet ioInclusionSet,
+                                    ?!U32 _ioTemporaryVariableIndex,
+                                    ?!StringSet ioUnusedVariableCppNameSet,
+                                    !String outCppExpression) {
     self.mResultType.addHeaderFileName (!?ioInclusionSet)
     !?ioUnusedVariableCppNameSet.removeKey (self.mNameForCheckingFormalParameterUsing)
   //--- Global constant ?

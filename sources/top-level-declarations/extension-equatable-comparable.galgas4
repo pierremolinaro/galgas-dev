@@ -21,7 +21,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <declaration> (?!@GalgasDeclarationAST ioDeclarations) {
+  rule <declaration> (?!GalgasDeclarationAST ioDeclarations) {
     $extension$
     <simple_type_definition> (!?ioDeclarations, ?let typeName)
     select
@@ -29,14 +29,14 @@ syntax extension galgas4Syntax {
       $:$
       select
         $#equatable$
-        ioDeclarations.mDeclarationList ++= @EquatableExtensionAST (
+        ioDeclarations.mDeclarationList ++= EquatableExtensionAST (
           !isPredefined: false,
           typeName,
           .equatable
         )
       or
         $#comparable$
-        ioDeclarations.mDeclarationList ++= @EquatableExtensionAST (
+        ioDeclarations.mDeclarationList ++= EquatableExtensionAST (
           !isPredefined: false,
           typeName,
           .comparable
@@ -57,11 +57,11 @@ syntax extension galgas4Syntax {
 
 //--------------------------------------------------------------------------------------------------
 
-proc handleEquatableComparableExtension (?!@EquatableExtensionMap ioEquatableExtensionMap,
-                                         let @LocatedString inTypeName,
-                                         ?!@TypeFeatures ioFeatures,
-                                         ?acceptEquatable: let @Bool inAcceptEquatable,
-                                         ?acceptComparable: let @Bool inAcceptComparable) {
+proc handleEquatableComparableExtension (?!EquatableExtensionMap ioEquatableExtensionMap,
+                                         let LocatedString inTypeName,
+                                         ?!TypeFeatures ioFeatures,
+                                         ?acceptEquatable: let Bool inAcceptEquatable,
+                                         ?acceptComparable: let Bool inAcceptComparable) {
   if let node = ioEquatableExtensionMap [inTypeName] then
     let location = ioEquatableExtensionMap.locationForKey (inTypeName)
     !?ioEquatableExtensionMap.removeKey (inTypeName, ?*)
@@ -94,42 +94,42 @@ proc handleEquatableComparableExtension (?!@EquatableExtensionMap ioEquatableExt
 
 //--------------------------------------------------------------------------------------------------
 
-enum @EquatableComparableExtension {
+enum EquatableComparableExtension {
   case equatable
   case comparable
 }
 
 //--------------------------------------------------------------------------------------------------
 
-map @EquatableExtensionMap {
-  public let @EquatableComparableExtension mExtension
+map EquatableExtensionMap {
+  public let EquatableComparableExtension mExtension
   #insertSetter insertKey #errorMessage "the '%K' type is already declared equatable or commarable in %L"
   #removeSetter removeKey #errorMessage "internal error ('%K' type)"
 }
 
 //--------------------------------------------------------------------------------------------------
 
-final class @EquatableExtensionAST : @SemanticDeclarationAST {
-  private let @LocatedString mTypeName
-  private let @EquatableComparableExtension mExtension
+final class EquatableExtensionAST : SemanticDeclarationAST {
+  private let LocatedString mTypeName
+  private let EquatableComparableExtension mExtension
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func keyRepresentation () -> @String {
+  override func keyRepresentation () -> String {
     result = equatableNameForUsefulEntitiesGraph (self.mTypeName)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInGraph (
-          ?!@SemanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
-          ?!@EquatableExtensionMap ioEquatableExtensionMap,
-          ?!@ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
-          ?!@ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
-          ?!@ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
-          ?!@ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
-          ?![@SemanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @LocatedString (self.keyRepresentation, self.mTypeName.location)
+          ?!SemanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
+          ?!EquatableExtensionMap ioEquatableExtensionMap,
+          ?!ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
+          ?!ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
+          ?!ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
+          ?!ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
+          ?![SemanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
+    let key = LocatedString (self.keyRepresentation, self.mTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
     !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: @("@" + self.mTypeName, self.mTypeName))
   //---
@@ -162,25 +162,25 @@ final class @EquatableExtensionAST : @SemanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInSemanticContext (
-    ?!@EquatableExtensionMap _ioEquatableExtensionMap,
-    let @ExtensionInitializerForBuildingContext _inExtensionInitializerMapForBuildingContext,
-    let @ExtensionMethodMapForBuildingContext _inExtensionMethodMapForBuildingContext,
-    let @ExtensionGetterMapForBuildingContext _inExtensionGetterMapForBuildingContext,
-    let @ExtensionSetterMapForBuildingContext _inExtensionSetterMapForBuildingContext,
-    ?!@UnifiedTypeMap _ioTypeMap,
-    ?!@SemanticContext _ioSemanticContext) {
+    ?!EquatableExtensionMap _ioEquatableExtensionMap,
+    let ExtensionInitializerForBuildingContext _inExtensionInitializerMapForBuildingContext,
+    let ExtensionMethodMapForBuildingContext _inExtensionMethodMapForBuildingContext,
+    let ExtensionGetterMapForBuildingContext _inExtensionGetterMapForBuildingContext,
+    let ExtensionSetterMapForBuildingContext _inExtensionSetterMapForBuildingContext,
+    ?!UnifiedTypeMap _ioTypeMap,
+    ?!SemanticContext _ioSemanticContext) {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc semanticAnalysis (
-                ?![@LocatedString] _ioUsefulnessRootEntities,
-                ?!@UsefulEntitiesGraph _ioUsefulEntitiesGraph,
-                let @String _inProductDirectory,
-                let @SemanticContext _inSemanticContext,
-                ?!@UnifiedTypeMap _ioTypeMap,
-                let @PredefinedTypes _inPredefinedTypes,
-                ?![@SemanticDeclarationForGeneration] _ioSemanticDeclarationListForGeneration) {
+                ?![LocatedString] _ioUsefulnessRootEntities,
+                ?!UsefulEntitiesGraph _ioUsefulEntitiesGraph,
+                let String _inProductDirectory,
+                let SemanticContext _inSemanticContext,
+                ?!UnifiedTypeMap _ioTypeMap,
+                let PredefinedTypes _inPredefinedTypes,
+                ?![SemanticDeclarationForGeneration] _ioSemanticDeclarationListForGeneration) {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

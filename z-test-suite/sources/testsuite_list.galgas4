@@ -2,17 +2,17 @@
 
 extern proc testsuite_hand_coded ()
 
-extension [@String] : #equatable {
+extension [String] : #equatable {
 }
 
 proc testsuite_list() {
-  var strList = [@String] []
+  var strList = [String] []
   !?strList.append ("a")
   !?strList.append ("b")
   !?strList.append ("c")
   !?strList.append ("d")
   println ("*************************************** begin of list direct access")
-  var @String s = strList [0]
+  var String s = strList [0]
   println (s.description)
   s = strList [1]
   println (s.description)
@@ -26,19 +26,19 @@ proc testsuite_list() {
   strList += strList
   println (s.description)
   println ("*************************************** begin of list compare")
-  let aList = [@String] ["az"]
-  let bList = [@String] ["az"]
-  let @Bool comp = aList == bList
+  let aList = [String] ["az"]
+  let bList = [String] ["az"]
+  let Bool comp = aList == bList
   println (comp.description)
   println ("*************************************** begin of collection value")
-  var s1 = [@String] ["a"]
+  var s1 = [String] ["a"]
   !?s1.append ("b")
-  var s2 = [@String] ["c"]
+  var s2 = [String] ["c"]
   !?s2.append ("d")
   s2 += ["e"]
   let str = s1 + s2
   println (str.description)
-  let str2 = [@String] ["a", "b", "c", "d", "e"]
+  let str2 = [String] ["a", "b", "c", "d", "e"]
   println (str2.description)
 }
 

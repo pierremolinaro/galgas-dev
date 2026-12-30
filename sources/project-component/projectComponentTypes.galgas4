@@ -23,7 +23,7 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-optionset @ProjectTargets {
+optionset ProjectTargets {
   case makefileUnix
   case makefileMacOS
   case makefileX86Linux32OnMac
@@ -38,47 +38,47 @@ optionset @ProjectTargets {
 
 //-----------------------------------------------------------------*
 
-map @LexicalStyleMap {
-  public let @LocatedString mComment
-  public let @U32 mStyleIndex // Always > 0
+map LexicalStyleMap {
+  public let LocatedString mComment
+  public let U32 mStyleIndex // Always > 0
   #insertSetter insert #errorMessage "the '%K' style is already declared in %L"
   #searchMethod search #errorMessage "the '%K' style is not declared"
 }
 
 //--------------------------------------------------------------------------------------------------
 
-struct @ProjectBuildOption {
-  let @LocatedString mIdentifier
-  let @LocatedChar mInvocationChar
-  let @LocatedString mInvocationString
-  let @LocatedString mExplanationString
+struct ProjectBuildOption {
+  let LocatedString mIdentifier
+  let LocatedChar mInvocationChar
+  let LocatedString mInvocationString
+  let LocatedString mExplanationString
 }
 
 //--------------------------------------------------------------------------------------------------
 
-struct @ProjectBuildSource {
-  let @LocatedString mSourceExtension
-  let @LocatedString mGrammar
-  let @Bool mPerformParsing
-  let @LocatedString mProcedureName
+struct ProjectBuildSource {
+  let LocatedString mSourceExtension
+  let LocatedString mGrammar
+  let Bool mPerformParsing
+  let LocatedString mProcedureName
 }
 
 //--------------------------------------------------------------------------------------------------
 
-struct @ProjectSettings {
-  let @String productName #initArgLabel
-  let @U32 majorVersion #initArgLabel
-  let @U32 minorVersion #initArgLabel
-  let @U32 revision #initArgLabel
-  let @ProjectTargets targets #initArgLabel
-  let @LocatedString libpmCustomPath #initArgLabel
-  let @LocatedString macAppBundleBaseName #initArgLabel
-  let @LocatedString macAppCodeSign #initArgLabel
-  let @LexicalStyleMap lexicalStyleMap #initArgLabel
-  let [@ProjectBuildOption] boolBuildOptionArray #initArgLabel
-  let [@ProjectBuildOption] stringBuildOptionArray #initArgLabel
-  let [@ProjectBuildOption] u32BuildOptionArray #initArgLabel
-  let [@ProjectBuildSource] projectBuildSourceArray #initArgLabel
+struct ProjectSettings {
+  let String productName #initArgLabel
+  let U32 majorVersion #initArgLabel
+  let U32 minorVersion #initArgLabel
+  let U32 revision #initArgLabel
+  let ProjectTargets targets #initArgLabel
+  let LocatedString libpmCustomPath #initArgLabel
+  let LocatedString macAppBundleBaseName #initArgLabel
+  let LocatedString macAppCodeSign #initArgLabel
+  let LexicalStyleMap lexicalStyleMap #initArgLabel
+  let [ProjectBuildOption] boolBuildOptionArray #initArgLabel
+  let [ProjectBuildOption] stringBuildOptionArray #initArgLabel
+  let [ProjectBuildOption] u32BuildOptionArray #initArgLabel
+  let [ProjectBuildSource] projectBuildSourceArray #initArgLabel
 }
 
 //--------------------------------------------------------------------------------------------------

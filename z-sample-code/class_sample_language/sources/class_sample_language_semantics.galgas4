@@ -1,45 +1,45 @@
 
 
-abstract class @DeclarationAST {
+abstract class DeclarationAST {
 
-  abstract proc buildGraph (?!@InheritanceGraph ioGraph)
+  abstract proc buildGraph (?!InheritanceGraph ioGraph)
 
-  abstract proc generateCode (?!@String ioCodeToGenerate)
+  abstract proc generateCode (?!String ioCodeToGenerate)
 
 }
 
-final class @ClassWithoutSuperClassAST : @DeclarationAST {
-  public let @LocatedString mClassName
+final class ClassWithoutSuperClassAST : DeclarationAST {
+  public let LocatedString mClassName
 }
 
-final class @ClassWithSuperClassAST : @DeclarationAST {
-  public let @LocatedString mClassName
-  public let @LocatedString mSuperClassName
+final class ClassWithSuperClassAST : DeclarationAST {
+  public let LocatedString mClassName
+  public let LocatedString mSuperClassName
 }
 
 
-graph @InheritanceGraph : @DeclarationAST {
+graph InheritanceGraph : DeclarationAST {
   #insertSetter addNode #errorMessage "the '%K' class is already declared"
 }
 
-override proc @ClassWithoutSuperClassAST.buildGraph
-  (?!@InheritanceGraph ioGraph ) {
+override proc ClassWithoutSuperClassAST.buildGraph
+  (?!InheritanceGraph ioGraph ) {
   !?ioGraph.addNode (self.mClassName, self)
 }
 
-override proc @ClassWithSuperClassAST.buildGraph
-  (?!@InheritanceGraph ioGraph ) {
+override proc ClassWithSuperClassAST.buildGraph
+  (?!InheritanceGraph ioGraph ) {
   !?ioGraph.addNode (self.mClassName, self)
   !?ioGraph.addEdge (!from: self.mClassName, !to: self.mSuperClassName)
 }
 
-override proc @ClassWithoutSuperClassAST.generateCode
-  (?!@String ioCodeToGenerate ) {
+override proc ClassWithoutSuperClassAST.generateCode
+  (?!String ioCodeToGenerate ) {
   ioCodeToGenerate += "class " + self.mClassName + " { } ;\n"
 }
 
-override proc @ClassWithSuperClassAST.generateCode
-  (?!@String ioCodeToGenerate ) {
+override proc ClassWithSuperClassAST.generateCode
+  (?!String ioCodeToGenerate ) {
   ioCodeToGenerate += "class " + self.mClassName + " : " + self.mSuperClassName + " { } ;\n"
 }
 

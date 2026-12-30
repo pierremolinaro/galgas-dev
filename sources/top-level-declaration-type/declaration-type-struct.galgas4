@@ -21,10 +21,10 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <declaration> (?!@GalgasDeclarationAST ioDeclarations) {
+  rule <declaration> (?!GalgasDeclarationAST ioDeclarations) {
     $struct$
-    $@type$ (?let @LocatedString structTypeName) indexing (structDefinition)
-    let @StructComparison comparison
+    $@type$ (?let LocatedString structTypeName) indexing (structDefinition)
+    let StructComparison comparison
     select
       comparison = .none
     or
@@ -35,7 +35,7 @@ syntax extension galgas4Syntax {
       comparison = .equatable
     end
     ${$
-    var [@PropertyInCollectionAST] propertyList = @()
+    var [PropertyInCollectionAST] propertyList = @()
     repeat
     while
       <property_declaration> (!?ioDeclarations, !?propertyList)
@@ -43,7 +43,7 @@ syntax extension galgas4Syntax {
       <method_declaration> (structTypeName, !?ioDeclarations)
     end
     $}$
-    ioDeclarations.mDeclarationList ++= @StructDeclarationAST (
+    ioDeclarations.mDeclarationList ++= StructDeclarationAST (
       !isPredefined: false,
       structTypeName,
       propertyList,
@@ -59,11 +59,11 @@ syntax extension galgas4Syntax {
 
 //--------------------------------------------------------------------------------------------------
 
-private let @StringSet kForbiddenKeysForStruct = ["description", "object", "dynamicType"]
+private let StringSet kForbiddenKeysForStruct = ["description", "object", "dynamicType"]
 
 //--------------------------------------------------------------------------------------------------
 
-enum @StructComparison {
+enum StructComparison {
   case none
   case equatable
   case comparable
@@ -71,16 +71,16 @@ enum @StructComparison {
 
 //--------------------------------------------------------------------------------------------------
 
-final class @StructDeclarationAST : @SemanticDeclarationAST {
-  public let @LocatedString structTypeName
-  private let [@PropertyInCollectionAST] mStructurePropertyListAST
-  private let @String enumeratedElementTypeName #initArgLabel // Empty string if not enumerable
-  private let @StructComparison comparison #initArgLabel
-  private let @Bool isUsefullStruct #initArgLabel
+final class StructDeclarationAST : SemanticDeclarationAST {
+  public let LocatedString structTypeName
+  private let [PropertyInCollectionAST] mStructurePropertyListAST
+  private let String enumeratedElementTypeName #initArgLabel // Empty string if not enumerable
+  private let StructComparison comparison #initArgLabel
+  private let Bool isUsefullStruct #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc declareType (?!@UnifiedTypeMap ioTypeMap) {
+  override proc declareType (?!UnifiedTypeMap ioTypeMap) {
     !?ioTypeMap.declareNewType (
       !typeName: self.structTypeName,
       !isPredefined: self.isPredefined,
@@ -96,43 +96,43 @@ final class @StructDeclarationAST : @SemanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInGraph (
-    ?!@SemanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
-    ?!@EquatableExtensionMap _ioEquatableExtensionMap,
-    ?!@ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
-    ?!@ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
-    ?!@ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
-    ?!@ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
-    ?![@SemanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @LocatedString ("@" + self.structTypeName, self.structTypeName.location)
+    ?!SemanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
+    ?!EquatableExtensionMap _ioEquatableExtensionMap,
+    ?!ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
+    ?!ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
+    ?!ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
+    ?!ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
+    ?![SemanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
+    let key = LocatedString ("@" + self.structTypeName, self.structTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
     for property in self.mStructurePropertyListAST do
-      let propertyKey = @LocatedString ("@" + property.typeName, property.typeName.location)
+      let propertyKey = LocatedString ("@" + property.typeName, property.typeName.location)
       !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: propertyKey)
     end
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func keyRepresentation () -> @String {
+  override func keyRepresentation () -> String {
     result = "struct @" + self.structTypeName
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInSemanticContext (
-    ?!@EquatableExtensionMap ioEquatableExtensionMap,
-    let @ExtensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
-    let @ExtensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
-    let @ExtensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
-    let @ExtensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
-    ?!@UnifiedTypeMap ioTypeMap,
-    ?!@SemanticContext ioSemanticContext) {
+    ?!EquatableExtensionMap ioEquatableExtensionMap,
+    let ExtensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
+    let ExtensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
+    let ExtensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
+    let ExtensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
+    ?!UnifiedTypeMap ioTypeMap,
+    ?!SemanticContext ioSemanticContext) {
   //--- Struct type index
     !?ioTypeMap.makeEntry (self.structTypeName, ?let structTypeIndex)
   //--- Class functions and property map
-    var @PropertyMap propertyMap = @()
-    var [@FunctionSignatureElement] constructorPropertyTypeList = @()
-    var [@TypedProperty] typedPropertyList = @()
+    var PropertyMap propertyMap = @()
+    var [FunctionSignatureElement] constructorPropertyTypeList = @()
+    var [TypedProperty] typedPropertyList = @()
     for property in self.mStructurePropertyListAST do
       !?ioTypeMap.makeEntry (property.typeName, ?let propertyTypeEntry)
       let selector = (if property.hasSelector then property.name.string else "" end).nowhere
@@ -154,11 +154,11 @@ final class @StructDeclarationAST : @SemanticDeclarationAST {
       )
     end
   //--- Getters
-    commonGetterMapForAllTypes (!?ioTypeMap, ?var @GetterMap getterMap)
+    commonGetterMapForAllTypes (!?ioTypeMap, ?var GetterMap getterMap)
   //--- Add Extensions
-    var @SetterMap setterMap = @()
-    var @InitializerMap initializerMap = @()
-    var @InstanceMethodMap instanceMethodMap = @()
+    var SetterMap setterMap = @()
+    var InitializerMap initializerMap = @()
+    var InstanceMethodMap instanceMethodMap = @()
     addExtensions (
       inExtensionInitializerMapForBuildingContext,
       inExtensionMethodMapForBuildingContext,
@@ -174,7 +174,7 @@ final class @StructDeclarationAST : @SemanticDeclarationAST {
       !?instanceMethodMap,
       !acceptSetters: true
     )
-    var features = @TypeFeatures ()
+    var features = TypeFeatures ()
       | .generateDescriptionGetterDeclaration
   //--- Synthetize an initializer, if the structure defines none
     if initializerMap.count == 0 then
@@ -201,14 +201,14 @@ final class @StructDeclarationAST : @SemanticDeclarationAST {
       !acceptComparable: true
     )
   //--- Enumeration by "for" instruction
-    let @UnifiedTypeMapEntry enumeratedType
+    let UnifiedTypeMapEntry enumeratedType
     if self.enumeratedElementTypeName == "" then
       enumeratedType = .null
     else
      !?ioTypeMap.makeEntryFromString (self.enumeratedElementTypeName, ?enumeratedType)
     end
   //--- Enter in type map
-    let typeDefinition = @UnifiedTypeDefinition (
+    let typeDefinition = UnifiedTypeDefinition (
       !typeName: self.structTypeName,
       !isPredefined: self.isPredefined,
       !isConcrete: true,
@@ -242,28 +242,28 @@ final class @StructDeclarationAST : @SemanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc semanticAnalysis
-              (?![@LocatedString] ioUsefulnessRootEntities,
-              ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
-              let @String _inProductDirectory,
-              let @SemanticContext inSemanticContext,
-              ?!@UnifiedTypeMap ioTypeMap,
-              let @PredefinedTypes inPredefinedTypes,
-              ?![@SemanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
+              (?![LocatedString] ioUsefulnessRootEntities,
+              ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
+              let String _inProductDirectory,
+              let SemanticContext inSemanticContext,
+              ?!UnifiedTypeMap ioTypeMap,
+              let PredefinedTypes inPredefinedTypes,
+              ?![SemanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
     let structType = ioTypeMap.typeMapEntryForLKey (self.structTypeName)
     let structNameForUsefulness = typeNameForUsefulEntitiesGraph (self.structTypeName)
   //---
     if self.mStructurePropertyListAST.count == 0 then
       error self.structTypeName: "a structure cannot be empty: it must have at least one property"
     end
-    var [@TypedProperty] typedPropertyList = @()
-    var [@TypedProperty] constructorArgumentList = @()
-    var @PropertyIndexMap propertyMap = @()
+    var [TypedProperty] typedPropertyList = @()
+    var [TypedProperty] constructorArgumentList = @()
+    var PropertyIndexMap propertyMap = @()
     for property in self.mStructurePropertyListAST do
       let propertyTypeNameForUsefulness = typeNameForUsefulEntitiesGraph (property.typeName)
       !?ioUsefulEntitiesGraph.addEdge (!from: structNameForUsefulness, !to: propertyTypeNameForUsefulness)
       let t = ioTypeMap.typeMapEntryForLKey (property.typeName)
       if kForbiddenKeysForStruct.contains (property.name.string) then
-        var @String m = "an property cannot be named:"
+        var String m = "an property cannot be named:"
         for s in kForbiddenKeysForStruct do
           m += " " + s
         end
@@ -318,7 +318,7 @@ final class @StructDeclarationAST : @SemanticDeclarationAST {
     )
   //---
     let constructorNeedsCompilerVar = not unusedVariableCppNameSet.contains (gCompilerCppName)
-    ioSemanticDeclarationListForGeneration ++= @StructTypeForGeneration (
+    ioSemanticDeclarationListForGeneration ++= StructTypeForGeneration (
       !infoMessage: "struct " + self.structTypeName,
       structType,
       typedPropertyList,
@@ -354,16 +354,16 @@ final class @StructDeclarationAST : @SemanticDeclarationAST {
 //   CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @StructTypeForGeneration : @SemanticTypeForGeneration {
-  private let [@TypedProperty] mTypedPropertyList
-  private let [@TypedProperty] mConstructorArgumentList
-  private let @String mConstructorInitializationCode
-  private let @Bool mConstructorNeedsCompilerVar
-  private let @Bool synthetizeAnInitializer
+final class StructTypeForGeneration : SemanticTypeForGeneration {
+  private let [TypedProperty] mTypedPropertyList
+  private let [TypedProperty] mConstructorArgumentList
+  private let String mConstructorInitializationCode
+  private let Bool mConstructorNeedsCompilerVar
+  private let Bool synthetizeAnInitializer
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendDeclaration1 (?!@StringSet ioInclusionSet, !@String outHeader) {
+  override proc appendDeclaration1 (?!StringSet ioInclusionSet, !String outHeader) {
     for property in self.mTypedPropertyList do
       property.typeEntry.addHeaderFileName1 (!?ioInclusionSet)
     end
@@ -393,9 +393,9 @@ final class @StructTypeForGeneration : @SemanticTypeForGeneration {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc appendSpecificImplementation
-    (let @UnifiedTypeMap _inTypeMap,
-    ?!@StringSet ioInclusionSet,
-    !@String outImplementation) {
+    (let UnifiedTypeMap _inTypeMap,
+    ?!StringSet ioInclusionSet,
+    !String outImplementation) {
     self.mSelfTypeEntry.addHeaderFileName (!?ioInclusionSet)
     let selfTypeDefinition = self.mSelfTypeEntry.definition
     outImplementation = structTypeSpecificImplementation (
@@ -416,9 +416,9 @@ final class @StructTypeForGeneration : @SemanticTypeForGeneration {
 
 //--------------------------------------------------------------------------------------------------
 
-private func structTypeHeader1 (@String type_name,
-                                ?@String type_identifier,
-                                ?[@TypedProperty] property_list) -> @String {
+private func structTypeHeader1 (String type_name,
+                                ?String type_identifier,
+                                ?[TypedProperty] property_list) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //#(!" Phase 1: @" + type_name + " struct")#
@@ -467,14 +467,14 @@ end)#) ;
 
 //--------------------------------------------------------------------------------------------------
 
-private func structTypeSpecificImplementation (@String type_name,
-                                               ?@String type_identifier,
-                                               ?[@TypedProperty] property_list,
-                                               ?[@TypedProperty] initializer_argument_list,
-                                               ?@String constructor_initialization_code,
-                                               ?@Bool constructor_needs_compiler_var,
-                                               ?@Bool generate_synthetized_initializer,
-                                               ?@Bool generate_comparison) -> @String {
+private func structTypeSpecificImplementation (String type_name,
+                                               ?String type_identifier,
+                                               ?[TypedProperty] property_list,
+                                               ?[TypedProperty] initializer_argument_list,
+                                               ?String constructor_initialization_code,
+                                               ?Bool constructor_needs_compiler_var,
+                                               ?Bool generate_synthetized_initializer,
+                                               ?Bool generate_comparison) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
 

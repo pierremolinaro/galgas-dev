@@ -24,28 +24,28 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   // §
-  rule <expression> (?!@GalgasDeclarationAST ioDeclarations,
-                     !@SemanticExpressionAST outExpressionAST)
+  rule <expression> (?!GalgasDeclarationAST ioDeclarations,
+                     !SemanticExpressionAST outExpressionAST)
 
-  rule <type_definition> (?!@GalgasDeclarationAST ioDeclarations,
-                          !@LocatedString outTypeName)
+  rule <type_definition> (?!GalgasDeclarationAST ioDeclarations,
+                          !LocatedString outTypeName)
 
-  rule <simple_type_definition> (?!@GalgasDeclarationAST _ioDeclarations,
-                                 !@LocatedString outTypeName)
+  rule <simple_type_definition> (?!GalgasDeclarationAST _ioDeclarations,
+                                 !LocatedString outTypeName)
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   //          F O R M A L    P A R A M E T E R    L I S T
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <formal_parameter_list> (?!@GalgasDeclarationAST ioDeclarations,
-                               ![@FormalParameterAST] outFormalParameterList ) {
+  rule <formal_parameter_list> (?!GalgasDeclarationAST ioDeclarations,
+                               ![FormalParameterAST] outFormalParameterList ) {
     outFormalParameterList = @()
     $($
     select
     or
       repeat
-        let @LocatedString selector
-        let @FormalArgumentPassingModeAST formalParameterPassingMode
+        let LocatedString selector
+        let FormalArgumentPassingModeAST formalParameterPassingMode
         select
           $?selector:$ (?selector)
           select
@@ -96,7 +96,7 @@ syntax extension galgas4Syntax {
           formalParameterPassingMode = .argumentConstantIn
         end
         <type_definition> (!?ioDeclarations, ?let formalParameterTypeName)
-        $identifier$ (?let @LocatedString formalParameterName)
+        $identifier$ (?let LocatedString formalParameterName)
         let isUnused = formalParameterName.string.hasPrefix ("_")
         outFormalParameterList ++= @(
           selector,
@@ -116,8 +116,8 @@ syntax extension galgas4Syntax {
   //  A C T U A L    P A R A M E T E R    L I S T
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <actual_parameter_list_with_parenthesis> (?!@GalgasDeclarationAST ioDeclarations,
-                                                 ![@ActualParameterAST] outActualParameterList ) {
+  rule <actual_parameter_list_with_parenthesis> (?!GalgasDeclarationAST ioDeclarations,
+                                                 ![ActualParameterAST] outActualParameterList ) {
     $($
     outActualParameterList = @()
     select
@@ -135,9 +135,9 @@ syntax extension galgas4Syntax {
   // Actual input argument
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <actual_parameter> (?!@GalgasDeclarationAST ioDeclarations,
-                          ?![@ActualParameterAST] ioActualParameterList ) {
-    let @LocatedString selector
+  rule <actual_parameter> (?!GalgasDeclarationAST ioDeclarations,
+                          ?![ActualParameterAST] ioActualParameterList ) {
+    let LocatedString selector
     select
       $?selector:$ (?selector)
     or
@@ -147,7 +147,7 @@ syntax extension galgas4Syntax {
     select
       $*$
       <poisoned_var_list> (?let poisonedVarNameList)
-      ioActualParameterList ++= @InputSingleJokerActualParameterAST (selector, poisonedVarNameList)
+      ioActualParameterList ++= InputSingleJokerActualParameterAST (selector, poisonedVarNameList)
     or
       $literalInt$ (?let count)
       $*$
@@ -160,14 +160,14 @@ syntax extension galgas4Syntax {
       else
         loop
         while n > 0 do
-          ioActualParameterList ++= @InputJokerActualParameterAST (selector.location, n)
+          ioActualParameterList ++= InputJokerActualParameterAST (selector.location, n)
           n -= 1
         end
       end
     or
       $identifier$ (?let inputActualParameterName)
       <poisoned_var_list> (?let poisonedVarNameList)
-      ioActualParameterList ++= @InputActualExistingVariableParameterAST (
+      ioActualParameterList ++= InputActualExistingVariableParameterAST (
         selector,
         inputActualParameterName,
         poisonedVarNameList
@@ -177,7 +177,7 @@ syntax extension galgas4Syntax {
       $.$
       $identifier$ (?let inputActualParameterName)
       <poisoned_var_list> (?let poisonedVarNameList)
-      ioActualParameterList ++= @InputActualSelfPropertyParameterAST (
+      ioActualParameterList ++= InputActualSelfPropertyParameterAST (
         selector,
         inputActualParameterName,
         poisonedVarNameList
@@ -185,14 +185,14 @@ syntax extension galgas4Syntax {
     or // input parameter, self
       $self$
       <poisoned_var_list> (?let poisonedVarNameList)
-      ioActualParameterList ++= @InputActualSelfParameterAST (
+      ioActualParameterList ++= InputActualSelfParameterAST (
         selector,
         .here,
         poisonedVarNameList
       )
     or // input parameter, new variable
       $var$
-      let @LocatedString declarationTypeName
+      let LocatedString declarationTypeName
       select
         declarationTypeName = "".nowhere
       or
@@ -200,7 +200,7 @@ syntax extension galgas4Syntax {
       end
       $identifier$ (?let inputActualParameterName)
       <poisoned_var_list> (?let poisonedVarNameList)
-      ioActualParameterList ++= @InputActualNewVariableParameterAST (
+      ioActualParameterList ++= InputActualNewVariableParameterAST (
         selector,
         declarationTypeName,
         inputActualParameterName,
@@ -210,7 +210,7 @@ syntax extension galgas4Syntax {
       <type_definition> (!?ioDeclarations, ?let declarationTypeName)
       $identifier$ (?let inputActualParameterName)
       <poisoned_var_list> (?let poisonedVarNameList)
-      ioActualParameterList ++= @InputActualNewVariableParameterAST (
+      ioActualParameterList ++= InputActualNewVariableParameterAST (
         selector,
         declarationTypeName,
         inputActualParameterName,
@@ -218,7 +218,7 @@ syntax extension galgas4Syntax {
       )
     or // input parameter, new constant
       $let$
-      let @LocatedString declarationTypeName
+      let LocatedString declarationTypeName
       select
         declarationTypeName = "".nowhere
       or
@@ -227,7 +227,7 @@ syntax extension galgas4Syntax {
       $identifier$ (?let inputActualParameterName)
       let markedAsUnused = inputActualParameterName.string.hasPrefix ("_")
       <poisoned_var_list> (?let poisonedVarNameList)
-      ioActualParameterList ++= @InputActualNewConstantParameterAST (
+      ioActualParameterList ++= InputActualNewConstantParameterAST (
         selector,
         declarationTypeName,
         inputActualParameterName,
@@ -241,9 +241,9 @@ syntax extension galgas4Syntax {
   // Actual output / input argument
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <actual_parameter> (?!@GalgasDeclarationAST ioDeclarations,
-                          ?![@ActualParameterAST] ioActualParameterList ) {
-    let @LocatedString selector
+  rule <actual_parameter> (?!GalgasDeclarationAST ioDeclarations,
+                          ?![ActualParameterAST] ioActualParameterList ) {
+    let LocatedString selector
     select
       $!?selector:$ (?selector)
     or
@@ -252,14 +252,14 @@ syntax extension galgas4Syntax {
     end
     select
       $identifier$ (?let outputInputActualParameterName)
-      var structAttributeList = [@LocatedString] ()
+      var structAttributeList = [LocatedString] ()
       repeat
       while
         $.$
         $identifier$ (?let structAttributeName)
         structAttributeList ++= structAttributeName
       end
-      ioActualParameterList ++= @OutputInputActualParameterAST (
+      ioActualParameterList ++= OutputInputActualParameterAST (
         selector,
         outputInputActualParameterName,
         structAttributeList
@@ -267,10 +267,10 @@ syntax extension galgas4Syntax {
     or
       $#from$
       <expression> (!?ioDeclarations, ?let initializerCall)
-      ioActualParameterList ++= @OutputInputJokerParameterAST (selector, initializerCall)
+      ioActualParameterList ++= OutputInputJokerParameterAST (selector, initializerCall)
     or
       $self$
-      ioActualParameterList ++= @OutputInputSelfParameterAST (selector)
+      ioActualParameterList ++= OutputInputSelfParameterAST (selector)
     end
   }
 
@@ -278,9 +278,9 @@ syntax extension galgas4Syntax {
   // Actual output argument
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <actual_parameter> (?!@GalgasDeclarationAST ioDeclarations,
-                          ?![@ActualParameterAST] ioActualParameterList ) {
-    let @LocatedString selector
+  rule <actual_parameter> (?!GalgasDeclarationAST ioDeclarations,
+                          ?![ActualParameterAST] ioActualParameterList ) {
+    let LocatedString selector
     select
       $!selector:$ (?selector)
 //    or §
@@ -289,9 +289,9 @@ syntax extension galgas4Syntax {
     or
       selector = "".here
     end
-    <expression> (!?ioDeclarations, ?let @SemanticExpressionAST e)
-    let @Location endOfExpressionLocation = @Location.here
-    ioActualParameterList ++= @OutputActualParameterAST (
+    <expression> (!?ioDeclarations, ?let SemanticExpressionAST e)
+    let Location endOfExpressionLocation = Location.here
+    ioActualParameterList ++= OutputActualParameterAST (
       selector,
       e,
       endOfExpressionLocation
@@ -302,14 +302,14 @@ syntax extension galgas4Syntax {
   //  F O R M A L    I N P U T    P A R A M E T E R S
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <formal_input_parameter_list> (?!@GalgasDeclarationAST ioDeclarations,
-                                     ![@FormalInputParameterAST] outFormalInputParameterList ) {
+  rule <formal_input_parameter_list> (?!GalgasDeclarationAST ioDeclarations,
+                                     ![FormalInputParameterAST] outFormalInputParameterList ) {
     outFormalInputParameterList = @()
     $($
     select
     or
       repeat
-        let @LocatedString selector
+        let LocatedString selector
         select
           $?selector:$ (?selector)
         or
@@ -318,7 +318,7 @@ syntax extension galgas4Syntax {
         or
           selector = "".here
         end
-        let @Bool isConstant
+        let Bool isConstant
         select
           $var$
           isConstant = false
@@ -329,7 +329,7 @@ syntax extension galgas4Syntax {
           isConstant = true
         end
         <type_definition> (!?ioDeclarations, ?let formalParameterTypeName)
-        $identifier$ (?let @LocatedString formalParameterName)
+        $identifier$ (?let LocatedString formalParameterName)
         let isUnused = formalParameterName.string.hasPrefix ("_")
         outFormalInputParameterList ++= @(
           selector,
@@ -347,13 +347,13 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <poisoned_var_list> (![@LocatedString] outPoisonedVarNameList ) {
+  rule <poisoned_var_list> (![LocatedString] outPoisonedVarNameList ) {
     outPoisonedVarNameList = @()
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <poisoned_var_list> (![@LocatedString] outPoisonedVarNameList ) {
+  rule <poisoned_var_list> (![LocatedString] outPoisonedVarNameList ) {
     outPoisonedVarNameList = @()
     $spoil$
     $($

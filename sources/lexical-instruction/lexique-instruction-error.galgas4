@@ -22,10 +22,10 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_instruction> (?![@LexicalInstructionAST] ioInstructionList) {
+  rule <lexical_instruction> (?![LexicalInstructionAST] ioInstructionList) {
     $error$
     $identifier$ (?let errorMessageName)
-    ioInstructionList ++= @LexicalErrorInstructionAST (errorMessageName)
+    ioInstructionList ++= LexicalErrorInstructionAST (errorMessageName)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -34,34 +34,34 @@ syntax extension galgas4Syntax {
 
 //--------------------------------------------------------------------------------------------------
 
-final class @LexicalErrorInstructionAST : @LexicalInstructionAST {
-  private let @LocatedString mErrorMessageName
+final class LexicalErrorInstructionAST : LexicalInstructionAST {
+  private let LocatedString mErrorMessageName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalInstruction (?!@LexiqueAnalysisContext ioLexiqueAnalysisContext,
-                                         ?!@LexicalTagMap _ioTagMap) {
+  override proc checkLexicalInstruction (?!LexiqueAnalysisContext ioLexiqueAnalysisContext,
+                                         ?!LexicalTagMap _ioTagMap) {
     !?ioLexiqueAnalysisContext.mLexicalMessageMap.setMMessageIsUsedForKey (true, self.mErrorMessageName.string)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func generateSwiftInstructionCode (?let @String _inScannerClassName,
-                                              ?let @LexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
+  override func generateSwiftInstructionCode (?let String _inScannerClassName,
+                                              ?let LexiqueAnalysisContext _inLexiqueAnalysisContext) -> String {
     result = "scanningOk = false\n"
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func lexicalInstructionUsesLoopLocalVariable () -> @Bool {
+  override func lexicalInstructionUsesLoopLocalVariable () -> Bool {
     result = false
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 
-  override func generateLexicalInstructionCode (?let @String inScannerClassName,
-                              ?let @LexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
+  override func generateLexicalInstructionCode (?let String inScannerClassName,
+                              ?let LexiqueAnalysisContext _inLexiqueAnalysisContext) -> String {
     result = "lexicalError (gLexicalMessage_" + inScannerClassName + "_" + self.mErrorMessageName + " COMMA_LINE_AND_SOURCE_FILE) ;\n"
   }
 

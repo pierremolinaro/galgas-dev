@@ -24,13 +24,13 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <primary_beginning_by_dot> (?!@GalgasDeclarationAST ioDeclarations,
-                                  !@SemanticExpressionAST outExpression ) {
+  rule <primary_beginning_by_dot> (?!GalgasDeclarationAST ioDeclarations,
+                                  !SemanticExpressionAST outExpression ) {
   //--- Initializer name
-    $identifier$ (?let @LocatedString classFuncName)
+    $identifier$ (?let LocatedString classFuncName)
   //--- Actual arguments
-    let startOfExpression = @Location.here
-    let [@ActualOutputArgumentAST] expressionList
+    let startOfExpression = Location.here
+    let [ActualOutputArgumentAST] expressionList
     select
       expressionList = @()
     or
@@ -38,7 +38,7 @@ syntax extension galgas4Syntax {
       <output_expression_list> (!?ioDeclarations, ?expressionList)
       $)$
     end
-    outExpression = @ClassFuncExpressionAST (
+    outExpression = ClassFuncExpressionAST (
       @("", startOfExpression),
       classFuncName,
       expressionList
@@ -47,12 +47,12 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <primary_beginning_by_type_dot_name> (let @LocatedString inTypeName,
-                                             let @LocatedString inClassFunctionName,
-                                             ?!@GalgasDeclarationAST ioDeclarations,
-                                             !@SemanticExpressionAST outExpression ) {
+  rule <primary_beginning_by_type_dot_name> (let LocatedString inTypeName,
+                                             let LocatedString inClassFunctionName,
+                                             ?!GalgasDeclarationAST ioDeclarations,
+                                             !SemanticExpressionAST outExpression ) {
   //--- Actual arguments
-    let [@ActualOutputArgumentAST] expressionList
+    let [ActualOutputArgumentAST] expressionList
     select
       expressionList = @()
     or
@@ -60,7 +60,7 @@ syntax extension galgas4Syntax {
       <output_expression_list> (!?ioDeclarations, ?expressionList)
       $)$
     end
-    outExpression = @ClassFuncExpressionAST (
+    outExpression = ClassFuncExpressionAST (
       inTypeName,
       inClassFunctionName,
       expressionList
@@ -73,14 +73,14 @@ syntax extension galgas4Syntax {
 
 //--------------------------------------------------------------------------------------------------
 
-final class @ClassFuncExpressionAST : @SemanticExpressionAST {
-  private let @LocatedString typeName
-  private let @LocatedString classFuncName
-  private let [@ActualOutputArgumentAST] expressions
+final class ClassFuncExpressionAST : SemanticExpressionAST {
+  private let LocatedString typeName
+  private let LocatedString classFuncName
+  private let [ActualOutputArgumentAST] expressions
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterExpressionInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
+  override proc enterExpressionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
     if self.typeName.string != "" then
       !?ioTypeMap.makeEntry (self.typeName, ?*)
     end
@@ -90,13 +90,13 @@ final class @ClassFuncExpressionAST : @SemanticExpressionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticExpression (
-                          ?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
-                          ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                          ?inferenceType: let @UnifiedTypeMapEntry inType,
-                          let @AnalysisContext inAnalysisContext,
-                          ?!@UnifiedTypeMap ioTypeMap,
-                          ?!@LocalVarManager ioVariableMap,
-                          !@SemanticExpressionForGeneration outExpression) {
+                          ?usefulnessCallerEntityName: let LocatedString inUsefulnessCallerEntityName,
+                          ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                          ?inferenceType: let UnifiedTypeMapEntry inType,
+                          let AnalysisContext inAnalysisContext,
+                          ?!UnifiedTypeMap ioTypeMap,
+                          ?!LocalVarManager ioVariableMap,
+                          !SemanticExpressionForGeneration outExpression) {
     analyzeConstructorInvocation (
       inUsefulnessCallerEntityName,
       !?ioUsefulEntitiesGraph,
@@ -107,11 +107,11 @@ final class @ClassFuncExpressionAST : @SemanticExpressionAST {
       self.typeName,
       self.classFuncName,
       self.expressions,
-      ?let @UnifiedTypeMapEntry returnedType,
-      ?let @UnifiedTypeMapEntry classFuncType,
-      ?let [@SemanticExpressionForGeneration] constructorEffectiveParameterList,
-      ?let @Bool hasCompilerArgument,
-      ?let [@UnifiedTypeMapEntry] requiredTypes
+      ?let UnifiedTypeMapEntry returnedType,
+      ?let UnifiedTypeMapEntry classFuncType,
+      ?let [SemanticExpressionForGeneration] constructorEffectiveParameterList,
+      ?let Bool hasCompilerArgument,
+      ?let [UnifiedTypeMapEntry] requiredTypes
     )
   //---
     let typeUsefulnessName = typeNameForUsefulEntitiesGraph (@(classFuncType.definition.typeName.string, self.typeName))
@@ -119,7 +119,7 @@ final class @ClassFuncExpressionAST : @SemanticExpressionAST {
     let returnedTypeUsefulnessName = typeNameForUsefulEntitiesGraph (@(returnedType.definition.typeName.string, self.typeName))
     !?ioUsefulEntitiesGraph.addEdge (!from: inUsefulnessCallerEntityName, !to: returnedTypeUsefulnessName)
   //---
-    outExpression = @ClassFuncExpressionForGeneration (
+    outExpression = ClassFuncExpressionForGeneration (
       returnedType,
       self.classFuncName.location,
       classFuncType,
@@ -136,20 +136,20 @@ final class @ClassFuncExpressionAST : @SemanticExpressionAST {
 
 //--------------------------------------------------------------------------------------------------
 
-private proc analyzeConstructorInvocation (let @LocatedString inUsefulnessCallerEntityName,
-                      ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                      let @UnifiedTypeMapEntry inType,
-                      let @AnalysisContext inAnalysisContext,
-                      ?!@UnifiedTypeMap ioTypeMap,
-                      ?!@LocalVarManager ioVariableMap,
-                      let @LocatedString inTypeName,
-                      let @LocatedString inConstructorName,
-                      let [@ActualOutputArgumentAST] inInitializerEffectiveParameterExpressions,
-                      !@UnifiedTypeMapEntry outReturnedType,
-                      !@UnifiedTypeMapEntry outConstructorType,
-                      ![@SemanticExpressionForGeneration] outConstructorEffectiveParameterList,
-                      !@Bool outHasCompilerArgument,
-                      ![@UnifiedTypeMapEntry] outRequiredTypes) {
+private proc analyzeConstructorInvocation (let LocatedString inUsefulnessCallerEntityName,
+                      ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                      let UnifiedTypeMapEntry inType,
+                      let AnalysisContext inAnalysisContext,
+                      ?!UnifiedTypeMap ioTypeMap,
+                      ?!LocalVarManager ioVariableMap,
+                      let LocatedString inTypeName,
+                      let LocatedString inConstructorName,
+                      let [ActualOutputArgumentAST] inInitializerEffectiveParameterExpressions,
+                      !UnifiedTypeMapEntry outReturnedType,
+                      !UnifiedTypeMapEntry outConstructorType,
+                      ![SemanticExpressionForGeneration] outConstructorEffectiveParameterList,
+                      !Bool outHasCompilerArgument,
+                      ![UnifiedTypeMapEntry] outRequiredTypes) {
   outConstructorType = inType
   outRequiredTypes = @()
   if inTypeName.string != "" then
@@ -161,9 +161,9 @@ private proc analyzeConstructorInvocation (let @LocatedString inUsefulnessCaller
     spoil outReturnedType, outConstructorType, outConstructorEffectiveParameterList, outHasCompilerArgument
   else
   //--- Get constructor map from type map
-    let @ClassFunctionMap classFunctionMap = outConstructorType.definition.classFunctionMap
+    let ClassFunctionMap classFunctionMap = outConstructorType.definition.classFunctionMap
   //--- Search contructor
-    let [@FunctionSignatureElement] constructorFormalArgumentTypeList
+    let [FunctionSignatureElement] constructorFormalArgumentTypeList
     if let entry = classFunctionMap [inConstructorName.string] then
       constructorFormalArgumentTypeList = entry.argumentTypeList
       outHasCompilerArgument = entry.hasCompilerArgument
@@ -201,7 +201,7 @@ private proc analyzeConstructorInvocation (let @LocatedString inUsefulnessCaller
         inAnalysisContext,
         !?ioTypeMap,
         !?ioVariableMap,
-        ?@SemanticExpressionForGeneration exp
+        ?SemanticExpressionForGeneration exp
       )
       checkAssignmentTypeWithImplicitGetterCall (
         !targetType: formalArg.mFormalArgumentType,
@@ -211,7 +211,7 @@ private proc analyzeConstructorInvocation (let @LocatedString inUsefulnessCaller
       )
       outConstructorEffectiveParameterList ++= exp
       if formalArg.mFormalSelector.string != effectiveParameter.mActualSelector.string then
-        let @String s = "!" + if formalArg.mFormalSelector.string != ""
+        let String s = "!" + if formalArg.mFormalSelector.string != ""
           then formalArg.mFormalSelector.string + ":"
           else ""
         end
@@ -226,33 +226,33 @@ private proc analyzeConstructorInvocation (let @LocatedString inUsefulnessCaller
 //! CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @ClassFuncExpressionForGeneration : @SemanticExpressionForGeneration {
-  private let @UnifiedTypeMapEntry classFuncType
-  private let @String classFuncName
-  private let [@SemanticExpressionForGeneration] mEffectiveParameterList
-  private let @Bool mHasCompilerArgument
-  private let [@UnifiedTypeMapEntry] requiredTypes
+final class ClassFuncExpressionForGeneration : SemanticExpressionForGeneration {
+  private let UnifiedTypeMapEntry classFuncType
+  private let String classFuncName
+  private let [SemanticExpressionForGeneration] mEffectiveParameterList
+  private let Bool mHasCompilerArgument
+  private let [UnifiedTypeMapEntry] requiredTypes
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateExpression (?!@String ioGeneratedCode,
-                                    ?!@StringSet ioInclusionSet,
-                                    ?!@U32 ioTemporaryVariableIndex,
-                                    ?!@StringSet ioUnusedVariableCppNameSet,
-                                    !@String outCppExpression) {
+  override proc generateExpression (?!String ioGeneratedCode,
+                                    ?!StringSet ioInclusionSet,
+                                    ?!U32 ioTemporaryVariableIndex,
+                                    ?!StringSet ioUnusedVariableCppNameSet,
+                                    !String outCppExpression) {
     self.classFuncType.addHeaderFileName (!?ioInclusionSet)
     self.mResultType.addHeaderFileName (!?ioInclusionSet)
     for type in self.requiredTypes do
       type.addHeaderFileName (!?ioInclusionSet)
     end
-    var [@String] parameterList = @()
+    var [String] parameterList = @()
     for expression in self.mEffectiveParameterList do
       expression.generateExpression (
         !?ioGeneratedCode,
         !?ioInclusionSet,
         !?ioTemporaryVariableIndex,
         !?ioUnusedVariableCppNameSet,
-        ?let @String parameter
+        ?let String parameter
       )
       parameterList ++= parameter
     end
@@ -263,7 +263,7 @@ final class @ClassFuncExpressionForGeneration : @SemanticExpressionForGeneration
       do outCppExpression += value
       between outCppExpression += ", "
     end
-    var @Bool needsComma = parameterList.count > 0
+    var Bool needsComma = parameterList.count > 0
     if self.mHasCompilerArgument then
       if needsComma then
         outCppExpression += ", "

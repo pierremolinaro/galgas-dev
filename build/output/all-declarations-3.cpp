@@ -9,13 +9,13 @@ GGS_Bool extensionGetter_useLoopLocalVar (const GGS__5B_AbstractLexicalRuleAST_5
   GGS_Bool result ; // Returned variable
   result = GGS_Bool (false) ;
   const GGS__5B_AbstractLexicalRuleAST_5D_ temp_0 = inObject ;
-  UpEnumerator__5B_AbstractLexicalRuleAST_5D_ enumerator_2127 (temp_0) ;
+  UpEnumerator__5B_AbstractLexicalRuleAST_5D_ enumerator_2116 (temp_0) ;
   bool bool_1 = result.operator_not (SOURCE_FILE ("lexical-abstract-rule.galgas4", 42)).isValidAndTrue () ;
-  if (enumerator_2127.hasCurrentObject () && bool_1) {
-    while (enumerator_2127.hasCurrentObject () && bool_1) {
-      result = callExtensionGetter_lexicalRuleUsesLoopLocalVar ((const cPtr_AbstractLexicalRuleAST *) enumerator_2127.current (HERE).ptr (), inCompiler COMMA_SOURCE_FILE ("lexical-abstract-rule.galgas4", 43)) ;
-      enumerator_2127.gotoNextObject () ;
-      if (enumerator_2127.hasCurrentObject ()) {
+  if (enumerator_2116.hasCurrentObject () && bool_1) {
+    while (enumerator_2116.hasCurrentObject () && bool_1) {
+      result = callExtensionGetter_lexicalRuleUsesLoopLocalVar ((const cPtr_AbstractLexicalRuleAST *) enumerator_2116.current (HERE).ptr (), inCompiler COMMA_SOURCE_FILE ("lexical-abstract-rule.galgas4", 43)) ;
+      enumerator_2116.gotoNextObject () ;
+      if (enumerator_2116.hasCurrentObject ()) {
         bool_1 = result.operator_not (SOURCE_FILE ("lexical-abstract-rule.galgas4", 42)).isValidAndTrue () ;
       }
     }

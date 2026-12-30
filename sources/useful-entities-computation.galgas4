@@ -22,21 +22,21 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-graph @UsefulEntitiesGraph : @LocatedString {
+graph UsefulEntitiesGraph : LocatedString {
   #insertSetter addNode #errorMessage "the '%K' entity is already declared at %L"
 }
 
 //--------------------------------------------------------------------------------------------------
 
-map @UselessEntityLocationMap {
-  public let @String mUnusedEntityName
-  public let @Location mLocation
+map UselessEntityLocationMap {
+  public let String mUnusedEntityName
+  public let Location mLocation
   #insertSetter insertKey #errorMessage "--- %K INTERNAL ERROR ---"
 }
 
 //--------------------------------------------------------------------------------------------------
 
-func stringSetFrom (?lstringArray: [@LocatedString] inArray) -> @StringSet {
+func stringSetFrom (?lstringArray: [LocatedString] inArray) -> StringSet {
   result = @()
   for e in inArray do
     result ++= e.string
@@ -45,10 +45,10 @@ func stringSetFrom (?lstringArray: [@LocatedString] inArray) -> @StringSet {
 
 //--------------------------------------------------------------------------------------------------
 
-proc checkUsefulEntities (let @UsefulEntitiesGraph inUsefulEntitiesGraph,
-                          let [@LocatedString] inRootEntities,
-                          let @String _inProductDirectory) {
-  if @BuildOptionValue.checkEntityUsefulness, @Application.errorCount == 0 then
+proc checkUsefulEntities (let UsefulEntitiesGraph inUsefulEntitiesGraph,
+                          let [LocatedString] inRootEntities,
+                          let String _inProductDirectory) {
+  if BuildOptionValue.checkEntityUsefulness, Application.errorCount == 0 then
   //--- Undefined nodes
     let undefinedNodeList = inUsefulEntitiesGraph.undefinedNodeKeyList
     if undefinedNodeList.count > 0 then
@@ -61,21 +61,21 @@ proc checkUsefulEntities (let @UsefulEntitiesGraph inUsefulEntitiesGraph,
     //--- No undefined node, compute usefull entities
       let usefullEntityList = inUsefulEntitiesGraph.accessibleNodesFrom (inRootEntities, @())
       let usefullEntitySet = stringSetFrom (!lstringArray: usefullEntityList)
-      let allEntitySet = @StringSet (!array: inUsefulEntitiesGraph.keyList)
+      let allEntitySet = StringSet (!array: inUsefulEntitiesGraph.keyList)
       let unusedEntities = allEntitySet - usefullEntitySet
-      var @UselessEntityLocationMap uselessEntityLocationMap = @()
+      var UselessEntityLocationMap uselessEntityLocationMap = @()
       for key in unusedEntities do
         let loc = inUsefulEntitiesGraph.locationForKey (key)
         if loc == .nowhere then
           warning .nowhere : "unused entity, '" + key
-            + "' (due to option --" + @BuildOptionInvocationString.checkEntityUsefulness + ")"
+            + "' (due to option --" + BuildOptionInvocationString.checkEntityUsefulness + ")"
         elsif not uselessEntityLocationMap.contains (loc.startLocationString) then
           !?uselessEntityLocationMap.insertKey (loc.startLocationString.nowhere, key, loc)
         end
       end
       for uselessEntity in uselessEntityLocationMap do
         warning uselessEntity.mLocation : "unused '" + uselessEntity.mUnusedEntityName + "' entity, due to option --"
-         + @BuildOptionInvocationString.checkEntityUsefulness + ")"
+         + BuildOptionInvocationString.checkEntityUsefulness + ")"
       end
     end
   end
@@ -83,74 +83,74 @@ proc checkUsefulEntities (let @UsefulEntitiesGraph inUsefulEntitiesGraph,
 
 //--------------------------------------------------------------------------------------------------
 
-func getterNameForUsefulEntitiesGraph (?let @String inTypeName, ?let @LocatedString inGetterName) -> @LocatedString {
+func getterNameForUsefulEntitiesGraph (?let String inTypeName, ?let LocatedString inGetterName) -> LocatedString {
   result = @("func @" + inTypeName + " " + inGetterName, inGetterName.location)
 }
 
 //--------------------------------------------------------------------------------------------------
 
-func setterNameForUsefulEntitiesGraph (?let @String inTypeName, ?let @LocatedString inSetterName) -> @LocatedString {
+func setterNameForUsefulEntitiesGraph (?let String inTypeName, ?let LocatedString inSetterName) -> LocatedString {
   result = @("mutatingproc  @" + inTypeName + " " + inSetterName, inSetterName.location)
 }
 
 //--------------------------------------------------------------------------------------------------
 
-func methodNameForUsefulEntitiesGraph (?let @String inTypeName, ?let @LocatedString inMethodName) -> @LocatedString {
+func methodNameForUsefulEntitiesGraph (?let String inTypeName, ?let LocatedString inMethodName) -> LocatedString {
   result = @("proc @" + inTypeName + " " + inMethodName, inMethodName.location)
 }
 
 //--------------------------------------------------------------------------------------------------
 
-func initializerNameForUsefulEntitiesGraph (?let @LocatedString inTypeName,
-                               ?let @String inParameterSignature) -> @LocatedString {
+func initializerNameForUsefulEntitiesGraph (?let LocatedString inTypeName,
+                               ?let String inParameterSignature) -> LocatedString {
   result = @("@" + inTypeName + "." + inParameterSignature, inTypeName.location)
 }
 
 //--------------------------------------------------------------------------------------------------
 
-func equatableNameForUsefulEntitiesGraph (?let @LocatedString inTypeName) -> @LocatedString {
+func equatableNameForUsefulEntitiesGraph (?let LocatedString inTypeName) -> LocatedString {
   result = @("@" + inTypeName + " equatable", inTypeName.location)
 }
 
 //--------------------------------------------------------------------------------------------------
 
-func lexiqueNameForUsefulEntitiesGraph (?let @LocatedString inLexiqueName) -> @LocatedString {
+func lexiqueNameForUsefulEntitiesGraph (?let LocatedString inLexiqueName) -> LocatedString {
   result = @("lexique " + inLexiqueName, inLexiqueName.location)
 }
 
 //--------------------------------------------------------------------------------------------------
 
-func grammarNameForUsefulEntitiesGraph (?let @LocatedString inGrammarName) -> @LocatedString {
+func grammarNameForUsefulEntitiesGraph (?let LocatedString inGrammarName) -> LocatedString {
   result = @("grammar " + inGrammarName, inGrammarName.location)
 }
 
 //--------------------------------------------------------------------------------------------------
 
-func syntaxNameForUsefulEntitiesGraph (?let @LocatedString inSyntaxName) -> @LocatedString {
+func syntaxNameForUsefulEntitiesGraph (?let LocatedString inSyntaxName) -> LocatedString {
   result = @("syntax " + inSyntaxName, inSyntaxName.location)
 }
 
 //--------------------------------------------------------------------------------------------------
 
-func functionNameForUsefulEntitiesGraph (?let @LocatedString inFunctionName) -> @LocatedString {
+func functionNameForUsefulEntitiesGraph (?let LocatedString inFunctionName) -> LocatedString {
   result = @("function " + inFunctionName, inFunctionName.location)
 }
 
 //--------------------------------------------------------------------------------------------------
 
-func procedureNameForUsefulEntitiesGraph (?let @LocatedString inProcName) -> @LocatedString {
+func procedureNameForUsefulEntitiesGraph (?let LocatedString inProcName) -> LocatedString {
   result = @("procedure " + inProcName, inProcName.location)
 }
 
 //--------------------------------------------------------------------------------------------------
 
-func typeNameForUsefulEntitiesGraph (?let @LocatedString inTypeName) -> @LocatedString {
+func typeNameForUsefulEntitiesGraph (?let LocatedString inTypeName) -> LocatedString {
   result = @("type @" + inTypeName, inTypeName.location)
 }
 
 //--------------------------------------------------------------------------------------------------
 
-func beforeNameForUsefulEntitiesGraph (?let @Location inLocation) -> @LocatedString {
+func beforeNameForUsefulEntitiesGraph (?let Location inLocation) -> LocatedString {
   result = @("before", inLocation)
 }
 

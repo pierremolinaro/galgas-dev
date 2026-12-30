@@ -22,36 +22,36 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-class @Type {
+class Type {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  public let @LocatedString typeName #initArgLabel
-  public let @Bool isPredefined #initArgLabel
-  public let @Bool isConcrete #initArgLabel // false if abstract class
-  public let @Bool isFinal #initArgLabel // true if not class
-  public var @Type? superType = nil
-  public let @TypeKindEnum typeKind #initArgLabel
-  public var @ConstantIndexMap enumConstantMap = @()
-  public var @Bool supportArrayLiteral = false
-  public var [@TypedProperty] allTypedPropertyList = []
-  public var @PropertyMap propertyMap = @() // struct, class
-  public var [@TypedProperty] currentTypedPropertyList = @()
-  public var @InitializerMap initializerMap = @()
-  public var @ClassFunctionMap classFunctionMap = @()
-  public var @GetterMap getterMap = @()
-  public var @SetterMap setterMap = @()
-  public var @InstanceMethodMap instanceMethodMap = @()
-  public var @ClassMethodMap classMethodMap = @()
-  public var @Type? unwrappedType = nil // nil if not optional
-  public var @ReadSubscriptMap readSubscriptMap = @() // Read access
-  public var @WriteSubscriptMap writeSubscriptMap = @() // Write access
-  public var [@EnumerationDescriptor] enumerationDescriptorList = [] // Empty List if cannot be enumerated
-  public var @TypeFeatures features = @()
-  public let @Bool generateHeaderInSeparateFile #initArgLabel // Significant only for classes
-  public var @Type? typeForEnumeratedElement = nil
-  public let @String headerFileName #initArgLabel // Name of C++ header file that contains type declaration
-  public let @HeaderKind headerKind #initArgLabel
+  public let LocatedString typeName #initArgLabel
+  public let Bool isPredefined #initArgLabel
+  public let Bool isConcrete #initArgLabel // false if abstract class
+  public let Bool isFinal #initArgLabel // true if not class
+  public var Type? superType = nil
+  public let TypeKindEnum typeKind #initArgLabel
+  public var ConstantIndexMap enumConstantMap = @()
+  public var Bool supportArrayLiteral = false
+  public var [TypedProperty] allTypedPropertyList = []
+  public var PropertyMap propertyMap = @() // struct, class
+  public var [TypedProperty] currentTypedPropertyList = @()
+  public var InitializerMap initializerMap = @()
+  public var ClassFunctionMap classFunctionMap = @()
+  public var GetterMap getterMap = @()
+  public var SetterMap setterMap = @()
+  public var InstanceMethodMap instanceMethodMap = @()
+  public var ClassMethodMap classMethodMap = @()
+  public var Type? unwrappedType = nil // nil if not optional
+  public var ReadSubscriptMap readSubscriptMap = @() // Read access
+  public var WriteSubscriptMap writeSubscriptMap = @() // Write access
+  public var [EnumerationDescriptor] enumerationDescriptorList = [] // Empty List if cannot be enumerated
+  public var TypeFeatures features = @()
+  public let Bool generateHeaderInSeparateFile #initArgLabel // Significant only for classes
+  public var Type? typeForEnumeratedElement = nil
+  public let String headerFileName #initArgLabel // Name of C++ header file that contains type declaration
+  public let HeaderKind headerKind #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -61,38 +61,38 @@ class @Type {
 
 //--------------------------------------------------------------------------------------------------
 
-struct @UnifiedTypeDefinition {
-  public let @LocatedString typeName #initArgLabel
-  public let @Bool isPredefined #initArgLabel
-  public let @Bool isConcrete #initArgLabel // false if abstract class
-  public let @Bool isFinal #initArgLabel // true if not class
-  public let @UnifiedTypeMapEntry superType #initArgLabel
-  public let @TypeKindEnum typeKind #initArgLabel
-  public let @ConstantIndexMap enumConstantMap #initArgLabel
-  public let @Bool supportArrayLiteral #initArgLabel
-  public let [@TypedProperty] allTypedPropertyList #initArgLabel
-  public let @PropertyMap propertyMap #initArgLabel // struct, class
-  public let [@TypedProperty] currentTypedPropertyList #initArgLabel
-  public let @InitializerMap initializerMap #initArgLabel
-  public let @ClassFunctionMap classFunctionMap #initArgLabel
-  public let @GetterMap getterMap #initArgLabel
-  public let @SetterMap setterMap #initArgLabel
-  public let @InstanceMethodMap instanceMethodMap #initArgLabel
-  public let @ClassMethodMap classMethodMap #initArgLabel
-  public let @UnifiedTypeMapEntry unwrappedType #initArgLabel // null if not optional
-  public let @ReadSubscriptMap readSubscriptMap #initArgLabel // Read access
-  public let @WriteSubscriptMap writeSubscriptMap #initArgLabel // Write access
-  public let [@EnumerationDescriptor] enumerationDescriptorList #initArgLabel // Empty List if cannot be enumerated
-  public let @TypeFeatures features #initArgLabel
-  public let @Bool generateHeaderInSeparateFile #initArgLabel // Significant only for classes
-  public let @UnifiedTypeMapEntry typeForEnumeratedElement #initArgLabel
-  public let @String headerFileName #initArgLabel // Name of C++ header file that contains type declaration
-  public let @HeaderKind headerKind #initArgLabel
+struct UnifiedTypeDefinition {
+  public let LocatedString typeName #initArgLabel
+  public let Bool isPredefined #initArgLabel
+  public let Bool isConcrete #initArgLabel // false if abstract class
+  public let Bool isFinal #initArgLabel // true if not class
+  public let UnifiedTypeMapEntry superType #initArgLabel
+  public let TypeKindEnum typeKind #initArgLabel
+  public let ConstantIndexMap enumConstantMap #initArgLabel
+  public let Bool supportArrayLiteral #initArgLabel
+  public let [TypedProperty] allTypedPropertyList #initArgLabel
+  public let PropertyMap propertyMap #initArgLabel // struct, class
+  public let [TypedProperty] currentTypedPropertyList #initArgLabel
+  public let InitializerMap initializerMap #initArgLabel
+  public let ClassFunctionMap classFunctionMap #initArgLabel
+  public let GetterMap getterMap #initArgLabel
+  public let SetterMap setterMap #initArgLabel
+  public let InstanceMethodMap instanceMethodMap #initArgLabel
+  public let ClassMethodMap classMethodMap #initArgLabel
+  public let UnifiedTypeMapEntry unwrappedType #initArgLabel // null if not optional
+  public let ReadSubscriptMap readSubscriptMap #initArgLabel // Read access
+  public let WriteSubscriptMap writeSubscriptMap #initArgLabel // Write access
+  public let [EnumerationDescriptor] enumerationDescriptorList #initArgLabel // Empty List if cannot be enumerated
+  public let TypeFeatures features #initArgLabel
+  public let Bool generateHeaderInSeparateFile #initArgLabel // Significant only for classes
+  public let UnifiedTypeMapEntry typeForEnumeratedElement #initArgLabel
+  public let String headerFileName #initArgLabel // Name of C++ header file that contains type declaration
+  public let HeaderKind headerKind #initArgLabel
 }
 
 //--------------------------------------------------------------------------------------------------
 
-enum @TypeKindEnum {
+enum TypeKindEnum {
   case classType
   case enumType
   case structType
@@ -101,7 +101,7 @@ enum @TypeKindEnum {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func string () -> @String {
+  func string () -> String {
     switch self
       case classType : result = "class"
       case enumType : result = "enumeration"
@@ -117,7 +117,7 @@ enum @TypeKindEnum {
 
 //--------------------------------------------------------------------------------------------------
 
-optionset @TypeFeatures {
+optionset TypeFeatures {
   case infixAddOperator
   case infixSubOperator
   case infixMulOperator
@@ -158,7 +158,7 @@ optionset @TypeFeatures {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func generateCppObjectComparison () -> @Bool {
+  func generateCppObjectComparison () -> Bool {
     result = self.contains (.equatable | .referenceEquatable | .comparable)
   }
 
@@ -170,9 +170,9 @@ optionset @TypeFeatures {
 //  READ SUBCRIPT MAP
 //--------------------------------------------------------------------------------------------------
 
-map @ReadSubscriptMap {
-  public let [@FunctionSignatureElement] argumentTypeList
-  public let @UnifiedTypeMapEntry valueType
+map ReadSubscriptMap {
+  public let [FunctionSignatureElement] argumentTypeList
+  public let UnifiedTypeMapEntry valueType
   #insertSetter insertKey #errorMessage "the '%K' subcript has been already defined"
   #searchMethod searchKey #errorMessage "the '%K' subcript is not declared"
 }
@@ -181,9 +181,9 @@ map @ReadSubscriptMap {
 //  READ SUBCRIPT MAP
 //--------------------------------------------------------------------------------------------------
 
-map @WriteSubscriptMap {
-  public let [@FunctionSignatureElement] argumentTypeList
-  public let @UnifiedTypeMapEntry valueType
+map WriteSubscriptMap {
+  public let [FunctionSignatureElement] argumentTypeList
+  public let UnifiedTypeMapEntry valueType
   #insertSetter insertKey #errorMessage "the '%K' subcript has been already defined"
   #searchMethod searchKey #errorMessage "the '%K' subcript is not declared"
 }

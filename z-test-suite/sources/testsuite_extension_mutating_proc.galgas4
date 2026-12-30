@@ -2,7 +2,7 @@
 
 proc testsuite_extension_mutating_proc () {
   println ("*************************************** begin of mutating proc test")
-  var @U32 v = 12
+  var U32 v = 12
   !?v.initialize (179)
   println ("v = " + v + "")
   !?v.autreInit (183)
@@ -11,19 +11,19 @@ proc testsuite_extension_mutating_proc () {
   println ("v = " + v + "")
 }
 
-mutating proc @U32.initialize (let @U32 inValue) {
+mutating proc U32.initialize (let U32 inValue) {
   self = inValue
 }
 
-mutating proc @U32.autreInit (let @U32 inValue) {
+mutating proc U32.autreInit (let U32 inValue) {
   !?self.initialize (inValue)
 }
 
-mutating proc @U32.init3 (let @U32 inValue) {
+mutating proc U32.init3 (let U32 inValue) {
   myInitProc (?self, inValue)
 }
 
-proc myInitProc (!@U32 outValue, let @U32 inValue) {
+proc myInitProc (!U32 outValue, let U32 inValue) {
   outValue = inValue
 }
 

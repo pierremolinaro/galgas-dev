@@ -20,15 +20,15 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-private let @LocatedString binary_set_type_name = "BinarySet".nowhere
+private let LocatedString binary_set_type_name = "BinarySet".nowhere
 
 //--------------------------------------------------------------------------------------------------
 
-final class @BinarySetTypeDeclarationAST : @SemanticDeclarationAST {
+final class BinarySetTypeDeclarationAST : SemanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc declareType (?!@UnifiedTypeMap ioTypeMap) {
+  override proc declareType (?!UnifiedTypeMap ioTypeMap) {
     !?ioTypeMap.declareNewType (
       !typeName: binary_set_type_name,
       !isPredefined: self.isPredefined,
@@ -44,39 +44,39 @@ final class @BinarySetTypeDeclarationAST : @SemanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInGraph
-    (?!@SemanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
-    ?!@EquatableExtensionMap _ioEquatableExtensionMap,
-    ?!@ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
-    ?!@ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
-    ?!@ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
-    ?!@ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
-    ?![@SemanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @LocatedString ("@" + binary_set_type_name.string, .nowhere)
+    (?!SemanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
+    ?!EquatableExtensionMap _ioEquatableExtensionMap,
+    ?!ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
+    ?!ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
+    ?!ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
+    ?!ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
+    ?![SemanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
+    let key = LocatedString ("@" + binary_set_type_name.string, .nowhere)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func keyRepresentation () ->@String {
+  override func keyRepresentation () ->String {
     result = "@" + binary_set_type_name
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterDeclarationInSemanticContext (?!@EquatableExtensionMap _ioEquatableExtensionMap,
-                                   @ExtensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
-                                   @ExtensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
-                                   @ExtensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
-                                   @ExtensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
-                                   ?!@UnifiedTypeMap ioTypeMap,
-                                   ?!@SemanticContext ioSemanticContext) {
+  override proc enterDeclarationInSemanticContext (?!EquatableExtensionMap _ioEquatableExtensionMap,
+                                   ExtensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
+                                   ExtensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
+                                   ExtensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
+                                   ExtensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
+                                   ?!UnifiedTypeMap ioTypeMap,
+                                   ?!SemanticContext ioSemanticContext) {
   //--- Features
-    let features = @TypeFeatures.infixAndOperator | .infixOrOperator | .infixXorOperator
+    let features = TypeFeatures.infixAndOperator | .infixOrOperator | .infixXorOperator
       | .prefixTildeOperator | .infixShiftOperator
       | .equatable
       | .generateDescriptionGetterDeclaration
   //--- Class func map
-    var @ClassFunctionMap classFunctionMap = @()
+    var ClassFunctionMap classFunctionMap = @()
     enterClassFunctionWithoutArgument (
       !?classFunctionMap,
       !?ioTypeMap,
@@ -284,7 +284,7 @@ final class @BinarySetTypeDeclarationAST : @SemanticDeclarationAST {
       !hasLexiqueArg:true
     )
   //--- Getter map
-    commonGetterMapForAllTypes (!?ioTypeMap, ?var @GetterMap getterMap)
+    commonGetterMapForAllTypes (!?ioTypeMap, ?var GetterMap getterMap)
     enterBaseFinalGetterWithoutArgument (
       !?getterMap,
       !?ioTypeMap,
@@ -577,7 +577,7 @@ final class @BinarySetTypeDeclarationAST : @SemanticDeclarationAST {
       !hasCompilerArgument:false
     )
   //--- Class Method map
-    var @ClassMethodMap classMethodMap = @()
+    var ClassMethodMap classMethodMap = @()
     enterClassMethodWithInputArgument (
       !?classMethodMap,
       !?ioTypeMap,
@@ -595,11 +595,11 @@ final class @BinarySetTypeDeclarationAST : @SemanticDeclarationAST {
       !compilerArgument:false
     )
   //--- Setter Map
-    var @SetterMap setterMap = @()
+    var SetterMap setterMap = @()
   //--- Instance method map
-    var @InstanceMethodMap instanceMethodMap = @()
+    var InstanceMethodMap instanceMethodMap = @()
   //--- Initializer map
-    var @InitializerMap initializerMap = @()
+    var InitializerMap initializerMap = @()
     !?initializerMap.enter (!args: [], !hasCompilerArg: false, !?ioTypeMap)
     !?initializerMap.enter (
       !args: [@("bit".nowhere, "U32".nowhere, "inBitIndex".nowhere, false, true)],
@@ -628,7 +628,7 @@ final class @BinarySetTypeDeclarationAST : @SemanticDeclarationAST {
       !acceptSetters: true
     )
   //--- Enter type in type map
-    let typeDefinition = @UnifiedTypeDefinition (
+    let typeDefinition = UnifiedTypeDefinition (
       !typeName: binary_set_type_name,
       !isPredefined: self.isPredefined,
       !isConcrete: true,
@@ -661,13 +661,13 @@ final class @BinarySetTypeDeclarationAST : @SemanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@LocatedString] ioUsefulnessRootEntities,
-                                  ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  let @String _inProductDirectory,
-                                  let @SemanticContext _inSemanticContext,
-                                  ?!@UnifiedTypeMap ioTypeMap,
-                                  let @PredefinedTypes _inPredefinedTypes,
-                                  ?![@SemanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
+  override proc semanticAnalysis (?![LocatedString] ioUsefulnessRootEntities,
+                                  ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                                  let String _inProductDirectory,
+                                  let SemanticContext _inSemanticContext,
+                                  ?!UnifiedTypeMap ioTypeMap,
+                                  let PredefinedTypes _inPredefinedTypes,
+                                  ?![SemanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
    let selfType = ioTypeMap.typeMapEntryForLKey (binary_set_type_name)
   //--- Useful entities graph
     let nameForUsefulness = typeNameForUsefulEntitiesGraph (binary_set_type_name)
@@ -683,7 +683,7 @@ final class @BinarySetTypeDeclarationAST : @SemanticDeclarationAST {
       ioUsefulnessRootEntities ++= initializerNameForUsefulness
     end
   //---
-    ioSemanticDeclarationListForGeneration ++= @PrimitiveTypeForGeneration (
+    ioSemanticDeclarationListForGeneration ++= PrimitiveTypeForGeneration (
       !infoMessage: "Predefined type " + binary_set_type_name,
       selfType,
       binary_set_type_name,
@@ -698,7 +698,7 @@ final class @BinarySetTypeDeclarationAST : @SemanticDeclarationAST {
 
 //--------------------------------------------------------------------------------------------------
 
-private func binarysetCppDeclarationString () -> @String {
+private func binarysetCppDeclarationString () -> String {
     result = """
 //--------------------------------------------------------------------------------------------------
 // GGS_BinarySet type

@@ -1,9 +1,9 @@
-proc buildProject ([@DeclarationAST] declarationListAST,
-                   ?sourceFilePath: @String inSourceFile) {
+proc buildProject ([DeclarationAST] declarationListAST,
+                   ?sourceFilePath: String inSourceFile) {
 //--- Build Abstract Syntax Tree
 //  grammar class_sample_language_grammar (?let declarationListAST) in inSourceFile
 //--- Build dependence graph
-  var inheritanceGraph = @InheritanceGraph ()
+  var inheritanceGraph = InheritanceGraph ()
   for declaration in  declarationListAST do
     declaration.buildGraph (!?inheritanceGraph)
   end
@@ -15,7 +15,7 @@ proc buildProject ([@DeclarationAST] declarationListAST,
   else
   //--- Topologic sort
     inheritanceGraph.topologicalSort
-      (?let [@DeclarationAST] sortedDeclarationListAST,
+      (?let [DeclarationAST] sortedDeclarationListAST,
       ?*,
       ?*,
       ?let circularDefinitionClassNameList
@@ -26,11 +26,11 @@ proc buildProject ([@DeclarationAST] declarationListAST,
       end
     else
     //--- Generate code
-      var @String codeToGenerate = ""
+      var String codeToGenerate = ""
       for declaration in  sortedDeclarationListAST do
         declaration.generateCode (!?codeToGenerate)
       end
-      let @String targetFile = inSourceFile.deletingPathExtension + ".cpp"
+      let String targetFile = inSourceFile.deletingPathExtension + ".cpp"
       codeToGenerate.writeToFile (targetFile)
     end
   end

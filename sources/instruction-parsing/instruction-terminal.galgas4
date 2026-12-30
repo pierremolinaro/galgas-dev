@@ -21,23 +21,23 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <syntax_instruction> (?!@GalgasDeclarationAST ioDeclarations,
-                             !@SyntaxInstructionAST outInstruction) {
-    $\$terminal\$$ (?let @LocatedString terminalName) indexing (terminalReference)
+  rule <syntax_instruction> (?!GalgasDeclarationAST ioDeclarations,
+                             !SyntaxInstructionAST outInstruction) {
+    $\$terminal\$$ (?let LocatedString terminalName) indexing (terminalReference)
     <actual_input_parameter_list> (!?ioDeclarations, ?let actualInputParameterList)
     <terminal_instruction_indexing> (?let indexNameList)
   //--- Get syntax directed translation result string
-    let @AbstractGrammarInstructionSyntaxDirectedTranslationResult grammarInstructionSyntaxDirectedTranslationPreceedingDelimitor
-    let @AbstractGrammarInstructionSyntaxDirectedTranslationResult grammarInstructionSyntaxDirectedTranslationPreceedingToken
+    let AbstractGrammarInstructionSyntaxDirectedTranslationResult grammarInstructionSyntaxDirectedTranslationPreceedingDelimitor
+    let AbstractGrammarInstructionSyntaxDirectedTranslationResult grammarInstructionSyntaxDirectedTranslationPreceedingToken
     select
-      grammarInstructionSyntaxDirectedTranslationPreceedingDelimitor = @GrammarInstructionSyntaxDirectedTranslationResultNone ()
-      grammarInstructionSyntaxDirectedTranslationPreceedingToken = @GrammarInstructionSyntaxDirectedTranslationResultNone ()
+      grammarInstructionSyntaxDirectedTranslationPreceedingDelimitor = GrammarInstructionSyntaxDirectedTranslationResultNone ()
+      grammarInstructionSyntaxDirectedTranslationPreceedingToken = GrammarInstructionSyntaxDirectedTranslationResultNone ()
     or
       $:>$
       <syntax_directed_translation_result> (!?ioDeclarations, ?grammarInstructionSyntaxDirectedTranslationPreceedingDelimitor)
       <syntax_directed_translation_result> (!?ioDeclarations, ?grammarInstructionSyntaxDirectedTranslationPreceedingToken)
     end
-    outInstruction = @TerminalCheckInstructionAST (
+    outInstruction = TerminalCheckInstructionAST (
       terminalName.location,
       terminalName,
       actualInputParameterList,
@@ -49,15 +49,15 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <terminal_instruction_indexing> (![@LStringLString] outIndexNameList) {
+  rule <terminal_instruction_indexing> (![LStringLString] outIndexNameList) {
     outIndexNameList = @()
     select
     or
       $indexing$
       $($
       repeat
-        $identifier$ (?let @LocatedString indexName) indexing (indexingNameReference)
-        let @LocatedString postfixName
+        $identifier$ (?let LocatedString indexName) indexing (indexingNameReference)
+        let LocatedString postfixName
         select
           postfixName = "".nowhere
         or
@@ -79,28 +79,28 @@ syntax extension galgas4Syntax {
 //! @terminalCheckInstructionAST
 //--------------------------------------------------------------------------------------------------
 
-final class @TerminalCheckInstructionAST : @SyntaxInstructionAST {
-  private let @LocatedString mTerminalName
-  private let [@ActualInputParameterAST] mActualInputParameterList
-  private let [@LStringLString] mIndexingKeyList // Empty list if no index
-  private let @AbstractGrammarInstructionSyntaxDirectedTranslationResult mGrammarInstructionSyntaxDirectedTranslationPreceedingDelimitor
-  private let @AbstractGrammarInstructionSyntaxDirectedTranslationResult mGrammarInstructionSyntaxDirectedTranslationToken
+final class TerminalCheckInstructionAST : SyntaxInstructionAST {
+  private let LocatedString mTerminalName
+  private let [ActualInputParameterAST] mActualInputParameterList
+  private let [LStringLString] mIndexingKeyList // Empty list if no index
+  private let AbstractGrammarInstructionSyntaxDirectedTranslationResult mGrammarInstructionSyntaxDirectedTranslationPreceedingDelimitor
+  private let AbstractGrammarInstructionSyntaxDirectedTranslationResult mGrammarInstructionSyntaxDirectedTranslationToken
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc transformInstructionForGrammarAnalysis (
-    ?!usedTerminalMap:@TerminalSymbolsMapForGrammarAnalysis ioActuallyUsedTerminalSymbolMap,
-    ?nonTerminalSymbolMap:let @NonTerminalSymbolMapForGrammarAnalysis _inNonTerminalSymbolMap,
-    ?!addedTerminalIndex:@U32 _ioAddedNonTerminalIndex,
-    ?![@AbstractSyntaxInstructionForGrammarAnalysis] ioSyntaxInstructionList) {
-    let @U32 terminalSymbolIndex
+    ?!usedTerminalMap:TerminalSymbolsMapForGrammarAnalysis ioActuallyUsedTerminalSymbolMap,
+    ?nonTerminalSymbolMap:let NonTerminalSymbolMapForGrammarAnalysis _inNonTerminalSymbolMap,
+    ?!addedTerminalIndex:U32 _ioAddedNonTerminalIndex,
+    ?![AbstractSyntaxInstructionForGrammarAnalysis] ioSyntaxInstructionList) {
+    let U32 terminalSymbolIndex
     if let entry = ioActuallyUsedTerminalSymbolMap [self.mTerminalName.string] then
       terminalSymbolIndex = entry.mTerminalIndex
     else
       terminalSymbolIndex = ioActuallyUsedTerminalSymbolMap.count
       !?ioActuallyUsedTerminalSymbolMap.insertKey (self.mTerminalName, terminalSymbolIndex)
     end
-    ioSyntaxInstructionList ++= @TerminalInstructionForGrammarAnalysis (
+    ioSyntaxInstructionList ++= TerminalInstructionForGrammarAnalysis (
       self.mInstructionLocation,
       self.mTerminalName,
       terminalSymbolIndex
@@ -110,20 +110,20 @@ final class @TerminalCheckInstructionAST : @SyntaxInstructionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSyntaxInstruction (
-    let @LocatedString _inUsefulnessCallerEntityName,
-    ?!@UsefulEntitiesGraph _ioUsefulEntitiesGraph,
-    let @AnalysisContext inAnalysisContext,
-                                  ?!@UnifiedTypeMap ioTypeMap,
-    let @Bool inHasTranslateFeature,
-    let @TerminalMap inTerminalMap,
-    let @String inLexiqueName,
-    let @NonterminalMap _inNonterminalMap,
-    let @String _inComponentName,
-    let @StringSet inIndexNameSet,
-    ?![@SemanticInstructionForGeneration] ioInstructionListForGeneration,
-    ?!@LocalVarManager ioVariableMap,
-    ?!@U32 _ioSelectMethodCount) {
-    inTerminalMap.searchKey (self.mTerminalName, ?let [@LexicalSentValue] sentAttributeList)
+    let LocatedString _inUsefulnessCallerEntityName,
+    ?!UsefulEntitiesGraph _ioUsefulEntitiesGraph,
+    let AnalysisContext inAnalysisContext,
+                                  ?!UnifiedTypeMap ioTypeMap,
+    let Bool inHasTranslateFeature,
+    let TerminalMap inTerminalMap,
+    let String inLexiqueName,
+    let NonterminalMap _inNonterminalMap,
+    let String _inComponentName,
+    let StringSet inIndexNameSet,
+    ?![SemanticInstructionForGeneration] ioInstructionListForGeneration,
+    ?!LocalVarManager ioVariableMap,
+    ?!U32 _ioSelectMethodCount) {
+    inTerminalMap.searchKey (self.mTerminalName, ?let [LexicalSentValue] sentAttributeList)
   //---
     if self.mActualInputParameterList.count != sentAttributeList.count then
       error self.mTerminalName
@@ -135,7 +135,7 @@ final class @TerminalCheckInstructionAST : @SyntaxInstructionAST {
       
     end
   //---
-    var terminalCheckAssignementList = [@TerminalCheckAssignement] ()
+    var terminalCheckAssignementList = [TerminalCheckAssignement] ()
     for actual in self.mActualInputParameterList, formal in sentAttributeList do
       actual.mInputParameter.analyzeInputParameter (
         inAnalysisContext,
@@ -170,7 +170,7 @@ final class @TerminalCheckInstructionAST : @SyntaxInstructionAST {
       !?ioVariableMap
     )
   //---
-    ioInstructionListForGeneration ++= @TerminalCheckInstructionForGeneration (
+    ioInstructionListForGeneration ++= TerminalCheckInstructionForGeneration (
       self.mInstructionLocation,
       self.mTerminalName,
       inLexiqueName,
@@ -189,20 +189,20 @@ final class @TerminalCheckInstructionAST : @SyntaxInstructionAST {
 //! @terminalCheckInstructionForGeneration
 //--------------------------------------------------------------------------------------------------
 
-final class @TerminalInstructionForGrammarAnalysis : @AbstractSyntaxInstructionForGrammarAnalysis {
-  public let @LocatedString mTerminalSymbolName
-  public let @U32 mTerminalSymbolIndex
+final class TerminalInstructionForGrammarAnalysis : AbstractSyntaxInstructionForGrammarAnalysis {
+  public let LocatedString mTerminalSymbolName
+  public let U32 mTerminalSymbolIndex
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc tikzNodeForSyntaxInstruction (?![@Row] ioRowList,
-                                                ?fromRow:let @U32 inRow,
-                                                ?!column:@U32 ioColumn,
-                                                ?!node: @String ioCurrentNode,
-                                                ?!arrowShape: @String ioArrowShape,
-                                                ?!arrows:@String ioArrows,
-                                                ?!@U32 _ioMaxUsedRowIndex,
-                                                ?debug:let @Bool _inDebug) {
+  override proc tikzNodeForSyntaxInstruction (?![Row] ioRowList,
+                                                ?fromRow:let U32 inRow,
+                                                ?!column:U32 ioColumn,
+                                                ?!node: String ioCurrentNode,
+                                                ?!arrowShape: String ioArrowShape,
+                                                ?!arrows:String ioArrows,
+                                                ?!U32 _ioMaxUsedRowIndex,
+                                                ?debug:let Bool _inDebug) {
     !?ioRowList.appendRow
       (!nodeDefinition:"[terminal] {" + escapeForTex (self.mTerminalSymbolName) + "}",
       !row:inRow,
@@ -217,7 +217,7 @@ final class @TerminalInstructionForGrammarAnalysis : @AbstractSyntaxInstructionF
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func isLinear () -> @Bool {
+  override func isLinear () -> Bool {
     result = true
   }
 
@@ -227,40 +227,40 @@ final class @TerminalInstructionForGrammarAnalysis : @AbstractSyntaxInstructionF
 
 //--------------------------------------------------------------------------------------------------
 
-struct @TerminalCheckAssignement {
-  public let @String mTypeName // Empty string if no declaration
-  public let @String mTargetVarCppName
-  public let @String mSourceLexicalAttributeName
+struct TerminalCheckAssignement {
+  public let String mTypeName // Empty string if no declaration
+  public let String mTargetVarCppName
+  public let String mSourceLexicalAttributeName
 }
 
 //--------------------------------------------------------------------------------------------------
 //! @terminalCheckInstructionForGeneration
 //--------------------------------------------------------------------------------------------------
 
-final class @TerminalCheckInstructionForGeneration : @SyntaxInstructionForGeneration {
-  private let @LocatedString mTerminalName
-  private let @String mLexiqueIdentifier
-  private let [@TerminalCheckAssignement] mTerminalCheckAssignementList
-  private let [@LStringLString] mIndexingKeyList
-  private let @AbstractGrammarInstructionSyntaxDirectedTranslationResult mGrammarInstructionSyntaxDirectedTranslationPreceedingDelimitor
-  private let @AbstractGrammarInstructionSyntaxDirectedTranslationResult mGrammarInstructionSyntaxDirectedTranslationToken
+final class TerminalCheckInstructionForGeneration : SyntaxInstructionForGeneration {
+  private let LocatedString mTerminalName
+  private let String mLexiqueIdentifier
+  private let [TerminalCheckAssignement] mTerminalCheckAssignementList
+  private let [LStringLString] mIndexingKeyList
+  private let AbstractGrammarInstructionSyntaxDirectedTranslationResult mGrammarInstructionSyntaxDirectedTranslationPreceedingDelimitor
+  private let AbstractGrammarInstructionSyntaxDirectedTranslationResult mGrammarInstructionSyntaxDirectedTranslationToken
 }
 
 //--------------------------------------------------------------------------------------------------
 //! SYNTAX SIGNATURE
 //--------------------------------------------------------------------------------------------------
 
-override proc @TerminalCheckInstructionForGeneration.appendSyntaxSignature (
-  let @String _inPosfix,
-  ?![@SemanticInstructionForGeneration] ioInstructionListForGeneration) {
-  ioInstructionListForGeneration ++= @TerminalCheckInstructionForGeneration (
+override proc TerminalCheckInstructionForGeneration.appendSyntaxSignature (
+  let String _inPosfix,
+  ?![SemanticInstructionForGeneration] ioInstructionListForGeneration) {
+  ioInstructionListForGeneration ++= TerminalCheckInstructionForGeneration (
     self.mInstructionLocation,
     self.mTerminalName,
     self.mLexiqueIdentifier,
-    [@TerminalCheckAssignement] (),
+    [TerminalCheckAssignement] (),
     self.mIndexingKeyList,
-    @GrammarInstructionSyntaxDirectedTranslationResultNone (),
-    @GrammarInstructionSyntaxDirectedTranslationResultNone ()
+    GrammarInstructionSyntaxDirectedTranslationResultNone (),
+    GrammarInstructionSyntaxDirectedTranslationResultNone ()
   )
 }
 
@@ -268,15 +268,15 @@ override proc @TerminalCheckInstructionForGeneration.appendSyntaxSignature (
 //! COMPARE SYNTAX SIGNATURE
 //--------------------------------------------------------------------------------------------------
 
-override func @TerminalCheckInstructionForGeneration.compareInstructionSyntaxSignature
-      (?let @SemanticInstructionForGeneration inTestedInstruction) -> @Bool {
-  if let si = inTestedInstruction as? @TerminalCheckInstructionForGeneration then
+override func TerminalCheckInstructionForGeneration.compareInstructionSyntaxSignature
+      (?let SemanticInstructionForGeneration inTestedInstruction) -> Bool {
+  if let si = inTestedInstruction as? TerminalCheckInstructionForGeneration then
     result = self.mTerminalName.string == si.mTerminalName.string
     if not result then
       error si.mInstructionLocation
       :"syntax signature error; the expected syntax instruction here is the '$" + self.mTerminalName + "$' terminal check"
     end
-  elsif let si = inTestedInstruction as? @SyntaxInstructionForGeneration then
+  elsif let si = inTestedInstruction as? SyntaxInstructionForGeneration then
     error si.mInstructionLocation
       :"syntax signature error; the expected syntax instruction here is the '$" + self.mTerminalName + "$' terminal check"
     result = false
@@ -294,11 +294,11 @@ override func @TerminalCheckInstructionForGeneration.compareInstructionSyntaxSig
 //! CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-override proc @TerminalCheckInstructionForGeneration.generateInstruction (?!@StringSet _ioInclusionSet,
-                                       ?!@U32 _ioTemporaryVariableIndex,
-                                       ?!@StringSet ioUnusedVariableCppNameSet,
-                                       let @Bool inGenerateSyntaxDirectedTranslationString,
-                                       ?!@String ioGeneratedCode) {
+override proc TerminalCheckInstructionForGeneration.generateInstruction (?!StringSet _ioInclusionSet,
+                                       ?!U32 _ioTemporaryVariableIndex,
+                                       ?!StringSet ioUnusedVariableCppNameSet,
+                                       let Bool inGenerateSyntaxDirectedTranslationString,
+                                       ?!String ioGeneratedCode) {
 //--- Get synthetized attributes
   for terminalCheckAssignement in self.mTerminalCheckAssignementList do
     if terminalCheckAssignement.mTypeName != "" then

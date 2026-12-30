@@ -3,84 +3,84 @@
 proc testsuite_type_categories() {
   println ("*************************************** begin of type extension test")
   print ("Square of 7") ; println (7 .u64.square.description)
-  var aList = [@U32] []
+  var aList = [U32] []
   !?aList.append (1)
   !?aList.append (2)
   !?aList.append (3)
   !?aList.append (4)
   print ("Sum 1 + 2 + 3 + 4 = ") ; println (aList.sum.description)
-  print ("Hello !") ; println (@LocatedString ("Hello", .here).op.description)
-  let @U64 v
+  print ("Hello !") ; println (LocatedString ("Hello", .here).op.description)
+  let U64 v
   let cst = 7
   cst.u64.square (?v)
   println (v.description)
-  let @U32 u
+  let U32 u
   aList.sum (?u)
   println (u.description)
-  let @String s
-  let strcst = @LocatedString ("Hello", .here) ; strcst.op (?s)
+  let String s
+  let strcst = LocatedString ("Hello", .here) ; strcst.op (?s)
   println (s.description)
-  var ls = @LocatedString ("Hello", .here)
+  var ls = LocatedString ("Hello", .here)
   !?ls.appendInt (3)
   println (ls.description)
   !?aList.appendSquare (9)
   println (aList.description)
-  var aList64 = [@U64] [7]
+  var aList64 = [U64] [7]
   !?aList64.prependSquare (5)
 }
 
 //---------- Extension readers
-func @U64.square() -> @U64 {
+func U64.square() -> U64 {
   result = self * self
 }
 
-func [@U32].sum() -> @U32 {
+func [U32].sum() -> U32 {
   result = 0
   for value in self do
     result = result + value
   end
 }
 
-func @LocatedString.op() -> @String {
+func LocatedString.op() -> String {
   result = self.string + " !"
 }
 
 //----------- Extension methods
-proc @U64.square (!@U64 outResult) {
+proc U64.square (!U64 outResult) {
   outResult = self * self
 }
 
-proc [@U32].sum (!@U32 outResult) {
+proc [U32].sum (!U32 outResult) {
   outResult = 0
   for value in self do
     outResult = outResult + value
   end
 }
 
-proc @LocatedString.op (!@String outResult) {
+proc LocatedString.op (!String outResult) {
   outResult = self.string + " !"
 }
 
 //----------- Extension setters
-mutating proc @LocatedString.appendInt (@U32 inValue) {
+mutating proc LocatedString.appendInt (U32 inValue) {
   self.string += inValue.string
 }
 
-mutating proc [@U32].appendSquare (@U32 inValue) {
+mutating proc [U32].appendSquare (U32 inValue) {
   !?self.append (inValue * inValue)
 }
 
-mutating proc [@U64].prependSquare (let @U64 inValue) {
+mutating proc [U64].prependSquare (let U64 inValue) {
   !?self.insert (inValue.square, !at: 0)
 }
 
-mutating proc @String.concatList (let [@String] inList) {
+mutating proc String.concatList (let [String] inList) {
   for value in inList do
     self += value
   end
 }
 
-mutating proc @U64.increment() {
+mutating proc U64.increment() {
   self += 1
 }
 

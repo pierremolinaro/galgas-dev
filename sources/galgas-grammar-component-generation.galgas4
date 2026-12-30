@@ -22,20 +22,20 @@
 //! Grammar
 //--------------------------------------------------------------------------------------------------
 
-final class @GrammarForGeneration : @SemanticDeclarationWithHeaderForGeneration {
-  private let @String mGrammarName
-  private let @String mLexiqueName
-  private let @NonTerminalSymbolMapForGrammarAnalysis mNonTerminalMapForGrammarAnalysis
-  private let [@NonTerminalToAdd] mNonTerminalToAddList
-  private let [@LocatedString] mSyntaxComponents
-  private let @String mStartSymbolName
-  private let @Bool mHasTranslateFeature
-  private let @String mCppFileContents
+final class GrammarForGeneration : SemanticDeclarationWithHeaderForGeneration {
+  private let String mGrammarName
+  private let String mLexiqueName
+  private let NonTerminalSymbolMapForGrammarAnalysis mNonTerminalMapForGrammarAnalysis
+  private let [NonTerminalToAdd] mNonTerminalToAddList
+  private let [LocatedString] mSyntaxComponents
+  private let String mStartSymbolName
+  private let Bool mHasTranslateFeature
+  private let String mCppFileContents
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendDeclaration1 (?!@StringSet ioInclusionSet,
-                                     !@String outHeader ) {
+  override proc appendDeclaration1 (?!StringSet ioInclusionSet,
+                                     !String outHeader ) {
     for entry in self.mSyntaxComponents do
       ioInclusionSet ++= "syntax-" + entry.string.fileNameRepresentation
     end
@@ -52,9 +52,9 @@ final class @GrammarForGeneration : @SemanticDeclarationWithHeaderForGeneration 
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendSpecificImplementation (let @UnifiedTypeMap inUnifiedTypeMap,
-                                              ?!@StringSet ioInclusionSet,
-                                              !@String outImplementation) {
+  override proc appendSpecificImplementation (let UnifiedTypeMap inUnifiedTypeMap,
+                                              ?!StringSet ioInclusionSet,
+                                              !String outImplementation) {
     ioInclusionSet ++= "grammar-" + self.mGrammarName.fileNameRepresentation
     for nonTerminal in self.mNonTerminalMapForGrammarAnalysis do
       for nonterminalSymbolParameter in nonTerminal.mNonterminalSymbolParametersMap do
@@ -77,25 +77,25 @@ final class @GrammarForGeneration : @SemanticDeclarationWithHeaderForGeneration 
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func getImplementationCppFileName () -> @String {
+  override func getImplementationCppFileName () -> String {
     result = "grammar-" + self.mGrammarName.fileNameRepresentation
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func hasCppHeaderFile () -> @Bool {
+  override func hasCppHeaderFile () -> Bool {
     result = false
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func headerKind () -> @HeaderKind {
-    result = @HeaderKind.oneHeader
+  override func headerKind () -> HeaderKind {
+    result = HeaderKind.oneHeader
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func isPredefined () -> @Bool {
+  override func isPredefined () -> Bool {
     result = false
   }
 
@@ -107,13 +107,13 @@ final class @GrammarForGeneration : @SemanticDeclarationWithHeaderForGeneration 
 //    G R A M M A R    F I L E    G E N E R A T I O N
 //--------------------------------------------------------------------------------------------------
 
-private func grammarZone3HeaderGalgas3 (@String lexique_identifier,
-                                        ?@NonTerminalSymbolMapForGrammarAnalysis non_terminal_map,
-                                        ?[@NonTerminalToAdd] added_non_terminal_list,
-                                        ?@String start_symbol_name,
-                                        ?@Bool has_translate_feature,
-                                        ?@String grammar_name,
-                                        ?[@LocatedString] syntax_components) -> @String {
+private func grammarZone3HeaderGalgas3 (String lexique_identifier,
+                                        ?NonTerminalSymbolMapForGrammarAnalysis non_terminal_map,
+                                        ?[NonTerminalToAdd] added_non_terminal_list,
+                                        ?String start_symbol_name,
+                                        ?Bool has_translate_feature,
+                                        ?String grammar_name,
+                                        ?[LocatedString] syntax_components) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //  GRAMMAR #(!grammar_name)#
@@ -222,8 +222,8 @@ end
 
 //--------------------------------------------------------------------------------------------------
 
-private func grammarImplementation (@String grammar_name,
-                                    ?@String cpp_implementation_string) -> @String {
+private func grammarImplementation (String grammar_name,
+                                    ?String cpp_implementation_string) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //  Grammar #(!grammar_name)#: Unicode strings

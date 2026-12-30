@@ -23,7 +23,7 @@ syntax extension galgas4Syntax {
   //    E X T E R N    F U N C T I O N    D E C L A R A T I O N
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <declaration> (?!@GalgasDeclarationAST ioDeclarations) {
+  rule <declaration> (?!GalgasDeclarationAST ioDeclarations) {
     $extern$
     $func$
     var isUsefull = false
@@ -36,10 +36,10 @@ syntax extension galgas4Syntax {
       isUsefull = true
     end
     $identifier$ (?let mActionName) indexing (functionDefinition)
-    <formal_input_parameter_list> (!?ioDeclarations, ?let [@FormalInputParameterAST] formalInputParameterList)
+    <formal_input_parameter_list> (!?ioDeclarations, ?let [FormalInputParameterAST] formalInputParameterList)
     $->$
     <type_definition> (!?ioDeclarations, ?let resultTypeName)
-    ioDeclarations.mDeclarationList ++= @ExternFunctionDeclarationAST (
+    ioDeclarations.mDeclarationList ++= ExternFunctionDeclarationAST (
       !isPredefined: false,
       mActionName,
       formalInputParameterList,
@@ -57,28 +57,28 @@ syntax extension galgas4Syntax {
 //! AST
 //--------------------------------------------------------------------------------------------------
 
-class @ExternFunctionDeclarationAST : @SemanticDeclarationAST {
-  public let @LocatedString mFunctionName
-  public let [@FormalInputParameterAST] mFormalArgumentList
-  public let @LocatedString mResultTypeName
-  public let @Bool usefullFunc #initArgLabel
-  private let @Bool isPrivate #initArgLabel
+class ExternFunctionDeclarationAST : SemanticDeclarationAST {
+  public let LocatedString mFunctionName
+  public let [FormalInputParameterAST] mFormalArgumentList
+  public let LocatedString mResultTypeName
+  public let Bool usefullFunc #initArgLabel
+  private let Bool isPrivate #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func keyRepresentation () -> @String {
+  override func keyRepresentation () -> String {
     result = "function " + self.mFunctionName
   }
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  override proc enterDeclarationInGraph (?!@SemanticTypePrecedenceGraph _ioSemanticTypePrecedenceGraph,
-                                         ?!@EquatableExtensionMap _ioEquatableExtensionMap,
-                                         ?!@ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
-                                         ?!@ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
-                                         ?!@ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
-                                         ?!@ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
-                                         ?![@SemanticDeclarationAST] ioExtensionOverrideDefinitionList) {
+  override proc enterDeclarationInGraph (?!SemanticTypePrecedenceGraph _ioSemanticTypePrecedenceGraph,
+                                         ?!EquatableExtensionMap _ioEquatableExtensionMap,
+                                         ?!ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
+                                         ?!ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
+                                         ?!ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
+                                         ?!ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
+                                         ?![SemanticDeclarationAST] ioExtensionOverrideDefinitionList) {
     ioExtensionOverrideDefinitionList ++= self
   }
   
@@ -86,15 +86,15 @@ class @ExternFunctionDeclarationAST : @SemanticDeclarationAST {
   // Handles also function declaration
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterDeclarationInSemanticContext (?!@EquatableExtensionMap _ioEquatableExtensionMap,
-                                                   @ExtensionInitializerForBuildingContext _inExtensionInitializerMapForBuildingContext,
-                                                   @ExtensionMethodMapForBuildingContext _inExtensionMethodMapForBuildingContext,
-                                                   @ExtensionGetterMapForBuildingContext _inExtensionGetterMapForBuildingContext,
-                                                   @ExtensionSetterMapForBuildingContext _inExtensionSetterMapForBuildingContext,
-                                                  ?!@UnifiedTypeMap ioTypeMap,
-                                                  ?!@SemanticContext ioSemanticContext) {
+  override proc enterDeclarationInSemanticContext (?!EquatableExtensionMap _ioEquatableExtensionMap,
+                                                   ExtensionInitializerForBuildingContext _inExtensionInitializerMapForBuildingContext,
+                                                   ExtensionMethodMapForBuildingContext _inExtensionMethodMapForBuildingContext,
+                                                   ExtensionGetterMapForBuildingContext _inExtensionGetterMapForBuildingContext,
+                                                   ExtensionSetterMapForBuildingContext _inExtensionSetterMapForBuildingContext,
+                                                  ?!UnifiedTypeMap ioTypeMap,
+                                                  ?!SemanticContext ioSemanticContext) {
   //--- Build signature
-    var functionSignature = [@FunctionSignatureElement] ()
+    var functionSignature = [FunctionSignatureElement] ()
     for formal in self.mFormalArgumentList do
       !?ioTypeMap.makeEntry (formal.mFormalArgumentTypeName, ?let parameterTypeIndex)
       functionSignature ++= @(formal.mFormalSelector, parameterTypeIndex, formal.mFormalArgumentTypeName.string, formal.mIsConstant)
@@ -112,13 +112,13 @@ class @ExternFunctionDeclarationAST : @SemanticDeclarationAST {
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  override proc semanticAnalysis (?![@LocatedString] ioUsefulnessRootEntities,
-                                  ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  @String _inProductDirectory,
-                                  @SemanticContext _inSemanticContext,
-                                  ?!@UnifiedTypeMap ioTypeMap,
-                                  @PredefinedTypes _inPredefinedTypes,
-                                  ?![@SemanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
+  override proc semanticAnalysis (?![LocatedString] ioUsefulnessRootEntities,
+                                  ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                                  String _inProductDirectory,
+                                  SemanticContext _inSemanticContext,
+                                  ?!UnifiedTypeMap ioTypeMap,
+                                  PredefinedTypes _inPredefinedTypes,
+                                  ?![SemanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
   //--- Useful entities graph
     let nameForUsefulness = functionNameForUsefulEntitiesGraph (self.mFunctionName)
     !?ioUsefulEntitiesGraph.addNode (nameForUsefulness, nameForUsefulness)
@@ -126,7 +126,7 @@ class @ExternFunctionDeclarationAST : @SemanticDeclarationAST {
       ioUsefulnessRootEntities ++= nameForUsefulness
     end
   //---
-    var formalArgumentList = [@FormalInputParameterForGeneration] ()
+    var formalArgumentList = [FormalInputParameterForGeneration] ()
     for formal in self.mFormalArgumentList do
       formalArgumentList ++= @(
         formal.mFormalSelector,
@@ -135,7 +135,7 @@ class @ExternFunctionDeclarationAST : @SemanticDeclarationAST {
         formal.mFormalArgumentName,
         formal.mIsConstant)
     end
-    ioSemanticDeclarationListForGeneration ++= @FunctionPrototypeDeclarationForGeneration (
+    ioSemanticDeclarationListForGeneration ++= FunctionPrototypeDeclarationForGeneration (
       !infoMessage: "extern func " + self.mFunctionName,
       !generateHeader: true,
       !implementationCppFileName: "func-" + self.mFunctionName.string.fileNameRepresentation,
@@ -153,21 +153,21 @@ class @ExternFunctionDeclarationAST : @SemanticDeclarationAST {
 //! GENERATION
 //--------------------------------------------------------------------------------------------------
 
-class @FunctionPrototypeDeclarationForGeneration : @SemanticDeclarationWithHeaderForGeneration {
-  protected let @String mFunctionName
-  protected let [@FormalInputParameterForGeneration] mFormalArgumentList
-  protected let @UnifiedTypeMapEntry mReturnType
+class FunctionPrototypeDeclarationForGeneration : SemanticDeclarationWithHeaderForGeneration {
+  protected let String mFunctionName
+  protected let [FormalInputParameterForGeneration] mFormalArgumentList
+  protected let UnifiedTypeMapEntry mReturnType
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func headerKind () ->@HeaderKind {
-    result = @HeaderKind.oneHeader
+  override func headerKind () ->HeaderKind {
+    result = HeaderKind.oneHeader
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendDeclaration1 (?!@StringSet _ioInclusionSet,
-                                    !@String outHeader) {
+  override proc appendDeclaration1 (?!StringSet _ioInclusionSet,
+                                    !String outHeader) {
     outHeader = functionDeclarationGeneration (
       self.mFunctionName,
       self.mFormalArgumentList,
@@ -181,9 +181,9 @@ class @FunctionPrototypeDeclarationForGeneration : @SemanticDeclarationWithHeade
 
 //--------------------------------------------------------------------------------------------------
 
-func functionDeclarationGeneration (@String function_name,
-                                    [@FormalInputParameterForGeneration] formal_argument_list,
-                                    @String return_type_identifier) -> @String {
+func functionDeclarationGeneration (String function_name,
+                                    [FormalInputParameterForGeneration] formal_argument_list,
+                                    String return_type_identifier) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //  Function #(!function_name)#

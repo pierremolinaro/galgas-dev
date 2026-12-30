@@ -26,14 +26,14 @@ syntax extension galgas4Syntax {
   //      S Y N T A X    C O M P O N E N T
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <declaration> (?!@GalgasDeclarationAST ioDeclarations) {
+  rule <declaration> (?!GalgasDeclarationAST ioDeclarations) {
     $syntax$
-    $identifier$ (?let @LocatedString syntaxComponentName)
+    $identifier$ (?let LocatedString syntaxComponentName)
   //--- Imported lexique
     $:$
     $identifier$ (?let importedLexiqueReference)
   //--- Feature 'translate'
-    let @Bool hasTranslateFeature
+    let Bool hasTranslateFeature
     select
       hasTranslateFeature = false
     or
@@ -43,8 +43,8 @@ syntax extension galgas4Syntax {
     end
     ${$
   //--- Loop on declarations
-    var nonterminalDeclarationList = [@NonterminalDeclarationAST] ()
-    var ruleList = [@SyntaxRuleAST] ()
+    var nonterminalDeclarationList = [NonterminalDeclarationAST] ()
+    var ruleList = [SyntaxRuleAST] ()
     repeat
     while
       <nonterminal_declaration> (!?ioDeclarations, !? nonterminalDeclarationList)
@@ -66,14 +66,14 @@ syntax extension galgas4Syntax {
   //      S Y N T A X    E X T E N S I O N
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <declaration> (?!@GalgasDeclarationAST ioDeclarations) {
+  rule <declaration> (?!GalgasDeclarationAST ioDeclarations) {
     $syntax$
     $extension$
-    $identifier$ (?let @LocatedString syntaxComponentName)
+    $identifier$ (?let LocatedString syntaxComponentName)
     ${$
   //--- Loop on declarations
-    var nonterminalDeclarationList = [@NonterminalDeclarationAST] ()
-    var ruleList = [@SyntaxRuleAST] ()
+    var nonterminalDeclarationList = [NonterminalDeclarationAST] ()
+    var ruleList = [SyntaxRuleAST] ()
     repeat
     while
       <nonterminal_declaration> (!?ioDeclarations, !? nonterminalDeclarationList)
@@ -94,18 +94,18 @@ syntax extension galgas4Syntax {
   //      N O N T E R M I N A L    D E C L A R A T I O N
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <nonterminal_declaration> (?!@GalgasDeclarationAST ioDeclarations,
-                                 ?![@NonterminalDeclarationAST] ioNonterminalDeclarationList ) {
+  rule <nonterminal_declaration> (?!GalgasDeclarationAST ioDeclarations,
+                                 ?![NonterminalDeclarationAST] ioNonterminalDeclarationList ) {
     $rule$
-    $<non_terminal>$ (?let @LocatedString mNonterminalName) indexing (ruleDefinition)
-    var [@NonTerminalLabelAST] labels = @()
-    <formal_parameter_list> (!?ioDeclarations, ?let [@FormalParameterAST] firstBranchFormalParameters)
+    $<non_terminal>$ (?let LocatedString mNonterminalName) indexing (ruleDefinition)
+    var [NonTerminalLabelAST] labels = @()
+    <formal_parameter_list> (!?ioDeclarations, ?let [FormalParameterAST] firstBranchFormalParameters)
     labels ++= @(@("", .here), firstBranchFormalParameters, .here)
     repeat
     while
       $label$
-      $identifier$ (?let @LocatedString labelName)
-      <formal_parameter_list> (!?ioDeclarations, ?let [@FormalParameterAST] formalParameters)
+      $identifier$ (?let LocatedString labelName)
+      <formal_parameter_list> (!?ioDeclarations, ?let [FormalParameterAST] formalParameters)
       labels ++= @(labelName, formalParameters, .here)
     end
     ioNonterminalDeclarationList ++= @(mNonterminalName, labels)
@@ -115,30 +115,30 @@ syntax extension galgas4Syntax {
   //      S Y N T A X    R U L E    D E C L A R A T I O N
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <syntax_rule_label> (?!@GalgasDeclarationAST ioDeclarations,
-                            let @LocatedString inLabelName,
-                            ?![@SyntaxRuleLabelAST] ioLabelList) {
+  rule <syntax_rule_label> (?!GalgasDeclarationAST ioDeclarations,
+                            let LocatedString inLabelName,
+                            ?![SyntaxRuleLabelAST] ioLabelList) {
     <formal_parameter_list> (!?ioDeclarations, ?let mFormalParameters)
-    let endOfArguments = @Location.here
+    let endOfArguments = Location.here
     ${$
-    <syntax_instruction_list> (!?ioDeclarations, ?let [@SyntaxInstructionAST] mSyntaxInstructionList)
+    <syntax_instruction_list> (!?ioDeclarations, ?let [SyntaxInstructionAST] mSyntaxInstructionList)
     ioLabelList ++= @(
       inLabelName,
       mFormalParameters,
       endOfArguments,
       mSyntaxInstructionList,
-      @Location.here)
+      Location.here)
     $}$
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <syntax_rule_declaration> (?!@GalgasDeclarationAST ioDeclarations,
-                                 ?![@SyntaxRuleAST] ioRuleList ) {
+  rule <syntax_rule_declaration> (?!GalgasDeclarationAST ioDeclarations,
+                                 ?![SyntaxRuleAST] ioRuleList ) {
     $rule$
-    $<non_terminal>$ (?let @LocatedString mNonterminalName) indexing (ruleDefinition)
-    var labelName = @LocatedString ("", @Location.here)
-    var mLabelList = [@SyntaxRuleLabelAST] ()
+    $<non_terminal>$ (?let LocatedString mNonterminalName) indexing (ruleDefinition)
+    var labelName = LocatedString ("", Location.here)
+    var mLabelList = [SyntaxRuleLabelAST] ()
     repeat
       <syntax_rule_label> (!?ioDeclarations, labelName, !?mLabelList)
     while
@@ -154,14 +154,14 @@ syntax extension galgas4Syntax {
   //   S Y N T A X    I N S T R U C T I O N    L I S T
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <syntax_instruction_list> (?!@GalgasDeclarationAST ioDeclarations,
-                                 ![@SyntaxInstructionAST] outSyntaxInstructionList ) {
+  rule <syntax_instruction_list> (?!GalgasDeclarationAST ioDeclarations,
+                                 ![SyntaxInstructionAST] outSyntaxInstructionList ) {
     outSyntaxInstructionList = @()
     select
     or
       repeat
         select
-          <semantic_instruction> (!?ioDeclarations, ?let @SemanticInstructionAST instruction)
+          <semantic_instruction> (!?ioDeclarations, ?let SemanticInstructionAST instruction)
           outSyntaxInstructionList ++= instruction
         or
           <syntax_instruction> (!?ioDeclarations, ?let instruction)
@@ -171,7 +171,7 @@ syntax extension galgas4Syntax {
         select
           $;$
         or
-          let separator = @String.separatorString
+          let separator = String.separatorString
           if not separator.containsCharacter ('\n') then
             error .separator : "instructions on same line should be separated by ';'"
           end
@@ -184,13 +184,13 @@ syntax extension galgas4Syntax {
   //   T E R M I N A L    C H E C K    I N S T R U C T I O N
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <actual_input_parameter_list> (?!@GalgasDeclarationAST ioDeclarations,
-                                      ![@ActualInputParameterAST] outActualInputParameterList)
+  rule <actual_input_parameter_list> (?!GalgasDeclarationAST ioDeclarations,
+                                      ![ActualInputParameterAST] outActualInputParameterList)
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <syntax_directed_translation_result> (?!@GalgasDeclarationAST ioDeclarations,
-                                            !@AbstractGrammarInstructionSyntaxDirectedTranslationResult result)
+  rule <syntax_directed_translation_result> (?!GalgasDeclarationAST ioDeclarations,
+                                            !AbstractGrammarInstructionSyntaxDirectedTranslationResult result)
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

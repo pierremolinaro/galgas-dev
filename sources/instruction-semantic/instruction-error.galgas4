@@ -19,20 +19,20 @@
 //! AST
 //--------------------------------------------------------------------------------------------------
 
-enum @FixitElementAST {
+enum FixitElementAST {
   case fixItRemove
-  case fixItReplace (@SemanticExpressionAST exp, @Location errorLocation)
-  case fixItInsertAfter (@SemanticExpressionAST exp, @Location errorLocation)
-  case fixItInsertBefore (@SemanticExpressionAST exp, @Location errorLocation)
+  case fixItReplace (SemanticExpressionAST exp, Location errorLocation)
+  case fixItInsertAfter (SemanticExpressionAST exp, Location errorLocation)
+  case fixItInsertBefore (SemanticExpressionAST exp, Location errorLocation)
 }
 
 //--------------------------------------------------------------------------------------------------
 
-final class @ErrorInstructionAST : @SemanticInstructionAST {
-  private let @SemanticExpressionAST mLocationExpression
-  private let @SemanticExpressionAST mMessageExpression
-  private let [@LocatedString] mBuiltVariableList
-  private let [@FixitElementAST] mFixitListAST
+final class ErrorInstructionAST : SemanticInstructionAST {
+  private let SemanticExpressionAST mLocationExpression
+  private let SemanticExpressionAST mMessageExpression
+  private let [LocatedString] mBuiltVariableList
+  private let [FixitElementAST] mFixitListAST
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -43,8 +43,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <issue_fixit> (?!@GalgasDeclarationAST ioDeclarations,
-                      ![@FixitElementAST] outFixitListAST) {
+  rule <issue_fixit> (?!GalgasDeclarationAST ioDeclarations,
+                      ![FixitElementAST] outFixitListAST) {
     outFixitListAST = @()
     select
     or
@@ -61,18 +61,18 @@ syntax extension galgas4Syntax {
           end
         or
           $#replaceBy$
-          let errorLocation = @Location.here
-          <expression> (!?ioDeclarations, ?let @SemanticExpressionAST expression)
+          let errorLocation = Location.here
+          <expression> (!?ioDeclarations, ?let SemanticExpressionAST expression)
           outFixitListAST ++= .fixItReplace (!exp:expression, !errorLocation:errorLocation)
         or
           $#insertAfter$
-          let errorLocation = @Location.here
-          <expression> (!?ioDeclarations, ?let @SemanticExpressionAST expression)
+          let errorLocation = Location.here
+          <expression> (!?ioDeclarations, ?let SemanticExpressionAST expression)
           outFixitListAST ++= .fixItInsertAfter (!exp:expression, !errorLocation:errorLocation)
         or
           $#insertBefore$
-          let errorLocation = @Location.here
-          <expression> (!?ioDeclarations, ?let @SemanticExpressionAST expression)
+          let errorLocation = Location.here
+          <expression> (!?ioDeclarations, ?let SemanticExpressionAST expression)
           outFixitListAST ++= .fixItInsertBefore (!exp:expression, !errorLocation:errorLocation)
         end
       while
@@ -83,14 +83,14 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction> (?!@GalgasDeclarationAST ioDeclarations,
-                               !@SemanticInstructionAST outInstruction) {
+  rule <semantic_instruction> (?!GalgasDeclarationAST ioDeclarations,
+                               !SemanticInstructionAST outInstruction) {
     $error$
-    let instructionLocation = @Location.here
-    <expression> (!?ioDeclarations, ?let @SemanticExpressionAST mReceiverExpression)
+    let instructionLocation = Location.here
+    <expression> (!?ioDeclarations, ?let SemanticExpressionAST mReceiverExpression)
     $:$
-    <expression> (!?ioDeclarations, ?let @SemanticExpressionAST mErrorExpression)
-    var builtVariableList = [@LocatedString] ()
+    <expression> (!?ioDeclarations, ?let SemanticExpressionAST mErrorExpression)
+    var builtVariableList = [LocatedString] ()
     select
     or
       $spoil$
@@ -101,8 +101,8 @@ syntax extension galgas4Syntax {
         $,$
       end
     end
-    <issue_fixit> (!?ioDeclarations, ?let [@FixitElementAST] fixitListAST)
-    outInstruction = @ErrorInstructionAST (
+    <issue_fixit> (!?ioDeclarations, ?let [FixitElementAST] fixitListAST)
+    outInstruction = ErrorInstructionAST (
       instructionLocation,
       mReceiverExpression,
       mErrorExpression,
@@ -119,7 +119,7 @@ syntax extension galgas4Syntax {
 //! CONTEXT
 //--------------------------------------------------------------------------------------------------
 
-override proc @ErrorInstructionAST.enterInstructionInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
+override proc ErrorInstructionAST.enterInstructionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
   self.mLocationExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   self.mMessageExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   self.mFixitListAST.enterFixItListInSemanticContext (!?ioTypeMap)
@@ -127,15 +127,15 @@ override proc @ErrorInstructionAST.enterInstructionInSemanticContext (?!@Unified
 
 //--------------------------------------------------------------------------------------------------
 
-proc [@FixitElementAST].enterFixItListInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
+proc [FixitElementAST].enterFixItListInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
   for entry in self do
     switch entry
     case fixItRemove :
-    case fixItReplace (@SemanticExpressionAST exp, *) :
+    case fixItReplace (SemanticExpressionAST exp, *) :
       exp.enterExpressionInSemanticContext (!?ioTypeMap)
-    case fixItInsertBefore (@SemanticExpressionAST exp, *) :
+    case fixItInsertBefore (SemanticExpressionAST exp, *) :
       exp.enterExpressionInSemanticContext (!?ioTypeMap)
-    case fixItInsertAfter (@SemanticExpressionAST exp, *) :
+    case fixItInsertAfter (SemanticExpressionAST exp, *) :
       exp.enterExpressionInSemanticContext (!?ioTypeMap)
     end
   end
@@ -145,28 +145,28 @@ proc [@FixitElementAST].enterFixItListInSemanticContext (?!@UnifiedTypeMap ioTyp
 //! SEMANTICS
 //--------------------------------------------------------------------------------------------------
 
-enum @FixitElementForGeneration {
+enum FixitElementForGeneration {
   case fixItRemove
-  case fixItReplace (@SemanticExpressionForGeneration exp)
-  case fixItInsertBefore (@SemanticExpressionForGeneration exp)
-  case fixItInsertAfter (@SemanticExpressionForGeneration exp)
+  case fixItReplace (SemanticExpressionForGeneration exp)
+  case fixItInsertBefore (SemanticExpressionForGeneration exp)
+  case fixItInsertAfter (SemanticExpressionForGeneration exp)
 }
 
 //--------------------------------------------------------------------------------------------------
 
-proc analyzeErrorOrWarningInstruction (let @LocatedString inUsefulnessCallerEntityName,
-  ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
-  let @AnalysisContext inAnalysisContext,
-  ?!@UnifiedTypeMap ioTypeMap,
-  let @SemanticExpressionAST inLocationExpression,
-  let @SemanticExpressionAST inMessageExpression,
-  let [@FixitElementAST] inFixitListAST,
-  let @Location inErrorLocation,
-  let @String inErrorOrWarningString,
-  ?!@LocalVarManager ioVariableMap,
-  !@SemanticExpressionForGeneration outLocationExpression,
-  !@SemanticExpressionForGeneration outMessageExpression,
-  ![@FixitElementForGeneration] outFixitListForGeneration) {
+proc analyzeErrorOrWarningInstruction (let LocatedString inUsefulnessCallerEntityName,
+  ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
+  let AnalysisContext inAnalysisContext,
+  ?!UnifiedTypeMap ioTypeMap,
+  let SemanticExpressionAST inLocationExpression,
+  let SemanticExpressionAST inMessageExpression,
+  let [FixitElementAST] inFixitListAST,
+  let Location inErrorLocation,
+  let String inErrorOrWarningString,
+  ?!LocalVarManager ioVariableMap,
+  !SemanticExpressionForGeneration outLocationExpression,
+  !SemanticExpressionForGeneration outMessageExpression,
+  ![FixitElementForGeneration] outFixitListForGeneration) {
 //--- Analyze location expression
   inLocationExpression.analyzeSemanticExpression
     (!usefulnessCallerEntityName: inUsefulnessCallerEntityName,
@@ -270,13 +270,13 @@ proc analyzeErrorOrWarningInstruction (let @LocatedString inUsefulnessCallerEnti
 
 //·································································································
 
-override proc @ErrorInstructionAST.analyzeSemanticInstruction (
-                        let @LocatedString inUsefulnessCallerEntityName,
-                        ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                        let @AnalysisContext inAnalysisContext,
-                        ?!@UnifiedTypeMap ioTypeMap,
-                        ?![@SemanticInstructionForGeneration] ioInstructionListForGeneration,
-                        ?!@LocalVarManager ioVariableMap) {
+override proc ErrorInstructionAST.analyzeSemanticInstruction (
+                        let LocatedString inUsefulnessCallerEntityName,
+                        ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                        let AnalysisContext inAnalysisContext,
+                        ?!UnifiedTypeMap ioTypeMap,
+                        ?![SemanticInstructionForGeneration] ioInstructionListForGeneration,
+                        ?!LocalVarManager ioVariableMap) {
 //---
   analyzeErrorOrWarningInstruction (
     inUsefulnessCallerEntityName,
@@ -294,13 +294,13 @@ override proc @ErrorInstructionAST.analyzeSemanticInstruction (
     ?let fixitListForGeneration
   )
 //--- Handle dropped variables
-  var builtVariableCppNameList = [@String] ()
+  var builtVariableCppNameList = [String] ()
   for entry in self.mBuiltVariableList do
     !?ioVariableMap.searchForWriteAccess (entry, ?*, ?let varCppName, ?*)
     builtVariableCppNameList ++= varCppName
   end
 //--- Generate instruction
-  ioInstructionListForGeneration ++= @ErrorInstructionForGeneration (
+  ioInstructionListForGeneration ++= ErrorInstructionForGeneration (
     self.mInstructionLocation,
     locationExpression,
     messageExpression,
@@ -313,12 +313,12 @@ override proc @ErrorInstructionAST.analyzeSemanticInstruction (
 //! GENERATION
 //--------------------------------------------------------------------------------------------------
 
-proc [@FixitElementForGeneration].generateFixIt (?!@StringSet ioInclusionSet,
-  ?!@U32 ioTemporaryVariableIndex,
-  ?!@StringSet ioUnusedVariableCppNameSet,
-  let @Bool _inGenerateSyntaxDirectedTranslationString,
-  ?!@String ioGeneratedCode,
-  !@String outFixItArrayCppName) {
+proc [FixitElementForGeneration].generateFixIt (?!StringSet ioInclusionSet,
+  ?!U32 ioTemporaryVariableIndex,
+  ?!StringSet ioUnusedVariableCppNameSet,
+  let Bool _inGenerateSyntaxDirectedTranslationString,
+  ?!String ioGeneratedCode,
+  !String outFixItArrayCppName) {
   outFixItArrayCppName = "fixItArray" + ioTemporaryVariableIndex
   ioTemporaryVariableIndex += 1
   ioGeneratedCode += "GenericArray <FixItDescription> " + outFixItArrayCppName + " ;\n"
@@ -326,7 +326,7 @@ proc [@FixitElementForGeneration].generateFixIt (?!@StringSet ioInclusionSet,
     switch (entry)
     case fixItRemove :
       ioGeneratedCode += outFixItArrayCppName + ".appendObject (FixItDescription (EnumFixItKind::fixItRemove, \"\")) ;\n"
-    case fixItReplace (@SemanticExpressionForGeneration exp) :
+    case fixItReplace (SemanticExpressionForGeneration exp) :
       exp.generateExpression
         (!?ioGeneratedCode,
         !?ioInclusionSet,
@@ -335,7 +335,7 @@ proc [@FixitElementForGeneration].generateFixIt (?!@StringSet ioInclusionSet,
         ?let receiverCppVarName
       )
       ioGeneratedCode += "appendFixItActions (" + outFixItArrayCppName + ", EnumFixItKind::fixItReplace, " + receiverCppVarName + ") ;\n"
-    case fixItInsertBefore (@SemanticExpressionForGeneration exp) :
+    case fixItInsertBefore (SemanticExpressionForGeneration exp) :
       exp.generateExpression
         (!?ioGeneratedCode,
         !?ioInclusionSet,
@@ -344,7 +344,7 @@ proc [@FixitElementForGeneration].generateFixIt (?!@StringSet ioInclusionSet,
         ?let receiverCppVarName
       )
       ioGeneratedCode += "appendFixItActions (" + outFixItArrayCppName + ", EnumFixItKind::fixItInsertBefore, " + receiverCppVarName + ") ;\n"
-    case fixItInsertAfter (@SemanticExpressionForGeneration exp) :
+    case fixItInsertAfter (SemanticExpressionForGeneration exp) :
       exp.generateExpression
         (!?ioGeneratedCode,
         !?ioInclusionSet,
@@ -359,21 +359,21 @@ proc [@FixitElementForGeneration].generateFixIt (?!@StringSet ioInclusionSet,
 
 //--------------------------------------------------------------------------------------------------
 
-final class @ErrorInstructionForGeneration : @SemanticInstructionForGeneration {
-  private let @Location mInstructionLocation
-  private let @SemanticExpressionForGeneration mReceiverExpression
-  private let @SemanticExpressionForGeneration mErrorExpression
-  private let [@String] mBuiltVariableCppNameList
-  private let [@FixitElementForGeneration] mFixitListForGeneration
+final class ErrorInstructionForGeneration : SemanticInstructionForGeneration {
+  private let Location mInstructionLocation
+  private let SemanticExpressionForGeneration mReceiverExpression
+  private let SemanticExpressionForGeneration mErrorExpression
+  private let [String] mBuiltVariableCppNameList
+  private let [FixitElementForGeneration] mFixitListForGeneration
 }
 
 //································································································*
 
-override proc @ErrorInstructionForGeneration.generateInstruction (?!@StringSet ioInclusionSet,
-  ?!@U32 ioTemporaryVariableIndex,
-  ?!@StringSet ioUnusedVariableCppNameSet,
-  let @Bool inGenerateSyntaxDirectedTranslationString,
-  ?!@String ioGeneratedCode) {
+override proc ErrorInstructionForGeneration.generateInstruction (?!StringSet ioInclusionSet,
+  ?!U32 ioTemporaryVariableIndex,
+  ?!StringSet ioUnusedVariableCppNameSet,
+  let Bool inGenerateSyntaxDirectedTranslationString,
+  ?!String ioGeneratedCode) {
 //--- Receiver expression
   self.mReceiverExpression.generateExpression
     (!?ioGeneratedCode,
@@ -397,7 +397,7 @@ override proc @ErrorInstructionForGeneration.generateInstruction (?!@StringSet i
     !?ioUnusedVariableCppNameSet,
     inGenerateSyntaxDirectedTranslationString,
     !?ioGeneratedCode,
-    ?let @String fixItArrayCppName
+    ?let String fixItArrayCppName
   )
 //--- Generate error instruction
   !?ioUnusedVariableCppNameSet.removeKey (gCompilerCppName)

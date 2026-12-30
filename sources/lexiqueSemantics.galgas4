@@ -18,50 +18,50 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-struct @TerminalAST {
-  public let @LocatedString mTerminalName
-  public let [@LexicalSentValue] mSentAttributeList
-  public let @String mSyntaxErrorMessage
-  public let @Bool atomicSelection #initArgLabel // True if atomic selection in source editor
-  public let @U32 mStyleIndex // 0 if default style
+struct TerminalAST {
+  public let LocatedString mTerminalName
+  public let [LexicalSentValue] mSentAttributeList
+  public let String mSyntaxErrorMessage
+  public let Bool atomicSelection #initArgLabel // True if atomic selection in source editor
+  public let U32 mStyleIndex // 0 if default style
 }
 
 //--------------------------------------------------------------------------------------------------
 
-map @LexicalExplicitTokenListMap {
-  public let @LocatedString mTerminal
-  public let @Bool atomicSelection #initArgLabel // True if atomic selection in source editor
+map LexicalExplicitTokenListMap {
+  public let LocatedString mTerminal
+  public let Bool atomicSelection #initArgLabel // True if atomic selection in source editor
   #insertSetter insertKey #errorMessage "the '%K' terminal has been already declared in the list"
   #searchMethod searchKey #errorMessage "the '%K' terminal is not declared"
 }
 
 //--------------------------------------------------------------------------------------------------
 
-struct @SortedToken {
-  let @U32 mLength
-  let @String mName
-  let @String mTerminalName
+struct SortedToken {
+  let U32 mLength
+  let String mName
+  let String mTerminalName
 }
 
-sortedarray @SortedTokenArray : @SortedToken {
+sortedarray SortedTokenArray : SortedToken {
   mLength <, mName <
 }
 
 //--------------------------------------------------------------------------------------------------
 
-map @LexicalExplicitTokenListMapMap {
-  public let @LexicalExplicitTokenListMap mExplicitTokenListMap
-  public let @SortedTokenArray mTokenSortedList
-  public let @Bool mShouldBeGenerated
+map LexicalExplicitTokenListMapMap {
+  public let LexicalExplicitTokenListMap mExplicitTokenListMap
+  public let SortedTokenArray mTokenSortedList
+  public let Bool mShouldBeGenerated
   #insertSetter insertKey #errorMessage "the '%K' token list has been already declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' token list is not declared"
 }
 
 //--------------------------------------------------------------------------------------------------
 
-map @LexicalMessageMap {
-  public let @LocatedString mLexicalMessage
-  public let @Bool mMessageIsUsed
+map LexicalMessageMap {
+  public let LocatedString mLexicalMessage
+  public let Bool mMessageIsUsed
   #insertSetter insertKey #errorMessage "the '%K' message has been already declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' message is not declared"
   #searchSubscript searchKey #errorMessage "the '%K' message is not declared"
@@ -70,24 +70,24 @@ map @LexicalMessageMap {
 
 //--------------------------------------------------------------------------------------------------
 
-struct @LexicalRoutineFormalArgumentAST {
-  public let @LexicalArgumentModeAST mLexicalFormalArgumentMode
-  public let @LexicalTypeEnum mLexicalFormalArgumentType
-  public let @String mArgumentNameForComment
+struct LexicalRoutineFormalArgumentAST {
+  public let LexicalArgumentModeAST mLexicalFormalArgumentMode
+  public let LexicalTypeEnum mLexicalFormalArgumentType
+  public let String mArgumentNameForComment
  }
 
 //--------------------------------------------------------------------------------------------------
 
-struct @LexicalFunctionFormalArgumentAST {
-  public let @LexicalTypeEnum mLexicalType
-  public let @String mArgumentNameForComment
+struct LexicalFunctionFormalArgumentAST {
+  public let LexicalTypeEnum mLexicalType
+  public let String mArgumentNameForComment
 }
 
 //--------------------------------------------------------------------------------------------------
 
-map @LexicalFunctionMap {
-  public let [@LexicalFunctionFormalArgumentAST] mLexicalTypeList
-  public let @LexicalTypeEnum mReturnedLexicalType
+map LexicalFunctionMap {
+  public let [LexicalFunctionFormalArgumentAST] mLexicalTypeList
+  public let LexicalTypeEnum mReturnedLexicalType
 
   #insertSetter insertKey #errorMessage "the '%K' lexical function has been already declared"
   #searchMethod searchKey #errorMessage "the '%K' lexical function is not declared"
@@ -95,7 +95,7 @@ map @LexicalFunctionMap {
 
 //--------------------------------------------------------------------------------------------------
 
-map @LexicalTagMap #overridable {
+map LexicalTagMap #overridable {
   #insertSetter insertKey #errorMessage "the '%K' tag is already declared in %L",
                                  "the '%K' tag declaration shadows the tag declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' tag is not declared"
@@ -103,17 +103,17 @@ map @LexicalTagMap #overridable {
 
 //--------------------------------------------------------------------------------------------------
 
-struct @LexiqueAnalysisContext {
-  public let @String mLexiqueName
-  public var @LexicalRoutineMap mLexicalRoutineMap
-  public let @LexicalFunctionMap mLexicalFunctionMap
-  public var @LexicalMessageMap mLexicalMessageMap
-  public var @TerminalMap mTerminalMap
-  public var [@TerminalAST] mTerminalList
-  public var @LexicalAttributeMap mLexicalAttributeMap
-  public var @LexicalExplicitTokenListMapMap mLexicalTokenListMap
-  public var @StringSet mUnicodeStringToGenerate
-  public let @StringSet mUnicodeTestFunctions
+struct LexiqueAnalysisContext {
+  public let String mLexiqueName
+  public var LexicalRoutineMap mLexicalRoutineMap
+  public let LexicalFunctionMap mLexicalFunctionMap
+  public var LexicalMessageMap mLexicalMessageMap
+  public var TerminalMap mTerminalMap
+  public var [TerminalAST] mTerminalList
+  public var LexicalAttributeMap mLexicalAttributeMap
+  public var LexicalExplicitTokenListMapMap mLexicalTokenListMap
+  public var StringSet mUnicodeStringToGenerate
+  public let StringSet mUnicodeTestFunctions
 }
 
 //--------------------------------------------------------------------------------------------------

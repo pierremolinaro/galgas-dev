@@ -19,52 +19,52 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-abstract class @SemanticDeclarationAST {
+abstract class SemanticDeclarationAST {
 
-  protected let @Bool isPredefined #initArgLabel
+  protected let Bool isPredefined #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func associatedDeclaration () -> @String? {
+  func associatedDeclaration () -> String? {
     result = nil // No additional declaration
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  proc declareType (?!@UnifiedTypeMap _ioTypeMap) {
+  proc declareType (?!UnifiedTypeMap _ioTypeMap) {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  abstract proc enterDeclarationInGraph (?!@SemanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
-                              ?!@EquatableExtensionMap ioEquatableExtensionMap,
-    ?!@ExtensionInitializerForBuildingContext ioExtensionInitializerForBuildingContext,
-    ?!@ExtensionMethodMapForBuildingContext ioExtensionMethodMapForBuildingContext,
-    ?!@ExtensionGetterMapForBuildingContext ioExtensionGetterMapForBuildingContext,
-    ?!@ExtensionSetterMapForBuildingContext ioExtensionSetterMapForBuildingContext,
-    ?![@SemanticDeclarationAST] ioExtensionOverrideDefinitionList)
+  abstract proc enterDeclarationInGraph (?!SemanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
+                              ?!EquatableExtensionMap ioEquatableExtensionMap,
+    ?!ExtensionInitializerForBuildingContext ioExtensionInitializerForBuildingContext,
+    ?!ExtensionMethodMapForBuildingContext ioExtensionMethodMapForBuildingContext,
+    ?!ExtensionGetterMapForBuildingContext ioExtensionGetterMapForBuildingContext,
+    ?!ExtensionSetterMapForBuildingContext ioExtensionSetterMapForBuildingContext,
+    ?![SemanticDeclarationAST] ioExtensionOverrideDefinitionList)
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   abstract proc enterDeclarationInSemanticContext (
-    ?!@EquatableExtensionMap _ioEquatableExtensionMap,
-    let @ExtensionInitializerForBuildingContext _inExtensionInitializerMapForBuildingContext,
-    let @ExtensionMethodMapForBuildingContext _inExtensionMethodMapForBuildingContext,
-    let @ExtensionGetterMapForBuildingContext _inExtensionGetterMapForBuildingContext,
-    let @ExtensionSetterMapForBuildingContext _inExtensionSetterMapForBuildingContext,
-    ?!@UnifiedTypeMap ioTypeMap,
-    ?!@SemanticContext _ioSemanticContext)
+    ?!EquatableExtensionMap _ioEquatableExtensionMap,
+    let ExtensionInitializerForBuildingContext _inExtensionInitializerMapForBuildingContext,
+    let ExtensionMethodMapForBuildingContext _inExtensionMethodMapForBuildingContext,
+    let ExtensionGetterMapForBuildingContext _inExtensionGetterMapForBuildingContext,
+    let ExtensionSetterMapForBuildingContext _inExtensionSetterMapForBuildingContext,
+    ?!UnifiedTypeMap ioTypeMap,
+    ?!SemanticContext _ioSemanticContext)
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   abstract proc semanticAnalysis (
-    ?![@LocatedString] ioUsefulnessRootEntities,
-    ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
-    let @String inProductDirectory,
-    let @SemanticContext _inSemanticContext,
-                                  ?!@UnifiedTypeMap _ioTypeMap,
-    let @PredefinedTypes _inPredefinedTypes,
-    ?![@SemanticDeclarationForGeneration] _ioSemanticDeclarationListForGeneration)
+    ?![LocatedString] ioUsefulnessRootEntities,
+    ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
+    let String inProductDirectory,
+    let SemanticContext _inSemanticContext,
+                                  ?!UnifiedTypeMap _ioTypeMap,
+    let PredefinedTypes _inPredefinedTypes,
+    ?![SemanticDeclarationForGeneration] _ioSemanticDeclarationListForGeneration)
 
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

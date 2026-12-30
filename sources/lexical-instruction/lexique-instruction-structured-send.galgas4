@@ -24,28 +24,28 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_send_instruction> (!@LexicalInstructionAST outInstruction) {
-    var [@LexicalSendSearchAST] lexicalSendSearchList = @()
+  rule <lexical_send_instruction> (!LexicalInstructionAST outInstruction) {
+    var [LexicalSendSearchAST] lexicalSendSearchList = @()
     $#searchString$
     repeat
-      $identifier$ (?let @LocatedString attributeName)
+      $identifier$ (?let LocatedString attributeName)
       $in$
-      $identifier$ (?let @LocatedString searchListName)
+      $identifier$ (?let LocatedString searchListName)
       lexicalSendSearchList ++= @(attributeName, searchListName)
       $default$
     while
       $#searchString$
     end
-    let @LexicalSendDefaultActionAST lexicalSendDefaultAction
+    let LexicalSendDefaultActionAST lexicalSendDefaultAction
     select
-      $\$terminal\$$ (?let @LocatedString defaultSentTerminal)
-      lexicalSendDefaultAction = @LexicalSendTerminalByDefaultAST (defaultSentTerminal)
+      $\$terminal\$$ (?let LocatedString defaultSentTerminal)
+      lexicalSendDefaultAction = LexicalSendTerminalByDefaultAST (defaultSentTerminal)
     or
       $error$
-      $identifier$ (?let @LocatedString defaultErrorMessageName)
-      lexicalSendDefaultAction = @LexicalErrorByDefaultAST (defaultErrorMessageName)
+      $identifier$ (?let LocatedString defaultErrorMessageName)
+      lexicalSendDefaultAction = LexicalErrorByDefaultAST (defaultErrorMessageName)
     end
-    outInstruction = @LexicalStructuredSendInstructionAST (
+    outInstruction = LexicalStructuredSendInstructionAST (
       lexicalSendSearchList,
       lexicalSendDefaultAction
     )
@@ -59,14 +59,14 @@ syntax extension galgas4Syntax {
 //! AST
 //--------------------------------------------------------------------------------------------------
 
-final class @LexicalStructuredSendInstructionAST : @LexicalInstructionAST {
-  private let [@LexicalSendSearchAST] mLexicalSendSearchList
-  private let @LexicalSendDefaultActionAST mLexicalSendDefaultAction
+final class LexicalStructuredSendInstructionAST : LexicalInstructionAST {
+  private let [LexicalSendSearchAST] mLexicalSendSearchList
+  private let LexicalSendDefaultActionAST mLexicalSendDefaultAction
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalInstruction (?!@LexiqueAnalysisContext ioLexiqueAnalysisContext,
-                                         ?!@LexicalTagMap _ioTagMap) {
+  override proc checkLexicalInstruction (?!LexiqueAnalysisContext ioLexiqueAnalysisContext,
+                                         ?!LexicalTagMap _ioTagMap) {
     for lexicalSendSearch in self.mLexicalSendSearchList do
       !?ioLexiqueAnalysisContext.mLexicalTokenListMap.setMShouldBeGeneratedForKey (true, lexicalSendSearch.mSearchListName.string)
       ioLexiqueAnalysisContext.mLexicalAttributeMap.searchKey (lexicalSendSearch.mAttributeName, ?*)
@@ -76,8 +76,8 @@ final class @LexicalStructuredSendInstructionAST : @LexicalInstructionAST {
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  override func generateSwiftInstructionCode (?let @String inScannerClassName,
-                                              ?let @LexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
+  override func generateSwiftInstructionCode (?let String inScannerClassName,
+                                              ?let LexiqueAnalysisContext _inLexiqueAnalysisContext) -> String {
     result = ""
     for lexicalSendSearch in self.mLexicalSendSearchList do
       result += "if (tokenCode == 0) {\n"
@@ -92,15 +92,15 @@ final class @LexicalStructuredSendInstructionAST : @LexicalInstructionAST {
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  override func lexicalInstructionUsesLoopLocalVariable () -> @Bool {
+  override func lexicalInstructionUsesLoopLocalVariable () -> Bool {
     result = false
   }
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   
-  override func generateLexicalInstructionCode (?let @String inScannerClassName,
-                               ?let @LexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
+  override func generateLexicalInstructionCode (?let String inScannerClassName,
+                               ?let LexiqueAnalysisContext _inLexiqueAnalysisContext) -> String {
     result = ""
     for lexicalSendSearch in self.mLexicalSendSearchList do
       result += "if (token.mTokenCode == -1) {\n"

@@ -19,13 +19,13 @@
 //! Class
 //--------------------------------------------------------------------------------------------------
 
-final class @ProcCallInstructionAST : @SemanticInstructionAST {
-  private let @LocatedString mRoutineName
-  private let [@ActualParameterAST] mActualParameterList
+final class ProcCallInstructionAST : SemanticInstructionAST {
+  private let LocatedString mRoutineName
+  private let [ActualParameterAST] mActualParameterList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInstructionInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
+  override proc enterInstructionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
     for actual in self.mActualParameterList do
       actual.enterParameterInSemanticContext (!?ioTypeMap)
     end
@@ -33,18 +33,18 @@ final class @ProcCallInstructionAST : @SemanticInstructionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSemanticInstruction (let @LocatedString inUsefulnessCallerEntityName,
-                                              ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                              let @AnalysisContext inAnalysisContext,
-                                              ?!@UnifiedTypeMap ioTypeMap,
-                                              ?![@SemanticInstructionForGeneration] ioInstructionListForGeneration,
-                                              ?!@LocalVarManager ioVariableMap) {
+  override proc analyzeSemanticInstruction (let LocatedString inUsefulnessCallerEntityName,
+                                              ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                                              let AnalysisContext inAnalysisContext,
+                                              ?!UnifiedTypeMap ioTypeMap,
+                                              ?![SemanticInstructionForGeneration] ioInstructionListForGeneration,
+                                              ?!LocalVarManager ioVariableMap) {
    //--- Get routine signature
     inAnalysisContext.semanticContext.mRoutineMap.searchKey (
        self.mRoutineName,
        !actualParameters: self.mActualParameterList,
-       ?let [@FormalParameterSignatureElement] routineSignature,
-       ?isFilePrivate: let @Bool isFilePrivate,
+       ?let [FormalParameterSignatureElement] routineSignature,
+       ?isFilePrivate: let Bool isFilePrivate,
        ?routineMangledName: let routineMangledName
      )
   //--- Usefulness
@@ -68,10 +68,10 @@ final class @ProcCallInstructionAST : @SemanticInstructionAST {
       routineSignature,
       !?ioVariableMap,
       !?ioInstructionListForGeneration,
-      ?let [@ActualParameterForGeneration] actualParameterListForGeneration
+      ?let [ActualParameterForGeneration] actualParameterListForGeneration
     )
   //--- Generate instruction
-    ioInstructionListForGeneration ++= @ProcCallInstructionForGeneration (
+    ioInstructionListForGeneration ++= ProcCallInstructionForGeneration (
       !routineMangledName: routineMangledName,
       actualParameterListForGeneration
     )
@@ -85,23 +85,23 @@ final class @ProcCallInstructionAST : @SemanticInstructionAST {
 //! GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @ProcCallInstructionForGeneration : @SemanticInstructionForGeneration {
-  private let @LocatedString routineMangledName #initArgLabel
-  private let [@ActualParameterForGeneration] mActualParameterList
+final class ProcCallInstructionForGeneration : SemanticInstructionForGeneration {
+  private let LocatedString routineMangledName #initArgLabel
+  private let [ActualParameterForGeneration] mActualParameterList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateInstruction (?!@StringSet ioInclusionSet,
-                                     ?!@U32 ioTemporaryVariableIndex,
-                                     ?!@StringSet ioUnusedVariableCppNameSet,
-                                     @Bool _inGenerateSyntaxDirectedTranslationString,
-                                     ?!@String ioGeneratedCode) {
+  override proc generateInstruction (?!StringSet ioInclusionSet,
+                                     ?!U32 ioTemporaryVariableIndex,
+                                     ?!StringSet ioUnusedVariableCppNameSet,
+                                     Bool _inGenerateSyntaxDirectedTranslationString,
+                                     ?!String ioGeneratedCode) {
     ioInclusionSet ++= "proc-" + self.routineMangledName.string.fileNameRepresentation
     ioGeneratedCode += "{\n"
   //--- Parameters
-    var [@String] parameterCppNameList = @()
-    var [@String] jokerParametersToReleaseList = @()
-    var [@String] inputVariableList = @()
+    var [String] parameterCppNameList = @()
+    var [String] jokerParametersToReleaseList = @()
+    var [String] inputVariableList = @()
     for entry in self.mActualParameterList do
       entry.generateActualParameter (
         !?ioInclusionSet,

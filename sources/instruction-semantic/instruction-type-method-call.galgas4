@@ -19,10 +19,10 @@
 //! AST
 //--------------------------------------------------------------------------------------------------
 
-final class @TypeMethodCallInstructionAST : @SemanticInstructionAST {
-  private let @LocatedString mTypeName
-  private let @LocatedString mMethodName
-  private let [@ActualParameterAST] mActualParameterList
+final class TypeMethodCallInstructionAST : SemanticInstructionAST {
+  private let LocatedString mTypeName
+  private let LocatedString mMethodName
+  private let [ActualParameterAST] mActualParameterList
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -33,14 +33,14 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction> (?!@GalgasDeclarationAST ioDeclarations,
-                               !@SemanticInstructionAST outInstruction) {
-    let instructionLocation = @Location.here
-    $@type$ (?let @LocatedString mTypeName) indexing (typeReferenceInTypeMethod)
+  rule <semantic_instruction> (?!GalgasDeclarationAST ioDeclarations,
+                               !SemanticInstructionAST outInstruction) {
+    let instructionLocation = Location.here
+    $@type$ (?let LocatedString mTypeName) indexing (typeReferenceInTypeMethod)
     $.$
-    $identifier$ (?let @LocatedString mMethodName)
-    <actual_parameter_list_with_parenthesis> (!?ioDeclarations, ?let [@ActualParameterAST] actualParameterList)
-    outInstruction = @TypeMethodCallInstructionAST (
+    $identifier$ (?let LocatedString mMethodName)
+    <actual_parameter_list_with_parenthesis> (!?ioDeclarations, ?let [ActualParameterAST] actualParameterList)
+    outInstruction = TypeMethodCallInstructionAST (
       instructionLocation,
       mTypeName,
       mMethodName,
@@ -56,7 +56,7 @@ syntax extension galgas4Syntax {
 //! CONTEXT
 //--------------------------------------------------------------------------------------------------
 
-override proc @TypeMethodCallInstructionAST.enterInstructionInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
+override proc TypeMethodCallInstructionAST.enterInstructionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
   for actual in self.mActualParameterList do
     actual.enterParameterInSemanticContext (!?ioTypeMap)
   end
@@ -66,13 +66,13 @@ override proc @TypeMethodCallInstructionAST.enterInstructionInSemanticContext (?
 //! SEMANTICS
 //--------------------------------------------------------------------------------------------------
 
-override proc @TypeMethodCallInstructionAST.analyzeSemanticInstruction (
-                        let @LocatedString inUsefulnessCallerEntityName,
-                        ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                        let @AnalysisContext inAnalysisContext,
-                        ?!@UnifiedTypeMap ioTypeMap,
-                        ?![@SemanticInstructionForGeneration] ioInstructionListForGeneration,
-                        ?!@LocalVarManager ioVariableMap) {
+override proc TypeMethodCallInstructionAST.analyzeSemanticInstruction (
+                        let LocatedString inUsefulnessCallerEntityName,
+                        ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                        let AnalysisContext inAnalysisContext,
+                        ?!UnifiedTypeMap ioTypeMap,
+                        ?![SemanticInstructionForGeneration] ioInstructionListForGeneration,
+                        ?!LocalVarManager ioVariableMap) {
 //--- Get type proc map for the named type
   let type = ioTypeMap.typeMapEntryForLKey (self.mTypeName)
 //--- Get type proc signature
@@ -88,10 +88,10 @@ override proc @TypeMethodCallInstructionAST.analyzeSemanticInstruction (
     routineSignature,
     !?ioVariableMap,
     !?ioInstructionListForGeneration,
-    ?let [@ActualParameterForGeneration] actualParameterListForGeneration
+    ?let [ActualParameterForGeneration] actualParameterListForGeneration
   )
 //--- Generate instructions
-  ioInstructionListForGeneration ++= @TypeMethodCallInstructionForGeneration (
+  ioInstructionListForGeneration ++= TypeMethodCallInstructionForGeneration (
     self.mTypeName,
     self.mMethodName,
     actualParameterListForGeneration,
@@ -103,25 +103,25 @@ override proc @TypeMethodCallInstructionAST.analyzeSemanticInstruction (
 //! GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @TypeMethodCallInstructionForGeneration : @SemanticInstructionForGeneration {
-  private let @LocatedString mTypeName
-  private let @LocatedString mMethodName
-  private let [@ActualParameterForGeneration] mActualParameterList
-  private let @Bool mHasCompilerArgument
+final class TypeMethodCallInstructionForGeneration : SemanticInstructionForGeneration {
+  private let LocatedString mTypeName
+  private let LocatedString mMethodName
+  private let [ActualParameterForGeneration] mActualParameterList
+  private let Bool mHasCompilerArgument
 }
 
 //································································································*
 
-override proc @TypeMethodCallInstructionForGeneration.generateInstruction (?!@StringSet ioInclusionSet,
-                                    ?!@U32 ioTemporaryVariableIndex,
-                                    ?!@StringSet ioUnusedVariableCppNameSet,
-                                    let @Bool _inGenerateSyntaxDirectedTranslationString,
-                                    ?!@String ioGeneratedCode) {
+override proc TypeMethodCallInstructionForGeneration.generateInstruction (?!StringSet ioInclusionSet,
+                                    ?!U32 ioTemporaryVariableIndex,
+                                    ?!StringSet ioUnusedVariableCppNameSet,
+                                    let Bool _inGenerateSyntaxDirectedTranslationString,
+                                    ?!String ioGeneratedCode) {
   ioGeneratedCode += "{\n"
 //--- Parameters
-  var parameterCppNameList = [@String] ()
-  var jokerParametersToReleaseList = [@String] ()
-  var inputVariableList = [@String] ()
+  var parameterCppNameList = [String] ()
+  var jokerParametersToReleaseList = [String] ()
+  var inputVariableList = [String] ()
   for entry in self.mActualParameterList do
     entry.generateActualParameter (
       !?ioInclusionSet,
@@ -130,7 +130,7 @@ override proc @TypeMethodCallInstructionForGeneration.generateInstruction (?!@St
       !?jokerParametersToReleaseList,
       !?inputVariableList,
       !?ioUnusedVariableCppNameSet,
-      ?let @String parameterCppName
+      ?let String parameterCppName
     )
     parameterCppNameList ++= parameterCppName
   end

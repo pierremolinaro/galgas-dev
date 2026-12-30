@@ -19,25 +19,25 @@
 //! AST
 //--------------------------------------------------------------------------------------------------
 
-final class @LocalVariableOrConstantDeclarationWithAssignmentAST : @SemanticInstructionAST {
-  private let @Bool mIsConstant
-  private let @LocatedString mOptionalTypeName
-  private let @LocatedString mVariableName
-  private let @SemanticExpressionAST mSourceExpression
+final class LocalVariableOrConstantDeclarationWithAssignmentAST : SemanticInstructionAST {
+  private let Bool mIsConstant
+  private let LocatedString mOptionalTypeName
+  private let LocatedString mVariableName
+  private let SemanticExpressionAST mSourceExpression
 }
 
 //--------------------------------------------------------------------------------------------------
 
-final class @UndefinedLocalConstantDeclarationAST : @SemanticInstructionAST {
-  private let @LocatedString mConstantTypeName
-  private let @LocatedString mConstantName
+final class UndefinedLocalConstantDeclarationAST : SemanticInstructionAST {
+  private let LocatedString mConstantTypeName
+  private let LocatedString mConstantName
 }
 
 //--------------------------------------------------------------------------------------------------
 
-final class @LocalConstantDeclarationWithAssignmentAST : @SemanticInstructionAST {
-  private let @LocatedString mVariableName
-  private let @SemanticExpressionAST mSourceExpression
+final class LocalConstantDeclarationWithAssignmentAST : SemanticInstructionAST {
+  private let LocatedString mVariableName
+  private let SemanticExpressionAST mSourceExpression
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -46,21 +46,21 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction> (?!@GalgasDeclarationAST ioDeclarations,
-                               !@SemanticInstructionAST outInstruction) {
+  rule <semantic_instruction> (?!GalgasDeclarationAST ioDeclarations,
+                               !SemanticInstructionAST outInstruction) {
     $let$
     <type_definition> (!?ioDeclarations, ?let typeName)
     $identifier$ (?let constantName)
     select
-      outInstruction = @UndefinedLocalConstantDeclarationAST (
+      outInstruction = UndefinedLocalConstantDeclarationAST (
         typeName.location,
         typeName,
         constantName
      )
     or
       $=$
-      <expression> (!?ioDeclarations, ?let @SemanticExpressionAST sourceExpression)
-      outInstruction = @LocalVariableOrConstantDeclarationWithAssignmentAST (
+      <expression> (!?ioDeclarations, ?let SemanticExpressionAST sourceExpression)
+      outInstruction = LocalVariableOrConstantDeclarationWithAssignmentAST (
         typeName.location,
         true, // Is Constant
         typeName,
@@ -72,13 +72,13 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction> (?!@GalgasDeclarationAST ioDeclarations,
-                               !@SemanticInstructionAST outInstruction) {
+  rule <semantic_instruction> (?!GalgasDeclarationAST ioDeclarations,
+                               !SemanticInstructionAST outInstruction) {
     $let$
     $identifier$ (?let variableName)
     $=$
-    <expression> (!?ioDeclarations, ?let @SemanticExpressionAST sourceExpression)
-    outInstruction = @LocalConstantDeclarationWithAssignmentAST (
+    <expression> (!?ioDeclarations, ?let SemanticExpressionAST sourceExpression)
+    outInstruction = LocalConstantDeclarationWithAssignmentAST (
       variableName.location,
       variableName,
       sourceExpression)
@@ -92,19 +92,19 @@ syntax extension galgas4Syntax {
 //! CONTEXT
 //--------------------------------------------------------------------------------------------------
 
-override proc @UndefinedLocalConstantDeclarationAST.enterInstructionInSemanticContext (?!@UnifiedTypeMap _ioTypeMap) {
+override proc UndefinedLocalConstantDeclarationAST.enterInstructionInSemanticContext (?!UnifiedTypeMap _ioTypeMap) {
 }
 
 //·································································································
 
 
-override proc @LocalConstantDeclarationWithAssignmentAST.enterInstructionInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
+override proc LocalConstantDeclarationWithAssignmentAST.enterInstructionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
   self.mSourceExpression.enterExpressionInSemanticContext (!?ioTypeMap)
 }
 
 //·································································································
 
-override proc @LocalVariableOrConstantDeclarationWithAssignmentAST.enterInstructionInSemanticContext (?!@UnifiedTypeMap ioTypeMap) {
+override proc LocalVariableOrConstantDeclarationWithAssignmentAST.enterInstructionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
   if self.mOptionalTypeName.string != "" then
     !?ioTypeMap.makeEntry (self.mOptionalTypeName, ?*)
   end
@@ -115,13 +115,13 @@ override proc @LocalVariableOrConstantDeclarationWithAssignmentAST.enterInstruct
 //! SEMANTICS
 //--------------------------------------------------------------------------------------------------
 
-override proc @UndefinedLocalConstantDeclarationAST.analyzeSemanticInstruction (
-                        let @LocatedString _inUsefulnessCallerEntityName,
-                        ?!@UsefulEntitiesGraph _ioUsefulEntitiesGraph,
-                        let @AnalysisContext _inAnalysisContext,
-                        ?!@UnifiedTypeMap ioTypeMap,
-                        ?![@SemanticInstructionForGeneration] ioInstructionListForGeneration,
-                        ?!@LocalVarManager ioVariableMap) {
+override proc UndefinedLocalConstantDeclarationAST.analyzeSemanticInstruction (
+                        let LocatedString _inUsefulnessCallerEntityName,
+                        ?!UsefulEntitiesGraph _ioUsefulEntitiesGraph,
+                        let AnalysisContext _inAnalysisContext,
+                        ?!UnifiedTypeMap ioTypeMap,
+                        ?![SemanticInstructionForGeneration] ioInstructionListForGeneration,
+                        ?!LocalVarManager ioVariableMap) {
   let targetType = ioTypeMap.typeMapEntryForLKey (self.mConstantTypeName)
   let targetVariableCppName = "var_" + self.mConstantName.string.identifierRepresentation
                             + "_" + self.mConstantName.location.startLocationIndex
@@ -132,7 +132,7 @@ override proc @UndefinedLocalConstantDeclarationAST.analyzeSemanticInstruction (
     targetVariableCppName
   )
 //--- Generate instruction
-  ioInstructionListForGeneration ++= @UndefinedLocalConstantDeclarationForGeneration (
+  ioInstructionListForGeneration ++= UndefinedLocalConstantDeclarationForGeneration (
     targetType,
     targetVariableCppName
   )
@@ -140,13 +140,13 @@ override proc @UndefinedLocalConstantDeclarationAST.analyzeSemanticInstruction (
 
 //·································································································
 
-override proc @LocalConstantDeclarationWithAssignmentAST.analyzeSemanticInstruction (
-                        let @LocatedString inUsefulnessCallerEntityName,
-                        ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                        let @AnalysisContext inAnalysisContext,
-                        ?!@UnifiedTypeMap ioTypeMap,
-                        ?![@SemanticInstructionForGeneration] ioInstructionListForGeneration,
-                        ?!@LocalVarManager ioVariableMap) {
+override proc LocalConstantDeclarationWithAssignmentAST.analyzeSemanticInstruction (
+                        let LocatedString inUsefulnessCallerEntityName,
+                        ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                        let AnalysisContext inAnalysisContext,
+                        ?!UnifiedTypeMap ioTypeMap,
+                        ?![SemanticInstructionForGeneration] ioInstructionListForGeneration,
+                        ?!LocalVarManager ioVariableMap) {
 //--- Analyze source expression
   self.mSourceExpression.analyzeSemanticExpression (
     !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
@@ -155,7 +155,7 @@ override proc @LocalConstantDeclarationWithAssignmentAST.analyzeSemanticInstruct
     inAnalysisContext,
     !?ioTypeMap,
     !?ioVariableMap,
-    ?let @SemanticExpressionForGeneration expression
+    ?let SemanticExpressionForGeneration expression
   )
 //--- Enter target variable
   let targetVariableCppName = "var_" + self.mVariableName.string.identifierRepresentation
@@ -167,7 +167,7 @@ override proc @LocalConstantDeclarationWithAssignmentAST.analyzeSemanticInstruct
     targetVariableCppName
   )
 //--- Generate instruction
-  ioInstructionListForGeneration ++= @LocalVariableOrConstantDeclarationWithSourceExpressionForGeneration (
+  ioInstructionListForGeneration ++= LocalVariableOrConstantDeclarationWithSourceExpressionForGeneration (
     expression.mResultType,
     true,
     targetVariableCppName,
@@ -177,13 +177,13 @@ override proc @LocalConstantDeclarationWithAssignmentAST.analyzeSemanticInstruct
 
 //·································································································
 
-override proc @LocalVariableOrConstantDeclarationWithAssignmentAST.analyzeSemanticInstruction (
-                        let @LocatedString inUsefulnessCallerEntityName,
-                        ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                        let @AnalysisContext inAnalysisContext,
-                        ?!@UnifiedTypeMap ioTypeMap,
-                        ?![@SemanticInstructionForGeneration] ioInstructionListForGeneration,
-                        ?!@LocalVarManager ioVariableMap) {
+override proc LocalVariableOrConstantDeclarationWithAssignmentAST.analyzeSemanticInstruction (
+                        let LocatedString inUsefulnessCallerEntityName,
+                        ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                        let AnalysisContext inAnalysisContext,
+                        ?!UnifiedTypeMap ioTypeMap,
+                        ?![SemanticInstructionForGeneration] ioInstructionListForGeneration,
+                        ?!LocalVarManager ioVariableMap) {
   let targetType = ioTypeMap.typeMapEntryForLKey (self.mOptionalTypeName)
 //--- Analyze source expression
   self.mSourceExpression.analyzeSemanticExpression
@@ -193,7 +193,7 @@ override proc @LocalVariableOrConstantDeclarationWithAssignmentAST.analyzeSemant
     inAnalysisContext,
     !?ioTypeMap,
     !?ioVariableMap,
-    ?@SemanticExpressionForGeneration expression
+    ?SemanticExpressionForGeneration expression
   )
 //--- Check target variable
   let targetVariableCppName = "var_" + self.mVariableName.string.identifierRepresentation
@@ -217,7 +217,7 @@ override proc @LocalVariableOrConstantDeclarationWithAssignmentAST.analyzeSemant
 //--- Check assignment type compatibility
   checkAssignmentTypeWithImplicitGetterCall (!targetType: targetType, !sourceType: expression.mResultType, self.mInstructionLocation, !?expression)
 //--- Generate instruction
-  ioInstructionListForGeneration ++= @LocalVariableOrConstantDeclarationWithSourceExpressionForGeneration (
+  ioInstructionListForGeneration ++= LocalVariableOrConstantDeclarationWithSourceExpressionForGeneration (
     targetType,
     self.mIsConstant,
     targetVariableCppName,
@@ -229,47 +229,47 @@ override proc @LocalVariableOrConstantDeclarationWithAssignmentAST.analyzeSemant
 //! GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @UndefinedLocalConstantDeclarationForGeneration : @SemanticInstructionForGeneration {
-  private let @UnifiedTypeMapEntry mTargetType
-  private let @String mCppVariableName
+final class UndefinedLocalConstantDeclarationForGeneration : SemanticInstructionForGeneration {
+  private let UnifiedTypeMapEntry mTargetType
+  private let String mCppVariableName
 }
 
 //·································································································
 
-final class @LocalVariableOrConstantDeclarationWithSourceExpressionForGeneration : @SemanticInstructionForGeneration {
-  private let @UnifiedTypeMapEntry mTargetType
-  private let @Bool mIsConstant
-  private let @String mCppVariableName
-  private let @SemanticExpressionForGeneration mSourceExpression
+final class LocalVariableOrConstantDeclarationWithSourceExpressionForGeneration : SemanticInstructionForGeneration {
+  private let UnifiedTypeMapEntry mTargetType
+  private let Bool mIsConstant
+  private let String mCppVariableName
+  private let SemanticExpressionForGeneration mSourceExpression
 }
 
 //·································································································
 
-override proc @UndefinedLocalConstantDeclarationForGeneration.generateInstruction (
-  ?!@StringSet ioInclusionSet,
-  ?!@U32 _ioTemporaryVariableIndex,
-  ?!@StringSet _ioUnusedVariableCppNameSet,
-  let @Bool _inGenerateSyntaxDirectedTranslationString,
-  ?!@String ioGeneratedCode) {
+override proc UndefinedLocalConstantDeclarationForGeneration.generateInstruction (
+  ?!StringSet ioInclusionSet,
+  ?!U32 _ioTemporaryVariableIndex,
+  ?!StringSet _ioUnusedVariableCppNameSet,
+  let Bool _inGenerateSyntaxDirectedTranslationString,
+  ?!String ioGeneratedCode) {
   self.mTargetType.addHeaderFileName (!?ioInclusionSet)
   ioGeneratedCode += "GGS_" + self.mTargetType.identifierRepresentation + " " + self.mCppVariableName + " ;\n"
 }
 
 //·································································································
 
-override proc @LocalVariableOrConstantDeclarationWithSourceExpressionForGeneration.generateInstruction (
-                                ?!@StringSet ioInclusionSet,
-    								   ?!@U32 ioTemporaryVariableIndex,
-                       			?!@StringSet ioUnusedVariableCppNameSet,
-                                let @Bool _inGenerateSyntaxDirectedTranslationString,
-                                ?!@String ioGeneratedCode) {
+override proc LocalVariableOrConstantDeclarationWithSourceExpressionForGeneration.generateInstruction (
+                                ?!StringSet ioInclusionSet,
+    								   ?!U32 ioTemporaryVariableIndex,
+                       			?!StringSet ioUnusedVariableCppNameSet,
+                                let Bool _inGenerateSyntaxDirectedTranslationString,
+                                ?!String ioGeneratedCode) {
   self.mTargetType.addHeaderFileName (!?ioInclusionSet)
   self.mSourceExpression.generateExpression
      (!?ioGeneratedCode,
      !?ioInclusionSet,
      !?ioTemporaryVariableIndex,
      !?ioUnusedVariableCppNameSet,
-     ?let @String sourceVar
+     ?let String sourceVar
   )
   ioGeneratedCode += "GGS_" + self.mTargetType.identifierRepresentation + " " + self.mCppVariableName + " = " + sourceVar + " ;\n"
 }

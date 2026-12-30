@@ -19,8 +19,8 @@
 //! AST
 //--------------------------------------------------------------------------------------------------
 
-final class @DropInstructionAST : @SemanticInstructionAST {
-  private let [@LocatedString] mDropList
+final class DropInstructionAST : SemanticInstructionAST {
+  private let [LocatedString] mDropList
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -31,18 +31,18 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction> (?!@GalgasDeclarationAST _ioDeclarations,
-                               !@SemanticInstructionAST outInstruction) {
+  rule <semantic_instruction> (?!GalgasDeclarationAST _ioDeclarations,
+                               !SemanticInstructionAST outInstruction) {
     $drop$
-    let instructionLocation = @Location.here
-    var [@LocatedString] dropList = @()
+    let instructionLocation = Location.here
+    var [LocatedString] dropList = @()
     repeat
       $identifier$ (?let variableName)
       dropList ++= variableName
     while
       $,$
     end
-    outInstruction = @DropInstructionAST (instructionLocation, dropList)
+    outInstruction = DropInstructionAST (instructionLocation, dropList)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -53,19 +53,19 @@ syntax extension galgas4Syntax {
 //! CONTEXT
 //--------------------------------------------------------------------------------------------------
 
-override proc @DropInstructionAST.enterInstructionInSemanticContext (?!@UnifiedTypeMap _ioTypeMap) {
+override proc DropInstructionAST.enterInstructionInSemanticContext (?!UnifiedTypeMap _ioTypeMap) {
 }
 
 //--------------------------------------------------------------------------------------------------
 //! SEMANTICS
 //--------------------------------------------------------------------------------------------------
 
-override proc @DropInstructionAST.analyzeSemanticInstruction (let @LocatedString _inUsefulnessCallerEntityName,
-                                                                ?!@UsefulEntitiesGraph _ioUsefulEntitiesGraph,
-                                                                let @AnalysisContext _inAnalysisContext,
-                    						                          ?!@UnifiedTypeMap _ioTypeMap,
-                                   ?![@SemanticInstructionForGeneration] _ioInstructionListForGeneration,
-                                   ?!@LocalVarManager ioVariableMap) {
+override proc DropInstructionAST.analyzeSemanticInstruction (let LocatedString _inUsefulnessCallerEntityName,
+                                                                ?!UsefulEntitiesGraph _ioUsefulEntitiesGraph,
+                                                                let AnalysisContext _inAnalysisContext,
+                    						                          ?!UnifiedTypeMap _ioTypeMap,
+                                   ?![SemanticInstructionForGeneration] _ioInstructionListForGeneration,
+                                   ?!LocalVarManager ioVariableMap) {
   for entry in self.mDropList do
     !?ioVariableMap.searchForDropAccess (entry)
   end

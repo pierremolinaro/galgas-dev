@@ -19,9 +19,9 @@
 //!   AST
 //--------------------------------------------------------------------------------------------------
 
-final class @UnaryMinusExpressionAST : @SemanticExpressionAST {
-  private let @Location mOperatorLocation
-  private let @SemanticExpressionAST mExpression
+final class UnaryMinusExpressionAST : SemanticExpressionAST {
+  private let Location mOperatorLocation
+  private let SemanticExpressionAST mExpression
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -32,12 +32,12 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <factor> (?!@GalgasDeclarationAST ioDeclarations,
-                !@SemanticExpressionAST outExpression ) {
-    let operatorLocation = @Location.here
+  rule <factor> (?!GalgasDeclarationAST ioDeclarations,
+                !SemanticExpressionAST outExpression ) {
+    let operatorLocation = Location.here
     $-$
     <factor> (!?ioDeclarations, ? outExpression)
-    outExpression = @UnaryMinusExpressionAST (operatorLocation, outExpression)
+    outExpression = UnaryMinusExpressionAST (operatorLocation, outExpression)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -48,37 +48,37 @@ syntax extension galgas4Syntax {
 //! SEMANTICS
 //--------------------------------------------------------------------------------------------------
 
-override proc @UnaryMinusExpressionAST.enterExpressionInSemanticContext
-  (?!@UnifiedTypeMap ioTypeMap
+override proc UnaryMinusExpressionAST.enterExpressionInSemanticContext
+  (?!UnifiedTypeMap ioTypeMap
 ) {
   self.mExpression.enterExpressionInSemanticContext (!?ioTypeMap)
 }
 
 //································································································
 
-override proc @UnaryMinusExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
-  ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
-  ?inferenceType: let @UnifiedTypeMapEntry _inType,
-  let @AnalysisContext inAnalysisContext,
-  ?!@UnifiedTypeMap ioTypeMap,
-  ?!@LocalVarManager ioVariableMap,
-  !@SemanticExpressionForGeneration outExpression
+override proc UnaryMinusExpressionAST.analyzeSemanticExpression
+  (?usefulnessCallerEntityName: let LocatedString inUsefulnessCallerEntityName,
+  ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
+  ?inferenceType: let UnifiedTypeMapEntry _inType,
+  let AnalysisContext inAnalysisContext,
+  ?!UnifiedTypeMap ioTypeMap,
+  ?!LocalVarManager ioVariableMap,
+  !SemanticExpressionForGeneration outExpression
 ) {
 //--- Expression analysis
   self.mExpression.analyzeSemanticExpression
     (!usefulnessCallerEntityName: inUsefulnessCallerEntityName,
     !?ioUsefulEntitiesGraph,
-    !inferenceType: @UnifiedTypeMapEntry.null,
+    !inferenceType: UnifiedTypeMapEntry.null,
     inAnalysisContext,
     !?ioTypeMap,
     !?ioVariableMap,
-    ?let @SemanticExpressionForGeneration expression
+    ?let SemanticExpressionForGeneration expression
   )
 //--- Check operator availability
-  let @UnifiedTypeMapEntry type = expression.mResultType
-  if let exp = expression as? @LiteralBigIntExpressionForGeneration then
-    outExpression = @LiteralBigIntExpressionForGeneration (
+  let UnifiedTypeMapEntry type = expression.mResultType
+  if let exp = expression as? LiteralBigIntExpressionForGeneration then
+    outExpression = LiteralBigIntExpressionForGeneration (
       exp.mResultType,
       exp.mLocation,
       - exp.mValue
@@ -89,7 +89,7 @@ override proc @UnaryMinusExpressionAST.analyzeSemanticExpression
     spoil outExpression
   else
   //--- Generate expression
-    outExpression = @UnaryMinusExpressionForGeneration (
+    outExpression = UnaryMinusExpressionForGeneration (
       type,
       self.mOperatorLocation,
       expression
@@ -101,17 +101,17 @@ override proc @UnaryMinusExpressionAST.analyzeSemanticExpression
 //! CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @UnaryMinusExpressionForGeneration : @SemanticExpressionForGeneration {
-  private let @SemanticExpressionForGeneration mExpression
+final class UnaryMinusExpressionForGeneration : SemanticExpressionForGeneration {
+  private let SemanticExpressionForGeneration mExpression
 }
 
 //································································································
 
-override proc @UnaryMinusExpressionForGeneration.generateExpression (?!@String ioGeneratedCode,
-                                                                      ?!@StringSet ioInclusionSet,
-                                                                      ?!@U32 ioTemporaryVariableIndex,
-                                                                      ?!@StringSet ioUnusedVariableCppNameSet,
-                                                                      !@String outCppExpression ) {
+override proc UnaryMinusExpressionForGeneration.generateExpression (?!String ioGeneratedCode,
+                                                                      ?!StringSet ioInclusionSet,
+                                                                      ?!U32 ioTemporaryVariableIndex,
+                                                                      ?!StringSet ioUnusedVariableCppNameSet,
+                                                                      !String outCppExpression ) {
   self.mExpression.mResultType.addHeaderFileName (!?ioInclusionSet)
 //--- Operand
   self.mExpression.generateExpression

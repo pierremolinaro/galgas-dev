@@ -19,8 +19,8 @@
 //!   AST
 //--------------------------------------------------------------------------------------------------
 
-final class @SelfInExpressionAST : @SemanticExpressionAST {
-  private let @Location mSelfLocation
+final class SelfInExpressionAST : SemanticExpressionAST {
+  private let Location mSelfLocation
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -29,10 +29,10 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <primary> (?!@GalgasDeclarationAST _ioDeclarations,
-                 !@SemanticExpressionAST outExpression ) {
+  rule <primary> (?!GalgasDeclarationAST _ioDeclarations,
+                 !SemanticExpressionAST outExpression ) {
     $self$
-    outExpression = @SelfInExpressionAST (@Location.here)
+    outExpression = SelfInExpressionAST (Location.here)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -43,25 +43,25 @@ syntax extension galgas4Syntax {
 //! SEMANTICS
 //--------------------------------------------------------------------------------------------------
 
-override proc @SelfInExpressionAST.enterExpressionInSemanticContext
-  (?!@UnifiedTypeMap _ioTypeMap
+override proc SelfInExpressionAST.enterExpressionInSemanticContext
+  (?!UnifiedTypeMap _ioTypeMap
 ) {
 }
 
 //································································································
 
-override proc @SelfInExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let @LocatedString _inUsefulnessCallerEntityName,
-  ?!@UsefulEntitiesGraph _ioUsefulEntitiesGraph,
-  ?inferenceType: let @UnifiedTypeMapEntry _inType,
-  let @AnalysisContext inAnalysisContext,
-                                ?!@UnifiedTypeMap _ioTypeMap,
-  ?!@LocalVarManager _ioVariableMap,
-  !@SemanticExpressionForGeneration outExpression
+override proc SelfInExpressionAST.analyzeSemanticExpression
+  (?usefulnessCallerEntityName: let LocatedString _inUsefulnessCallerEntityName,
+  ?!UsefulEntitiesGraph _ioUsefulEntitiesGraph,
+  ?inferenceType: let UnifiedTypeMapEntry _inType,
+  let AnalysisContext inAnalysisContext,
+                                ?!UnifiedTypeMap _ioTypeMap,
+  ?!LocalVarManager _ioVariableMap,
+  !SemanticExpressionForGeneration outExpression
 ) {
   if let selfAvailable = inAnalysisContext.selfAvailability as? available then
-    let @String selfCppName = inAnalysisContext.selfObjectCppName
-    outExpression = @SelfInExpressionForGeneration (selfAvailable.type, self.mSelfLocation, selfCppName)
+    let String selfCppName = inAnalysisContext.selfObjectCppName
+    outExpression = SelfInExpressionForGeneration (selfAvailable.type, self.mSelfLocation, selfCppName)
   else
     error self.mSelfLocation : "'self' not available in this context" spoil outExpression
   end
@@ -71,18 +71,18 @@ override proc @SelfInExpressionAST.analyzeSemanticExpression
 //! CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @SelfInExpressionForGeneration : @SemanticExpressionForGeneration {
-  private let @String mSelfCppName
+final class SelfInExpressionForGeneration : SemanticExpressionForGeneration {
+  private let String mSelfCppName
 }
 
 //································································································
 
-override proc @SelfInExpressionForGeneration.generateExpression
-  (?!@String ioGeneratedCode,
-  ?!@StringSet _ioInclusionSet,
-  ?!@U32 ioTemporaryVariableIndex,
-  ?!@StringSet ioUnusedVariableCppNameSet,
-  !@String outCppExpression ) {
+override proc SelfInExpressionForGeneration.generateExpression
+  (?!String ioGeneratedCode,
+  ?!StringSet _ioInclusionSet,
+  ?!U32 ioTemporaryVariableIndex,
+  ?!StringSet ioUnusedVariableCppNameSet,
+  !String outCppExpression ) {
   outCppExpression = "temp_" + ioTemporaryVariableIndex.string
   ioTemporaryVariableIndex += 1
   ioGeneratedCode += "const GGS_" + self.mResultType.identifierRepresentation + " " + outCppExpression + " = " + self.mSelfCppName + " ;\n"

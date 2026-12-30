@@ -25,20 +25,20 @@
 //! @unifiedTypeMap
 //--------------------------------------------------------------------------------------------------
 
-struct @UnifiedTypeMap {
-  private(set) var @InternalTypeMap mMap = @()
+struct UnifiedTypeMap {
+  private(set) var InternalTypeMap mMap = @()
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  mutating proc declareNewType (?typeName: @LocatedString inTypeName,
-                                ?isPredefined: @Bool isPredefined,
-                                ?isConcrete: @Bool isConcrete, // false if abstract class
-                                ?isFinal: @Bool isFinal, // true if not class
-                                ?typeKind: @TypeKindEnum typeKind,
-                                ?generateHeaderInSeparateFile: @Bool generateHeaderInSeparateFile, // Significant only for classes
-                                ?headerFileName: @String headerFileName, // Name of C++ header file that contains type declaration
-                                ?headerKind: @HeaderKind headerKind) {
-    let t = @Type (
+  mutating proc declareNewType (?typeName: LocatedString inTypeName,
+                                ?isPredefined: Bool isPredefined,
+                                ?isConcrete: Bool isConcrete, // false if abstract class
+                                ?isFinal: Bool isFinal, // true if not class
+                                ?typeKind: TypeKindEnum typeKind,
+                                ?generateHeaderInSeparateFile: Bool generateHeaderInSeparateFile, // Significant only for classes
+                                ?headerFileName: String headerFileName, // Name of C++ header file that contains type declaration
+                                ?headerKind: HeaderKind headerKind) {
+    let t = Type (
       !typeName: inTypeName,
       !isPredefined: isPredefined,
       !isConcrete: isConcrete,
@@ -55,11 +55,11 @@ struct @UnifiedTypeMap {
   //! ANCIENNE IMPLÉMENTATION
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  private(set) var @InternalTypeMapEx mMapEx = @()
+  private(set) var InternalTypeMapEx mMapEx = @()
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func unsolvedEntryList () -> [@LocatedString] {
+  func unsolvedEntryList () -> [LocatedString] {
     result = @()
     for (lkey, mElement) in self.mMapEx do
       if mElement.mDefinition is unsolved then
@@ -70,13 +70,13 @@ struct @UnifiedTypeMap {
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  mutating proc makeEntry (let @LocatedString inLKey, !@UnifiedTypeMapEntry outEntry) {
+  mutating proc makeEntry (let LocatedString inLKey, !UnifiedTypeMapEntry outEntry) {
     if inLKey.string == "" then
       outEntry = .null
     elsif let node = self.mMapEx [inLKey] then
       outEntry = .element (!weakElement: node.mElement)
     else
-      let newElement = @UnifiedTypeMapElementClass (.unsolved)
+      let newElement = UnifiedTypeMapElementClass (.unsolved)
       !?self.mMapEx.internalInsertKey (inLKey, newElement)
       outEntry = .element (!weakElement: newElement)
     end
@@ -84,13 +84,13 @@ struct @UnifiedTypeMap {
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  mutating proc makeEntryFromString (let @String inKey, !@UnifiedTypeMapEntry outEntry) {
+  mutating proc makeEntryFromString (let String inKey, !UnifiedTypeMapEntry outEntry) {
     if inKey == "" then
       outEntry = .null
     elsif let node = self.mMapEx [inKey] then
       outEntry = .element (!weakElement: node.mElement)
     else
-      let newElement = @UnifiedTypeMapElementClass (.unsolved)
+      let newElement = UnifiedTypeMapElementClass (.unsolved)
       !?self.mMapEx.internalInsertKey (@(inKey, .nowhere), newElement)
       outEntry = .element (!weakElement: newElement)
     end
@@ -98,7 +98,7 @@ struct @UnifiedTypeMap {
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func typeMapEntryForLKey (?let @LocatedString inLKey) -> @UnifiedTypeMapEntry {
+  func typeMapEntryForLKey (?let LocatedString inLKey) -> UnifiedTypeMapEntry {
     if inLKey.string == "" then
       result = .null
     elsif let node = self.mMapEx [inLKey] then
@@ -111,7 +111,7 @@ struct @UnifiedTypeMap {
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  mutating proc insertType (let @LocatedString inTypeName, let @UnifiedTypeDefinition inTypeDefinition) {
+  mutating proc insertType (let LocatedString inTypeName, let UnifiedTypeDefinition inTypeDefinition) {
     if let node = self.mMapEx [inTypeName] then
       switch node.mElement.mDefinition
       case solved (*) :
@@ -121,14 +121,14 @@ struct @UnifiedTypeMap {
         e.mDefinition = .solved (!definition: inTypeDefinition)
       end
     else
-      let newElement = @UnifiedTypeMapElementClass (.solved (!definition: inTypeDefinition))
+      let newElement = UnifiedTypeMapElementClass (.solved (!definition: inTypeDefinition))
       !?self.mMapEx.internalInsertKey (inTypeName, newElement)
     end
   }
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func typeDefinition (?let @LocatedString inLKey) -> @UnifiedTypeDefinition {
+  func typeDefinition (?let LocatedString inLKey) -> UnifiedTypeDefinition {
     if let node = self.mMapEx [inLKey] then
       switch node.mElement.mDefinition
       case solved (definition) :
@@ -160,15 +160,15 @@ struct @UnifiedTypeMap {
 
 //--------------------------------------------------------------------------------------------------
 
-map @InternalTypeMapEx {
-  private var @UnifiedTypeMapElementClass mElement
+map InternalTypeMapEx {
+  private var UnifiedTypeMapElementClass mElement
   #insertSetter internalInsertKey #errorMessage "the '%K' key is already declared in %L"
 }
 
 //--------------------------------------------------------------------------------------------------
 
-map @InternalTypeMap {
-  private var @Type mType
+map InternalTypeMap {
+  private var Type mType
   #insertSetter internalInsertType #errorMessage "the '%K' key is already declared in %L"
 }
 
@@ -176,17 +176,17 @@ map @InternalTypeMap {
 //! @typeDefinition
 //--------------------------------------------------------------------------------------------------
 
-enum @TypeDefinition {
+enum TypeDefinition {
   case unsolved
-  case solved (@UnifiedTypeDefinition definition)
+  case solved (UnifiedTypeDefinition definition)
 }
 
 //--------------------------------------------------------------------------------------------------
 // @unifiedTypeMapElementClass
 //--------------------------------------------------------------------------------------------------
 
-final class @UnifiedTypeMapElementClass {
-  public var @TypeDefinition mDefinition
+final class UnifiedTypeMapElementClass {
+  public var TypeDefinition mDefinition
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -196,7 +196,7 @@ final class @UnifiedTypeMapElementClass {
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func definition () -> @UnifiedTypeDefinition {
+  func definition () -> UnifiedTypeDefinition {
     switch self.mDefinition
     case unsolved :
       error .nowhere : "unsolved type" spoil result
@@ -213,13 +213,13 @@ final class @UnifiedTypeMapElementClass {
 //! @unifiedTypeMapEntry
 //--------------------------------------------------------------------------------------------------
 
-enum @UnifiedTypeMapEntry #equatable {
+enum UnifiedTypeMapEntry #equatable {
   case null
-  case element (@UnifiedTypeMapElementClass weakElement)
+  case element (UnifiedTypeMapElementClass weakElement)
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func definition () -> @UnifiedTypeDefinition {
+  func definition () -> UnifiedTypeDefinition {
     switch self
     case null :
       error .nowhere : "null type" spoil result
@@ -235,19 +235,19 @@ enum @UnifiedTypeMapEntry #equatable {
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func identifierRepresentation () -> @String {
+  func identifierRepresentation () -> String {
     result = self.definition.typeName.string.identifierRepresentation
   }
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func typeName () -> @String {
+  func typeName () -> String {
     result = self.definition.typeName.string
   }
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func baseType () -> @UnifiedTypeMapEntry {
+  func baseType () -> UnifiedTypeMapEntry {
     result = self
     loop while result.definition.superType != .null do
       result = result.definition.superType
@@ -256,7 +256,7 @@ enum @UnifiedTypeMapEntry #equatable {
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  proc addHeaderFileName (?!@StringSet ioInclusions) {
+  proc addHeaderFileName (?!StringSet ioInclusions) {
     let typeDefinition = self.definition
     if not typeDefinition.isPredefined, not (typeDefinition.headerKind is noHeader) then
       ioInclusions ++= typeDefinition.headerFileName
@@ -265,7 +265,7 @@ enum @UnifiedTypeMapEntry #equatable {
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  proc addHeaderFileName1 (?!@StringSet ioInclusions) {
+  proc addHeaderFileName1 (?!StringSet ioInclusions) {
     let typeDefinition = self.definition
     if not typeDefinition.isPredefined then
       switch typeDefinition.headerKind

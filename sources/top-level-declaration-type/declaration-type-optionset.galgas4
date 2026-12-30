@@ -23,10 +23,10 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <declaration> (?!@GalgasDeclarationAST ioDeclarations) {
+  rule <declaration> (?!GalgasDeclarationAST ioDeclarations) {
     $optionset$
-    $@type$ (?let @LocatedString optionSetTypeName) indexing (structDefinition)
-    let @Bool isEquatable
+    $@type$ (?let LocatedString optionSetTypeName) indexing (structDefinition)
+    let Bool isEquatable
     select
       isEquatable = false
     or
@@ -34,7 +34,7 @@ syntax extension galgas4Syntax {
       isEquatable = true
     end
     ${$
-    var [@LocatedString] slotList = @()
+    var [LocatedString] slotList = @()
     repeat
     while
       $case$
@@ -47,7 +47,7 @@ syntax extension galgas4Syntax {
     if slotList.count == 0 then
       error optionSetTypeName : "an optionset type must define at least one case constant"
     end
-    ioDeclarations.mDeclarationList ++= @OptionSetDeclarationAST (
+    ioDeclarations.mDeclarationList ++= OptionSetDeclarationAST (
       !isPredefined: false,
       optionSetTypeName,
       slotList,
@@ -63,14 +63,14 @@ syntax extension galgas4Syntax {
 //   AST
 //--------------------------------------------------------------------------------------------------
 
-final class @OptionSetDeclarationAST : @SemanticDeclarationAST {
-  private let @LocatedString mOptionSetTypeName
-  private let [@LocatedString] mFlagList
-  private let @Bool isEquatable #initArgLabel
+final class OptionSetDeclarationAST : SemanticDeclarationAST {
+  private let LocatedString mOptionSetTypeName
+  private let [LocatedString] mFlagList
+  private let Bool isEquatable #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc declareType (?!@UnifiedTypeMap ioTypeMap) {
+  override proc declareType (?!UnifiedTypeMap ioTypeMap) {
     !?ioTypeMap.declareNewType (
       !typeName: self.mOptionSetTypeName,
       !isPredefined: self.isPredefined,
@@ -86,35 +86,35 @@ final class @OptionSetDeclarationAST : @SemanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInGraph
-    (?!@SemanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
-    ?!@EquatableExtensionMap _ioEquatableExtensionMap,
-    ?!@ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
-    ?!@ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
-    ?!@ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
-    ?!@ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
-    ?![@SemanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
-    let key = @LocatedString ("@" + self.mOptionSetTypeName, self.mOptionSetTypeName.location)
+    (?!SemanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
+    ?!EquatableExtensionMap _ioEquatableExtensionMap,
+    ?!ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
+    ?!ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
+    ?!ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
+    ?!ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
+    ?![SemanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
+    let key = LocatedString ("@" + self.mOptionSetTypeName, self.mOptionSetTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func keyRepresentation () -> @String {
+  override func keyRepresentation () -> String {
     result = "optionset @" + self.mOptionSetTypeName
   }
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInSemanticContext
-    (?!@EquatableExtensionMap ioEquatableExtensionMap,
-    let @ExtensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
-    let @ExtensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
-    let @ExtensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
-    let @ExtensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
-    ?!@UnifiedTypeMap ioTypeMap,
-    ?!@SemanticContext ioSemanticContext) {
+    (?!EquatableExtensionMap ioEquatableExtensionMap,
+    let ExtensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
+    let ExtensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
+    let ExtensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
+    let ExtensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
+    ?!UnifiedTypeMap ioTypeMap,
+    ?!SemanticContext ioSemanticContext) {
   //--- Check unicity of slot names
-    var @StringSet slotNameSet = @()
+    var StringSet slotNameSet = @()
     for slotName in self.mFlagList do
       if slotNameSet.contains (slotName) then
         error slotName : "duplicated slot name"
@@ -124,7 +124,7 @@ final class @OptionSetDeclarationAST : @SemanticDeclarationAST {
   //--- optionset type
     !?ioTypeMap.makeEntry (self.mOptionSetTypeName, ?let optionSetType)
   //--- Getters
-    commonGetterMapForAllTypes (!?ioTypeMap, ?var @GetterMap getterMap)
+    commonGetterMapForAllTypes (!?ioTypeMap, ?var GetterMap getterMap)
     enterBaseGetterWithArgument (
       !?getterMap,
       !?ioTypeMap,
@@ -136,7 +136,7 @@ final class @OptionSetDeclarationAST : @SemanticDeclarationAST {
       !hasCompilerArgument: false
     )
   //--- class functions
-    var @ClassFunctionMap classFunctionMap = @()
+    var ClassFunctionMap classFunctionMap = @()
     for slotName in self.mFlagList do
       if not classFunctionMap.contains (slotName) then
         !?classFunctionMap.insertKey (
@@ -148,16 +148,16 @@ final class @OptionSetDeclarationAST : @SemanticDeclarationAST {
       end
     end
   //--- Add initializer without argument
-    var @InitializerMap initializerMap = @()
-    let [@FunctionSignatureElement] emptyArgumentList = @()
+    var InitializerMap initializerMap = @()
+    let [FunctionSignatureElement] emptyArgumentList = @()
     !?initializerMap.insertKey (
       @(emptyArgumentList.initializerSignature, self.mOptionSetTypeName),
       emptyArgumentList,
       !hasCompilerArgument: false
     )
   //--- Add extensions
-    var @SetterMap setterMap = @()
-    var @InstanceMethodMap instanceMethodMap = @()
+    var SetterMap setterMap = @()
+    var InstanceMethodMap instanceMethodMap = @()
     addExtensions (
       inExtensionInitializerMapForBuildingContext,
       inExtensionMethodMapForBuildingContext,
@@ -174,7 +174,7 @@ final class @OptionSetDeclarationAST : @SemanticDeclarationAST {
       !acceptSetters: true
     )
   //--- Operators
-    var features = @TypeFeatures.infixAndOperator | .infixOrOperator | .infixXorOperator
+    var features = TypeFeatures.infixAndOperator | .infixOrOperator | .infixXorOperator
       | .prefixTildeOperator
       | .infixSubOperator
       | .andAssignOperatorWithExpression // var &= exp
@@ -193,7 +193,7 @@ final class @OptionSetDeclarationAST : @SemanticDeclarationAST {
       !acceptComparable: true
     )
   //--- Enter in type map
-    let typeDefinition = @UnifiedTypeDefinition (
+    let typeDefinition = UnifiedTypeDefinition (
       !typeName: self.mOptionSetTypeName,
       !isPredefined: self.isPredefined,
       !isConcrete: true,
@@ -226,16 +226,16 @@ final class @OptionSetDeclarationAST : @SemanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![@LocatedString] ioUsefulnessRootEntities,
-                                  ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  let @String _inProductDirectory,
-                                  let @SemanticContext _inSemanticContext,
-                                  ?!@UnifiedTypeMap ioTypeMap,
-                                  let @PredefinedTypes _inPredefinedTypes,
-                                  ?![@SemanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
+  override proc semanticAnalysis (?![LocatedString] ioUsefulnessRootEntities,
+                                  ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
+                                  let String _inProductDirectory,
+                                  let SemanticContext _inSemanticContext,
+                                  ?!UnifiedTypeMap ioTypeMap,
+                                  let PredefinedTypes _inPredefinedTypes,
+                                  ?![SemanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
   //--- Check flags count
     if self.mFlagList.count > 64 then
-      let @Location s = self.mFlagList [64]
+      let Location s = self.mFlagList [64]
       error s : "max flags count is 64 (here: " + self.mFlagList.count + ")"
     end
   //--- Useful entities graph
@@ -247,14 +247,14 @@ final class @OptionSetDeclarationAST : @SemanticDeclarationAST {
   //--- Useful entities graph for initializer without any argument
     let initializerNameForUsefulness = initializerNameForUsefulEntitiesGraph (
       self.mOptionSetTypeName,
-      [@FormalInputParameterAST] ().initializerSignature
+      [FormalInputParameterAST] ().initializerSignature
     )
     !?ioUsefulEntitiesGraph.addNode (initializerNameForUsefulness, initializerNameForUsefulness)
     if self.isPredefined  then
       ioUsefulnessRootEntities ++= initializerNameForUsefulness
     end
   //---
-    ioSemanticDeclarationListForGeneration ++= @OptionSetTypeForGeneration (
+    ioSemanticDeclarationListForGeneration ++= OptionSetTypeForGeneration (
       !infoMessage: "optionset " + self.mOptionSetTypeName,
       ioTypeMap.typeMapEntryForLKey (self.mOptionSetTypeName),
       self.mFlagList,
@@ -270,14 +270,14 @@ final class @OptionSetDeclarationAST : @SemanticDeclarationAST {
 //   CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @OptionSetTypeForGeneration : @SemanticTypeForGeneration {
-  private let [@LocatedString] mFlagList
-  private let @Bool equatable
+final class OptionSetTypeForGeneration : SemanticTypeForGeneration {
+  private let [LocatedString] mFlagList
+  private let Bool equatable
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendDeclaration1 (?!@StringSet _ioInclusionSet,
-                                    !@String outHeader) {
+  override proc appendDeclaration1 (?!StringSet _ioInclusionSet,
+                                    !String outHeader) {
     let selfTypeDefinition = self.mSelfTypeEntry.definition
     outHeader = optionSetTypeHeader1 (
       selfTypeDefinition.typeName.string,
@@ -302,9 +302,9 @@ final class @OptionSetTypeForGeneration : @SemanticTypeForGeneration {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendSpecificImplementation (let @UnifiedTypeMap _inTypeMap,
-                                              ?!@StringSet ioInclusionSet,
-                                              !@String outImplementation) {
+  override proc appendSpecificImplementation (let UnifiedTypeMap _inTypeMap,
+                                              ?!StringSet ioInclusionSet,
+                                              !String outImplementation) {
     self.mSelfTypeEntry.addHeaderFileName (!?ioInclusionSet)
     outImplementation = optionSetTypeSpecificImplementation (
       self.mSelfTypeEntry.definition.typeName.string,
@@ -321,8 +321,8 @@ final class @OptionSetTypeForGeneration : @SemanticTypeForGeneration {
 
 //--------------------------------------------------------------------------------------------------
 
-private func optionSetTypeHeader1 (@String type_name,
-                                   ?@String type_identifier) -> @String {
+private func optionSetTypeHeader1 (String type_name,
+                                   ?String type_identifier) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
 //#(!" Phase 1: optionset @" + type_name)#
@@ -348,11 +348,11 @@ class GGS_#(!type_identifier)# final {
 
 //--------------------------------------------------------------------------------------------------
 
-private func optionSetTypeSpecificImplementation (@String type_name,
-                                                  ?@String type_identifier,
-                                                  ?[@LocatedString] slot_list,
-                                                  ?@BigInt full_set,
-                                                  ?@Bool equatable) -> @String {
+private func optionSetTypeSpecificImplementation (String type_name,
+                                                  ?String type_identifier,
+                                                  ?[LocatedString] slot_list,
+                                                  ?BigInt full_set,
+                                                  ?Bool equatable) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
 

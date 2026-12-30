@@ -19,18 +19,18 @@
 //!   AST
 //--------------------------------------------------------------------------------------------------
 
-final class @AndShortExpressionAST : @SemanticExpressionAST {
-  public let @Location mOperatorLocation
-  public let @SemanticExpressionAST mLeftExpression
-  public let @SemanticExpressionAST mRightExpression
+final class AndShortExpressionAST : SemanticExpressionAST {
+  public let Location mOperatorLocation
+  public let SemanticExpressionAST mLeftExpression
+  public let SemanticExpressionAST mRightExpression
 }
 
 //································································································
 
-final class @AndExpressionAST : @SemanticExpressionAST {
-  public let @Location mOperatorLocation
-  public let @SemanticExpressionAST mLeftExpression
-  public let @SemanticExpressionAST mRightExpression
+final class AndExpressionAST : SemanticExpressionAST {
+  public let Location mOperatorLocation
+  public let SemanticExpressionAST mLeftExpression
+  public let SemanticExpressionAST mRightExpression
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -70,22 +70,22 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <expression_and> (?!@GalgasDeclarationAST ioDeclarations,
-                        !@SemanticExpressionAST outExpression ) {
+  rule <expression_and> (?!GalgasDeclarationAST ioDeclarations,
+                        !SemanticExpressionAST outExpression ) {
     <relation_factor> (!?ioDeclarations, ? outExpression)
     repeat
     while
-      let operatorLocation = @Location.here
+      let operatorLocation = Location.here
       $&$
       let leftOperand = outExpression
-      <relation_factor> (!?ioDeclarations, ?let @SemanticExpressionAST rightOperand)
-      outExpression = @AndExpressionAST (operatorLocation, leftOperand, rightOperand)
+      <relation_factor> (!?ioDeclarations, ?let SemanticExpressionAST rightOperand)
+      outExpression = AndExpressionAST (operatorLocation, leftOperand, rightOperand)
     while
-      let operatorLocation = @Location.here
+      let operatorLocation = Location.here
       $&&$
       let leftOperand = outExpression
-      <relation_factor> (!?ioDeclarations, ?let @SemanticExpressionAST rightOperand)
-      outExpression = @AndShortExpressionAST (operatorLocation, leftOperand, rightOperand)
+      <relation_factor> (!?ioDeclarations, ?let SemanticExpressionAST rightOperand)
+      outExpression = AndShortExpressionAST (operatorLocation, leftOperand, rightOperand)
     end
   }
 
@@ -97,8 +97,8 @@ syntax extension galgas4Syntax {
 //! SEMANTICS
 //--------------------------------------------------------------------------------------------------
 
-override proc @AndExpressionAST.enterExpressionInSemanticContext
-  (?!@UnifiedTypeMap ioTypeMap
+override proc AndExpressionAST.enterExpressionInSemanticContext
+  (?!UnifiedTypeMap ioTypeMap
 ) {
   self.mLeftExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   self.mRightExpression.enterExpressionInSemanticContext (!?ioTypeMap)
@@ -106,14 +106,14 @@ override proc @AndExpressionAST.enterExpressionInSemanticContext
 
 //································································································
 
-override proc @AndExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
-  ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
-  ?inferenceType: let @UnifiedTypeMapEntry inInferenceType,
-  let @AnalysisContext inAnalysisContext,
-                                ?!@UnifiedTypeMap ioTypeMap,
-  ?!@LocalVarManager ioVariableMap,
-  !@SemanticExpressionForGeneration outExpression ) {
+override proc AndExpressionAST.analyzeSemanticExpression
+  (?usefulnessCallerEntityName: let LocatedString inUsefulnessCallerEntityName,
+  ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
+  ?inferenceType: let UnifiedTypeMapEntry inInferenceType,
+  let AnalysisContext inAnalysisContext,
+                                ?!UnifiedTypeMap ioTypeMap,
+  ?!LocalVarManager ioVariableMap,
+  !SemanticExpressionForGeneration outExpression ) {
 //--- Left expression analysis
   self.mLeftExpression.analyzeSemanticExpression
     (!usefulnessCallerEntityName: inUsefulnessCallerEntityName,
@@ -122,7 +122,7 @@ override proc @AndExpressionAST.analyzeSemanticExpression
     inAnalysisContext,
     !?ioTypeMap,
     !?ioVariableMap,
-    ?var @SemanticExpressionForGeneration leftExpression
+    ?var SemanticExpressionForGeneration leftExpression
   )
 //--- Right expression analysis
   self.mRightExpression.analyzeSemanticExpression
@@ -132,7 +132,7 @@ override proc @AndExpressionAST.analyzeSemanticExpression
     inAnalysisContext,
     !?ioTypeMap,
     !?ioVariableMap,
-    ?@SemanticExpressionForGeneration rightExpression
+    ?SemanticExpressionForGeneration rightExpression
   )
 //--- Check operator availability
   checkDiadicOperator (
@@ -143,7 +143,7 @@ override proc @AndExpressionAST.analyzeSemanticExpression
     !?rightExpression
   )
 //--- Generate expression
-  outExpression = @BinaryOperatorExpressionForGeneration (
+  outExpression = BinaryOperatorExpressionForGeneration (
     leftExpression.mResultType,
     self.mOperatorLocation,
     leftExpression,
@@ -154,8 +154,8 @@ override proc @AndExpressionAST.analyzeSemanticExpression
 
 //--------------------------------------------------------------------------------------------------
 
-override proc @AndShortExpressionAST.enterExpressionInSemanticContext
-  (?!@UnifiedTypeMap ioTypeMap
+override proc AndShortExpressionAST.enterExpressionInSemanticContext
+  (?!UnifiedTypeMap ioTypeMap
 ) {
   self.mLeftExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   self.mRightExpression.enterExpressionInSemanticContext (!?ioTypeMap)
@@ -163,14 +163,14 @@ override proc @AndShortExpressionAST.enterExpressionInSemanticContext
 
 //································································································
 
-override proc @AndShortExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let @LocatedString inUsefulnessCallerEntityName,
-  ?!@UsefulEntitiesGraph ioUsefulEntitiesGraph,
-  ?inferenceType: let @UnifiedTypeMapEntry inInferenceType,
-  let @AnalysisContext inAnalysisContext,
-                                ?!@UnifiedTypeMap ioTypeMap,
-  ?!@LocalVarManager ioVariableMap,
-  !@SemanticExpressionForGeneration outExpression ) {
+override proc AndShortExpressionAST.analyzeSemanticExpression
+  (?usefulnessCallerEntityName: let LocatedString inUsefulnessCallerEntityName,
+  ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
+  ?inferenceType: let UnifiedTypeMapEntry inInferenceType,
+  let AnalysisContext inAnalysisContext,
+                                ?!UnifiedTypeMap ioTypeMap,
+  ?!LocalVarManager ioVariableMap,
+  !SemanticExpressionForGeneration outExpression ) {
 //--- Left expression analysis
   self.mLeftExpression.analyzeSemanticExpression
     (!usefulnessCallerEntityName: inUsefulnessCallerEntityName,
@@ -179,7 +179,7 @@ override proc @AndShortExpressionAST.analyzeSemanticExpression
     inAnalysisContext,
     !?ioTypeMap,
     !?ioVariableMap,
-    ?var @SemanticExpressionForGeneration leftExpression
+    ?var SemanticExpressionForGeneration leftExpression
   )
 //--- Right expression analysis
   self.mRightExpression.analyzeSemanticExpression
@@ -189,7 +189,7 @@ override proc @AndShortExpressionAST.analyzeSemanticExpression
     inAnalysisContext,
     !?ioTypeMap,
     !?ioVariableMap,
-    ?@SemanticExpressionForGeneration rightExpression
+    ?SemanticExpressionForGeneration rightExpression
   )
 //--- Check operator availability
   checkDiadicOperator (
@@ -200,7 +200,7 @@ override proc @AndShortExpressionAST.analyzeSemanticExpression
     !?rightExpression
   )
 //--- Generate expression
-  outExpression = @AndShortExpressionForGeneration (
+  outExpression = AndShortExpressionForGeneration (
     leftExpression.mResultType,
     self.mOperatorLocation,
     leftExpression,
@@ -211,19 +211,19 @@ override proc @AndShortExpressionAST.analyzeSemanticExpression
 //! CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-final class @AndShortExpressionForGeneration : @SemanticExpressionForGeneration {
-  public let @SemanticExpressionForGeneration mLeftExpression
-  public let @SemanticExpressionForGeneration mRightExpression
+final class AndShortExpressionForGeneration : SemanticExpressionForGeneration {
+  public let SemanticExpressionForGeneration mLeftExpression
+  public let SemanticExpressionForGeneration mRightExpression
 }
 
 //································································································
 
-override proc @AndShortExpressionForGeneration.generateExpression
-  (?!@String ioGeneratedCode,
-  ?!@StringSet ioInclusionSet,
-  ?!@U32 ioTemporaryVariableIndex,
-  ?!@StringSet ioUnusedVariableCppNameSet,
-  !@String outCppExpression ) {
+override proc AndShortExpressionForGeneration.generateExpression
+  (?!String ioGeneratedCode,
+  ?!StringSet ioInclusionSet,
+  ?!U32 ioTemporaryVariableIndex,
+  ?!StringSet ioUnusedVariableCppNameSet,
+  !String outCppExpression ) {
   self.mLeftExpression.mResultType.addHeaderFileName (!?ioInclusionSet)
 //--- Left operand
   self.mLeftExpression.generateExpression
@@ -231,7 +231,7 @@ override proc @AndShortExpressionForGeneration.generateExpression
     !?ioInclusionSet,
     !?ioTemporaryVariableIndex,
     !?ioUnusedVariableCppNameSet,
-    ?let @String leftTemporaryOperand
+    ?let String leftTemporaryOperand
   )
 //--- Generate Comparison
   let testVar = "test_" + ioTemporaryVariableIndex.string ; ioTemporaryVariableIndex += 1
@@ -244,7 +244,7 @@ override proc @AndShortExpressionForGeneration.generateExpression
     !?ioInclusionSet,
     !?ioTemporaryVariableIndex,
     !?ioUnusedVariableCppNameSet,
-    ?let @String rightTemporaryOperand
+    ?let String rightTemporaryOperand
   )
   ioGeneratedCode += testVar + " = " + rightTemporaryOperand + " ;\n"
   !?ioGeneratedCode.decIndentation (2)

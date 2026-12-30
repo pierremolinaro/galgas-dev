@@ -23,13 +23,13 @@
 //   @lexicalImplicitRuleAST
 //--------------------------------------------------------------------------------------------------
 
-final class @LexicalImplicitRuleAST : @AbstractLexicalRuleAST {
-  private let @LocatedString mListName
+final class LexicalImplicitRuleAST : AbstractLexicalRuleAST {
+  private let LocatedString mListName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func generateLexicalRuleCode (?let @String inScannerClassName,
-                                         ?let @LexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
+  override func generateLexicalRuleCode (?let String inScannerClassName,
+                                         ?let LexiqueAnalysisContext inLexiqueAnalysisContext) -> String {
     inLexiqueAnalysisContext.mLexicalTokenListMap.searchKey (self.mListName, ?*, ?let tokenSortedList, ?*)
     result = ""
     for > token in tokenSortedList do
@@ -44,14 +44,14 @@ final class @LexicalImplicitRuleAST : @AbstractLexicalRuleAST {
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  override func lexicalRuleUsesLoopLocalVar () -> @Bool {
+  override func lexicalRuleUsesLoopLocalVar () -> Bool {
     result = false
   }
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  override func generateSwiftCocoaCode (?let @String inScannerClassName,
-                                        ?let @LexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
+  override func generateSwiftCocoaCode (?let String inScannerClassName,
+                                        ?let LexiqueAnalysisContext inLexiqueAnalysisContext) -> String {
     inLexiqueAnalysisContext.mLexicalTokenListMap.searchKey (self.mListName, ?*, ?let tokenSortedList, ?*)
     result = ""
     for > token in tokenSortedList do
@@ -65,7 +65,7 @@ final class @LexicalImplicitRuleAST : @AbstractLexicalRuleAST {
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  override proc checkLexicalRule (?!@LexiqueAnalysisContext ioLexiqueAnalysisContext) {
+  override proc checkLexicalRule (?!LexiqueAnalysisContext ioLexiqueAnalysisContext) {
     ioLexiqueAnalysisContext.mLexicalTokenListMap.searchKey (self.mListName, ?*, ?*, ?*)
   }
 

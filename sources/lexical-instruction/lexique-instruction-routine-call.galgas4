@@ -24,35 +24,35 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_instruction> (?![@LexicalInstructionAST] ioInstructionList) {
-    $identifier$ (?let @LocatedString actionName)
-    var [@AbstractLexicalRoutineActualArgumentAST] actualArgumentList = @()
+  rule <lexical_instruction> (?![LexicalInstructionAST] ioInstructionList) {
+    $identifier$ (?let LocatedString actionName)
+    var [AbstractLexicalRoutineActualArgumentAST] actualArgumentList = @()
     $($
     repeat
     while
       $!$
-      let passingModeLocation = @Location.here
-      <lexical_output_effective_argument> (?let @LexicalRoutineOrFunctionFormalInputArgumentAST arg)
-      actualArgumentList ++= @LexicalFormalInputArgumentAST (passingModeLocation, arg)
+      let passingModeLocation = Location.here
+      <lexical_output_effective_argument> (?let LexicalRoutineOrFunctionFormalInputArgumentAST arg)
+      actualArgumentList ++= LexicalFormalInputArgumentAST (passingModeLocation, arg)
     while
       $!?$
-      let passingModeLocation = @Location.here
-      $identifier$ (?let @LocatedString attributeName)
-      actualArgumentList ++= @LexicalAttributeInputOutputArgumentAST (passingModeLocation, attributeName)
+      let passingModeLocation = Location.here
+      $identifier$ (?let LocatedString attributeName)
+      actualArgumentList ++= LexicalAttributeInputOutputArgumentAST (passingModeLocation, attributeName)
     end
-    var [@LocatedString] errorMessageList = @()
+    var [LocatedString] errorMessageList = @()
     select
     or
       $error$
       repeat
-        $identifier$ (?let @LocatedString errorMessageName)
+        $identifier$ (?let LocatedString errorMessageName)
         errorMessageList ++= errorMessageName
       while
         $,$
       end
     end
     $)$
-    ioInstructionList ++= @LexicalRoutineCallInstructionAST (
+    ioInstructionList ++= LexicalRoutineCallInstructionAST (
       actionName,
       actualArgumentList,
       errorMessageList
@@ -67,25 +67,25 @@ syntax extension galgas4Syntax {
 //! AST
 //--------------------------------------------------------------------------------------------------
 
-abstract class @AbstractLexicalRoutineActualArgumentAST {
+abstract class AbstractLexicalRoutineActualArgumentAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  protected let @Location mActualPassingModeLocation
+  protected let Location mActualPassingModeLocation
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  abstract proc checkLexicalRoutineCallArgument (?!@LexiqueAnalysisContext _ioLexiqueAnalysisContext,
-                                                 @LexicalArgumentModeAST _inLexicalRoutineFormalArgumentMode,
-                                                 @LexicalTypeEnum _inLexicalRoutineFormalArgumentType)
+  abstract proc checkLexicalRoutineCallArgument (?!LexiqueAnalysisContext _ioLexiqueAnalysisContext,
+                                                 LexicalArgumentModeAST _inLexicalRoutineFormalArgumentMode,
+                                                 LexicalTypeEnum _inLexicalRoutineFormalArgumentType)
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  abstract func generateSwiftCocoaRoutineArgument (?let @LexiqueAnalysisContext inLexiqueAnalysisContext) -> @String
+  abstract func generateSwiftCocoaRoutineArgument (?let LexiqueAnalysisContext inLexiqueAnalysisContext) -> String
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  abstract func generateRoutineArgument () -> @String
+  abstract func generateRoutineArgument () -> String
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -93,20 +93,20 @@ abstract class @AbstractLexicalRoutineActualArgumentAST {
 
 //--------------------------------------------------------------------------------------------------
 
-final class @LexicalAttributeInputOutputArgumentAST : @AbstractLexicalRoutineActualArgumentAST {
-  private let @LocatedString mAttributeName
+final class LexicalAttributeInputOutputArgumentAST : AbstractLexicalRoutineActualArgumentAST {
+  private let LocatedString mAttributeName
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func generateSwiftCocoaRoutineArgument (?let @LexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
+  override func generateSwiftCocoaRoutineArgument (?let LexiqueAnalysisContext _inLexiqueAnalysisContext) -> String {
     result = "&self.mLexicalAttribute_" + self.mAttributeName
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalRoutineCallArgument (?!@LexiqueAnalysisContext ioLexiqueAnalysisContext,
-                                            @LexicalArgumentModeAST inLexicalRoutineFormalArgumentMode,
-                                            @LexicalTypeEnum inLexicalRoutineFormalArgumentType) {
+  override proc checkLexicalRoutineCallArgument (?!LexiqueAnalysisContext ioLexiqueAnalysisContext,
+                                            LexicalArgumentModeAST inLexicalRoutineFormalArgumentMode,
+                                            LexicalTypeEnum inLexicalRoutineFormalArgumentType) {
   //--- Check attribute definition
     ioLexiqueAnalysisContext.mLexicalAttributeMap.searchKey (
       self.mAttributeName,
@@ -122,14 +122,14 @@ final class @LexicalAttributeInputOutputArgumentAST : @AbstractLexicalRoutineAct
       
     end
   //--- Passing mode check
-    if inLexicalRoutineFormalArgumentMode != @LexicalArgumentModeAST.lexicalInputOutputMode then
+    if inLexicalRoutineFormalArgumentMode != LexicalArgumentModeAST.lexicalInputOutputMode then
       error self.mActualPassingModeLocation:"the output mode (!) is required here, not an output/input mode"
     end
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func generateRoutineArgument () -> @String {
+  override func generateRoutineArgument () -> String {
     result = "token.mLexicalAttribute_" + self.mAttributeName.string.identifierRepresentation
   }
 
@@ -139,34 +139,34 @@ final class @LexicalAttributeInputOutputArgumentAST : @AbstractLexicalRoutineAct
 
 //--------------------------------------------------------------------------------------------------
 
-final class @LexicalFormalInputArgumentAST : @AbstractLexicalRoutineActualArgumentAST {
-  private let @LexicalRoutineOrFunctionFormalInputArgumentAST mRoutineOrFunctionFormalInputArgument
+final class LexicalFormalInputArgumentAST : AbstractLexicalRoutineActualArgumentAST {
+  private let LexicalRoutineOrFunctionFormalInputArgumentAST mRoutineOrFunctionFormalInputArgument
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func generateSwiftCocoaRoutineArgument (?let @LexiqueAnalysisContext _inLexiqueAnalysisContext) -> @String {
+  override func generateSwiftCocoaRoutineArgument (?let LexiqueAnalysisContext _inLexiqueAnalysisContext) -> String {
     result = self.mRoutineOrFunctionFormalInputArgument.generateSwiftCocoaRoutineOrFunctionArgument
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalRoutineCallArgument (?!@LexiqueAnalysisContext ioLexiqueAnalysisContext,
-                                             @LexicalArgumentModeAST inLexicalRoutineFormalArgumentMode,
-                                             @LexicalTypeEnum inLexicalRoutineFormalArgumentType) {
+  override proc checkLexicalRoutineCallArgument (?!LexiqueAnalysisContext ioLexiqueAnalysisContext,
+                                             LexicalArgumentModeAST inLexicalRoutineFormalArgumentMode,
+                                             LexicalTypeEnum inLexicalRoutineFormalArgumentType) {
   //--- Check attribute definition
     self.mRoutineOrFunctionFormalInputArgument.checkLexicalRoutineFormalArgument
       (!?ioLexiqueAnalysisContext,
       inLexicalRoutineFormalArgumentType
     )
   //--- Passing mode check
-    if inLexicalRoutineFormalArgumentMode != @LexicalArgumentModeAST.lexicalInputMode then
+    if inLexicalRoutineFormalArgumentMode != LexicalArgumentModeAST.lexicalInputMode then
       error self.mActualPassingModeLocation:"the output/input mode (!?) is required here, not an input mode"
     end
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func generateRoutineArgument () -> @String {
+  override func generateRoutineArgument () -> String {
     result = self.mRoutineOrFunctionFormalInputArgument.generateRoutineOrFunctionArgument
   }
 
@@ -176,15 +176,15 @@ final class @LexicalFormalInputArgumentAST : @AbstractLexicalRoutineActualArgume
 
 //--------------------------------------------------------------------------------------------------
 
-final class @LexicalRoutineCallInstructionAST : @LexicalInstructionAST {
-  private let @LocatedString mRoutineName
-  private let [@AbstractLexicalRoutineActualArgumentAST] mActualArgumentList
-  private let [@LocatedString] mErrorMessageList
+final class LexicalRoutineCallInstructionAST : LexicalInstructionAST {
+  private let LocatedString mRoutineName
+  private let [AbstractLexicalRoutineActualArgumentAST] mActualArgumentList
+  private let [LocatedString] mErrorMessageList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalInstruction (?!@LexiqueAnalysisContext ioLexiqueAnalysisContext,
-                                         ?!@LexicalTagMap _ioTagMap) {
+  override proc checkLexicalInstruction (?!LexiqueAnalysisContext ioLexiqueAnalysisContext,
+                                         ?!LexicalTagMap _ioTagMap) {
     ioLexiqueAnalysisContext.mLexicalRoutineMap.searchKey (
       self.mRoutineName,
       ?let lexicalRoutineFormalArgumentList,
@@ -224,8 +224,8 @@ final class @LexicalRoutineCallInstructionAST : @LexicalInstructionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func generateSwiftInstructionCode (?let @String _inScannerClassName,
-                                              ?let @LexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
+  override func generateSwiftInstructionCode (?let String _inScannerClassName,
+                                              ?let LexiqueAnalysisContext inLexiqueAnalysisContext) -> String {
     result = "self.routine_" + self.mRoutineName + " (&scanningOk"
     for actual in self.mActualArgumentList do
       result += ", " + actual.generateSwiftCocoaRoutineArgument (inLexiqueAnalysisContext)
@@ -235,14 +235,14 @@ final class @LexicalRoutineCallInstructionAST : @LexicalInstructionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func lexicalInstructionUsesLoopLocalVariable () -> @Bool {
+  override func lexicalInstructionUsesLoopLocalVariable () -> Bool {
     result = false
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func generateLexicalInstructionCode (?let @String inScannerClassName,
-                                                ?let @LexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
+  override func generateLexicalInstructionCode (?let String inScannerClassName,
+                                                ?let LexiqueAnalysisContext inLexiqueAnalysisContext) -> String {
     inLexiqueAnalysisContext.mLexicalRoutineMap.searchKey (
       self.mRoutineName,
       ?*,

@@ -23,16 +23,16 @@
 //   @lexicalExplicitRuleAST
 //--------------------------------------------------------------------------------------------------
 
-final class @LexicalExplicitRuleAST : @AbstractLexicalRuleAST {
+final class LexicalExplicitRuleAST : AbstractLexicalRuleAST {
 
-  private let @LexicalExpressionAST mLexicalRuleExpression
-  private let [@LexicalInstructionAST] mInstructionList
+  private let LexicalExpressionAST mLexicalRuleExpression
+  private let [LexicalInstructionAST] mInstructionList
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalRule (?!@LexiqueAnalysisContext ioLexiqueAnalysisContext) {
+  override proc checkLexicalRule (?!LexiqueAnalysisContext ioLexiqueAnalysisContext) {
     self.mLexicalRuleExpression.checkLexicalExpression (!?ioLexiqueAnalysisContext)
-    var @LexicalTagMap tagMap = @()
+    var LexicalTagMap tagMap = @()
     for entry in self.mInstructionList do
       entry.checkLexicalInstruction (!?ioLexiqueAnalysisContext, !?tagMap)
     end
@@ -40,8 +40,8 @@ final class @LexicalExplicitRuleAST : @AbstractLexicalRuleAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func generateSwiftCocoaCode (?let @String inScannerClassName,
-                                        ?let @LexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
+  override func generateSwiftCocoaCode (?let String inScannerClassName,
+                                        ?let LexiqueAnalysisContext inLexiqueAnalysisContext) -> String {
     result = "if scanningOk && ("
     result += self.mLexicalRuleExpression.generateSwiftConditionCode (inLexiqueAnalysisContext)
     result += ") {\n"
@@ -55,8 +55,8 @@ final class @LexicalExplicitRuleAST : @AbstractLexicalRuleAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func generateLexicalRuleCode (?let @String inScannerClassName,
-                                         ?let @LexiqueAnalysisContext inLexiqueAnalysisContext) -> @String {
+  override func generateLexicalRuleCode (?let String inScannerClassName,
+                                         ?let LexiqueAnalysisContext inLexiqueAnalysisContext) -> String {
     result = "if ("
     result += self.mLexicalRuleExpression.generateCppConditionCode (!context:inLexiqueAnalysisContext)
     result += ") {\n"
@@ -70,7 +70,7 @@ final class @LexicalExplicitRuleAST : @AbstractLexicalRuleAST {
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override func lexicalRuleUsesLoopLocalVar () -> @Bool {
+  override func lexicalRuleUsesLoopLocalVar () -> Bool {
     result = false
     for instr in self.mInstructionList while not result do
       result = instr.lexicalInstructionUsesLoopLocalVariable
