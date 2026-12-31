@@ -62,19 +62,19 @@ enum SelfAvailability #equatable {
 //--------------------------------------------------------------------------------------------------
 
 struct AnalysisContext {
-  public let SemanticContext semanticContext
-  public let PredefinedTypes predefinedTypes
-  public let String selfObjectCppName #initArgLabel
-  public let SelfAvailability selfAvailability #initArgLabel
-  public let String selfObjectCppPrefixForAccessingProperty #initArgLabel // i.e. "ioObject->", ...
+  public let semanticContext : SemanticContext
+  public let predefinedTypes : PredefinedTypes
+  public let selfObjectCppName : String #initArgLabel
+  public let selfAvailability : SelfAvailability #initArgLabel
+  public let selfObjectCppPrefixForAccessingProperty : String #initArgLabel // i.e. "ioObject->", ...
 }
 
 //--------------------------------------------------------------------------------------------------
 
-proc checkAssignmentTypeWithImplicitGetterCall (?targetType: UnifiedTypeMapEntry inTargetType,
-                                                ?sourceType: UnifiedTypeMapEntry inSourceType,
-                                                let Location inErrorLocation,
-                                                ?!SemanticExpressionForGeneration ioExpression ) {
+proc checkAssignmentTypeWithImplicitGetterCall (?targetType: inTargetType : UnifiedTypeMapEntry,
+                                                ?sourceType: inSourceType : UnifiedTypeMapEntry,
+                                                let inErrorLocation : Location,
+                                                ?!ioExpression : SemanticExpressionForGeneration ) {
 //--- Target is optional ?
   let targetTypeDef = inTargetType.definition
   let targetTypeForBigIntAssignment = if targetTypeDef.unwrappedType != .null
@@ -160,11 +160,11 @@ proc checkAssignmentTypeWithImplicitGetterCall (?targetType: UnifiedTypeMapEntry
 
 //--------------------------------------------------------------------------------------------------
 
-proc checkDiadicOperator (?operatorIsHandled: let Bool inOperandIsHandled,
-                          let String inOperatorNameForErrorMessage,
-                          let Location inErrorLocation,
-                          ?!SemanticExpressionForGeneration ioLeftExpression,
-                          ?!SemanticExpressionForGeneration ioRightExpression) {
+proc checkDiadicOperator (?operatorIsHandled: let inOperandIsHandled : Bool,
+                          let inOperatorNameForErrorMessage : String,
+                          let inErrorLocation : Location,
+                          ?!ioLeftExpression : SemanticExpressionForGeneration,
+                          ?!ioRightExpression : SemanticExpressionForGeneration) {
   let leftResultType  = ioLeftExpression.mResultType
   let rightResultType = ioRightExpression.mResultType
   if not inOperandIsHandled then
@@ -173,8 +173,8 @@ proc checkDiadicOperator (?operatorIsHandled: let Bool inOperandIsHandled,
       + inOperatorNameForErrorMessage
       + "' operator (right operand type is '@" + rightResultType.definition.typeName.string + ")"
   else
-    var UnifiedTypeMapEntry rightType = rightResultType
-    var Bool ok = leftResultType == rightType
+    var rightType : UnifiedTypeMapEntry = rightResultType
+    var ok : Bool = leftResultType == rightType
     loop while (not ok) & (rightType.definition.superType != .null) do
       rightType = rightType.definition.superType
       ok = leftResultType == rightType
@@ -231,9 +231,9 @@ proc checkDiadicOperator (?operatorIsHandled: let Bool inOperandIsHandled,
 
 //--------------------------------------------------------------------------------------------------
 
-private proc convertBigInt (?!Bool ioHandled,
-                            ?!SemanticExpressionForGeneration ioExpression,
-                            ?fromType: UnifiedTypeMapEntry inType) {
+private proc convertBigInt (?!ioHandled : Bool,
+                            ?!ioExpression : SemanticExpressionForGeneration,
+                            ?fromType: inType : UnifiedTypeMapEntry) {
   if not ioHandled, let bigIntSource = ioExpression as? LiteralBigIntExpressionForGeneration then
     if "U8" == inType.definition.typeName then
       let bigIntValue = bigIntSource.mValue
@@ -288,28 +288,28 @@ private proc convertBigInt (?!Bool ioHandled,
 //--------------------------------------------------------------------------------------------------
 
 struct PredefinedTypes {
-  public let UnifiedTypeMapEntry mLocationType
-  public let UnifiedTypeMapEntry mBoolType
-  public let UnifiedTypeMapEntry mCharType
-  public let UnifiedTypeMapEntry mStringType
-  public let UnifiedTypeMapEntry mUIntType
-  public let UnifiedTypeMapEntry mSIntType
-  public let UnifiedTypeMapEntry mUInt64Type
-  public let UnifiedTypeMapEntry mSInt64Type
-  public let UnifiedTypeMapEntry mDoubleType
-  public let UnifiedTypeMapEntry mLBoolType
-  public let UnifiedTypeMapEntry mLCharType
-  public let UnifiedTypeMapEntry mLStringType
-  public let UnifiedTypeMapEntry mLUIntType
-  public let UnifiedTypeMapEntry mLSIntType
-  public let UnifiedTypeMapEntry mLUInt64Type
-  public let UnifiedTypeMapEntry mLSInt64Type
-  public let UnifiedTypeMapEntry mLDoubleType
-  public let UnifiedTypeMapEntry mLBigIntType
-  public let UnifiedTypeMapEntry mBigIntType
-  public let UnifiedTypeMapEntry mStringSetType
-  public let UnifiedTypeMapEntry mStringArrayType
-  public let UnifiedTypeMapEntry mLStringArrayType
+  public let mLocationType : UnifiedTypeMapEntry
+  public let mBoolType : UnifiedTypeMapEntry
+  public let mCharType : UnifiedTypeMapEntry
+  public let mStringType : UnifiedTypeMapEntry
+  public let mUIntType : UnifiedTypeMapEntry
+  public let mSIntType : UnifiedTypeMapEntry
+  public let mUInt64Type : UnifiedTypeMapEntry
+  public let mSInt64Type : UnifiedTypeMapEntry
+  public let mDoubleType : UnifiedTypeMapEntry
+  public let mLBoolType : UnifiedTypeMapEntry
+  public let mLCharType : UnifiedTypeMapEntry
+  public let mLStringType : UnifiedTypeMapEntry
+  public let mLUIntType : UnifiedTypeMapEntry
+  public let mLSIntType : UnifiedTypeMapEntry
+  public let mLUInt64Type : UnifiedTypeMapEntry
+  public let mLSInt64Type : UnifiedTypeMapEntry
+  public let mLDoubleType : UnifiedTypeMapEntry
+  public let mLBigIntType : UnifiedTypeMapEntry
+  public let mBigIntType : UnifiedTypeMapEntry
+  public let mStringSetType : UnifiedTypeMapEntry
+  public let mStringArrayType : UnifiedTypeMapEntry
+  public let mLStringArrayType : UnifiedTypeMapEntry
 }
 
 //--------------------------------------------------------------------------------------------------

@@ -10,238 +10,6 @@
 
 
 //--------------------------------------------------------------------------------------------------
-//  Extension func @[AbstractLexicalRuleAST].useLoopLocalVar (as function)
-//--------------------------------------------------------------------------------------------------
-
-class GGS_Bool extensionGetter_useLoopLocalVar (const class GGS__5B_AbstractLexicalRuleAST_5D_ & inObject,
-                                                Compiler * inCompiler
-                                                COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @GuiSimpleAttributeAST struct
-//--------------------------------------------------------------------------------------------------
-
-class GGS_GuiSimpleAttributeAST final {
-//--------------------------------- Properties
-  public: GGS_LocatedString mProperty_mKey ;
-  public: inline GGS_LocatedString readProperty_mKey (void) const {
-    return mProperty_mKey ;
-  }
-
-  public: GGS_LocatedString mProperty_mValue ;
-  public: inline GGS_LocatedString readProperty_mValue (void) const {
-    return mProperty_mValue ;
-  }
-
-//--------------------------------- Accessors
-  public: bool isValid (void) const ;
-  public: void drop (void) ;
-
-//--------------------------------- Default constructor
-  public: GGS_GuiSimpleAttributeAST (void) ;
-
-//--------------------------------- Property setters
-  public: inline void setter_setMKey (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mKey = inValue ;
-  }
-
-  public: inline void setter_setMValue (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mValue = inValue ;
-  }
-
-//--------------------------------- Set initialized properties
-  private: void setInitializedProperties (Compiler * inCompiler) ;
-
-//--------------------------------- Native constructor
-  public: GGS_GuiSimpleAttributeAST (const GGS_LocatedString & in_mKey,
-                                     const GGS_LocatedString & in_mValue) ;
-
-//--------------------------------- Copy constructor
-  public: GGS_GuiSimpleAttributeAST (const GGS_GuiSimpleAttributeAST & inSource) ;
-
-//--------------------------------- Assignment operator
-  public: GGS_GuiSimpleAttributeAST & operator = (const GGS_GuiSimpleAttributeAST & inSource) ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_GuiSimpleAttributeAST init_21__21_ (const class GGS_LocatedString & inOperand0,
-                                                         const class GGS_LocatedString & inOperand1,
-                                                         Compiler * inCompiler
-                                                         COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- 'description' getter
-  public: GGS_String getter_description (LOCATION_ARGS) const ;
-
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subcripts
-
-
-//--------------------------------- Write subcripts
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @GuiCompoundAttributeAST struct
-//--------------------------------------------------------------------------------------------------
-
-class GGS_GuiCompoundAttributeAST final {
-//--------------------------------- Properties
-  public: GGS_LocatedString mProperty_mKey ;
-  public: inline GGS_LocatedString readProperty_mKey (void) const {
-    return mProperty_mKey ;
-  }
-
-  public: GGS_LocatedString mProperty_mAttributeName ;
-  public: inline GGS_LocatedString readProperty_mAttributeName (void) const {
-    return mProperty_mAttributeName ;
-  }
-
-  public: GGS_LocatedString mProperty_mValue ;
-  public: inline GGS_LocatedString readProperty_mValue (void) const {
-    return mProperty_mValue ;
-  }
-
-//--------------------------------- Accessors
-  public: bool isValid (void) const ;
-  public: void drop (void) ;
-
-//--------------------------------- Default constructor
-  public: GGS_GuiCompoundAttributeAST (void) ;
-
-//--------------------------------- Property setters
-  public: inline void setter_setMKey (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mKey = inValue ;
-  }
-
-  public: inline void setter_setMAttributeName (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mAttributeName = inValue ;
-  }
-
-  public: inline void setter_setMValue (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mValue = inValue ;
-  }
-
-//--------------------------------- Set initialized properties
-  private: void setInitializedProperties (Compiler * inCompiler) ;
-
-//--------------------------------- Native constructor
-  public: GGS_GuiCompoundAttributeAST (const GGS_LocatedString & in_mKey,
-                                       const GGS_LocatedString & in_mAttributeName,
-                                       const GGS_LocatedString & in_mValue) ;
-
-//--------------------------------- Copy constructor
-  public: GGS_GuiCompoundAttributeAST (const GGS_GuiCompoundAttributeAST & inSource) ;
-
-//--------------------------------- Assignment operator
-  public: GGS_GuiCompoundAttributeAST & operator = (const GGS_GuiCompoundAttributeAST & inSource) ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_GuiCompoundAttributeAST init_21__21__21_ (const class GGS_LocatedString & inOperand0,
-                                                               const class GGS_LocatedString & inOperand1,
-                                                               const class GGS_LocatedString & inOperand2,
-                                                               Compiler * inCompiler
-                                                               COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- 'description' getter
-  public: GGS_String getter_description (LOCATION_ARGS) const ;
-
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subcripts
-
-
-//--------------------------------- Write subcripts
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @TerminalLabelAST struct
-//--------------------------------------------------------------------------------------------------
-
-class GGS_TerminalLabelAST final {
-//--------------------------------- Properties
-  public: GGS_LocatedString mProperty_mTerminal ;
-  public: inline GGS_LocatedString readProperty_mTerminal (void) const {
-    return mProperty_mTerminal ;
-  }
-
-  public: GGS_U_33__32_ mProperty_mDisplayFlags ;
-  public: inline GGS_U_33__32_ readProperty_mDisplayFlags (void) const {
-    return mProperty_mDisplayFlags ;
-  }
-
-//--------------------------------- Accessors
-  public: bool isValid (void) const ;
-  public: void drop (void) ;
-
-//--------------------------------- Default constructor
-  public: GGS_TerminalLabelAST (void) ;
-
-//--------------------------------- Property setters
-  public: inline void setter_setMTerminal (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mTerminal = inValue ;
-  }
-
-  public: inline void setter_setMDisplayFlags (const GGS_U_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mDisplayFlags = inValue ;
-  }
-
-//--------------------------------- Set initialized properties
-  private: void setInitializedProperties (Compiler * inCompiler) ;
-
-//--------------------------------- Native constructor
-  public: GGS_TerminalLabelAST (const GGS_LocatedString & in_mTerminal,
-                                const GGS_U_33__32_ & in_mDisplayFlags) ;
-
-//--------------------------------- Copy constructor
-  public: GGS_TerminalLabelAST (const GGS_TerminalLabelAST & inSource) ;
-
-//--------------------------------- Assignment operator
-  public: GGS_TerminalLabelAST & operator = (const GGS_TerminalLabelAST & inSource) ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_TerminalLabelAST init_21__21_ (const class GGS_LocatedString & inOperand0,
-                                                    const class GGS_U_33__32_ & inOperand1,
-                                                    Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- 'description' getter
-  public: GGS_String getter_description (LOCATION_ARGS) const ;
-
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subcripts
-
-
-//--------------------------------- Write subcripts
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: [TerminalLabelAST] array
 //--------------------------------------------------------------------------------------------------
 
@@ -12302,6 +12070,103 @@ class cPtr_TemplateStringBlockInstructionAST : public cPtr_TemplateStringAbstrac
 
 //--- Description
   public: virtual const char * internalDescription (void) const override { return "@TemplateStringBlockInstructionAST" ; }
+
+
+
+} ;
+
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @TemplateStringBlockInstructionForGeneration reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_TemplateStringBlockInstructionForGeneration : public GGS_TemplateStringInstructionForGeneration {
+//--------------------------------- Default constructor
+  public: GGS_TemplateStringBlockInstructionForGeneration (void) ;
+
+//--------------------------------- Constructor from pointer
+  public: GGS_TemplateStringBlockInstructionForGeneration (const class cPtr_TemplateStringBlockInstructionForGeneration * inSourcePtr) ;
+
+//--------------------------------- Property access
+  public: class GGS_SemanticExpressionForGeneration readProperty_mExpression (void) const ;
+
+  public: class GGS_Location readProperty_mLocation (void) const ;
+
+  public: class GGS__5B_TemplateStringInstructionForGeneration_5D_ readProperty_mBlockInstructionList (void) const ;
+
+
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_TemplateStringBlockInstructionForGeneration init_21__21__21_ (const class GGS_SemanticExpressionForGeneration & inOperand0,
+                                                                                   const class GGS_Location & inOperand1,
+                                                                                   const class GGS__5B_TemplateStringInstructionForGeneration_5D_ & inOperand2,
+                                                                                   Compiler * inCompiler
+                                                                                   COMMA_LOCATION_ARGS) ;
+
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_TemplateStringBlockInstructionForGeneration & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 2: pointer class for @TemplateStringBlockInstructionForGeneration class
+//--------------------------------------------------------------------------------------------------
+
+class cPtr_TemplateStringBlockInstructionForGeneration : public cPtr_TemplateStringInstructionForGeneration {
+
+//--------------------------------- Initializers
+  public: void TemplateStringBlockInstructionForGeneration_init_21__21__21_ (const class GGS_SemanticExpressionForGeneration & inOperand0,
+                                                                             const class GGS_Location & inOperand1,
+                                                                             const class GGS__5B_TemplateStringInstructionForGeneration_5D_ & inOperand2,
+                                                                             Compiler * inCompiler) ;
+
+
+//--- Extension proc templateCodeGeneration
+  public: virtual void method_templateCodeGeneration (const class GGS_String arg_inTargetVarCppName,
+           const class GGS_String arg_inColumnVarCppName,
+           class GGS_String & arg_ioGeneratedCode,
+           class GGS_StringSet & arg_ioInclusionSet,
+           class GGS_U_33__32_ & arg__ioTemporaryVariableIndex,
+           class GGS_StringSet & arg__ioUnusedVariableCppNameSet,
+           class GGS_Bool & arg__ioUseColumnMarker,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+
+//--- Properties
+  public: GGS_SemanticExpressionForGeneration mProperty_mExpression ;
+  public: GGS_Location mProperty_mLocation ;
+  public: GGS__5B_TemplateStringInstructionForGeneration_5D_ mProperty_mBlockInstructionList ;
+
+
+//--- Default constructor
+  public: cPtr_TemplateStringBlockInstructionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+
+//--- Constructor
+  public: cPtr_TemplateStringBlockInstructionForGeneration (const GGS_SemanticExpressionForGeneration & in_mExpression,
+                                                            const GGS_Location & in_mLocation,
+                                                            const GGS__5B_TemplateStringInstructionForGeneration_5D_ & in_mBlockInstructionList,
+                                                            Compiler * inCompiler
+                                                            COMMA_LOCATION_ARGS) ;
+
+//--- Duplication
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+
+//--- Description
+  public: virtual const char * internalDescription (void) const override { return "@TemplateStringBlockInstructionForGeneration" ; }
 
 
 

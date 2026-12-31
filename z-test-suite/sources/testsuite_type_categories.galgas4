@@ -10,14 +10,14 @@ proc testsuite_type_categories() {
   !?aList.append (4)
   print ("Sum 1 + 2 + 3 + 4 = ") ; println (aList.sum.description)
   print ("Hello !") ; println (LocatedString ("Hello", .here).op.description)
-  let U64 v
+  let v : U64
   let cst = 7
   cst.u64.square (?v)
   println (v.description)
-  let U32 u
+  let u : U32
   aList.sum (?u)
   println (u.description)
-  let String s
+  let s : String
   let strcst = LocatedString ("Hello", .here) ; strcst.op (?s)
   println (s.description)
   var ls = LocatedString ("Hello", .here)
@@ -46,35 +46,35 @@ func LocatedString.op() -> String {
 }
 
 //----------- Extension methods
-proc U64.square (!U64 outResult) {
+proc U64.square (!outResult : U64) {
   outResult = self * self
 }
 
-proc [U32].sum (!U32 outResult) {
+proc [U32].sum (!outResult : U32) {
   outResult = 0
   for value in self do
     outResult = outResult + value
   end
 }
 
-proc LocatedString.op (!String outResult) {
+proc LocatedString.op (!outResult : String) {
   outResult = self.string + " !"
 }
 
 //----------- Extension setters
-mutating proc LocatedString.appendInt (U32 inValue) {
+mutating proc LocatedString.appendInt (inValue : U32) {
   self.string += inValue.string
 }
 
-mutating proc [U32].appendSquare (U32 inValue) {
+mutating proc [U32].appendSquare (inValue : U32) {
   !?self.append (inValue * inValue)
 }
 
-mutating proc [U64].prependSquare (let U64 inValue) {
+mutating proc [U64].prependSquare (let inValue : U64) {
   !?self.insert (inValue.square, !at: 0)
 }
 
-mutating proc String.concatList (let [String] inList) {
+mutating proc String.concatList (let inList : [String]) {
   for value in inList do
     self += value
   end

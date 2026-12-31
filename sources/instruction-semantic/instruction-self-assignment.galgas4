@@ -20,8 +20,8 @@
 //--------------------------------------------------------------------------------------------------
 
 final class SelfAssignmentInstructionAST : SemanticInstructionAST {
-  private let AssignmentSupplementAST mSupplement
-  private let SemanticExpressionAST mSourceExpression
+  private let mSupplement : AssignmentSupplementAST
+  private let mSourceExpression : SemanticExpressionAST
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -32,11 +32,11 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction> (?!GalgasDeclarationAST ioDeclarations,
-                               !SemanticInstructionAST outInstruction) {
+  rule <semantic_instruction> (?!ioDeclarations : GalgasDeclarationAST,
+                               !outInstruction : SemanticInstructionAST) {
     $self$
     let instructionLocation = Location.here
-    let AssignmentSupplementAST supplement
+    let supplement : AssignmentSupplementAST
     select
       supplement = .none
     or
@@ -65,7 +65,7 @@ syntax extension galgas4Syntax {
 //! CONTEXT
 //--------------------------------------------------------------------------------------------------
 
-override proc SelfAssignmentInstructionAST.enterInstructionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
+override proc SelfAssignmentInstructionAST.enterInstructionInSemanticContext (?!ioTypeMap : UnifiedTypeMap) {
   self.mSourceExpression.enterExpressionInSemanticContext (!?ioTypeMap)
 }
 
@@ -74,18 +74,18 @@ override proc SelfAssignmentInstructionAST.enterInstructionInSemanticContext (?!
 //--------------------------------------------------------------------------------------------------
 
 override proc SelfAssignmentInstructionAST.analyzeSemanticInstruction (
-                        let LocatedString inUsefulnessCallerEntityName,
-                        ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                        let AnalysisContext inAnalysisContext,
-                        ?!UnifiedTypeMap ioTypeMap,
-                        ?![SemanticInstructionForGeneration] ioInstructionListForGeneration,
-                        ?!LocalVarManager ioVariableMap) {
+                        let inUsefulnessCallerEntityName : LocatedString,
+                        ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                        let inAnalysisContext : AnalysisContext,
+                        ?!ioTypeMap : UnifiedTypeMap,
+                        ?!ioInstructionListForGeneration : [SemanticInstructionForGeneration],
+                        ?!ioVariableMap : LocalVarManager) {
   if let selfAvailable = inAnalysisContext.selfAvailability as? available then
     if not selfAvailable.selfMutability.selfIsMutable then
       error self.mInstructionLocation : "'self' not mutable in this context"
     end
     var targetType = selfAvailable.type
-    let AssignmentSupplementIR supplementIR
+    let supplementIR : AssignmentSupplementIR
     switch self.mSupplement
     case none :
       supplementIR = .none
@@ -101,7 +101,7 @@ override proc SelfAssignmentInstructionAST.analyzeSemanticInstruction (
       let writeSubcriptMap = targetType.definition.writeSubscriptMap
       let lkey = LocatedString (subcriptArgs.subcriptSignature, errorLocation)
       writeSubcriptMap.searchKey (lkey, ?let formalArgs, ?targetType)
-      var [CollectionValueElementForGeneration] expressionListForGeneration
+      var expressionListForGeneration : [CollectionValueElementForGeneration]
       if subcriptArgs.count != formalArgs.count then
         error errorLocation : formalArgs.count.string + "arguments are required" spoil expressionListForGeneration
       else

@@ -21,7 +21,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <declaration> (?!GalgasDeclarationAST ioDeclarations) {
+  rule <declaration> (?!ioDeclarations : GalgasDeclarationAST) {
     $extension$
     <simple_type_definition> (!?ioDeclarations, ?let typeName)
     select
@@ -57,11 +57,11 @@ syntax extension galgas4Syntax {
 
 //--------------------------------------------------------------------------------------------------
 
-proc handleEquatableComparableExtension (?!EquatableExtensionMap ioEquatableExtensionMap,
-                                         let LocatedString inTypeName,
-                                         ?!TypeFeatures ioFeatures,
-                                         ?acceptEquatable: let Bool inAcceptEquatable,
-                                         ?acceptComparable: let Bool inAcceptComparable) {
+proc handleEquatableComparableExtension (?!ioEquatableExtensionMap : EquatableExtensionMap,
+                                         let inTypeName : LocatedString,
+                                         ?!ioFeatures : TypeFeatures,
+                                         ?acceptEquatable: let inAcceptEquatable : Bool,
+                                         ?acceptComparable: let inAcceptComparable : Bool) {
   if let node = ioEquatableExtensionMap [inTypeName] then
     let location = ioEquatableExtensionMap.locationForKey (inTypeName)
     !?ioEquatableExtensionMap.removeKey (inTypeName, ?*)
@@ -102,7 +102,7 @@ enum EquatableComparableExtension {
 //--------------------------------------------------------------------------------------------------
 
 map EquatableExtensionMap {
-  public let EquatableComparableExtension mExtension
+  public let mExtension : EquatableComparableExtension
   #insertSetter insertKey #errorMessage "the '%K' type is already declared equatable or commarable in %L"
   #removeSetter removeKey #errorMessage "internal error ('%K' type)"
 }
@@ -110,8 +110,8 @@ map EquatableExtensionMap {
 //--------------------------------------------------------------------------------------------------
 
 final class EquatableExtensionAST : SemanticDeclarationAST {
-  private let LocatedString mTypeName
-  private let EquatableComparableExtension mExtension
+  private let mTypeName : LocatedString
+  private let mExtension : EquatableComparableExtension
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -122,13 +122,13 @@ final class EquatableExtensionAST : SemanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInGraph (
-          ?!SemanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
-          ?!EquatableExtensionMap ioEquatableExtensionMap,
-          ?!ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
-          ?!ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
-          ?!ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
-          ?!ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
-          ?![SemanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
+          ?!ioSemanticTypePrecedenceGraph : SemanticTypePrecedenceGraph,
+          ?!ioEquatableExtensionMap : EquatableExtensionMap,
+          ?!_ioExtensionInitializerForBuildingContext : ExtensionInitializerForBuildingContext,
+          ?!_ioExtensionMethodMapForBuildingContext : ExtensionMethodMapForBuildingContext,
+          ?!_ioExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
+          ?!_ioExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
+          ?!_ioExtensionOverrideDefinitionList : [SemanticDeclarationAST]) {
     let key = LocatedString (self.keyRepresentation, self.mTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
     !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: @("@" + self.mTypeName, self.mTypeName))
@@ -162,25 +162,25 @@ final class EquatableExtensionAST : SemanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInSemanticContext (
-    ?!EquatableExtensionMap _ioEquatableExtensionMap,
-    let ExtensionInitializerForBuildingContext _inExtensionInitializerMapForBuildingContext,
-    let ExtensionMethodMapForBuildingContext _inExtensionMethodMapForBuildingContext,
-    let ExtensionGetterMapForBuildingContext _inExtensionGetterMapForBuildingContext,
-    let ExtensionSetterMapForBuildingContext _inExtensionSetterMapForBuildingContext,
-    ?!UnifiedTypeMap _ioTypeMap,
-    ?!SemanticContext _ioSemanticContext) {
+    ?!_ioEquatableExtensionMap : EquatableExtensionMap,
+    let _inExtensionInitializerMapForBuildingContext : ExtensionInitializerForBuildingContext,
+    let _inExtensionMethodMapForBuildingContext : ExtensionMethodMapForBuildingContext,
+    let _inExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
+    let _inExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
+    ?!_ioTypeMap : UnifiedTypeMap,
+    ?!_ioSemanticContext : SemanticContext) {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc semanticAnalysis (
-                ?![LocatedString] _ioUsefulnessRootEntities,
-                ?!UsefulEntitiesGraph _ioUsefulEntitiesGraph,
-                let String _inProductDirectory,
-                let SemanticContext _inSemanticContext,
-                ?!UnifiedTypeMap _ioTypeMap,
-                let PredefinedTypes _inPredefinedTypes,
-                ?![SemanticDeclarationForGeneration] _ioSemanticDeclarationListForGeneration) {
+                ?!_ioUsefulnessRootEntities : [LocatedString],
+                ?!_ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                let _inProductDirectory : String,
+                let _inSemanticContext : SemanticContext,
+                ?!_ioTypeMap : UnifiedTypeMap,
+                let _inPredefinedTypes : PredefinedTypes,
+                ?!_ioSemanticDeclarationListForGeneration : [SemanticDeclarationForGeneration]) {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

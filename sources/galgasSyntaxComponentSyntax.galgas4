@@ -26,14 +26,14 @@ syntax extension galgas4Syntax {
   //      S Y N T A X    C O M P O N E N T
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <declaration> (?!GalgasDeclarationAST ioDeclarations) {
+  rule <declaration> (?!ioDeclarations : GalgasDeclarationAST) {
     $syntax$
     $identifier$ (?let LocatedString syntaxComponentName)
   //--- Imported lexique
     $:$
     $identifier$ (?let importedLexiqueReference)
   //--- Feature 'translate'
-    let Bool hasTranslateFeature
+    let hasTranslateFeature : Bool
     select
       hasTranslateFeature = false
     or
@@ -66,7 +66,7 @@ syntax extension galgas4Syntax {
   //      S Y N T A X    E X T E N S I O N
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <declaration> (?!GalgasDeclarationAST ioDeclarations) {
+  rule <declaration> (?!ioDeclarations : GalgasDeclarationAST) {
     $syntax$
     $extension$
     $identifier$ (?let LocatedString syntaxComponentName)
@@ -94,11 +94,11 @@ syntax extension galgas4Syntax {
   //      N O N T E R M I N A L    D E C L A R A T I O N
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <nonterminal_declaration> (?!GalgasDeclarationAST ioDeclarations,
-                                 ?![NonterminalDeclarationAST] ioNonterminalDeclarationList ) {
+  rule <nonterminal_declaration> (?!ioDeclarations : GalgasDeclarationAST,
+                                 ?!ioNonterminalDeclarationList : [NonterminalDeclarationAST] ) {
     $rule$
     $<non_terminal>$ (?let LocatedString mNonterminalName) indexing (ruleDefinition)
-    var [NonTerminalLabelAST] labels = @()
+    var labels : [NonTerminalLabelAST] = @()
     <formal_parameter_list> (!?ioDeclarations, ?let [FormalParameterAST] firstBranchFormalParameters)
     labels ++= @(@("", .here), firstBranchFormalParameters, .here)
     repeat
@@ -115,9 +115,9 @@ syntax extension galgas4Syntax {
   //      S Y N T A X    R U L E    D E C L A R A T I O N
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <syntax_rule_label> (?!GalgasDeclarationAST ioDeclarations,
-                            let LocatedString inLabelName,
-                            ?![SyntaxRuleLabelAST] ioLabelList) {
+  rule <syntax_rule_label> (?!ioDeclarations : GalgasDeclarationAST,
+                            let inLabelName : LocatedString,
+                            ?!ioLabelList : [SyntaxRuleLabelAST]) {
     <formal_parameter_list> (!?ioDeclarations, ?let mFormalParameters)
     let endOfArguments = Location.here
     ${$
@@ -133,8 +133,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <syntax_rule_declaration> (?!GalgasDeclarationAST ioDeclarations,
-                                 ?![SyntaxRuleAST] ioRuleList ) {
+  rule <syntax_rule_declaration> (?!ioDeclarations : GalgasDeclarationAST,
+                                 ?!ioRuleList : [SyntaxRuleAST] ) {
     $rule$
     $<non_terminal>$ (?let LocatedString mNonterminalName) indexing (ruleDefinition)
     var labelName = LocatedString ("", Location.here)
@@ -154,8 +154,8 @@ syntax extension galgas4Syntax {
   //   S Y N T A X    I N S T R U C T I O N    L I S T
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <syntax_instruction_list> (?!GalgasDeclarationAST ioDeclarations,
-                                 ![SyntaxInstructionAST] outSyntaxInstructionList ) {
+  rule <syntax_instruction_list> (?!ioDeclarations : GalgasDeclarationAST,
+                                 !outSyntaxInstructionList : [SyntaxInstructionAST] ) {
     outSyntaxInstructionList = @()
     select
     or
@@ -184,13 +184,13 @@ syntax extension galgas4Syntax {
   //   T E R M I N A L    C H E C K    I N S T R U C T I O N
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <actual_input_parameter_list> (?!GalgasDeclarationAST ioDeclarations,
-                                      ![ActualInputParameterAST] outActualInputParameterList)
+  rule <actual_input_parameter_list> (?!ioDeclarations : GalgasDeclarationAST,
+                                      !outActualInputParameterList : [ActualInputParameterAST])
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <syntax_directed_translation_result> (?!GalgasDeclarationAST ioDeclarations,
-                                            !AbstractGrammarInstructionSyntaxDirectedTranslationResult result)
+  rule <syntax_directed_translation_result> (?!ioDeclarations : GalgasDeclarationAST,
+                                            !result : AbstractGrammarInstructionSyntaxDirectedTranslationResult)
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

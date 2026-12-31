@@ -20,82 +20,82 @@
 //--------------------------------------------------------------------------------------------------
 
 struct GuiSimpleAttributeAST {
-  public let LocatedString mKey
-  public let LocatedString mValue
+  public let mKey : LocatedString
+  public let mValue : LocatedString
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct GuiCompoundAttributeAST {
-  public let LocatedString mKey
-  public let LocatedString mAttributeName
-  public let LocatedString mValue
+  public let mKey : LocatedString
+  public let mAttributeName : LocatedString
+  public let mValue : LocatedString
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct TerminalLabelAST {
-  public let LocatedString mTerminal
-  public let U32 mDisplayFlags
+  public let mTerminal : LocatedString
+  public let mDisplayFlags : U32
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct GuiLabelAST {
-  public let U32 mLeadingCharacterStrippedCount
-  public let [TerminalLabelAST] mTerminalList
-  public let Location mLocation
+  public let mLeadingCharacterStrippedCount : U32
+  public let mTerminalList : [TerminalLabelAST]
+  public let mLocation : Location
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct WithLexiqueAST {
-  public let LocatedString mLexiqueFileName
-  public let [GuiLabelAST] mLabels
-  public let [GuiSimpleAttributeAST] mSimpleAttributes
-  public let [GuiCompoundAttributeAST] mCompoundAttributes
+  public let mLexiqueFileName : LocatedString
+  public let mLabels : [GuiLabelAST]
+  public let mSimpleAttributes : [GuiSimpleAttributeAST]
+  public let mCompoundAttributes : [GuiCompoundAttributeAST]
 }
 
 //--------------------------------------------------------------------------------------------------
 
 map ExtensionMap {
-  public let String mLexiqueName
-  public let U32 mIndex
+  public let mLexiqueName : String
+  public let mIndex : U32
   #insertSetter insertKey #errorMessage "the '%K' extension is already declared in %L"
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct TextMacroAST {
-  public let String mKey
-  public let String mContents
+  public let mKey : String
+  public let mContents : String
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct ImportedLexiqueAST {
-  public let String mLexiqueClassName
-  public let U32 mIndex
-  public let String mBlockComment
-  public let String mTitle
-  public let [TextMacroAST] mTextMacroList
-  public let [GuiLabelAST] mLabels
+  public let mLexiqueClassName : String
+  public let mIndex : U32
+  public let mBlockComment : String
+  public let mTitle : String
+  public let mTextMacroList : [TextMacroAST]
+  public let mLabels : [GuiLabelAST]
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct ProjectIndexingDescriptorAST {
-  let LocatedString mProjectFileExtension
-  let LocatedString indexingPathSuffix
+  let mProjectFileExtension : LocatedString
+  let indexingPathSuffix : LocatedString
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct GalgasGUIComponentAST {
-  public let LocatedString mGUIComponentName
-  public let [GuiSimpleAttributeAST] mGlobalSimpleAttributeList
-  public let [WithLexiqueAST] mWithLexiqueList
-  public let [ProjectIndexingDescriptorAST] mProjectIndexingDescriptorList
+  public let mGUIComponentName : LocatedString
+  public let mGlobalSimpleAttributeList : [GuiSimpleAttributeAST]
+  public let mWithLexiqueList : [WithLexiqueAST]
+  public let mProjectIndexingDescriptorList : [ProjectIndexingDescriptorAST]
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -104,13 +104,13 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <declaration> (?!GalgasDeclarationAST ioDeclarations) {
+  rule <declaration> (?!ioDeclarations : GalgasDeclarationAST) {
     $gui$
     $identifier$ (?let LocatedString mGUIName)
     ${$
-    var [GuiSimpleAttributeAST] simpleGlobalAttributes = @()
-    var [WithLexiqueAST] withLexiqueList = @()
-    var [ProjectIndexingDescriptorAST] projectExtensionList = @()
+    var simpleGlobalAttributes : [GuiSimpleAttributeAST] = @()
+    var withLexiqueList : [WithLexiqueAST] = @()
+    var projectExtensionList : [ProjectIndexingDescriptorAST] = @()
     repeat
     while
       $project$
@@ -136,28 +136,28 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <gui_with_lexique_declaration> (?![WithLexiqueAST] ioWithLexiqueList ) {
+  rule <gui_with_lexique_declaration> (?!ioWithLexiqueList : [WithLexiqueAST] ) {
     $with$
     $lexique$
     $identifier$ (?let LocatedString lexiqueReference)
-    var [GuiLabelAST] labels = @()
-    var [GuiSimpleAttributeAST] simpleAttributes = @()
-    var [GuiCompoundAttributeAST] compoundAttributes = @()
+    var labels : [GuiLabelAST] = @()
+    var simpleAttributes : [GuiSimpleAttributeAST] = @()
+    var compoundAttributes : [GuiCompoundAttributeAST] = @()
     ${$
     repeat
     while
       $label$
-      let U32 displayStyle
+      let displayStyle : U32
       select
         displayStyle = 0
       or
         $*$
         displayStyle = 1
       end
-      var [TerminalLabelAST] terminalList = @()
+      var terminalList : [TerminalLabelAST] = @()
       repeat
         $\$terminal\$$ (?let  LocatedString terminal)
-        let U32 displayFlags
+        let displayFlags : U32
         select
           displayFlags = 0 // Default
         or
@@ -205,7 +205,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <gui_attributes> (?![GuiSimpleAttributeAST] ioSimpleGlobalAttributes) {
+  rule <gui_attributes> (?!ioSimpleGlobalAttributes : [GuiSimpleAttributeAST]) {
     $identifier$ (?let LocatedString mKey)
     $:$
     var mValue = LocatedString ("", .here)
@@ -226,27 +226,27 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 struct GuiAnalysisContext {
-  public var [String] mImportedOptionComponentList = @()
-  public var [String] mNibAndClassList = @()
-  public var ExtensionMap mExtensionMap = @()
-  public var [ImportedLexiqueAST] mWithLexiqueList = @()
-  public var String mBuildRunOption = ""
-  public var [ProjectIndexingDescriptorAST] mProjectIndexingDescriptorList = @()
+  public var mImportedOptionComponentList : [String] = @()
+  public var mNibAndClassList : [String] = @()
+  public var mExtensionMap : ExtensionMap = @()
+  public var mWithLexiqueList : [ImportedLexiqueAST] = @()
+  public var mBuildRunOption : String = ""
+  public var mProjectIndexingDescriptorList : [ProjectIndexingDescriptorAST] = @()
 }
 
 //--------------------------------------------------------------------------------------------------
 
 map OptionComponentMapForGeneration {
-  public let GuiAnalysisContext mGuiComponentContext
+  public let mGuiComponentContext : GuiAnalysisContext
   #insertSetter insertKey #errorMessage "redefinition of the '%K' option component: it has been already declared in %L"
 }
 
 //--------------------------------------------------------------------------------------------------
 
 proc compileAllGuiComponentFromASTGalgas3 (
-  let [GalgasGUIComponentAST] inGuiComponentListAST,
-  let SemanticContext inSemanticContext,
-  !OptionComponentMapForGeneration outOptionComponentMapForGeneration ) {
+  let inGuiComponentListAST : [GalgasGUIComponentAST],
+  let inSemanticContext : SemanticContext,
+  !outOptionComponentMapForGeneration : OptionComponentMapForGeneration ) {
   outOptionComponentMapForGeneration = @()
   for guiAST in inGuiComponentListAST do
     guiComponentSemanticAnalysis (
@@ -259,14 +259,14 @@ proc compileAllGuiComponentFromASTGalgas3 (
 
 //--------------------------------------------------------------------------------------------------
 
-private proc guiComponentSemanticAnalysis (let GalgasGUIComponentAST inGUIComponentAST,
-                                          let SemanticContext inSemanticContext,
-                                          ?!OptionComponentMapForGeneration ioOptionComponentMapForGeneration ) {
+private proc guiComponentSemanticAnalysis (let inGUIComponentAST : GalgasGUIComponentAST,
+                                          let inSemanticContext : SemanticContext,
+                                          ?!ioOptionComponentMapForGeneration : OptionComponentMapForGeneration ) {
   if inGUIComponentAST.mGUIComponentName.string != "cocoa" then
     error inGUIComponentAST.mGUIComponentName : "the gui name should be 'cocoa'"
   end
 //---
-  var GuiAnalysisContext context = @()
+  var context : GuiAnalysisContext = @()
   context.mProjectIndexingDescriptorList = inGUIComponentAST.mProjectIndexingDescriptorList
 //--- Check imported options components
 //  for value in inGUIComponentAST.mImportedOptionList do
@@ -318,7 +318,7 @@ private proc guiComponentSemanticAnalysis (let GalgasGUIComponentAST inGUICompon
       end
     end
   //--- Compound attributes
-    var [TextMacroAST] textMacroList = @()
+    var textMacroList : [TextMacroAST] = @()
     for compoundAttribute in withLexiqueEntry.mCompoundAttributes do
       if compoundAttribute.mKey.string != "textMacro" then
         error compoundAttribute.mKey: "for a compound attribute, only the 'textMacro' key is valid"
@@ -327,11 +327,11 @@ private proc guiComponentSemanticAnalysis (let GalgasGUIComponentAST inGUICompon
       end
     end
   //--- Simple attributes
-    var Bool hasAssociatedExtension = false
-    var Bool hasTabViewTitle = false
-    var Bool hasBlockComment = false
-    var String tabViewTitle = ""
-    var String blockComment = ""
+    var hasAssociatedExtension : Bool = false
+    var hasTabViewTitle : Bool = false
+    var hasBlockComment : Bool = false
+    var tabViewTitle : String = ""
+    var blockComment : String = ""
     for simpleAttr in withLexiqueEntry.mSimpleAttributes do
       if simpleAttr.mKey.string == "fileExtension" then
         !?context.mExtensionMap.insertKey (simpleAttr.mValue, withLexiqueEntry.mLexiqueFileName.string, idx)
@@ -378,9 +378,9 @@ private proc guiComponentSemanticAnalysis (let GalgasGUIComponentAST inGUICompon
 //! CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-proc generateAllGuiComponentsGalgas3 (let OptionComponentMapForGeneration inOptionComponentMapForGeneration,
-                                      let String inOutputDirectory,
-                                      ?!swift: [String] ioSwiftAllProductFileList) {
+proc generateAllGuiComponentsGalgas3 (let inOptionComponentMapForGeneration : OptionComponentMapForGeneration,
+                                      let inOutputDirectory : String,
+                                      ?!swift: ioSwiftAllProductFileList : [String]) {
   for anOption in inOptionComponentMapForGeneration do
     let swiftuiFileName = "SettingsView.swift"
     ioSwiftAllProductFileList ++= swiftuiFileName

@@ -1,13 +1,13 @@
 //-----------------------------------------------------------------------------------------------
 
 class ClasseA {
-  public let U32 x
+  public let x : U32
 }
 
 //-----------------------------------------------------------------------------------------------
 
 final class ClasseB {
-  private let U32 x
+  private let x : U32
 
   init (?U32 inX) { self.x = inX }
   init (?x: let U32 inX) { self.x = inX }
@@ -16,13 +16,13 @@ final class ClasseB {
 //-----------------------------------------------------------------------------------------------
 
 class ClasseC {
-  public var U32 x = 7
+  public var x : U32 = 7
 }
 
 //-----------------------------------------------------------------------------------------------
 
 final class ClasseD {
-  public let U32 x = 9
+  public let x : U32 = 9
 
   init (?let U32 inX) { self.x = inX }
   init (?x: let U32 inX) { self.x = inX }
@@ -31,26 +31,26 @@ final class ClasseD {
 //-----------------------------------------------------------------------------------------------
 
 class ClasseE : ClasseA {
-  private let U32 y
+  private let y : U32
 
 }
 
 //-----------------------------------------------------------------------------------------------
 
 final class ClasseF : ClasseC {
-  private let U32 y
+  private let y : U32
 }
 
 //-----------------------------------------------------------------------------------------------
 
 final class ClasseG : ClasseC {
-  private let U32 y = 67
+  private let y : U32 = 67
 }
 
 //-----------------------------------------------------------------------------------------------
 
 final class ClasseH : ClasseA {
-  public let U32 y
+  public let y : U32
 
   init (?let U32 inX, ?let U32 inY) {
     self.y = inY
@@ -61,8 +61,8 @@ final class ClasseH : ClasseA {
 //-----------------------------------------------------------------------------------------------
 
 final class ClasseI : ClasseC {
-  public let U32 y
-  public var ClasseH? z = nil
+  public let y : U32
+  public var z : ClasseH? = nil
 
   init (let U32 inY) {
     self.y = inY
@@ -78,7 +78,7 @@ proc testsuite_reference_class () {
   println (a.x)
   println (a.y)
   a.z = ClasseH (9, 11)
-  var ClasseH? b = ClasseH (13, 17)
+  var b : ClasseH? = ClasseH (13, 17)
   a.z = b
   a.z = nil
   b = a.z

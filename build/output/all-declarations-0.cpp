@@ -2853,39 +2853,39 @@ void extensionMethod_enterFixItListInSemanticContext (const GGS__5B_FixitElement
                                                       Compiler * inCompiler
                                                       COMMA_UNUSED_LOCATION_ARGS) {
   const GGS__5B_FixitElementAST_5D_ temp_0 = inObject ;
-  UpEnumerator__5B_FixitElementAST_5D_ enumerator_5356 (temp_0) ;
-  while (enumerator_5356.hasCurrentObject ()) {
-    switch (enumerator_5356.current (HERE).enumValue ()) {
+  UpEnumerator__5B_FixitElementAST_5D_ enumerator_5376 (temp_0) ;
+  while (enumerator_5376.hasCurrentObject ()) {
+    switch (enumerator_5376.current (HERE).enumValue ()) {
     case GGS_FixitElementAST::Enumeration::invalid:
       break ;
     case GGS_FixitElementAST::Enumeration::enum_fixItRemove:
       break ;
     case GGS_FixitElementAST::Enumeration::enum_fixItReplace:
       {
-        GGS_SemanticExpressionAST extractedValue_5449_exp_0 ;
-        GGS_Location extractedValue_5454__1 ;
-        enumerator_5356.current (HERE).getAssociatedValuesFor_fixItReplace (extractedValue_5449_exp_0, extractedValue_5454__1) ;
-        callExtensionMethod_enterExpressionInSemanticContext ((cPtr_SemanticExpressionAST *) extractedValue_5449_exp_0.ptr (), ioArgument_ioTypeMap, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 135)) ;
+        GGS_SemanticExpressionAST extractedValue_5469_exp_0 ;
+        GGS_Location extractedValue_5474__1 ;
+        enumerator_5376.current (HERE).getAssociatedValuesFor_fixItReplace (extractedValue_5469_exp_0, extractedValue_5474__1) ;
+        callExtensionMethod_enterExpressionInSemanticContext ((cPtr_SemanticExpressionAST *) extractedValue_5469_exp_0.ptr (), ioArgument_ioTypeMap, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 135)) ;
       }
       break ;
     case GGS_FixitElementAST::Enumeration::enum_fixItInsertBefore:
       {
-        GGS_SemanticExpressionAST extractedValue_5566_exp_0 ;
-        GGS_Location extractedValue_5571__1 ;
-        enumerator_5356.current (HERE).getAssociatedValuesFor_fixItInsertBefore (extractedValue_5566_exp_0, extractedValue_5571__1) ;
-        callExtensionMethod_enterExpressionInSemanticContext ((cPtr_SemanticExpressionAST *) extractedValue_5566_exp_0.ptr (), ioArgument_ioTypeMap, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 137)) ;
+        GGS_SemanticExpressionAST extractedValue_5586_exp_0 ;
+        GGS_Location extractedValue_5591__1 ;
+        enumerator_5376.current (HERE).getAssociatedValuesFor_fixItInsertBefore (extractedValue_5586_exp_0, extractedValue_5591__1) ;
+        callExtensionMethod_enterExpressionInSemanticContext ((cPtr_SemanticExpressionAST *) extractedValue_5586_exp_0.ptr (), ioArgument_ioTypeMap, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 137)) ;
       }
       break ;
     case GGS_FixitElementAST::Enumeration::enum_fixItInsertAfter:
       {
-        GGS_SemanticExpressionAST extractedValue_5682_exp_0 ;
-        GGS_Location extractedValue_5687__1 ;
-        enumerator_5356.current (HERE).getAssociatedValuesFor_fixItInsertAfter (extractedValue_5682_exp_0, extractedValue_5687__1) ;
-        callExtensionMethod_enterExpressionInSemanticContext ((cPtr_SemanticExpressionAST *) extractedValue_5682_exp_0.ptr (), ioArgument_ioTypeMap, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 139)) ;
+        GGS_SemanticExpressionAST extractedValue_5702_exp_0 ;
+        GGS_Location extractedValue_5707__1 ;
+        enumerator_5376.current (HERE).getAssociatedValuesFor_fixItInsertAfter (extractedValue_5702_exp_0, extractedValue_5707__1) ;
+        callExtensionMethod_enterExpressionInSemanticContext ((cPtr_SemanticExpressionAST *) extractedValue_5702_exp_0.ptr (), ioArgument_ioTypeMap, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 139)) ;
       }
       break ;
     }
-    enumerator_5356.gotoNextObject () ;
+    enumerator_5376.gotoNextObject () ;
   }
 }
 
@@ -3523,9 +3523,9 @@ void extensionMethod_generateFixIt (const GGS__5B_FixitElementForGeneration_5D_ 
   ioArgument_ioTemporaryVariableIndex.plusAssignOperation(GGS_U_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("instruction-error.galgas4", 323)) ;
   ioArgument_ioGeneratedCode.plusAssignOperation(GGS_String ("GenericArray <FixItDescription> ").add_operation (outArgument_outFixItArrayCppName, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 324)).add_operation (GGS_String (" ;\n"), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 324)), inCompiler  COMMA_SOURCE_FILE ("instruction-error.galgas4", 324)) ;
   const GGS__5B_FixitElementForGeneration_5D_ temp_0 = inObject ;
-  UpEnumerator__5B_FixitElementForGeneration_5D_ enumerator_13491 (temp_0) ;
-  while (enumerator_13491.hasCurrentObject ()) {
-    switch (enumerator_13491.current (HERE).enumValue ()) {
+  UpEnumerator__5B_FixitElementForGeneration_5D_ enumerator_13561 (temp_0) ;
+  while (enumerator_13561.hasCurrentObject ()) {
+    switch (enumerator_13561.current (HERE).enumValue ()) {
     case GGS_FixitElementForGeneration::Enumeration::invalid:
       break ;
     case GGS_FixitElementForGeneration::Enumeration::enum_fixItRemove:
@@ -3535,33 +3535,33 @@ void extensionMethod_generateFixIt (const GGS__5B_FixitElementForGeneration_5D_ 
       break ;
     case GGS_FixitElementForGeneration::Enumeration::enum_fixItReplace:
       {
-        GGS_SemanticExpressionForGeneration extractedValue_13718_exp_0 ;
-        enumerator_13491.current (HERE).getAssociatedValuesFor_fixItReplace (extractedValue_13718_exp_0) ;
-        GGS_String var_receiverCppVarName_13895 ;
-        callExtensionMethod_generateExpression ((cPtr_SemanticExpressionForGeneration *) extractedValue_13718_exp_0.ptr (), ioArgument_ioGeneratedCode, ioArgument_ioInclusionSet, ioArgument_ioTemporaryVariableIndex, ioArgument_ioUnusedVariableCppNameSet, var_receiverCppVarName_13895, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 330)) ;
-        ioArgument_ioGeneratedCode.plusAssignOperation(GGS_String ("appendFixItActions (").add_operation (outArgument_outFixItArrayCppName, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 337)).add_operation (GGS_String (", EnumFixItKind::fixItReplace, "), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 337)).add_operation (var_receiverCppVarName_13895, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 337)).add_operation (GGS_String (") ;\n"), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 337)), inCompiler  COMMA_SOURCE_FILE ("instruction-error.galgas4", 337)) ;
+        GGS_SemanticExpressionForGeneration extractedValue_13788_exp_0 ;
+        enumerator_13561.current (HERE).getAssociatedValuesFor_fixItReplace (extractedValue_13788_exp_0) ;
+        GGS_String var_receiverCppVarName_13965 ;
+        callExtensionMethod_generateExpression ((cPtr_SemanticExpressionForGeneration *) extractedValue_13788_exp_0.ptr (), ioArgument_ioGeneratedCode, ioArgument_ioInclusionSet, ioArgument_ioTemporaryVariableIndex, ioArgument_ioUnusedVariableCppNameSet, var_receiverCppVarName_13965, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 330)) ;
+        ioArgument_ioGeneratedCode.plusAssignOperation(GGS_String ("appendFixItActions (").add_operation (outArgument_outFixItArrayCppName, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 337)).add_operation (GGS_String (", EnumFixItKind::fixItReplace, "), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 337)).add_operation (var_receiverCppVarName_13965, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 337)).add_operation (GGS_String (") ;\n"), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 337)), inCompiler  COMMA_SOURCE_FILE ("instruction-error.galgas4", 337)) ;
       }
       break ;
     case GGS_FixitElementForGeneration::Enumeration::enum_fixItInsertBefore:
       {
-        GGS_SemanticExpressionForGeneration extractedValue_14120_exp_0 ;
-        enumerator_13491.current (HERE).getAssociatedValuesFor_fixItInsertBefore (extractedValue_14120_exp_0) ;
-        GGS_String var_receiverCppVarName_14297 ;
-        callExtensionMethod_generateExpression ((cPtr_SemanticExpressionForGeneration *) extractedValue_14120_exp_0.ptr (), ioArgument_ioGeneratedCode, ioArgument_ioInclusionSet, ioArgument_ioTemporaryVariableIndex, ioArgument_ioUnusedVariableCppNameSet, var_receiverCppVarName_14297, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 339)) ;
-        ioArgument_ioGeneratedCode.plusAssignOperation(GGS_String ("appendFixItActions (").add_operation (outArgument_outFixItArrayCppName, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 346)).add_operation (GGS_String (", EnumFixItKind::fixItInsertBefore, "), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 346)).add_operation (var_receiverCppVarName_14297, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 346)).add_operation (GGS_String (") ;\n"), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 346)), inCompiler  COMMA_SOURCE_FILE ("instruction-error.galgas4", 346)) ;
+        GGS_SemanticExpressionForGeneration extractedValue_14190_exp_0 ;
+        enumerator_13561.current (HERE).getAssociatedValuesFor_fixItInsertBefore (extractedValue_14190_exp_0) ;
+        GGS_String var_receiverCppVarName_14367 ;
+        callExtensionMethod_generateExpression ((cPtr_SemanticExpressionForGeneration *) extractedValue_14190_exp_0.ptr (), ioArgument_ioGeneratedCode, ioArgument_ioInclusionSet, ioArgument_ioTemporaryVariableIndex, ioArgument_ioUnusedVariableCppNameSet, var_receiverCppVarName_14367, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 339)) ;
+        ioArgument_ioGeneratedCode.plusAssignOperation(GGS_String ("appendFixItActions (").add_operation (outArgument_outFixItArrayCppName, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 346)).add_operation (GGS_String (", EnumFixItKind::fixItInsertBefore, "), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 346)).add_operation (var_receiverCppVarName_14367, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 346)).add_operation (GGS_String (") ;\n"), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 346)), inCompiler  COMMA_SOURCE_FILE ("instruction-error.galgas4", 346)) ;
       }
       break ;
     case GGS_FixitElementForGeneration::Enumeration::enum_fixItInsertAfter:
       {
-        GGS_SemanticExpressionForGeneration extractedValue_14526_exp_0 ;
-        enumerator_13491.current (HERE).getAssociatedValuesFor_fixItInsertAfter (extractedValue_14526_exp_0) ;
-        GGS_String var_receiverCppVarName_14703 ;
-        callExtensionMethod_generateExpression ((cPtr_SemanticExpressionForGeneration *) extractedValue_14526_exp_0.ptr (), ioArgument_ioGeneratedCode, ioArgument_ioInclusionSet, ioArgument_ioTemporaryVariableIndex, ioArgument_ioUnusedVariableCppNameSet, var_receiverCppVarName_14703, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 348)) ;
-        ioArgument_ioGeneratedCode.plusAssignOperation(GGS_String ("appendFixItActions (").add_operation (outArgument_outFixItArrayCppName, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 355)).add_operation (GGS_String (", EnumFixItKind::fixItInsertAfter, "), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 355)).add_operation (var_receiverCppVarName_14703, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 355)).add_operation (GGS_String (") ;\n"), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 355)), inCompiler  COMMA_SOURCE_FILE ("instruction-error.galgas4", 355)) ;
+        GGS_SemanticExpressionForGeneration extractedValue_14596_exp_0 ;
+        enumerator_13561.current (HERE).getAssociatedValuesFor_fixItInsertAfter (extractedValue_14596_exp_0) ;
+        GGS_String var_receiverCppVarName_14773 ;
+        callExtensionMethod_generateExpression ((cPtr_SemanticExpressionForGeneration *) extractedValue_14596_exp_0.ptr (), ioArgument_ioGeneratedCode, ioArgument_ioInclusionSet, ioArgument_ioTemporaryVariableIndex, ioArgument_ioUnusedVariableCppNameSet, var_receiverCppVarName_14773, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 348)) ;
+        ioArgument_ioGeneratedCode.plusAssignOperation(GGS_String ("appendFixItActions (").add_operation (outArgument_outFixItArrayCppName, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 355)).add_operation (GGS_String (", EnumFixItKind::fixItInsertAfter, "), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 355)).add_operation (var_receiverCppVarName_14773, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 355)).add_operation (GGS_String (") ;\n"), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 355)), inCompiler  COMMA_SOURCE_FILE ("instruction-error.galgas4", 355)) ;
       }
       break ;
     }
-    enumerator_13491.gotoNextObject () ;
+    enumerator_13561.gotoNextObject () ;
   }
 }
 

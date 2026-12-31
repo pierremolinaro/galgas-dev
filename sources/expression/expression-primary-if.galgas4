@@ -20,10 +20,10 @@
 //--------------------------------------------------------------------------------------------------
 
 final class IfExpressionAST : SemanticExpressionAST {
-  public let Location mOperatorLocation
-  public let SemanticExpressionAST mIfExpression
-  public let SemanticExpressionAST mThenExpression
-  public let SemanticExpressionAST mElseExpression
+  public let mOperatorLocation : Location
+  public let mIfExpression : SemanticExpressionAST
+  public let mThenExpression : SemanticExpressionAST
+  public let mElseExpression : SemanticExpressionAST
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -62,8 +62,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <primary> (?!GalgasDeclarationAST ioDeclarations,
-                 !SemanticExpressionAST outExpression ) {
+  rule <primary> (?!ioDeclarations : GalgasDeclarationAST,
+                 !outExpression : SemanticExpressionAST ) {
     $if$
     <expression> (!?ioDeclarations, ?let ifExpression)
     let operatorLocation = Location.here
@@ -110,7 +110,7 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 override proc IfExpressionAST.enterExpressionInSemanticContext
-  (?!UnifiedTypeMap ioTypeMap
+  (?!ioTypeMap : UnifiedTypeMap
 ) {
   self.mIfExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   self.mThenExpression.enterExpressionInSemanticContext (!?ioTypeMap)
@@ -120,13 +120,13 @@ override proc IfExpressionAST.enterExpressionInSemanticContext
 //································································································
 
 override proc IfExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let LocatedString inUsefulnessCallerEntityName,
-  ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-  ?inferenceType: let UnifiedTypeMapEntry inType,
-  let AnalysisContext inAnalysisContext,
-                                ?!UnifiedTypeMap ioTypeMap,
-  ?!LocalVarManager ioVariableMap,
-  !SemanticExpressionForGeneration outExpression
+  (?usefulnessCallerEntityName: let inUsefulnessCallerEntityName : LocatedString,
+  ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+  ?inferenceType: let inType : UnifiedTypeMapEntry,
+  let inAnalysisContext : AnalysisContext,
+                                ?!ioTypeMap : UnifiedTypeMap,
+  ?!ioVariableMap : LocalVarManager,
+  !outExpression : SemanticExpressionForGeneration
 ) {
 //--- 'if' expression analysis
   self.mIfExpression.analyzeSemanticExpression
@@ -184,19 +184,19 @@ override proc IfExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 final class IfExpressionForGeneration : SemanticExpressionForGeneration {
-  public let SemanticExpressionForGeneration mIfExpression
-  public let SemanticExpressionForGeneration mThenExpression
-  public let SemanticExpressionForGeneration mElseExpression
+  public let mIfExpression : SemanticExpressionForGeneration
+  public let mThenExpression : SemanticExpressionForGeneration
+  public let mElseExpression : SemanticExpressionForGeneration
 }
 
 //································································································
 
 override proc IfExpressionForGeneration.generateExpression
-  (?!String ioGeneratedCode,
-  ?!StringSet ioInclusionSet,
-  ?!U32 ioTemporaryVariableIndex,
-  ?!StringSet ioUnusedVariableCppNameSet,
-  !String outCppExpression
+  (?!ioGeneratedCode : String,
+  ?!ioInclusionSet : StringSet,
+  ?!ioTemporaryVariableIndex : U32,
+  ?!ioUnusedVariableCppNameSet : StringSet,
+  !outCppExpression : String
 ) {
 //--- 'if' expression
   self.mIfExpression.generateExpression

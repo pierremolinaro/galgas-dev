@@ -40,10 +40,10 @@ syntax extension galgas4Syntax {
   //    PROPERTY DECLARATION
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <property_declaration> (?!GalgasDeclarationAST ioDeclarations,
-                               ?![PropertyInCollectionAST] ioAttributeInCollectionList) {
+  rule <property_declaration> (?!ioDeclarations : GalgasDeclarationAST,
+                               ?!ioAttributeInCollectionList : [PropertyInCollectionAST]) {
     <acces_control> (?let accessControl)
-    let PropertyMutability mutability
+    let mutability : PropertyMutability
     select
       $var$
       mutability = .mutableProperty
@@ -52,23 +52,18 @@ syntax extension galgas4Syntax {
       accessControl.checkCompatibilityWithLet (.here)
       mutability = .constantProperty
     end
-    let LocatedString propertyName
-    let LocatedString propertyTypeName
-    select
-      $identifier$ (?propertyName)
-      $:$
-      <type_definition> (!?ioDeclarations, ?propertyTypeName)
-    or
-      <type_definition> (!?ioDeclarations, ?propertyTypeName)
-      $identifier$ (?propertyName)
-    end
+    let propertyName : LocatedString
+    let propertyTypeName : LocatedString
+    $identifier$ (?propertyName)
+    $:$
+    <type_definition> (!?ioDeclarations, ?propertyTypeName)
     var selectorAttribute = false
     repeat
     while
       $#initArgLabel$
       selectorAttribute = true
     end
-    let PropertyInCollectionInitializationAST initialization
+    let initialization : PropertyInCollectionInitializationAST
     select
       initialization = .none
     or
@@ -93,31 +88,31 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 struct PropertyInCollectionAST {
-  public let PropertyMutability mutability #initArgLabel
-  public let LocatedString typeName #initArgLabel
-  public let LocatedString name #initArgLabel
-  public let AccessControlAST accessControl
-  public let Bool hasSelector #initArgLabel
-  public let PropertyInCollectionInitializationAST initialization #initArgLabel
+  public let mutability : PropertyMutability #initArgLabel
+  public let typeName : LocatedString #initArgLabel
+  public let name : LocatedString #initArgLabel
+  public let accessControl : AccessControlAST
+  public let hasSelector : Bool #initArgLabel
+  public let initialization : PropertyInCollectionInitializationAST #initArgLabel
 }
 
-proc [PropertyInCollectionAST].buildPropertyInitializationCode (let LocatedString inTypeNameForUsefulness,
-                                        let SemanticContext inSemanticContext,
-                                        let PredefinedTypes inPredefinedTypes,
-                                        ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                        ?!UnifiedTypeMap ioTypeMap,
-                                        !StringSet outUnusedVariableCppNameSet,
-                                        !String outInitializationCode) {
+proc [PropertyInCollectionAST].buildPropertyInitializationCode (let inTypeNameForUsefulness : LocatedString,
+                                        let inSemanticContext : SemanticContext,
+                                        let inPredefinedTypes : PredefinedTypes,
+                                        ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                                        ?!ioTypeMap : UnifiedTypeMap,
+                                        !outUnusedVariableCppNameSet : StringSet,
+                                        !outInitializationCode : String) {
   outInitializationCode = ""
   var inclusionSet = StringSet ()
-  var U32 temporaryVariableIndex = 0
+  var temporaryVariableIndex : U32 = 0
   outUnusedVariableCppNameSet = StringSet [gCompilerCppName]
   for property in self do
    switch property.initialization
     case none :
     case some (expressionAST) :
       var variableMap = LocalVarManager (inSemanticContext.mGlobalConstantMap)
-      let AnalysisContext analysisContext = @(
+      let analysisContext : AnalysisContext = @(
         inSemanticContext,
         inPredefinedTypes,
         !selfObjectCppName: "",

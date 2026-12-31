@@ -22,7 +22,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_instruction> (?![LexicalInstructionAST] ioInstructionList) {
+  rule <lexical_instruction> (?!ioInstructionList : [LexicalInstructionAST]) {
     $tag$
     $identifier$ (?let tagName)
     ioInstructionList ++= LexicalTagInstructionAST (tagName)
@@ -37,12 +37,12 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class LexicalTagInstructionAST : LexicalInstructionAST {
-  private let LocatedString mLexicalTagName
+  private let mLexicalTagName : LocatedString
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalInstruction (?!LexiqueAnalysisContext _ioLexiqueAnalysisContext,
-                                         ?!LexicalTagMap ioTagMap) {
+  override proc checkLexicalInstruction (?!_ioLexiqueAnalysisContext : LexiqueAnalysisContext,
+                                         ?!ioTagMap : LexicalTagMap) {
     !?ioTagMap.insertKey (self.mLexicalTagName)
   }
   

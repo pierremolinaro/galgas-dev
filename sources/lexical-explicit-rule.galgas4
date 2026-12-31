@@ -25,14 +25,14 @@
 
 final class LexicalExplicitRuleAST : AbstractLexicalRuleAST {
 
-  private let LexicalExpressionAST mLexicalRuleExpression
-  private let [LexicalInstructionAST] mInstructionList
+  private let mLexicalRuleExpression : LexicalExpressionAST
+  private let mInstructionList : [LexicalInstructionAST]
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalRule (?!LexiqueAnalysisContext ioLexiqueAnalysisContext) {
+  override proc checkLexicalRule (?!ioLexiqueAnalysisContext : LexiqueAnalysisContext) {
     self.mLexicalRuleExpression.checkLexicalExpression (!?ioLexiqueAnalysisContext)
-    var LexicalTagMap tagMap = @()
+    var tagMap : LexicalTagMap = @()
     for entry in self.mInstructionList do
       entry.checkLexicalInstruction (!?ioLexiqueAnalysisContext, !?tagMap)
     end

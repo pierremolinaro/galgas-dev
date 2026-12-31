@@ -26,8 +26,8 @@ syntax extension galgas4Syntax {
   //    S E M A N T I C    I N S T R U C T I O N    L I S T
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction_list> (?!GalgasDeclarationAST ioDeclarations,
-                                   ![SemanticInstructionAST] outInstructionsList ) {
+  rule <semantic_instruction_list> (?!ioDeclarations : GalgasDeclarationAST,
+                                   !outInstructionsList : [SemanticInstructionAST] ) {
     outInstructionsList = [SemanticInstructionAST] ()
     select
     or
@@ -72,13 +72,13 @@ syntax extension galgas4Syntax {
   //    M E T H O D    C A L L    I N S T R U C T I O N
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <actual_parameter_list_with_parenthesis> (?!GalgasDeclarationAST ioDeclarations,
-                                                 ![ActualParameterAST] outActualParameterList)
+  rule <actual_parameter_list_with_parenthesis> (?!ioDeclarations : GalgasDeclarationAST,
+                                                 !outActualParameterList : [ActualParameterAST])
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <syntax_directed_translation_result> (?!GalgasDeclarationAST ioDeclarations,
-                                            !AbstractGrammarInstructionSyntaxDirectedTranslationResult result ) {
+  rule <syntax_directed_translation_result> (?!ioDeclarations : GalgasDeclarationAST,
+                                            !result : AbstractGrammarInstructionSyntaxDirectedTranslationResult ) {
     $($
     $?$
     select
@@ -102,8 +102,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <actual_input_parameter_list> (?!GalgasDeclarationAST ioDeclarations,
-                                     ![ActualInputParameterAST] outActualInputParameterList ) {
+  rule <actual_input_parameter_list> (?!ioDeclarations : GalgasDeclarationAST,
+                                     !outActualInputParameterList : [ActualInputParameterAST] ) {
     outActualInputParameterList = [ActualInputParameterAST] ()
     select
     or
@@ -121,7 +121,7 @@ syntax extension galgas4Syntax {
         or
           $?selector:$ (?let selector)
           $var$
-          let LocatedString actualParameterTypeName
+          let actualParameterTypeName : LocatedString
           select
             actualParameterTypeName = "".nowhere
           or
@@ -135,7 +135,7 @@ syntax extension galgas4Syntax {
           $?$
           let selector = "".here
           $var$
-          let LocatedString actualParameterTypeName
+          let actualParameterTypeName : LocatedString
           select
             actualParameterTypeName = "".nowhere
           or
@@ -148,7 +148,7 @@ syntax extension galgas4Syntax {
         or
           $?selector:$ (?let selector)
           $let$
-          let LocatedString actualParameterTypeName
+          let actualParameterTypeName : LocatedString
           select
             actualParameterTypeName = "".nowhere
           or
@@ -162,7 +162,7 @@ syntax extension galgas4Syntax {
           $?$
           let selector = "".here
           $let$
-          let LocatedString actualParameterTypeName
+          let actualParameterTypeName : LocatedString
           select
             actualParameterTypeName = "".nowhere
           or

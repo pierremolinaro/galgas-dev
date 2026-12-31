@@ -1,8 +1,8 @@
 syntax class_sample_language_syntax : class_sample_language_lexique {
 
-rule <start_symbol> (![DeclarationAST] outDeclarationListAST
+rule <start_symbol> (!outDeclarationListAST : [DeclarationAST]
 
-)rule <start_symbol> (![DeclarationAST] outDeclarationListAST ) {
+)rule <start_symbol> (!outDeclarationListAST : [DeclarationAST] ) {
   outDeclarationListAST = @()
   repeat
   while

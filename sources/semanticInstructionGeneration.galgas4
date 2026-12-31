@@ -23,13 +23,13 @@
 //--------------------------------------------------------------------------------------------------
 
 override proc OutputActualParameterForGeneration.generateActualParameter (
-  ?!StringSet ioInclusionSet,
-  ?!U32 ioTemporaryVariableIndex,
-  ?!String ioImplementation,
-  ?![String] _ioJokerParametersToReleaseList,
-  ?![String] _ioOutputVariableList,
-  ?!StringSet ioUnusedVariableCppNameSet,
-  !String outCppName
+  ?!ioInclusionSet : StringSet,
+  ?!ioTemporaryVariableIndex : U32,
+  ?!ioImplementation : String,
+  ?!_ioJokerParametersToReleaseList : [String],
+  ?!_ioOutputVariableList : [String],
+  ?!ioUnusedVariableCppNameSet : StringSet,
+  !outCppName : String
 ) {
   self.mFormalArgumentType.addHeaderFileName (!?ioInclusionSet)
   self.mOutputActualParameterExpression.generateExpression (!?ioImplementation, !?ioInclusionSet, !?ioTemporaryVariableIndex, !?ioUnusedVariableCppNameSet, ?outCppName)
@@ -38,13 +38,13 @@ override proc OutputActualParameterForGeneration.generateActualParameter (
 //--------------------------------------------------------------------------------------------------
 
 override proc OutputInputActualParameterForGeneration.generateActualParameter (
-  ?!StringSet ioInclusionSet,
-  ?!U32 _ioTemporaryVariableIndex,
-  ?!String _ioImplementation,
-  ?![String] _ioJokerParametersToReleaseList,
-  ?![String] _ioOutputVariableList,
-  ?!StringSet ioUnusedVariableCppNameSet,
-  !String outCppName ) {
+  ?!ioInclusionSet : StringSet,
+  ?!_ioTemporaryVariableIndex : U32,
+  ?!_ioImplementation : String,
+  ?!_ioJokerParametersToReleaseList : [String],
+  ?!_ioOutputVariableList : [String],
+  ?!ioUnusedVariableCppNameSet : StringSet,
+  !outCppName : String ) {
   for entry in self.mTypeList do
     entry.addHeaderFileName (!?ioInclusionSet)
   end
@@ -58,13 +58,13 @@ override proc OutputInputActualParameterForGeneration.generateActualParameter (
 //--------------------------------------------------------------------------------------------------
 
 override proc InputActualParameterForGeneration.generateActualParameter (
-  ?!StringSet _ioInclusionSet,
-  ?!U32 _ioTemporaryVariableIndex,
-  ?!String _ioImplementation,
-  ?![String] _ioJokerParametersToReleaseList,
-  ?![String] ioOutputVariableList,
-  ?!StringSet ioUnusedVariableCppNameSet,
-  !String outCppName ) {
+  ?!_ioInclusionSet : StringSet,
+  ?!_ioTemporaryVariableIndex : U32,
+  ?!_ioImplementation : String,
+  ?!_ioJokerParametersToReleaseList : [String],
+  ?!ioOutputVariableList : [String],
+  ?!ioUnusedVariableCppNameSet : StringSet,
+  !outCppName : String ) {
   outCppName = self.mInputActualCppName
   ioOutputVariableList ++= self.mInputActualCppName
   !?ioUnusedVariableCppNameSet.removeKey (outCppName)
@@ -73,13 +73,13 @@ override proc InputActualParameterForGeneration.generateActualParameter (
 //--------------------------------------------------------------------------------------------------
 
 override proc InputJokerParameterForGeneration.generateActualParameter (
-  ?!StringSet ioInclusionSet,
-  ?!U32 _ioTemporaryVariableIndex,
-  ?!String ioImplementation,
-  ?![String] ioJokerParametersToReleaseList,
-  ?![String] ioOutputVariableList,
-  ?!StringSet _ioUnusedVariableCppNameSet,
-  !String outCppName ) {
+  ?!ioInclusionSet : StringSet,
+  ?!_ioTemporaryVariableIndex : U32,
+  ?!ioImplementation : String,
+  ?!ioJokerParametersToReleaseList : [String],
+  ?!ioOutputVariableList : [String],
+  ?!_ioUnusedVariableCppNameSet : StringSet,
+  !outCppName : String ) {
   self.mFormalArgumentType.addHeaderFileName (!?ioInclusionSet)
   outCppName = self.mInputActualCppName
   ioImplementation += "GGS_" + self.mFormalArgumentType.identifierRepresentation + " " + outCppName + " ; // Joker input parameter\n"
@@ -89,11 +89,11 @@ override proc InputJokerParameterForGeneration.generateActualParameter (
 
 //--------------------------------------------------------------------------------------------------
 
-override proc SemanticBlockInstructionForGeneration.generateInstruction (?!StringSet ioInclusionSet,
-                                     ?!U32 ioTemporaryVariableIndex,
-                                     ?!StringSet ioUnusedVariableCppNameSet,
-                                     let Bool inGenerateSyntaxDirectedTranslationString,
-                                     ?!String ioGeneratedCode) {
+override proc SemanticBlockInstructionForGeneration.generateInstruction (?!ioInclusionSet : StringSet,
+                                     ?!ioTemporaryVariableIndex : U32,
+                                     ?!ioUnusedVariableCppNameSet : StringSet,
+                                     let inGenerateSyntaxDirectedTranslationString : Bool,
+                                     ?!ioGeneratedCode : String) {
   ioGeneratedCode += "{\n"
   generateInstructionList (
     !?ioInclusionSet,
@@ -109,22 +109,22 @@ override proc SemanticBlockInstructionForGeneration.generateInstruction (?!Strin
 //--------------------------------------------------------------------------------------------------
 
 override proc OutputInputActualParameterForGeneration.generatePoisonedVariables
-  (?!String _ioImplementation,
-  ?!StringSet _ioUnusedVariableCppNameSet ) {
+  (?!_ioImplementation : String,
+  ?!_ioUnusedVariableCppNameSet : StringSet ) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
 override proc OutputActualParameterForGeneration.generatePoisonedVariables
-  (?!String _ioImplementation,
-  ?!StringSet _ioUnusedVariableCppNameSet ) {
+  (?!_ioImplementation : String,
+  ?!_ioUnusedVariableCppNameSet : StringSet ) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
 override proc InputJokerParameterForGeneration.generatePoisonedVariables
-  (?!String ioImplementation,
-  ?!StringSet ioUnusedVariableCppNameSet ) {
+  (?!ioImplementation : String,
+  ?!ioUnusedVariableCppNameSet : StringSet ) {
   if self.mPoisonedVarNameList.count > 0 then
     ioImplementation += "if (!" + self.mInputActualCppName + ".isValid ()) {\n"
     for poisonedVarName in self.mPoisonedVarNameList do
@@ -138,8 +138,8 @@ override proc InputJokerParameterForGeneration.generatePoisonedVariables
 //--------------------------------------------------------------------------------------------------
 
 override proc InputActualParameterForGeneration.generatePoisonedVariables
-                        (?!String ioImplementation,
-                        ?!StringSet ioUnusedVariableCppNameSet ) {
+                        (?!ioImplementation : String,
+                        ?!ioUnusedVariableCppNameSet : StringSet ) {
   if self.mPoisonedVarNameList.count > 0 then
     ioImplementation += "if (!" + self.mInputActualCppName + ".isValid ()) {\n"
     for poisonedVarName in self.mPoisonedVarNameList do

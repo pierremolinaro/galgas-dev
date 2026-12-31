@@ -29,8 +29,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <template_string_instruction_list> (?!GalgasDeclarationAST ioDeclarations,
-                                           ![TemplateStringAbstractInstructionAST] outInstructionList) {
+  rule <template_string_instruction_list> (?!ioDeclarations : GalgasDeclarationAST,
+                                           !outInstructionList : [TemplateStringAbstractInstructionAST]) {
     outInstructionList = []
     repeat
     while
@@ -50,16 +50,16 @@ syntax extension galgas4Syntax {
 
 abstract class TemplateStringAbstractInstructionAST {
 
-  abstract proc enterExpressionInSemanticContext (?!UnifiedTypeMap ioTypeMap)
+  abstract proc enterExpressionInSemanticContext (?!ioTypeMap : UnifiedTypeMap)
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  abstract proc templateInstructionAnalysis (LocatedString inUsefulnessCallerEntityName,
-                                             ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                             AnalysisContext inAnalysisContext,
-                                             ?!UnifiedTypeMap ioTypeMap,
-                                             ?!LocalVarManager ioVariableMap,
-                                             ?![TemplateStringInstructionForGeneration] ioInstructionList)
+  abstract proc templateInstructionAnalysis (inUsefulnessCallerEntityName : LocatedString,
+                                             ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                                             inAnalysisContext : AnalysisContext,
+                                             ?!ioTypeMap : UnifiedTypeMap,
+                                             ?!ioVariableMap : LocalVarManager,
+                                             ?!ioInstructionList : [TemplateStringInstructionForGeneration])
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -71,13 +71,13 @@ abstract class TemplateStringInstructionForGeneration {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  abstract proc templateCodeGeneration (String inTargetVarCppName,
-                                        String inColumnVarCppName,
-                                        ?!String ioGeneratedCode,
-                                        ?!StringSet ioInclusionSet,
-                                        ?!U32 _ioTemporaryVariableIndex,
-                                        ?!StringSet _ioUnusedVariableCppNameSet,
-                                        ?!Bool _ioUseColumnMarker)
+  abstract proc templateCodeGeneration (inTargetVarCppName : String,
+                                        inColumnVarCppName : String,
+                                        ?!ioGeneratedCode : String,
+                                        ?!ioInclusionSet : StringSet,
+                                        ?!_ioTemporaryVariableIndex : U32,
+                                        ?!_ioUnusedVariableCppNameSet : StringSet,
+                                        ?!_ioUseColumnMarker : Bool)
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -89,13 +89,13 @@ extension [TemplateStringInstructionForGeneration] {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  proc generateTemplateCode (String inTargetVarCppName,
-                             String inColumnVarCppName,
-                             ?!String ioGeneratedCode,
-                             ?!StringSet ioInclusionSet,
-                             ?!U32 ioTemporaryVariableIndex,
-                             ?!StringSet ioUnusedVariableCppNameSet,
-                             ?!Bool ioUseColumnMarker) {
+  proc generateTemplateCode (inTargetVarCppName : String,
+                             inColumnVarCppName : String,
+                             ?!ioGeneratedCode : String,
+                             ?!ioInclusionSet : StringSet,
+                             ?!ioTemporaryVariableIndex : U32,
+                             ?!ioUnusedVariableCppNameSet : StringSet,
+                             ?!ioUseColumnMarker : Bool) {
     for instruction in self do
       instruction.templateCodeGeneration (
         inTargetVarCppName,
@@ -115,14 +115,14 @@ extension [TemplateStringInstructionForGeneration] {
 
 //--------------------------------------------------------------------------------------------------
 
-proc analyzeTemplateInstructionListWithoutBranch (let LocatedString inUsefulnessCallerEntityName,
-                                                  ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                                  let AnalysisContext inAnalysisContext,
-                                                  ?!UnifiedTypeMap ioTypeMap,
-                                                  ?localConstantList: let [LocalConstant] inLocalConstantList,
-                                                  let [TemplateStringAbstractInstructionAST] inSemanticInstructionListAST,
-                                                  ?!LocalVarManager ioVariableMap,
-                                                 ![TemplateStringInstructionForGeneration] outInstructionListForGeneration) {
+proc analyzeTemplateInstructionListWithoutBranch (let inUsefulnessCallerEntityName : LocatedString,
+                                                  ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                                                  let inAnalysisContext : AnalysisContext,
+                                                  ?!ioTypeMap : UnifiedTypeMap,
+                                                  ?localConstantList: let inLocalConstantList : [LocalConstant],
+                                                  let inSemanticInstructionListAST : [TemplateStringAbstractInstructionAST],
+                                                  ?!ioVariableMap : LocalVarManager,
+                                                 !outInstructionListForGeneration : [TemplateStringInstructionForGeneration]) {
   outInstructionListForGeneration = @()
 //--- Declare local constants
   for localConstant in inLocalConstantList do

@@ -20,8 +20,8 @@
 //--------------------------------------------------------------------------------------------------
 
 final class UnaryMinusExpressionAST : SemanticExpressionAST {
-  private let Location mOperatorLocation
-  private let SemanticExpressionAST mExpression
+  private let mOperatorLocation : Location
+  private let mExpression : SemanticExpressionAST
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -32,8 +32,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <factor> (?!GalgasDeclarationAST ioDeclarations,
-                !SemanticExpressionAST outExpression ) {
+  rule <factor> (?!ioDeclarations : GalgasDeclarationAST,
+                !outExpression : SemanticExpressionAST ) {
     let operatorLocation = Location.here
     $-$
     <factor> (!?ioDeclarations, ? outExpression)
@@ -49,7 +49,7 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 override proc UnaryMinusExpressionAST.enterExpressionInSemanticContext
-  (?!UnifiedTypeMap ioTypeMap
+  (?!ioTypeMap : UnifiedTypeMap
 ) {
   self.mExpression.enterExpressionInSemanticContext (!?ioTypeMap)
 }
@@ -57,13 +57,13 @@ override proc UnaryMinusExpressionAST.enterExpressionInSemanticContext
 //································································································
 
 override proc UnaryMinusExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let LocatedString inUsefulnessCallerEntityName,
-  ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-  ?inferenceType: let UnifiedTypeMapEntry _inType,
-  let AnalysisContext inAnalysisContext,
-  ?!UnifiedTypeMap ioTypeMap,
-  ?!LocalVarManager ioVariableMap,
-  !SemanticExpressionForGeneration outExpression
+  (?usefulnessCallerEntityName: let inUsefulnessCallerEntityName : LocatedString,
+  ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+  ?inferenceType: let _inType : UnifiedTypeMapEntry,
+  let inAnalysisContext : AnalysisContext,
+  ?!ioTypeMap : UnifiedTypeMap,
+  ?!ioVariableMap : LocalVarManager,
+  !outExpression : SemanticExpressionForGeneration
 ) {
 //--- Expression analysis
   self.mExpression.analyzeSemanticExpression
@@ -76,7 +76,7 @@ override proc UnaryMinusExpressionAST.analyzeSemanticExpression
     ?let SemanticExpressionForGeneration expression
   )
 //--- Check operator availability
-  let UnifiedTypeMapEntry type = expression.mResultType
+  let type : UnifiedTypeMapEntry = expression.mResultType
   if let exp = expression as? LiteralBigIntExpressionForGeneration then
     outExpression = LiteralBigIntExpressionForGeneration (
       exp.mResultType,
@@ -102,16 +102,16 @@ override proc UnaryMinusExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 final class UnaryMinusExpressionForGeneration : SemanticExpressionForGeneration {
-  private let SemanticExpressionForGeneration mExpression
+  private let mExpression : SemanticExpressionForGeneration
 }
 
 //································································································
 
-override proc UnaryMinusExpressionForGeneration.generateExpression (?!String ioGeneratedCode,
-                                                                      ?!StringSet ioInclusionSet,
-                                                                      ?!U32 ioTemporaryVariableIndex,
-                                                                      ?!StringSet ioUnusedVariableCppNameSet,
-                                                                      !String outCppExpression ) {
+override proc UnaryMinusExpressionForGeneration.generateExpression (?!ioGeneratedCode : String,
+                                                                      ?!ioInclusionSet : StringSet,
+                                                                      ?!ioTemporaryVariableIndex : U32,
+                                                                      ?!ioUnusedVariableCppNameSet : StringSet,
+                                                                      !outCppExpression : String ) {
   self.mExpression.mResultType.addHeaderFileName (!?ioInclusionSet)
 //--- Operand
   self.mExpression.generateExpression

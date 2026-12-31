@@ -25,7 +25,7 @@
 
 abstract class LexicalExpressionAST {
 
-  abstract proc checkLexicalExpression (?!LexiqueAnalysisContext _ioLexiqueAnalysisContext)
+  abstract proc checkLexicalExpression (?!_ioLexiqueAnalysisContext : LexiqueAnalysisContext)
 
   abstract func generateSwiftConditionCode (?let LexiqueAnalysisContext _inLexiqueAnalysisContext) -> String
 
@@ -38,12 +38,12 @@ abstract class LexicalExpressionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class LexicalOrExpressionAST : LexicalExpressionAST {
-  private let LexicalExpressionAST mLeftOperand
-  private let LexicalExpressionAST mRightOperand
+  private let mLeftOperand : LexicalExpressionAST
+  private let mRightOperand : LexicalExpressionAST
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalExpression (?!LexiqueAnalysisContext ioLexiqueAnalysisContext) {
+  override proc checkLexicalExpression (?!ioLexiqueAnalysisContext : LexiqueAnalysisContext) {
     self.mLeftOperand.checkLexicalExpression (!?ioLexiqueAnalysisContext)
     self.mRightOperand.checkLexicalExpression (!?ioLexiqueAnalysisContext)
   }
@@ -73,11 +73,11 @@ final class LexicalOrExpressionAST : LexicalExpressionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class LexicalCharacterSetMatchAST : LexicalExpressionAST {
-  private let LocatedString mCharacterSetName
+  private let mCharacterSetName : LocatedString
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalExpression (?!LexiqueAnalysisContext ioLexiqueAnalysisContext) {
+  override proc checkLexicalExpression (?!ioLexiqueAnalysisContext : LexiqueAnalysisContext) {
     if not ioLexiqueAnalysisContext.mUnicodeTestFunctions.contains (self.mCharacterSetName.string) then
       error self.mCharacterSetName : "undefined test function" fixit #replaceBy ioLexiqueAnalysisContext.mUnicodeTestFunctions
     end
@@ -104,11 +104,11 @@ final class LexicalCharacterSetMatchAST : LexicalExpressionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class LexicalCharacterMatchAST : LexicalExpressionAST {
-  private let LocatedChar mCharacter
+  private let mCharacter : LocatedChar
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalExpression (?!LexiqueAnalysisContext _ioLexiqueAnalysisContext ) {
+  override proc checkLexicalExpression (?!_ioLexiqueAnalysisContext : LexiqueAnalysisContext ) {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -136,12 +136,12 @@ final class LexicalCharacterMatchAST : LexicalExpressionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class LexicalCharacterIntervalMatchAST : LexicalExpressionAST {
-  private let LocatedChar mLowerBound
-  private let LocatedChar mUpperBound
+  private let mLowerBound : LocatedChar
+  private let mUpperBound : LocatedChar
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalExpression (?!LexiqueAnalysisContext _ioLexiqueAnalysisContext) {
+  override proc checkLexicalExpression (?!_ioLexiqueAnalysisContext : LexiqueAnalysisContext) {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -175,11 +175,11 @@ final class LexicalCharacterIntervalMatchAST : LexicalExpressionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class LexicalStringMatchAST : LexicalExpressionAST {
-  private let LocatedString mString
+  private let mString : LocatedString
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalExpression (?!LexiqueAnalysisContext ioLexiqueAnalysisContext) {
+  override proc checkLexicalExpression (?!ioLexiqueAnalysisContext : LexiqueAnalysisContext) {
     ioLexiqueAnalysisContext.mUnicodeStringToGenerate ++= self.mString.string
   }
 
@@ -206,13 +206,13 @@ final class LexicalStringMatchAST : LexicalExpressionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class LexicalStringNotMatchAST : LexicalExpressionAST {
-  private let [LocatedString] mStringArray
-  private let Bool advanceOnMatch
-  private let LocatedString mErrorMessage
+  private let mStringArray : [LocatedString]
+  private let advanceOnMatch : Bool
+  private let mErrorMessage : LocatedString
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalExpression (?!LexiqueAnalysisContext ioLexiqueAnalysisContext) {
+  override proc checkLexicalExpression (?!ioLexiqueAnalysisContext : LexiqueAnalysisContext) {
     for lstr in self.mStringArray do
       ioLexiqueAnalysisContext.mUnicodeStringToGenerate ++= lstr.string
     end

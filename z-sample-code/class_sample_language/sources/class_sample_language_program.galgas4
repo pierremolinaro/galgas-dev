@@ -1,5 +1,5 @@
-proc buildProject ([DeclarationAST] declarationListAST,
-                   ?sourceFilePath: String inSourceFile) {
+proc buildProject (declarationListAST : [DeclarationAST],
+                   ?sourceFilePath: inSourceFile : String) {
 //--- Build Abstract Syntax Tree
 //  grammar class_sample_language_grammar (?let declarationListAST) in inSourceFile
 //--- Build dependence graph
@@ -26,11 +26,11 @@ proc buildProject ([DeclarationAST] declarationListAST,
       end
     else
     //--- Generate code
-      var String codeToGenerate = ""
+      var codeToGenerate : String = ""
       for declaration in  sortedDeclarationListAST do
         declaration.generateCode (!?codeToGenerate)
       end
-      let String targetFile = inSourceFile.deletingPathExtension + ".cpp"
+      let targetFile : String = inSourceFile.deletingPathExtension + ".cpp"
       codeToGenerate.writeToFile (targetFile)
     end
   end

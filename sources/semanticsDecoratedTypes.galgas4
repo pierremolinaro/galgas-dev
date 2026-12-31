@@ -25,12 +25,12 @@
 //--------------------------------------------------------------------------------------------------
 
 proc generateInstructionList
-  (?!StringSet ioInclusionSet,
-  let [SemanticInstructionForGeneration] inInstructionList,
-  ?!U32 ioTemporaryVariableIndex,
-  ?!StringSet ioUnusedVariableCppNameSet,
-  let Bool inGenerateSyntaxDirectedTranslationString,
-  ?!String ioGeneratedCode
+  (?!ioInclusionSet : StringSet,
+  let inInstructionList : [SemanticInstructionForGeneration],
+  ?!ioTemporaryVariableIndex : U32,
+  ?!ioUnusedVariableCppNameSet : StringSet,
+  let inGenerateSyntaxDirectedTranslationString : Bool,
+  ?!ioGeneratedCode : String
 ) {
   !?ioGeneratedCode.incIndentation (2)
   for instruction in inInstructionList do
@@ -48,14 +48,14 @@ proc generateInstructionList
 //--------------------------------------------------------------------------------------------------
 
 abstract class SemanticExpressionForGeneration {
-  public let UnifiedTypeMapEntry mResultType
-  public let Location mLocation
+  public let mResultType : UnifiedTypeMapEntry
+  public let mLocation : Location
   
-  abstract proc generateExpression (?!String ioGeneratedCode,
-                                    ?!StringSet ioInclusionSet,
-                                    ?!U32 ioTemporaryVariableIndex,
-                                    ?!StringSet ioUnusedVariableCppNameSet,
-                                    !String outCppExpression)
+  abstract proc generateExpression (?!ioGeneratedCode : String,
+                                    ?!ioInclusionSet : StringSet,
+                                    ?!ioTemporaryVariableIndex : U32,
+                                    ?!ioUnusedVariableCppNameSet : StringSet,
+                                    !outCppExpression : String)
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -65,11 +65,11 @@ abstract class SemanticExpressionForGeneration {
 //--------------------------------------------------------------------------------------------------
 
 struct FormalParameterForGeneration {
-  public let LocatedString mFormalSelector
-  public let FormalArgumentPassingModeAST mFormalArgumentPassingMode
-  public let UnifiedTypeMapEntry mFormalArgumentType
-  public let LocatedString mFormalArgumentName
-  public let String mFormalArgumentCppName
+  public let mFormalSelector : LocatedString
+  public let mFormalArgumentPassingMode : FormalArgumentPassingModeAST
+  public let mFormalArgumentType : UnifiedTypeMapEntry
+  public let mFormalArgumentName : LocatedString
+  public let mFormalArgumentCppName : String
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -79,11 +79,11 @@ struct FormalParameterForGeneration {
 //--------------------------------------------------------------------------------------------------
 
 struct FormalInputParameterForGeneration {
-  public let LocatedString mFormalSelector
-  public let UnifiedTypeMapEntry mFormalArgumentType
-  public let String mFormalArgumentCppName
-  public let LocatedString mFormalArgumentName
-  public let Bool mIsConstant
+  public let mFormalSelector : LocatedString
+  public let mFormalArgumentType : UnifiedTypeMapEntry
+  public let mFormalArgumentCppName : String
+  public let mFormalArgumentName : LocatedString
+  public let mIsConstant : Bool
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -93,77 +93,77 @@ struct FormalInputParameterForGeneration {
 //--------------------------------------------------------------------------------------------------
 
 abstract class ActualParameterForGeneration {
-  public let UnifiedTypeMapEntry mFormalArgumentType
+  public let mFormalArgumentType : UnifiedTypeMapEntry
   
-  abstract proc generateActualParameter (?!StringSet ioInclusionSet,
-                                         ?!U32 ioTemporaryVariableIndex,
-                                         ?!String ioImplementation,
-                                         ?![String] ioJokerParametersToReleaseList,
-                                         ?![String] ioOutputVariableList,
-                                         ?!StringSet _ioUnusedVariableCppNameSet,
-                                         !String outCppName)
+  abstract proc generateActualParameter (?!ioInclusionSet : StringSet,
+                                         ?!ioTemporaryVariableIndex : U32,
+                                         ?!ioImplementation : String,
+                                         ?!ioJokerParametersToReleaseList : [String],
+                                         ?!ioOutputVariableList : [String],
+                                         ?!_ioUnusedVariableCppNameSet : StringSet,
+                                         !outCppName : String)
 
-  abstract proc generatePoisonedVariables (?!String ioImplementation,
-                                           ?!StringSet ioUnusedVariableCppNameSet)
+  abstract proc generatePoisonedVariables (?!ioImplementation : String,
+                                           ?!ioUnusedVariableCppNameSet : StringSet)
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class OutputActualParameterForGeneration : ActualParameterForGeneration {
-  public let SemanticExpressionForGeneration mOutputActualParameterExpression
+  public let mOutputActualParameterExpression : SemanticExpressionForGeneration
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class OutputInputActualParameterForGeneration : ActualParameterForGeneration {
-  public let String mOutputInputVariableCppName
-  public let [LocatedString] mStructAttributeList
-  public let [UnifiedTypeMapEntry] mTypeList
+  public let mOutputInputVariableCppName : String
+  public let mStructAttributeList : [LocatedString]
+  public let mTypeList : [UnifiedTypeMapEntry]
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class InputActualParameterForGeneration : ActualParameterForGeneration {
-  public let String mInputActualCppName
-  public let [StringString] mPoisonedVarNameList
+  public let mInputActualCppName : String
+  public let mPoisonedVarNameList : [StringString]
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class InputJokerParameterForGeneration : ActualParameterForGeneration {
-  public let String mInputActualCppName
-  public let [StringString] mPoisonedVarNameList
+  public let mInputActualCppName : String
+  public let mPoisonedVarNameList : [StringString]
 }
 
 //--------------------------------------------------------------------------------------------------
 
 abstract class SemanticInstructionForGeneration {
   
-  abstract proc generateInstruction (?!StringSet ioInclusionSet,
-                                     ?!U32 ioTemporaryVariableIndex,
-                                     ?!StringSet ioUnusedVariableCppNameSet,
-                                     let Bool inGenerateSyntaxDirectedTranslationString,
-                                     ?!String ioGeneratedCode)
+  abstract proc generateInstruction (?!ioInclusionSet : StringSet,
+                                     ?!ioTemporaryVariableIndex : U32,
+                                     ?!ioUnusedVariableCppNameSet : StringSet,
+                                     let inGenerateSyntaxDirectedTranslationString : Bool,
+                                     ?!ioGeneratedCode : String)
 
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class SemanticBlockInstructionForGeneration : SemanticInstructionForGeneration {
-  public let [SemanticInstructionForGeneration] mInstructionList
+  public let mInstructionList : [SemanticInstructionForGeneration]
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct SemanticInstructionListForGeneration {
-  public let [SemanticInstructionForGeneration] mInstructionList
-  public let Location mEndOfInstructionList
+  public let mInstructionList : [SemanticInstructionForGeneration]
+  public let mEndOfInstructionList : Location
 }
 
 //--------------------------------------------------------------------------------------------------
 
 abstract class SemanticDeclarationForGeneration {
-  public let String infoMessage #initArgLabel
+  public let infoMessage : String #initArgLabel
 
   abstract func getImplementationCppFileName () -> String
 
@@ -181,16 +181,16 @@ abstract class SemanticDeclarationForGeneration {
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  proc appendDeclaration1 (?!StringSet _ioInclusionSet,
-                           !String outHeader) {
+  proc appendDeclaration1 (?!_ioInclusionSet : StringSet,
+                           !outHeader : String) {
     outHeader = ""
   }
   
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  proc appendDeclaration2 (let String _inOutputDirectory,
-                           ?!StringSet _ioInclusionSet,
-                           !String outHeader) {
+  proc appendDeclaration2 (let _inOutputDirectory : String,
+                           ?!_ioInclusionSet : StringSet,
+                           !outHeader : String) {
     outHeader = ""
   }
   
@@ -202,17 +202,17 @@ abstract class SemanticDeclarationForGeneration {
   
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  proc appendSpecificImplementation (let UnifiedTypeMap _inUnifiedTypeMap,
-                                     ?!StringSet _ioInclusionSet,
-                                     !String outImplementation) {
+  proc appendSpecificImplementation (let _inUnifiedTypeMap : UnifiedTypeMap,
+                                     ?!_ioInclusionSet : StringSet,
+                                     !outImplementation : String) {
     outImplementation = ""
   }
   
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  proc appendSpecificFiles (let String _inProductDirectory,
-                            ?!StringSet _ioAllProductFileSet,
-                            ?!swift: [String] _ioSwiftAppProductFileList) {
+  proc appendSpecificFiles (let _inProductDirectory : String,
+                            ?!_ioAllProductFileSet : StringSet,
+                            ?!swift: _ioSwiftAppProductFileList : [String]) {
   }
 }
 
@@ -223,7 +223,7 @@ abstract class SemanticDeclarationForGeneration {
 //--------------------------------------------------------------------------------------------------
 
 abstract class SemanticTypeForGeneration : SemanticDeclarationForGeneration {
-  public let UnifiedTypeMapEntry mSelfTypeEntry
+  public let mSelfTypeEntry : UnifiedTypeMapEntry
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -257,8 +257,8 @@ override func SemanticTypeForGeneration.headerKind () -> HeaderKind {
 //--------------------------------------------------------------------------------------------------
 
 abstract class SemanticDeclarationWithHeaderForGeneration : SemanticDeclarationForGeneration {
-  public let Bool generateHeader #initArgLabel
-  public let String implementationCppFileName #initArgLabel
+  public let generateHeader : Bool #initArgLabel
+  public let implementationCppFileName : String #initArgLabel
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -292,8 +292,8 @@ override func SemanticDeclarationWithHeaderForGeneration.isPredefined () -> Bool
 //--------------------------------------------------------------------------------------------------
 
 struct SignatureElementForGrammarAnalysis {
-  let FormalArgumentPassingModeAST mFormalArgumentPassingModeForGrammarAnalysis
-  let LocatedString mGalgasTypeNameForGrammarAnalysis
+  let mFormalArgumentPassingModeForGrammarAnalysis : FormalArgumentPassingModeAST
+  let mGalgasTypeNameForGrammarAnalysis : LocatedString
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -303,7 +303,7 @@ struct SignatureElementForGrammarAnalysis {
 //--------------------------------------------------------------------------------------------------
 
 map NonterminalSymbolLabelMapForGrammarAnalysis {
-  public let [SignatureElementForGrammarAnalysis] mFormalParametersList
+  public let mFormalParametersList : [SignatureElementForGrammarAnalysis]
 
   #insertSetter insertKey #errorMessage "the rule label '%K' has been already declared in %L"
   #searchMethod searchKey #errorMessage "the rule label '%K' is not declared"
@@ -316,8 +316,8 @@ map NonterminalSymbolLabelMapForGrammarAnalysis {
 //--------------------------------------------------------------------------------------------------
 
 map NonTerminalSymbolMapForGrammarAnalysis {
-  public let U32 mNonTerminalIndex
-  public let NonterminalSymbolLabelMapForGrammarAnalysis mNonterminalSymbolParametersMap
+  public let mNonTerminalIndex : U32
+  public let mNonterminalSymbolParametersMap : NonterminalSymbolLabelMapForGrammarAnalysis
 
   #insertSetter insertKey #errorMessage "the '<%K>' non terminal symbol has already been declared in %L"
   #searchMethod searchKey #errorMessage "the '<%K>' non terminal symbol is not declared"
@@ -326,8 +326,8 @@ map NonTerminalSymbolMapForGrammarAnalysis {
 //--------------------------------------------------------------------------------------------------
 
 struct NonTerminalToAdd {
-  public let String mSyntaxComponentName
-  public let U32 mNonTerminalToAddCount
+  public let mSyntaxComponentName : String
+  public let mNonTerminalToAddCount : U32
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -337,7 +337,7 @@ struct NonTerminalToAdd {
 //--------------------------------------------------------------------------------------------------
 
 abstract class SyntaxInstructionForGeneration : SemanticInstructionForGeneration {
-  public let Location mInstructionLocation
+  public let mInstructionLocation : Location
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -347,8 +347,8 @@ abstract class SyntaxInstructionForGeneration : SemanticInstructionForGeneration
 //--------------------------------------------------------------------------------------------------
 
 final class ProgramComponentForGeneration : SemanticDeclarationWithHeaderForGeneration {
-  public let StringSet mInclusionSet
-  public let String mImplementationString
+  public let mInclusionSet : StringSet
+  public let mImplementationString : String
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -358,9 +358,9 @@ final class ProgramComponentForGeneration : SemanticDeclarationWithHeaderForGene
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendSpecificImplementation (UnifiedTypeMap _inTypeMap,
-                                              ?!StringSet ioInclusionSet,
-                                              !String outImplementation) {
+  override proc appendSpecificImplementation (_inTypeMap : UnifiedTypeMap,
+                                              ?!ioInclusionSet : StringSet,
+                                              !outImplementation : String) {
     ioInclusionSet += self.mInclusionSet
     outImplementation = self.mImplementationString
   }

@@ -24,7 +24,7 @@
 //--------------------------------------------------------------------------------------------------
 
 final class LexicalImplicitRuleAST : AbstractLexicalRuleAST {
-  private let LocatedString mListName
+  private let mListName : LocatedString
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -65,7 +65,7 @@ final class LexicalImplicitRuleAST : AbstractLexicalRuleAST {
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  override proc checkLexicalRule (?!LexiqueAnalysisContext ioLexiqueAnalysisContext) {
+  override proc checkLexicalRule (?!ioLexiqueAnalysisContext : LexiqueAnalysisContext) {
     ioLexiqueAnalysisContext.mLexicalTokenListMap.searchKey (self.mListName, ?*, ?*, ?*)
   }
 

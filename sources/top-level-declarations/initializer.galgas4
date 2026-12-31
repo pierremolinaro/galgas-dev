@@ -21,8 +21,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <method_declaration>  (let LocatedString inTypeName,
-                              ?!GalgasDeclarationAST ioDeclarations) {
+  rule <method_declaration>  (let inTypeName : LocatedString,
+                              ?!ioDeclarations : GalgasDeclarationAST) {
     $init$
     let initLocation = Location.here
     <formal_input_parameter_list> (!?ioDeclarations, ?let formalParameterList)
@@ -48,10 +48,10 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class InitializerAST : SemanticDeclarationAST {
-  private let LocatedString mTypeName
-  private let [FormalInputParameterAST] mFormalParameterList
-  private let [SemanticInstructionAST] mInstructionList
-  private let Location mEndOfInitializerLocation
+  private let mTypeName : LocatedString
+  private let mFormalParameterList : [FormalInputParameterAST]
+  private let mInstructionList : [SemanticInstructionAST]
+  private let mEndOfInitializerLocation : Location
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -65,13 +65,13 @@ final class InitializerAST : SemanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInGraph (
-          ?!SemanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
-          ?!EquatableExtensionMap _ioEquatableExtensionMap,
-          ?!ExtensionInitializerForBuildingContext ioExtensionInitializerForBuildingContext,
-          ?!ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
-          ?!ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
-          ?!ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
-          ?![SemanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
+          ?!ioSemanticTypePrecedenceGraph : SemanticTypePrecedenceGraph,
+          ?!_ioEquatableExtensionMap : EquatableExtensionMap,
+          ?!ioExtensionInitializerForBuildingContext : ExtensionInitializerForBuildingContext,
+          ?!_ioExtensionMethodMapForBuildingContext : ExtensionMethodMapForBuildingContext,
+          ?!_ioExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
+          ?!_ioExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
+          ?!_ioExtensionOverrideDefinitionList : [SemanticDeclarationAST]) {
     let key = LocatedString (self.keyRepresentation, self.mTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
     !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: @("@" + self.mTypeName, self.mTypeName))
@@ -93,24 +93,24 @@ final class InitializerAST : SemanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInSemanticContext (
-    ?!EquatableExtensionMap _ioEquatableExtensionMap,
-    let ExtensionInitializerForBuildingContext _inExtensionInitializerMapForBuildingContext,
-    let ExtensionMethodMapForBuildingContext _inExtensionMethodMapForBuildingContext,
-    let ExtensionGetterMapForBuildingContext _inExtensionGetterMapForBuildingContext,
-    let ExtensionSetterMapForBuildingContext _inExtensionSetterMapForBuildingContext,
-    ?!UnifiedTypeMap _ioTypeMap,
-    ?!SemanticContext _ioSemanticContext) {
+    ?!_ioEquatableExtensionMap : EquatableExtensionMap,
+    let _inExtensionInitializerMapForBuildingContext : ExtensionInitializerForBuildingContext,
+    let _inExtensionMethodMapForBuildingContext : ExtensionMethodMapForBuildingContext,
+    let _inExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
+    let _inExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
+    ?!_ioTypeMap : UnifiedTypeMap,
+    ?!_ioSemanticContext : SemanticContext) {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![LocatedString] _ioUsefulnessRootEntities,
-                                  ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  String _inProductDirectory,
-                                  SemanticContext inSemanticContext,
-                                  ?!UnifiedTypeMap ioTypeMap,
-                                  PredefinedTypes inPredefinedTypes,
-                                  ?![SemanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
+  override proc semanticAnalysis (?!_ioUsefulnessRootEntities : [LocatedString],
+                                  ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                                  _inProductDirectory : String,
+                                  inSemanticContext : SemanticContext,
+                                  ?!ioTypeMap : UnifiedTypeMap,
+                                  inPredefinedTypes : PredefinedTypes,
+                                  ?!ioSemanticDeclarationListForGeneration : [SemanticDeclarationForGeneration]) {
   //--- Useful entities graph
     let nameForUsefulness = initializerNameForUsefulEntitiesGraph (
       self.mTypeName,
@@ -118,9 +118,9 @@ final class InitializerAST : SemanticDeclarationAST {
     )
     !?ioUsefulEntitiesGraph.addNode (nameForUsefulness, nameForUsefulness)
   //--- Self type
-    let UnifiedTypeMapEntry selfType = ioTypeMap.typeMapEntryForLKey (self.mTypeName)
-    let String selfObjectNameString
-    let String selfObjectAccessorString
+    let selfType : UnifiedTypeMapEntry = ioTypeMap.typeMapEntryForLKey (self.mTypeName)
+    let selfObjectNameString : String
+    let selfObjectAccessorString : String
   //--- Check self type is a class
     let isClass = selfType.definition.typeKind is classType
     if isClass then
@@ -169,15 +169,15 @@ final class InitializerAST : SemanticDeclarationAST {
 
 //--------------------------------------------------------------------------------------------------
 
-private proc analyzeInitializerBody (let LocatedString inUsefulnessCallerEntityName,
-                        ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                        let AnalysisContext inAnalysisContext,
-                        ?!UnifiedTypeMap ioTypeMap,
-                        let [FormalInputParameterAST] inFormalArgumentListAST,
-                        let [SemanticInstructionAST] inInstructionList,
-                        let Location inEndOfMethodLocation,
-                        ![SemanticInstructionForGeneration] outSemanticInstructionListForGeneration,
-                        ![FormalInputParameterForGeneration] outSignatureForGeneration) {
+private proc analyzeInitializerBody (let inUsefulnessCallerEntityName : LocatedString,
+                        ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                        let inAnalysisContext : AnalysisContext,
+                        ?!ioTypeMap : UnifiedTypeMap,
+                        let inFormalArgumentListAST : [FormalInputParameterAST],
+                        let inInstructionList : [SemanticInstructionAST],
+                        let inEndOfMethodLocation : Location,
+                        !outSemanticInstructionListForGeneration : [SemanticInstructionForGeneration],
+                        !outSignatureForGeneration : [FormalInputParameterForGeneration]) {
   var variableMap = LocalVarManager (inAnalysisContext.semanticContext.mGlobalConstantMap)
 //--- Enter properties that should be explicitly initialized
   if let selfAvailable = inAnalysisContext.selfAvailability as? available then
@@ -201,7 +201,7 @@ private proc analyzeInitializerBody (let LocatedString inUsefulnessCallerEntityN
   for formalArg in inFormalArgumentListAST do
     let parameterType = ioTypeMap.typeMapEntryForLKey (formalArg.mFormalArgumentTypeName)
     if formalArg.mIsConstant then
-      let String cppName = "constinArgument_" + formalArg.mFormalArgumentName.string.identifierRepresentation
+      let cppName : String = "constinArgument_" + formalArg.mFormalArgumentName.string.identifierRepresentation
       outSignatureForGeneration ++= @(
         formalArg.mFormalSelector,
         parameterType,
@@ -214,7 +214,7 @@ private proc analyzeInitializerBody (let LocatedString inUsefulnessCallerEntityN
         !?variableMap.insertConstantInputFormalArgument (formalArg.mFormalArgumentName, parameterType, cppName, cppName)
       end
     else
-      let String cppName = "inArgument_" + formalArg.mFormalArgumentName.string.identifierRepresentation
+      let cppName : String = "inArgument_" + formalArg.mFormalArgumentName.string.identifierRepresentation
       outSignatureForGeneration ++= @(
         formalArg.mFormalSelector,
         parameterType,
@@ -249,11 +249,11 @@ private proc analyzeInitializerBody (let LocatedString inUsefulnessCallerEntityN
 //--------------------------------------------------------------------------------------------------
 
 final class ExtensionInitializerForGeneration : SemanticDeclarationWithHeaderForGeneration {
-  private let UnifiedTypeMapEntry mReceiverType
-  private let String initializerName
-  private let [FormalInputParameterForGeneration] formalParameterList
-  private let [TypedProperty] mTypedAttributeList
-  private let [SemanticInstructionForGeneration] semanticInstructionListForGeneration
+  private let mReceiverType : UnifiedTypeMapEntry
+  private let initializerName : String
+  private let formalParameterList : [FormalInputParameterForGeneration]
+  private let mTypedAttributeList : [TypedProperty]
+  private let semanticInstructionListForGeneration : [SemanticInstructionForGeneration]
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -263,9 +263,9 @@ final class ExtensionInitializerForGeneration : SemanticDeclarationWithHeaderFor
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendSpecificImplementation (let UnifiedTypeMap _inTypeMap,
-                                                ?!StringSet ioInclusionSet,
-                                                !String outImplementation) {
+  override proc appendSpecificImplementation (let _inTypeMap : UnifiedTypeMap,
+                                                ?!ioInclusionSet : StringSet,
+                                                !outImplementation : String) {
     for formalArg in self.formalParameterList do
       formalArg.mFormalArgumentType.addHeaderFileName (!?ioInclusionSet)
     end
@@ -295,22 +295,22 @@ final class ExtensionInitializerForGeneration : SemanticDeclarationWithHeaderFor
 // INITIALIZER IMPLEMENTATION
 //--------------------------------------------------------------------------------------------------
 
-private proc generateInitializer (let UnifiedTypeMapEntry inReceiverType,
-                         let String inInitializerName,
-                         ?!StringSet ioInclusionSet,
-                         let [FormalInputParameterForGeneration] inFormalArgumentList,
-                         let [SemanticInstructionForGeneration] inInstructionList,
-                         !String outGeneratedCode) {
+private proc generateInitializer (let inReceiverType : UnifiedTypeMapEntry,
+                         let inInitializerName : String,
+                         ?!ioInclusionSet : StringSet,
+                         let inFormalArgumentList : [FormalInputParameterForGeneration],
+                         let inInstructionList : [SemanticInstructionForGeneration],
+                         !outGeneratedCode : String) {
   let className = inReceiverType.definition.typeName.string
 //--- Build unused variable set
-  var StringSet unusedVariableCppNameSet = @()
+  var unusedVariableCppNameSet : StringSet = @()
   unusedVariableCppNameSet ++= gCompilerCppName
   for formalArg in inFormalArgumentList do
     unusedVariableCppNameSet ++= formalArg.mFormalArgumentCppName
   end
 //--- Generate body
-  var U32 temporaryVariableIndex = 0
-  var String routineBody = ""
+  var temporaryVariableIndex : U32 = 0
+  var routineBody : String = ""
   !?routineBody.incIndentation (2)
   for entry in inInstructionList do
     entry.generateInstruction (
@@ -334,7 +334,7 @@ private proc generateInitializer (let UnifiedTypeMapEntry inReceiverType,
     outGeneratedCode = "GGS_" + className.identifierRepresentation
        + " GGS_" + className.identifierRepresentation
        + "::" + inInitializerName.identifierRepresentation + " ("
-    let U32 colRef = outGeneratedCode.currentColumn
+    let colRef : U32 = outGeneratedCode.currentColumn
   //---
     for formalArg in inFormalArgumentList do
       if formalArg.mIsConstant then
@@ -364,7 +364,7 @@ private proc generateInitializer (let UnifiedTypeMapEntry inReceiverType,
     outGeneratedCode = "GGS_" + className.identifierRepresentation
        + " GGS_" + className.identifierRepresentation
        + "::" + inInitializerName.identifierRepresentation + " ("
-    let U32 colRef = outGeneratedCode.currentColumn
+    let colRef : U32 = outGeneratedCode.currentColumn
   //---
     for formalArg in inFormalArgumentList do
       if formalArg.mIsConstant then

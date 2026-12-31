@@ -20,8 +20,8 @@
 //--------------------------------------------------------------------------------------------------
 
 final class UnaryPlusExpressionAST : SemanticExpressionAST {
-  private let Location mOperatorLocation
-  private let SemanticExpressionAST mExpression
+  private let mOperatorLocation : Location
+  private let mExpression : SemanticExpressionAST
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -30,8 +30,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <factor> (?!GalgasDeclarationAST ioDeclarations,
-                !SemanticExpressionAST outExpression ) {
+  rule <factor> (?!ioDeclarations : GalgasDeclarationAST,
+                !outExpression : SemanticExpressionAST ) {
     let operatorLocation = Location.here
     $+$
     <factor> (!?ioDeclarations, ? outExpression)
@@ -47,7 +47,7 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 override proc UnaryPlusExpressionAST.enterExpressionInSemanticContext
-  (?!UnifiedTypeMap ioTypeMap
+  (?!ioTypeMap : UnifiedTypeMap
 ) {
   self.mExpression.enterExpressionInSemanticContext (!?ioTypeMap)
 }
@@ -55,13 +55,13 @@ override proc UnaryPlusExpressionAST.enterExpressionInSemanticContext
 //································································································
 
 override proc UnaryPlusExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let LocatedString inUsefulnessCallerEntityName,
-  ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-  ?inferenceType: let UnifiedTypeMapEntry _inType,
-  let AnalysisContext inAnalysisContext,
-  ?!UnifiedTypeMap ioTypeMap,
-  ?!LocalVarManager ioVariableMap,
-  !SemanticExpressionForGeneration outExpression ) {
+  (?usefulnessCallerEntityName: let inUsefulnessCallerEntityName : LocatedString,
+  ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+  ?inferenceType: let _inType : UnifiedTypeMapEntry,
+  let inAnalysisContext : AnalysisContext,
+  ?!ioTypeMap : UnifiedTypeMap,
+  ?!ioVariableMap : LocalVarManager,
+  !outExpression : SemanticExpressionForGeneration ) {
 //--- Expression analysis
   self.mExpression.analyzeSemanticExpression
     (!usefulnessCallerEntityName: inUsefulnessCallerEntityName,
@@ -73,7 +73,7 @@ override proc UnaryPlusExpressionAST.analyzeSemanticExpression
     ?outExpression
   )
 //--- Check operator availability
-  let UnifiedTypeMapEntry type = outExpression.mResultType
+  let type : UnifiedTypeMapEntry = outExpression.mResultType
   if not type.definition.features.contains (.prefixPlusOperator) then
     error self.mOperatorLocation
     : "operand type is '@" + type.definition.typeName.string + "' and does not support the prefix '+' operator"

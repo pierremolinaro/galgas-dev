@@ -33,10 +33,10 @@ enum Comparison {
 //--------------------------------------------------------------------------------------------------
 
 final class ComparisonExpressionAST : SemanticExpressionAST {
-  public let Location mOperatorLocation
-  public let SemanticExpressionAST mLeftExpression
-  public let Comparison mComparison
-  public let SemanticExpressionAST mRightExpression
+  public let mOperatorLocation : Location
+  public let mLeftExpression : SemanticExpressionAST
+  public let mComparison : Comparison
+  public let mRightExpression : SemanticExpressionAST
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -47,8 +47,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <relation_factor> (?!GalgasDeclarationAST ioDeclarations,
-                         !SemanticExpressionAST outExpression ) {
+  rule <relation_factor> (?!ioDeclarations : GalgasDeclarationAST,
+                         !outExpression : SemanticExpressionAST ) {
     <simple_expression> (!?ioDeclarations, ?outExpression)
     repeat
     while
@@ -111,7 +111,7 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 override proc ComparisonExpressionAST.enterExpressionInSemanticContext
-  (?!UnifiedTypeMap ioTypeMap
+  (?!ioTypeMap : UnifiedTypeMap
 ) {
   self.mLeftExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   self.mRightExpression.enterExpressionInSemanticContext (!?ioTypeMap)
@@ -120,13 +120,13 @@ override proc ComparisonExpressionAST.enterExpressionInSemanticContext
 //································································································
 
 override proc ComparisonExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let LocatedString inUsefulnessCallerEntityName,
-  ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-  ?inferenceType: let UnifiedTypeMapEntry inInferenceType,
-  let AnalysisContext inAnalysisContext,
-                                ?!UnifiedTypeMap ioTypeMap,
-  ?!LocalVarManager ioVariableMap,
-  !SemanticExpressionForGeneration outExpression
+  (?usefulnessCallerEntityName: let inUsefulnessCallerEntityName : LocatedString,
+  ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+  ?inferenceType: let inInferenceType : UnifiedTypeMapEntry,
+  let inAnalysisContext : AnalysisContext,
+                                ?!ioTypeMap : UnifiedTypeMap,
+  ?!ioVariableMap : LocalVarManager,
+  !outExpression : SemanticExpressionForGeneration
 ) {
 //--- Left expression analysis
   self.mLeftExpression.analyzeSemanticExpression
@@ -152,8 +152,8 @@ override proc ComparisonExpressionAST.analyzeSemanticExpression
   let isEquatable = leftExpression.mResultType.definition.features.contains (.equatable)
   let isComparable = leftExpression.mResultType.definition.features.contains (.comparable)
   let isReferenceEquatable = leftExpression.mResultType.definition.features.contains (.referenceEquatable)
-  let Bool operatorIsAvailable
-  let String operatorName
+  let operatorIsAvailable : Bool
+  let operatorName : String
   switch self.mComparison
   case equal :
     operatorName = "=="
@@ -203,19 +203,19 @@ override proc ComparisonExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 final class ComparisonExpressionForGeneration : SemanticExpressionForGeneration {
-  public let SemanticExpressionForGeneration mLeftExpression
-  public let Comparison mComparison
-  public let SemanticExpressionForGeneration mRightExpression
+  public let mLeftExpression : SemanticExpressionForGeneration
+  public let mComparison : Comparison
+  public let mRightExpression : SemanticExpressionForGeneration
 }
 
 //································································································
 
 override proc ComparisonExpressionForGeneration.generateExpression
-  (?!String ioGeneratedCode,
-  ?!StringSet ioInclusionSet,
-  ?!U32 ioTemporaryVariableIndex,
-  ?!StringSet ioUnusedVariableCppNameSet,
-  !String outCppExpression
+  (?!ioGeneratedCode : String,
+  ?!ioInclusionSet : StringSet,
+  ?!ioTemporaryVariableIndex : U32,
+  ?!ioUnusedVariableCppNameSet : StringSet,
+  !outCppExpression : String
 ) {
   self.mLeftExpression.mResultType.addHeaderFileName (!?ioInclusionSet)
 //--- Left operand
@@ -235,7 +235,7 @@ override proc ComparisonExpressionForGeneration.generateExpression
     ?let rightTemporaryOperand
   )
 //--- Operator name
-  let String operatorName
+  let operatorName : String
   switch self.mComparison
   case equal, sameInstance : operatorName = "ComparisonKind::equal"
   case notEqual, differentInstances : operatorName = "ComparisonKind::notEqual"

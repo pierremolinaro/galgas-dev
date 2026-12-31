@@ -23,8 +23,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction> (?!GalgasDeclarationAST ioDeclarations,
-                               !SemanticInstructionAST outInstruction) {
+  rule <semantic_instruction> (?!ioDeclarations : GalgasDeclarationAST,
+                               !outInstruction : SemanticInstructionAST) {
     $self$
     let instructionLocation = Location.here
     $++=$
@@ -37,8 +37,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction> (?!GalgasDeclarationAST ioDeclarations,
-                               !SemanticInstructionAST outInstruction) {
+  rule <semantic_instruction> (?!ioDeclarations : GalgasDeclarationAST,
+                               !outInstruction : SemanticInstructionAST) {
     $self$
     let instructionLocation = Location.here
     $+=$
@@ -51,8 +51,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction> (?!GalgasDeclarationAST ioDeclarations,
-                               !SemanticInstructionAST outInstruction) {
+  rule <semantic_instruction> (?!ioDeclarations : GalgasDeclarationAST,
+                               !outInstruction : SemanticInstructionAST) {
     $self$
     let instructionLocation = Location.here
     $-=$
@@ -65,8 +65,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction> (?!GalgasDeclarationAST ioDeclarations,
-                               !SemanticInstructionAST outInstruction) {
+  rule <semantic_instruction> (?!ioDeclarations : GalgasDeclarationAST,
+                               !outInstruction : SemanticInstructionAST) {
     $self$
     let instructionLocation = Location.here
     $*=$
@@ -79,8 +79,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction> (?!GalgasDeclarationAST ioDeclarations,
-                               !SemanticInstructionAST outInstruction) {
+  rule <semantic_instruction> (?!ioDeclarations : GalgasDeclarationAST,
+                               !outInstruction : SemanticInstructionAST) {
     $self$
     let instructionLocation = Location.here
     $/=$
@@ -100,23 +100,23 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class SelfDivEqualExpressionInstructionAST : SemanticInstructionAST {
-  private let SemanticExpressionAST mExpression
+  private let mExpression : SemanticExpressionAST
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInstructionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
+  override proc enterInstructionInSemanticContext (?!ioTypeMap : UnifiedTypeMap) {
     self.mExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticInstruction  (
-                        let LocatedString inUsefulnessCallerEntityName,
-                        ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                        let AnalysisContext inAnalysisContext,
-                        ?!UnifiedTypeMap ioTypeMap,
-                        ?![SemanticInstructionForGeneration] ioInstructionListForGeneration,
-                        ?!LocalVarManager ioVariableMap) {
+                        let inUsefulnessCallerEntityName : LocatedString,
+                        ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                        let inAnalysisContext : AnalysisContext,
+                        ?!ioTypeMap : UnifiedTypeMap,
+                        ?!ioInstructionListForGeneration : [SemanticInstructionForGeneration],
+                        ?!ioVariableMap : LocalVarManager) {
   //--- Analyze "self", as receiver expression
     if let selfAvailable = inAnalysisContext.selfAvailability as? available then
       if not selfAvailable.selfMutability.selfIsMutable then
@@ -170,22 +170,22 @@ final class SelfDivEqualExpressionInstructionAST : SemanticInstructionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class SelfPlusEqualExpressionInstructionAST : SemanticInstructionAST {
-  private let SemanticExpressionAST mExpression
+  private let mExpression : SemanticExpressionAST
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInstructionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
+  override proc enterInstructionInSemanticContext (?!ioTypeMap : UnifiedTypeMap) {
     self.mExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSemanticInstruction  (LocatedString inUsefulnessCallerEntityName,
-                                             ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                             AnalysisContext inAnalysisContext,
-                                             ?!UnifiedTypeMap ioTypeMap,
-                                             ?![SemanticInstructionForGeneration] ioInstructionListForGeneration,
-                                             ?!LocalVarManager ioVariableMap) {
+  override proc analyzeSemanticInstruction  (inUsefulnessCallerEntityName : LocatedString,
+                                             ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                                             inAnalysisContext : AnalysisContext,
+                                             ?!ioTypeMap : UnifiedTypeMap,
+                                             ?!ioInstructionListForGeneration : [SemanticInstructionForGeneration],
+                                             ?!ioVariableMap : LocalVarManager) {
   //--- Analyze "self", as receiver expression
     if let selfAvailable = inAnalysisContext.selfAvailability as? available then
       if not selfAvailable.selfMutability.selfIsMutable then
@@ -314,22 +314,22 @@ final class SelfPlusEqualExpressionInstructionAST : SemanticInstructionAST {
 
 
 final class SelfPlusPlusEqualExpressionInstructionAST : SemanticInstructionAST {
-  private let SemanticExpressionAST mExpression
+  private let mExpression : SemanticExpressionAST
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInstructionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
+  override proc enterInstructionInSemanticContext (?!ioTypeMap : UnifiedTypeMap) {
     self.mExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSemanticInstruction  (LocatedString inUsefulnessCallerEntityName,
-                                             ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                             AnalysisContext inAnalysisContext,
-                                             ?!UnifiedTypeMap ioTypeMap,
-                                             ?![SemanticInstructionForGeneration] ioInstructionListForGeneration,
-                                             ?!LocalVarManager ioVariableMap) {
+  override proc analyzeSemanticInstruction  (inUsefulnessCallerEntityName : LocatedString,
+                                             ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                                             inAnalysisContext : AnalysisContext,
+                                             ?!ioTypeMap : UnifiedTypeMap,
+                                             ?!ioInstructionListForGeneration : [SemanticInstructionForGeneration],
+                                             ?!ioVariableMap : LocalVarManager) {
   //--- Analyze "self", as receiver expression
     if let selfAvailable = inAnalysisContext.selfAvailability as? available then
       if not selfAvailable.selfMutability.selfIsMutable then
@@ -383,23 +383,23 @@ final class SelfPlusPlusEqualExpressionInstructionAST : SemanticInstructionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class SelfMinusEqualExpressionInstructionAST : SemanticInstructionAST {
-  private let SemanticExpressionAST mExpression
+  private let mExpression : SemanticExpressionAST
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInstructionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
+  override proc enterInstructionInSemanticContext (?!ioTypeMap : UnifiedTypeMap) {
     self.mExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticInstruction  (
-                        let LocatedString inUsefulnessCallerEntityName,
-                        ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                        let AnalysisContext inAnalysisContext,
-                        ?!UnifiedTypeMap ioTypeMap,
-                        ?![SemanticInstructionForGeneration] ioInstructionListForGeneration,
-                        ?!LocalVarManager ioVariableMap) {
+                        let inUsefulnessCallerEntityName : LocatedString,
+                        ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                        let inAnalysisContext : AnalysisContext,
+                        ?!ioTypeMap : UnifiedTypeMap,
+                        ?!ioInstructionListForGeneration : [SemanticInstructionForGeneration],
+                        ?!ioVariableMap : LocalVarManager) {
   //--- Analyze "self", as receiver expression
     if let selfAvailable = inAnalysisContext.selfAvailability as? available then
       if not selfAvailable.selfMutability.selfIsMutable then
@@ -453,23 +453,23 @@ final class SelfMinusEqualExpressionInstructionAST : SemanticInstructionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class SelfMulEqualExpressionInstructionAST : SemanticInstructionAST {
-  private let SemanticExpressionAST mExpression
+  private let mExpression : SemanticExpressionAST
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInstructionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
+  override proc enterInstructionInSemanticContext (?!ioTypeMap : UnifiedTypeMap) {
     self.mExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticInstruction  (
-                        let LocatedString inUsefulnessCallerEntityName,
-                        ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                        let AnalysisContext inAnalysisContext,
-                        ?!UnifiedTypeMap ioTypeMap,
-                        ?![SemanticInstructionForGeneration] ioInstructionListForGeneration,
-                        ?!LocalVarManager ioVariableMap) {
+                        let inUsefulnessCallerEntityName : LocatedString,
+                        ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                        let inAnalysisContext : AnalysisContext,
+                        ?!ioTypeMap : UnifiedTypeMap,
+                        ?!ioInstructionListForGeneration : [SemanticInstructionForGeneration],
+                        ?!ioVariableMap : LocalVarManager) {
   //--- Analyze "self", as receiver expression
     if let selfAvailable = inAnalysisContext.selfAvailability as? available then
       if not selfAvailable.selfMutability.selfIsMutable then

@@ -23,14 +23,14 @@
 //----------------------------------------------------------------------------------------------
 
 struct SyntaxExtensions {
-  private(set) var [String : [Galgas3SyntaxExtensionAST]] dictionary = @()
+  private(set) var dictionary : [String : [Galgas3SyntaxExtensionAST]] = @()
 
   //·····························································································
 
-  mutating proc insertKey (let String inKey,
-                    let LocatedString inSyntaxComponentName,
-                    let [NonterminalDeclarationAST] inNonterminalDeclarationList,
-                    let [SyntaxRuleAST] inRuleList) {
+  mutating proc insertKey (let inKey : String,
+                    let inSyntaxComponentName : LocatedString,
+                    let inNonterminalDeclarationList : [NonterminalDeclarationAST],
+                    let inRuleList : [SyntaxRuleAST]) {
     var array = self.dictionary [inKey, !default: []]
     array ++= @(inSyntaxComponentName, inNonterminalDeclarationList, inRuleList)
     self.dictionary [inKey] = array
@@ -50,15 +50,15 @@ struct SyntaxExtensions {
 
 abstract class SemanticExpressionAST {
 
-  abstract proc enterExpressionInSemanticContext (?!UnifiedTypeMap ioTypeMap)
+  abstract proc enterExpressionInSemanticContext (?!ioTypeMap : UnifiedTypeMap)
 
-  abstract proc analyzeSemanticExpression (?usefulnessCallerEntityName: let LocatedString inUsefulnessCallerEntityName,
-                                           ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                           ?inferenceType: let UnifiedTypeMapEntry inType,
-                                           let AnalysisContext inAnalysisContext,
-                                           ?!UnifiedTypeMap ioTypeMap,
-                                           ?!LocalVarManager ioVariableMap,
-                                           !SemanticExpressionForGeneration outExpression)
+  abstract proc analyzeSemanticExpression (?usefulnessCallerEntityName: let inUsefulnessCallerEntityName : LocatedString,
+                                           ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                                           ?inferenceType: let inType : UnifiedTypeMapEntry,
+                                           let inAnalysisContext : AnalysisContext,
+                                           ?!ioTypeMap : UnifiedTypeMap,
+                                           ?!ioVariableMap : LocalVarManager,
+                                           !outExpression : SemanticExpressionForGeneration)
 
 }
 
@@ -104,11 +104,11 @@ func FormalArgumentPassingModeAST.formalArgumentMessage () -> String {
 //--------------------------------------------------------------------------------------------------
 
 struct FormalParameterAST {
-  public let LocatedString mFormalSelector
-  public let FormalArgumentPassingModeAST mFormalArgumentPassingMode
-  public let LocatedString mFormalArgumentTypeName
-  public let LocatedString mFormalArgumentName
-  public let Bool mIsUnused
+  public let mFormalSelector : LocatedString
+  public let mFormalArgumentPassingMode : FormalArgumentPassingModeAST
+  public let mFormalArgumentTypeName : LocatedString
+  public let mFormalArgumentName : LocatedString
+  public let mIsUnused : Bool
 }
 
 
@@ -138,11 +138,11 @@ func [FormalParameterAST].keyRepresentation () -> String {
 //--------------------------------------------------------------------------------------------------
 
 struct FormalInputParameterAST {
-  public let LocatedString mFormalSelector
-  public let LocatedString mFormalArgumentTypeName
-  public let LocatedString mFormalArgumentName
-  public let Bool mIsUnused
-  public let Bool mIsConstant
+  public let mFormalSelector : LocatedString
+  public let mFormalArgumentTypeName : LocatedString
+  public let mFormalArgumentName : LocatedString
+  public let mIsUnused : Bool
+  public let mIsConstant : Bool
 }
 
 func [FormalInputParameterAST].initializerSignature () -> String {
@@ -160,12 +160,12 @@ func [FormalInputParameterAST].initializerSignature () -> String {
 
 abstract class AbstractInputParameter {
 
-  abstract proc analyzeInputParameter (let AnalysisContext inAnalysisContext,
-                                       ?!UnifiedTypeMap ioTypeMap,
-                                       let LexicalTypeEnum inRequiredLexicalType,
-                                       let String inLexicalAttributeName,
-                                       ?![TerminalCheckAssignement] ioTerminalCheckAssignementList,
-                                       ?!LocalVarManager ioVariableMap)
+  abstract proc analyzeInputParameter (let inAnalysisContext : AnalysisContext,
+                                       ?!ioTypeMap : UnifiedTypeMap,
+                                       let inRequiredLexicalType : LexicalTypeEnum,
+                                       let inLexicalAttributeName : String,
+                                       ?!ioTerminalCheckAssignementList : [TerminalCheckAssignement],
+                                       ?!ioVariableMap : LocalVarManager)
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -176,53 +176,53 @@ final class InputParameterAnonymousVariable : AbstractInputParameter {
 //--------------------------------------------------------------------------------------------------
 
 final class InputParameterVariable : AbstractInputParameter {
-  public let LocatedString mActualParameterName
+  public let mActualParameterName : LocatedString
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class InputParameterDeclaredVariable : AbstractInputParameter {
-  public let LocatedString mActualParameterTypeName
-  public let LocatedString mActualParameterName
+  public let mActualParameterTypeName : LocatedString
+  public let mActualParameterName : LocatedString
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class InputParameterDeclaredConstant : AbstractInputParameter {
-  public let LocatedString mActualParameterTypeName
-  public let LocatedString mActualParameterName
+  public let mActualParameterTypeName : LocatedString
+  public let mActualParameterName : LocatedString
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct ActualInputParameterAST {
-  public let LocatedString mActualSelector
-  public let AbstractInputParameter mInputParameter
+  public let mActualSelector : LocatedString
+  public let mInputParameter : AbstractInputParameter
 }
 
 //--------------------------------------------------------------------------------------------------
 
 abstract class SyntaxInstructionAST {
-  public let Location mInstructionLocation
+  public let mInstructionLocation : Location
 
-  abstract proc analyzeSyntaxInstruction (let LocatedString inUsefulnessCallerEntityName,
-                                          ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                          let AnalysisContext inAnalysisContext,
-                                          ?!UnifiedTypeMap ioTypeMap,
-                                          let Bool inHasTranslateFeature,
-                                          let TerminalMap inTerminalMap,
-                                          let String inLexiqueName,
-                                          let NonterminalMap inNonterminalMap,
-                                          let String inComponentName,
-                                          let StringSet inIndexNameSet,
-                                          ?![SemanticInstructionForGeneration] ioInstructionListForGeneration,
-                                          ?!LocalVarManager ioVariableMap,
-                                          ?!U32 ioSelectMethodCount)
+  abstract proc analyzeSyntaxInstruction (let inUsefulnessCallerEntityName : LocatedString,
+                                          ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                                          let inAnalysisContext : AnalysisContext,
+                                          ?!ioTypeMap : UnifiedTypeMap,
+                                          let inHasTranslateFeature : Bool,
+                                          let inTerminalMap : TerminalMap,
+                                          let inLexiqueName : String,
+                                          let inNonterminalMap : NonterminalMap,
+                                          let inComponentName : String,
+                                          let inIndexNameSet : StringSet,
+                                          ?!ioInstructionListForGeneration : [SemanticInstructionForGeneration],
+                                          ?!ioVariableMap : LocalVarManager,
+                                          ?!ioSelectMethodCount : U32)
 
-  abstract proc transformInstructionForGrammarAnalysis (?!usedTerminalMap: TerminalSymbolsMapForGrammarAnalysis ioActuallyUsedTerminalSymbolMap,
-                                                        ?nonTerminalSymbolMap:let NonTerminalSymbolMapForGrammarAnalysis inNonTerminalSymbolMap,
-                                                        ?!addedTerminalIndex:U32 ioAddedNonTerminalIndex,
-                                                        ?![AbstractSyntaxInstructionForGrammarAnalysis] ioSyntaxInstructionList)
+  abstract proc transformInstructionForGrammarAnalysis (?!usedTerminalMap: ioActuallyUsedTerminalSymbolMap : TerminalSymbolsMapForGrammarAnalysis,
+                                                        ?nonTerminalSymbolMap:let inNonTerminalSymbolMap : NonTerminalSymbolMapForGrammarAnalysis,
+                                                        ?!addedTerminalIndex:ioAddedNonTerminalIndex : U32,
+                                                        ?!ioSyntaxInstructionList : [AbstractSyntaxInstructionForGrammarAnalysis])
 
 }
 
@@ -230,14 +230,14 @@ abstract class SyntaxInstructionAST {
 
 abstract class SemanticInstructionAST : SyntaxInstructionAST {
 
-  abstract proc enterInstructionInSemanticContext (?!UnifiedTypeMap ioTypeMap)
+  abstract proc enterInstructionInSemanticContext (?!ioTypeMap : UnifiedTypeMap)
 
-  abstract proc analyzeSemanticInstruction (let LocatedString inUsefulnessCallerEntityName,
-                                            ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                            let AnalysisContext inAnalysisContext,
-                                            ?!UnifiedTypeMap ioTypeMap,
-                                            ?![SemanticInstructionForGeneration] ioInstructionListForGeneration,
-                                            ?!LocalVarManager ioVariableMap)
+  abstract proc analyzeSemanticInstruction (let inUsefulnessCallerEntityName : LocatedString,
+                                            ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                                            let inAnalysisContext : AnalysisContext,
+                                            ?!ioTypeMap : UnifiedTypeMap,
+                                            ?!ioInstructionListForGeneration : [SemanticInstructionForGeneration],
+                                            ?!ioVariableMap : LocalVarManager)
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -247,33 +247,33 @@ abstract class SemanticInstructionAST : SyntaxInstructionAST {
 //--------------------------------------------------------------------------------------------------
 
 struct NonTerminalLabelAST {
-  public let LocatedString mLabelName
-  public let [FormalParameterAST] mFormalArgumentList
-  public let Location mEndOfArgumentLocation
+  public let mLabelName : LocatedString
+  public let mFormalArgumentList : [FormalParameterAST]
+  public let mEndOfArgumentLocation : Location
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct NonterminalDeclarationAST {
-  public let LocatedString mNonterminalName
-  public let [NonTerminalLabelAST] mLabels
+  public let mNonterminalName : LocatedString
+  public let mLabels : [NonTerminalLabelAST]
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct SyntaxRuleLabelAST {
-  public let LocatedString mLabelName
-  public let [FormalParameterAST] mFormalArguments
-  public let Location mEndOfArgumentLocation
-  public let [SyntaxInstructionAST] mSyntaxInstructionList
-  public let Location mEndOfInstructionList
+  public let mLabelName : LocatedString
+  public let mFormalArguments : [FormalParameterAST]
+  public let mEndOfArgumentLocation : Location
+  public let mSyntaxInstructionList : [SyntaxInstructionAST]
+  public let mEndOfInstructionList : Location
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct SyntaxRuleAST {
-  public let LocatedString mNonterminalName
-  public let [SyntaxRuleLabelAST] mLabelList
+  public let mNonterminalName : LocatedString
+  public let mLabelList : [SyntaxRuleLabelAST]
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -283,29 +283,29 @@ struct SyntaxRuleAST {
 //--------------------------------------------------------------------------------------------------
 
 struct SyntaxInstructionListAST {
-  public let [SyntaxInstructionAST] mSyntaxInstructionList
-  public let Location mEndOf_instructions
+  public let mSyntaxInstructionList : [SyntaxInstructionAST]
+  public let mEndOf_instructions : Location
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class Galgas3SyntaxComponentAST : SemanticDeclarationAST {
-  public let LocatedString mSyntaxComponentName
-  public let LocatedString mLexiqueName
-  public let [NonterminalDeclarationAST] mNonterminalDeclarationList
-  public let [SyntaxRuleAST] mRuleList
-  public let Bool mHasTranslateFeature
+  public let mSyntaxComponentName : LocatedString
+  public let mLexiqueName : LocatedString
+  public let mNonterminalDeclarationList : [NonterminalDeclarationAST]
+  public let mRuleList : [SyntaxRuleAST]
+  public let mHasTranslateFeature : Bool
 
  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInGraph
-    (?!SemanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
-    ?!EquatableExtensionMap _ioEquatableExtensionMap,
-    ?!ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
-    ?!ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
-    ?!ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
-    ?!ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
-    ?![SemanticDeclarationAST] _ioExtensionOverrideDefinitionList ) {
+    (?!ioSemanticTypePrecedenceGraph : SemanticTypePrecedenceGraph,
+    ?!_ioEquatableExtensionMap : EquatableExtensionMap,
+    ?!_ioExtensionInitializerForBuildingContext : ExtensionInitializerForBuildingContext,
+    ?!_ioExtensionMethodMapForBuildingContext : ExtensionMethodMapForBuildingContext,
+    ?!_ioExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
+    ?!_ioExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
+    ?!_ioExtensionOverrideDefinitionList : [SemanticDeclarationAST] ) {
     let key = LocatedString ("syntax " + self.mSyntaxComponentName, self.mSyntaxComponentName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
     !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: @("lexique " + self.mLexiqueName, self.mLexiqueName.location))
@@ -328,43 +328,43 @@ final class Galgas3SyntaxComponentAST : SemanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 struct SyntaxComponentAST {
-  public let LocatedString mSyntaxComponentName
-  public let LocatedString mImportedLexiqueFilePath
-  public let [NonterminalDeclarationAST] mNonterminalDeclarationList
-  public let [SyntaxRuleAST] mRuleList
-  public let Bool mHasTranslateFeature
+  public let mSyntaxComponentName : LocatedString
+  public let mImportedLexiqueFilePath : LocatedString
+  public let mNonterminalDeclarationList : [NonterminalDeclarationAST]
+  public let mRuleList : [SyntaxRuleAST]
+  public let mHasTranslateFeature : Bool
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct Galgas3SyntaxExtensionAST {
-  public let LocatedString mSyntaxComponentName
-  public let [NonterminalDeclarationAST] mNonterminalDeclarationList
-  public let [SyntaxRuleAST] mRuleList
+  public let mSyntaxComponentName : LocatedString
+  public let mNonterminalDeclarationList : [NonterminalDeclarationAST]
+  public let mRuleList : [SyntaxRuleAST]
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct PrologueEpilogueAST {
-  public let [SemanticInstructionAST] mInstructionList
-  public let Location mEndOfInstructionList
+  public let mInstructionList : [SemanticInstructionAST]
+  public let mEndOfInstructionList : Location
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct GalgasDeclarationAST {
-  public var [SemanticDeclarationAST] mDeclarationList = @()
-  public var StringSet implicitTypeDeclarationSet = @()
-  public var [SyntaxComponentAST] mSyntaxComponentList = @()
-  public var SyntaxExtensions mSyntaxExtensions = @()
-  public var [GalgasGUIComponentAST] mGUIComponentList = @()
-  public var [PrologueEpilogueAST] mPrologueDeclarationList = @()
+  public var mDeclarationList : [SemanticDeclarationAST] = @()
+  public var implicitTypeDeclarationSet : StringSet = @()
+  public var mSyntaxComponentList : [SyntaxComponentAST] = @()
+  public var mSyntaxExtensions : SyntaxExtensions = @()
+  public var mGUIComponentList : [GalgasGUIComponentAST] = @()
+  public var mPrologueDeclarationList : [PrologueEpilogueAST] = @()
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  mutating proc getOptionalTypeName (!LocatedString outOptionalTypeName,
-                                     ?forTypeNamed: LocatedString inTypeName,
-                                     ?isPredefined: let Bool inPredefined) {
+  mutating proc getOptionalTypeName (!outOptionalTypeName : LocatedString,
+                                     ?forTypeNamed: inTypeName : LocatedString,
+                                     ?isPredefined: let inPredefined : Bool) {
     outOptionalTypeName = makeOptionalTypeLName (!forTypeNamed: inTypeName)
     if not self.implicitTypeDeclarationSet.contains (outOptionalTypeName.string) then
       self.implicitTypeDeclarationSet ++= outOptionalTypeName.string

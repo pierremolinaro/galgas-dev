@@ -1,7 +1,7 @@
 
 
 struct MySorted {
-  let String mValue
+  let mValue : String
 }
 
 sortedarray MySortedArray : MySorted {

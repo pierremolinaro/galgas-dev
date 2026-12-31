@@ -22,15 +22,15 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-let Bool gGenerateFewHeaderFiles = true
+let gGenerateFewHeaderFiles : Bool = true
 
 //--------------------------------------------------------------------------------------------------
 
 struct FunctionSignatureElement {
-  public let LocatedString mFormalSelector
-  public let UnifiedTypeMapEntry mFormalArgumentType
-  public let String mFormalArgumentName
-  public let Bool isConstant
+  public let mFormalSelector : LocatedString
+  public let mFormalArgumentType : UnifiedTypeMapEntry
+  public let mFormalArgumentName : String
+  public let isConstant : Bool
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -64,9 +64,9 @@ extension [FunctionSignatureElement] {
 //--------------------------------------------------------------------------------------------------
 
 map ClassFunctionMap {
-  public let [FunctionSignatureElement] argumentTypeList #initArgLabel
-  public let Bool hasCompilerArgument #initArgLabel
-  public let UnifiedTypeMapEntry returnedType #initArgLabel
+  public let argumentTypeList : [FunctionSignatureElement] #initArgLabel
+  public let hasCompilerArgument : Bool #initArgLabel
+  public let returnedType : UnifiedTypeMapEntry #initArgLabel
 
   #insertOrReplaceSetter
   #insertSetter insertKey #errorMessage "the '%K' class function has been already defined"
@@ -78,16 +78,16 @@ map ClassFunctionMap {
 //--------------------------------------------------------------------------------------------------
 
 map InitializerMap { // Key is argument signature
-  public let [FunctionSignatureElement] mArgumentTypeList
-  public let Bool hasCompilerArgument #initArgLabel
+  public let mArgumentTypeList : [FunctionSignatureElement]
+  public let hasCompilerArgument : Bool #initArgLabel
 
   #insertSetter insertKey #errorMessage "the '%K' initializer has been already defined"
   #searchMethod searchKey #errorMessage "the '%K' initializer is not declared"
 
-  mutating proc enter (?args: [FormalInputParameterAST] inFormalArguments,
-                       ?hasCompilerArg: Bool inHasCompilerArg,
-                       ?!UnifiedTypeMap ioTypeMap) {
-   var [FunctionSignatureElement] formalParameterList = @()
+  mutating proc enter (?args: inFormalArguments : [FormalInputParameterAST],
+                       ?hasCompilerArg: inHasCompilerArg : Bool,
+                       ?!ioTypeMap : UnifiedTypeMap) {
+   var formalParameterList : [FunctionSignatureElement] = @()
     for argument in inFormalArguments do
       formalParameterList ++= @(
         argument.mFormalSelector,
@@ -127,10 +127,10 @@ enum MethodKind #equatable {
 //--------------------------------------------------------------------------------------------------
 
 struct OptionalMethodSignatureElement {
-  public let Bool mInputArgument // true -> input, false -> output
-  public let LocatedString mFormalSelector
-  public let UnifiedTypeMapEntry mFormalArgumentType
-  public let String mFormalArgumentName
+  public let mInputArgument : Bool // true -> input, false -> output
+  public let mFormalSelector : LocatedString
+  public let mFormalArgumentType : UnifiedTypeMapEntry
+  public let mFormalArgumentName : String
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -140,12 +140,12 @@ struct OptionalMethodSignatureElement {
 //--------------------------------------------------------------------------------------------------
 
 map GetterMap {
-  public let MethodKind mKind
-  public let [FunctionSignatureElement] mArgumentTypeList
-  public let Location mDeclarationLocation
-  public let Bool mHasCompilerArgument
-  public let UnifiedTypeMapEntry mReturnedType
-  public let MethodQualifier mQualifier
+  public let mKind : MethodKind
+  public let mArgumentTypeList : [FunctionSignatureElement]
+  public let mDeclarationLocation : Location
+  public let mHasCompilerArgument : Bool
+  public let mReturnedType : UnifiedTypeMapEntry
+  public let mQualifier : MethodQualifier
 
   #insertSetter insertKey #errorMessage "the '%K' func is already declared"
   #searchMethod searchKey #errorMessage "the '%K' func is not declared"
@@ -160,19 +160,19 @@ map GetterMap {
 //--------------------------------------------------------------------------------------------------
 
 struct FormalParameterSignatureElement {
-  public let LocatedString mFormalSelector
-  public let UnifiedTypeMapEntry mFormalArgumentType
-  public let FormalArgumentPassingModeAST mFormalArgumentPassingMode
-  public let String mFormalArgumentName
+  public let mFormalSelector : LocatedString
+  public let mFormalArgumentType : UnifiedTypeMapEntry
+  public let mFormalArgumentPassingMode : FormalArgumentPassingModeAST
+  public let mFormalArgumentName : String
 }
 
 //--------------------------------------------------------------------------------------------------
 
 map SetterMap {
-  public let MethodKind mKind
-  public let [FormalParameterSignatureElement] mParameterList
-  public let Bool mHasCompilerArgument
-  public let MethodQualifier mQualifier
+  public let mKind : MethodKind
+  public let mParameterList : [FormalParameterSignatureElement]
+  public let mHasCompilerArgument : Bool
+  public let mQualifier : MethodQualifier
 
   #insertOrReplaceSetter
   #insertSetter insertKey #errorMessage "the '%K' mutating proc is already declared"
@@ -186,11 +186,11 @@ map SetterMap {
 //--------------------------------------------------------------------------------------------------
 
 map InstanceMethodMap {
-  public let MethodKind mKind
-  public let [FormalParameterSignatureElement] mParameterList
-  public let Location mDeclarationLocation
-  public let Bool mHasCompilerArgument
-  public let MethodQualifier mQualifier
+  public let mKind : MethodKind
+  public let mParameterList : [FormalParameterSignatureElement]
+  public let mDeclarationLocation : Location
+  public let mHasCompilerArgument : Bool
+  public let mQualifier : MethodQualifier
 
   #insertSetter insertKey #errorMessage "the '%K' instance proc is already declared"
   #searchMethod searchKey #errorMessage "the '%K' instance proc is not declared"
@@ -204,8 +204,8 @@ map InstanceMethodMap {
 //--------------------------------------------------------------------------------------------------
 
 map ClassMethodMap {
-  public let [FormalParameterSignatureElement] mParameterList
-  public let Bool mHasCompilerArgument
+  public let mParameterList : [FormalParameterSignatureElement]
+  public let mHasCompilerArgument : Bool
   #insertOrReplaceSetter
   #insertSetter insertKey #errorMessage "the '%K' type proc is already declared"
   #searchMethod searchKey #errorMessage "the '%K' type proc is not declared"
@@ -218,8 +218,8 @@ map ClassMethodMap {
 //--------------------------------------------------------------------------------------------------
 
 struct EnumerationDescriptor {
-  public let UnifiedTypeMapEntry mEnumeratedType
-  public let String mEnumerationName
+  public let mEnumeratedType : UnifiedTypeMapEntry
+  public let mEnumerationName : String
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -229,11 +229,11 @@ struct EnumerationDescriptor {
 //--------------------------------------------------------------------------------------------------
 
 struct TypedProperty {
-  public let UnifiedTypeMapEntry typeEntry
-  public let LocatedString name
-  public let PropertyInCollectionInitializationAST initialization
-  public let Bool hasSetter #initArgLabel
-  public let Bool hasSelector #initArgLabel
+  public let typeEntry : UnifiedTypeMapEntry
+  public let name : LocatedString
+  public let initialization : PropertyInCollectionInitializationAST
+  public let hasSetter : Bool #initArgLabel
+  public let hasSelector : Bool #initArgLabel
 }
 
 func [TypedProperty].initializerSignature () -> String {
@@ -251,9 +251,9 @@ func [TypedProperty].initializerSignature () -> String {
 //--------------------------------------------------------------------------------------------------
 
 map PropertyMap {
-  public let AccessControl mAccessControl
-  public let Bool mIsConstant
-  public let UnifiedTypeMapEntry mPropertyType
+  public let mAccessControl : AccessControl
+  public let mIsConstant : Bool
+  public let mPropertyType : UnifiedTypeMapEntry
   #insertSetter insertKey #errorMessage "the '%K' property has been already declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' property is not declared"
 }
@@ -269,8 +269,8 @@ enum HeaderKind {
 //--------------------------------------------------------------------------------------------------
 
 struct AssociatedValueDescriptor #equatable {
-  let UnifiedTypeMapEntry type
-  let String name
+  let type : UnifiedTypeMapEntry
+  let name : String
 }
 
 extension [AssociatedValueDescriptor] : #equatable {
@@ -279,8 +279,8 @@ extension [AssociatedValueDescriptor] : #equatable {
 //--------------------------------------------------------------------------------------------------
 
 map ConstantIndexMap #equatable {
-  public let U32 mIndex
-  public let [AssociatedValueDescriptor] mAssociatedTypeList
+  public let mIndex : U32
+  public let mAssociatedTypeList : [AssociatedValueDescriptor]
   #insertSetter insertKey #errorMessage "the '%K' constant is already declared"
   #searchMethod searchKey #errorMessage "the '%K' constant is not declared"
 }

@@ -29,8 +29,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <template_string_instruction> (?!GalgasDeclarationAST _ioDeclarations,
-                                      !TemplateStringAbstractInstructionAST outInstruction) {
+  rule <template_string_instruction> (?!_ioDeclarations : GalgasDeclarationAST,
+                                      !outInstruction : TemplateStringAbstractInstructionAST) {
     $!^$
     outInstruction = TemplateStringInstructionApplyColumnAST ()
   }
@@ -47,17 +47,17 @@ final class TemplateStringInstructionApplyColumnAST : TemplateStringAbstractInst
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterExpressionInSemanticContext (?!UnifiedTypeMap _ioTypeMap) {
+  override proc enterExpressionInSemanticContext (?!_ioTypeMap : UnifiedTypeMap) {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc templateInstructionAnalysis (let LocatedString _inUsefulnessCallerEntityName,
-                                             ?!UsefulEntitiesGraph _ioUsefulEntitiesGraph,
-                                             let AnalysisContext _inAnalysisContext,
-                                             ?!UnifiedTypeMap _ioTypeMap,
-                                             ?!LocalVarManager _ioVariableMap,
-                                             ?![TemplateStringInstructionForGeneration] ioInstructionList) {
+  override proc templateInstructionAnalysis (let _inUsefulnessCallerEntityName : LocatedString,
+                                             ?!_ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                                             let _inAnalysisContext : AnalysisContext,
+                                             ?!_ioTypeMap : UnifiedTypeMap,
+                                             ?!_ioVariableMap : LocalVarManager,
+                                             ?!ioInstructionList : [TemplateStringInstructionForGeneration]) {
     ioInstructionList ++= TemplateStringInstructionApplyColumnForGeneration ()
   }
 
@@ -73,13 +73,13 @@ final class TemplateStringInstructionApplyColumnForGeneration : TemplateStringIn
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc templateCodeGeneration (String inTargetVarCppName,
-                                        String inColumnVarCppName,
-                                        ?!String ioGeneratedCode,
-                                        ?!StringSet _ioInclusionSet,
-                                        ?!U32 _ioTemporaryVariableIndex,
-                                        ?!StringSet _ioUnusedVariableCppNameSet,
-                                        ?!Bool ioUseColumnMarker) {
+  override proc templateCodeGeneration (inTargetVarCppName : String,
+                                        inColumnVarCppName : String,
+                                        ?!ioGeneratedCode : String,
+                                        ?!_ioInclusionSet : StringSet,
+                                        ?!_ioTemporaryVariableIndex : U32,
+                                        ?!_ioUnusedVariableCppNameSet : StringSet,
+                                        ?!ioUseColumnMarker : Bool) {
     ioUseColumnMarker = true
     ioGeneratedCode += inTargetVarCppName + ".appendSpacesUntilColumn (" + inColumnVarCppName + ") ;\n"
   }

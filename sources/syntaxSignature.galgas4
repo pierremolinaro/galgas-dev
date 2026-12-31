@@ -27,8 +27,8 @@
 //--------------------------------------------------------------------------------------------------
 
 proc SemanticInstructionForGeneration.appendSyntaxSignature ( // Capture all semantic instructions
-  let String _inPosfix,
-  ?![SemanticInstructionForGeneration] _ioInstructionListForGeneration) {
+  let _inPosfix : String,
+  ?!_ioInstructionListForGeneration : [SemanticInstructionForGeneration]) {
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -70,7 +70,7 @@ func compareSyntaxSignature (
      result = ref.compareInstructionSyntaxSignature (test)
   end
   if result & (inReferenceSignature.count < inTestedSignature.count) then
-    let SemanticInstructionForGeneration instruction = inTestedSignature [inReferenceSignature.count]
+    let instruction : SemanticInstructionForGeneration = inTestedSignature [inReferenceSignature.count]
     if let si = instruction as? SyntaxInstructionForGeneration then
       error si.mInstructionLocation
       :"syntax signature error, exceeding instruction; this branch has more syntax instructions than reference branch"
@@ -80,7 +80,7 @@ func compareSyntaxSignature (
   elsif result & (inReferenceSignature.count > inTestedSignature.count) then
     error inErrorLocation
     :"syntax signature error, missing instruction; this branch has less syntax instructions than reference branch"
-    let SemanticInstructionForGeneration instruction = inReferenceSignature [inTestedSignature.count]
+    let instruction : SemanticInstructionForGeneration = inReferenceSignature [inTestedSignature.count]
     if let si = instruction as? SyntaxInstructionForGeneration then
       error si.mInstructionLocation
       :"this is the syntax instruction in reference branch that corresponds to the first missing instruction"

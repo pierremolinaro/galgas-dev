@@ -22,8 +22,8 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-proc handleNonTerminalDeclarations (?!NonTerminalSymbolMapForGrammarAnalysis ioNonTerminalMapForGrammarAnalysis,
-                                    let [NonterminalDeclarationAST] inNonterminalDeclarationList) {
+proc handleNonTerminalDeclarations (?!ioNonTerminalMapForGrammarAnalysis : NonTerminalSymbolMapForGrammarAnalysis,
+                                    let inNonterminalDeclarationList : [NonterminalDeclarationAST]) {
   for nonTerminal in inNonterminalDeclarationList do
     if let entry = ioNonTerminalMapForGrammarAnalysis [nonTerminal.mNonterminalName.string] then
       checkLabelMap (
@@ -44,8 +44,8 @@ proc handleNonTerminalDeclarations (?!NonTerminalSymbolMapForGrammarAnalysis ioN
 
 //--------------------------------------------------------------------------------------------------
 
-proc handleNonTerminalDeclarationsFromRuleList (?!NonTerminalSymbolMapForGrammarAnalysis ioNonTerminalMapForGrammarAnalysis,
-                                                let [SyntaxRuleAST] inRuleList) {
+proc handleNonTerminalDeclarationsFromRuleList (?!ioNonTerminalMapForGrammarAnalysis : NonTerminalSymbolMapForGrammarAnalysis,
+                                                let inRuleList : [SyntaxRuleAST]) {
   for aRule in inRuleList do
     var nonTerminalLabelListAST = [NonTerminalLabelAST] ()
     for aLabel in aRule.mLabelList do
@@ -74,17 +74,17 @@ proc handleNonTerminalDeclarationsFromRuleList (?!NonTerminalSymbolMapForGrammar
 
 //--------------------------------------------------------------------------------------------------
 
-proc buildRuleList (let NonTerminalSymbolMapForGrammarAnalysis inNonTerminalMapForGrammarAnalysis,
-                    let LocatedString inSyntaxComponentName,
-                    let [SyntaxRuleAST] inRuleList,
-                    ?!TerminalSymbolsMapForGrammarAnalysis ioActuallyUsedTerminalSymbolMap,
-                    ?![SyntaxComponentForGrammarAnalysis] ioSyntaxComponentListForGrammarAnalysis,
-                    ?!U32 ioAddedNonTerminalCount) {
+proc buildRuleList (let inNonTerminalMapForGrammarAnalysis : NonTerminalSymbolMapForGrammarAnalysis,
+                    let inSyntaxComponentName : LocatedString,
+                    let inRuleList : [SyntaxRuleAST],
+                    ?!ioActuallyUsedTerminalSymbolMap : TerminalSymbolsMapForGrammarAnalysis,
+                    ?!ioSyntaxComponentListForGrammarAnalysis : [SyntaxComponentForGrammarAnalysis],
+                    ?!ioAddedNonTerminalCount : U32) {
   var productionRulesList = [ProductionRuleForGrammarAnalysis] ()
   for aRule in inRuleList do
     inNonTerminalMapForGrammarAnalysis.searchKey (aRule.mNonterminalName, ?let nonTerminalIndex, ?*)
   //--- Retrieve instruction list from first label
-    let [SyntaxInstructionAST] parsedSyntaxInstructionList = aRule.mLabelList.first.mSyntaxInstructionList
+    let parsedSyntaxInstructionList : [SyntaxInstructionAST] = aRule.mLabelList.first.mSyntaxInstructionList
   //--- Transform instruction list
     var instructionList = [AbstractSyntaxInstructionForGrammarAnalysis] ()
     transformInstructionListForGrammarAnalysis (
@@ -110,11 +110,11 @@ proc buildRuleList (let NonTerminalSymbolMapForGrammarAnalysis inNonTerminalMapF
 
 //--------------------------------------------------------------------------------------------------
 
-proc checkLabelMap (let Location inNonTerminalLocation,
-                    let [NonTerminalLabelAST] inLabels,
-                    let Location inOriginalNonTerminalLocation,
-                    let NonterminalSymbolLabelMapForGrammarAnalysis inNonterminalSymbolLabelMapForGrammarAnalysis) {
-  var StringSet labelStringSet = @()
+proc checkLabelMap (let inNonTerminalLocation : Location,
+                    let inLabels : [NonTerminalLabelAST],
+                    let inOriginalNonTerminalLocation : Location,
+                    let inNonterminalSymbolLabelMapForGrammarAnalysis : NonterminalSymbolLabelMapForGrammarAnalysis) {
+  var labelStringSet : StringSet = @()
   for aLabel in inLabels do
     labelStringSet ++= aLabel.mLabelName.string
     inNonterminalSymbolLabelMapForGrammarAnalysis.searchKey (aLabel.mLabelName, ?let formalParametersList)

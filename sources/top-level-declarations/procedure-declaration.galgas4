@@ -23,7 +23,7 @@ syntax extension galgas4Syntax {
   //    R O U T I N E    D E C L A R A T I O N
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <declaration> (?!GalgasDeclarationAST ioDeclarations) {
+  rule <declaration> (?!ioDeclarations : GalgasDeclarationAST) {
     $proc$
     var isUsefull = false
     repeat
@@ -53,7 +53,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <declaration> (?!GalgasDeclarationAST ioDeclarations) {
+  rule <declaration> (?!ioDeclarations : GalgasDeclarationAST) {
     $private$
     $proc$
     var isUsefull = false
@@ -89,19 +89,19 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class ProcDeclarationAST : ExternProcedureDeclarationAST {
-  private let [SemanticInstructionAST] mRoutineInstructionList
-  private let Location mEndOfRoutineInstructionList
+  private let mRoutineInstructionList : [SemanticInstructionAST]
+  private let mEndOfRoutineInstructionList : Location
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInSemanticContext (
-    ?!EquatableExtensionMap _ioEquatableExtensionMap,
-    let ExtensionInitializerForBuildingContext _inExtensionInitializerMapForBuildingContext,
-    let ExtensionMethodMapForBuildingContext _inExtensionMethodMapForBuildingContext,
-    let ExtensionGetterMapForBuildingContext _inExtensionGetterMapForBuildingContext,
-    let ExtensionSetterMapForBuildingContext _inExtensionSetterMapForBuildingContext,
-    ?!UnifiedTypeMap ioTypeMap,
-    ?!SemanticContext ioSemanticContext ) {
+    ?!_ioEquatableExtensionMap : EquatableExtensionMap,
+    let _inExtensionInitializerMapForBuildingContext : ExtensionInitializerForBuildingContext,
+    let _inExtensionMethodMapForBuildingContext : ExtensionMethodMapForBuildingContext,
+    let _inExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
+    let _inExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
+    ?!ioTypeMap : UnifiedTypeMap,
+    ?!ioSemanticContext : SemanticContext ) {
   //--- Build signature
     var routineSignature = [FormalParameterSignatureElement] ()
     for argument in self.mFormalArgumentListAST do
@@ -124,13 +124,13 @@ final class ProcDeclarationAST : ExternProcedureDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![LocatedString] ioUsefulnessRootEntities,
-                                  ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  let String _inProductDirectory,
-                                  let SemanticContext inSemanticContext,
-                                  ?!UnifiedTypeMap ioTypeMap,
-                                  let PredefinedTypes inPredefinedTypes,
-                                  ?![SemanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
+  override proc semanticAnalysis (?!ioUsefulnessRootEntities : [LocatedString],
+                                  ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                                  let _inProductDirectory : String,
+                                  let inSemanticContext : SemanticContext,
+                                  ?!ioTypeMap : UnifiedTypeMap,
+                                  let inPredefinedTypes : PredefinedTypes,
+                                  ?!ioSemanticDeclarationListForGeneration : [SemanticDeclarationForGeneration]) {
   //---
     var routineSignature = [FormalParameterSignatureElement] ()
     for argument in self.mFormalArgumentListAST do
@@ -187,14 +187,14 @@ final class ProcDeclarationAST : ExternProcedureDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 final class RoutineImplementationForGeneration : RoutinePrototypeDeclarationForGeneration {
-  private let Bool mGenerateStatic
-  private let [SemanticInstructionForGeneration] mRoutineInstructionList
+  private let mGenerateStatic : Bool
+  private let mRoutineInstructionList : [SemanticInstructionForGeneration]
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendSpecificImplementation (let UnifiedTypeMap _inTypeMap,
-                                              ?!StringSet ioInclusionSet,
-                                              !String outImplementation) {
+  override proc appendSpecificImplementation (let _inTypeMap : UnifiedTypeMap,
+                                              ?!ioInclusionSet : StringSet,
+                                              !outImplementation : String) {
     if self.generateHeader then
       ioInclusionSet ++= "proc-" + self.routineMangledName.fileNameRepresentation
     end

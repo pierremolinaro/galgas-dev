@@ -2,9 +2,9 @@
 
 proc testsuite_strings() {
   println ("*************************************** begin of string test")
-  let String command = "echo accentué"
+  let command : String = "echo accentué"
   println (command.description)
-  let String result = command.popen
+  let result : String = command.popen
   println (result.description)
 }
 

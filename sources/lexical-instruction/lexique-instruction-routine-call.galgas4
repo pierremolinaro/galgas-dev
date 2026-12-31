@@ -24,9 +24,9 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_instruction> (?![LexicalInstructionAST] ioInstructionList) {
+  rule <lexical_instruction> (?!ioInstructionList : [LexicalInstructionAST]) {
     $identifier$ (?let LocatedString actionName)
-    var [AbstractLexicalRoutineActualArgumentAST] actualArgumentList = @()
+    var actualArgumentList : [AbstractLexicalRoutineActualArgumentAST] = @()
     $($
     repeat
     while
@@ -40,7 +40,7 @@ syntax extension galgas4Syntax {
       $identifier$ (?let LocatedString attributeName)
       actualArgumentList ++= LexicalAttributeInputOutputArgumentAST (passingModeLocation, attributeName)
     end
-    var [LocatedString] errorMessageList = @()
+    var errorMessageList : [LocatedString] = @()
     select
     or
       $error$
@@ -71,13 +71,13 @@ abstract class AbstractLexicalRoutineActualArgumentAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  protected let Location mActualPassingModeLocation
+  protected let mActualPassingModeLocation : Location
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  abstract proc checkLexicalRoutineCallArgument (?!LexiqueAnalysisContext _ioLexiqueAnalysisContext,
-                                                 LexicalArgumentModeAST _inLexicalRoutineFormalArgumentMode,
-                                                 LexicalTypeEnum _inLexicalRoutineFormalArgumentType)
+  abstract proc checkLexicalRoutineCallArgument (?!_ioLexiqueAnalysisContext : LexiqueAnalysisContext,
+                                                 _inLexicalRoutineFormalArgumentMode : LexicalArgumentModeAST,
+                                                 _inLexicalRoutineFormalArgumentType : LexicalTypeEnum)
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -94,7 +94,7 @@ abstract class AbstractLexicalRoutineActualArgumentAST {
 //--------------------------------------------------------------------------------------------------
 
 final class LexicalAttributeInputOutputArgumentAST : AbstractLexicalRoutineActualArgumentAST {
-  private let LocatedString mAttributeName
+  private let mAttributeName : LocatedString
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -104,9 +104,9 @@ final class LexicalAttributeInputOutputArgumentAST : AbstractLexicalRoutineActua
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalRoutineCallArgument (?!LexiqueAnalysisContext ioLexiqueAnalysisContext,
-                                            LexicalArgumentModeAST inLexicalRoutineFormalArgumentMode,
-                                            LexicalTypeEnum inLexicalRoutineFormalArgumentType) {
+  override proc checkLexicalRoutineCallArgument (?!ioLexiqueAnalysisContext : LexiqueAnalysisContext,
+                                            inLexicalRoutineFormalArgumentMode : LexicalArgumentModeAST,
+                                            inLexicalRoutineFormalArgumentType : LexicalTypeEnum) {
   //--- Check attribute definition
     ioLexiqueAnalysisContext.mLexicalAttributeMap.searchKey (
       self.mAttributeName,
@@ -140,7 +140,7 @@ final class LexicalAttributeInputOutputArgumentAST : AbstractLexicalRoutineActua
 //--------------------------------------------------------------------------------------------------
 
 final class LexicalFormalInputArgumentAST : AbstractLexicalRoutineActualArgumentAST {
-  private let LexicalRoutineOrFunctionFormalInputArgumentAST mRoutineOrFunctionFormalInputArgument
+  private let mRoutineOrFunctionFormalInputArgument : LexicalRoutineOrFunctionFormalInputArgumentAST
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -150,9 +150,9 @@ final class LexicalFormalInputArgumentAST : AbstractLexicalRoutineActualArgument
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalRoutineCallArgument (?!LexiqueAnalysisContext ioLexiqueAnalysisContext,
-                                             LexicalArgumentModeAST inLexicalRoutineFormalArgumentMode,
-                                             LexicalTypeEnum inLexicalRoutineFormalArgumentType) {
+  override proc checkLexicalRoutineCallArgument (?!ioLexiqueAnalysisContext : LexiqueAnalysisContext,
+                                             inLexicalRoutineFormalArgumentMode : LexicalArgumentModeAST,
+                                             inLexicalRoutineFormalArgumentType : LexicalTypeEnum) {
   //--- Check attribute definition
     self.mRoutineOrFunctionFormalInputArgument.checkLexicalRoutineFormalArgument
       (!?ioLexiqueAnalysisContext,
@@ -177,14 +177,14 @@ final class LexicalFormalInputArgumentAST : AbstractLexicalRoutineActualArgument
 //--------------------------------------------------------------------------------------------------
 
 final class LexicalRoutineCallInstructionAST : LexicalInstructionAST {
-  private let LocatedString mRoutineName
-  private let [AbstractLexicalRoutineActualArgumentAST] mActualArgumentList
-  private let [LocatedString] mErrorMessageList
+  private let mRoutineName : LocatedString
+  private let mActualArgumentList : [AbstractLexicalRoutineActualArgumentAST]
+  private let mErrorMessageList : [LocatedString]
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalInstruction (?!LexiqueAnalysisContext ioLexiqueAnalysisContext,
-                                         ?!LexicalTagMap _ioTagMap) {
+  override proc checkLexicalInstruction (?!ioLexiqueAnalysisContext : LexiqueAnalysisContext,
+                                         ?!_ioTagMap : LexicalTagMap) {
     ioLexiqueAnalysisContext.mLexicalRoutineMap.searchKey (
       self.mRoutineName,
       ?let lexicalRoutineFormalArgumentList,

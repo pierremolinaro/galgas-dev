@@ -24,13 +24,13 @@ syntax extension galgas4Syntax {
   //    GLOBAL CONSTANT DECLARATION
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <declaration> (?!GalgasDeclarationAST ioDeclarations) {
+  rule <declaration> (?!ioDeclarations : GalgasDeclarationAST) {
     $let$
     $identifier$ (?let functionName) indexing (functionDefinition)
     $:$
     <type_definition> (!?ioDeclarations, ?let resultTypeName)
     $=$
-    let [SemanticInstructionAST] functionInstructionList
+    let functionInstructionList : [SemanticInstructionAST]
     select
       <expression> (!?ioDeclarations, ?let SemanticExpressionAST expression)
       let assignment = AssignmentInstructionAST (
@@ -59,47 +59,13 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <declaration> (?!GalgasDeclarationAST ioDeclarations) {
-    $let$
-    <type_definition> (!?ioDeclarations, ?let resultTypeName)
-    $identifier$ (?let functionName) indexing (functionDefinition)
-    $=$
-    let [SemanticInstructionAST] functionInstructionList
-    select
-      <expression> (!?ioDeclarations, ?let SemanticExpressionAST expression)
-      let assignment = AssignmentInstructionAST (
-        .here,
-        "result".here,
-        .none,
-        expression
-      )
-      functionInstructionList = [assignment]
-    or
-      ${$
-      <semantic_instruction_list> (!?ioDeclarations, ?functionInstructionList)
-      $}$
-    end
-    let endOfFunctionInstructionList = Location.here
-    ioDeclarations.mDeclarationList ++= GlobalConstantDeclarationAST (
-      !isPredefined: false,
-      functionName,
-      resultTypeName,
-      functionInstructionList,
-      endOfFunctionInstructionList,
-      !isPrivate: false,
-      false
-    )
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  rule <declaration> (?!GalgasDeclarationAST ioDeclarations) {
+  rule <declaration> (?!ioDeclarations : GalgasDeclarationAST) {
     $private$
     $let$
     <type_definition> (!?ioDeclarations, ?let resultTypeName)
     $identifier$ (?let functionName) indexing (functionDefinition)
     $=$
-    let [SemanticInstructionAST] functionInstructionList
+    let functionInstructionList : [SemanticInstructionAST]
     select
       <expression> (!?ioDeclarations, ?let SemanticExpressionAST expression)
       let assignment = AssignmentInstructionAST (
@@ -135,12 +101,12 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class GlobalConstantDeclarationAST : SemanticDeclarationAST {
-  private let LocatedString mGlobalConstanteName
-  private let LocatedString mResultTypeName
-  private let [SemanticInstructionAST] mFunctionInstructionList
-  private let Location mEndOfFunctionInstructionList
-  private let Bool isPrivate #initArgLabel
-  private let Bool mIsUsefull
+  private let mGlobalConstanteName : LocatedString
+  private let mResultTypeName : LocatedString
+  private let mFunctionInstructionList : [SemanticInstructionAST]
+  private let mEndOfFunctionInstructionList : Location
+  private let isPrivate : Bool #initArgLabel
+  private let mIsUsefull : Bool
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -150,13 +116,13 @@ final class GlobalConstantDeclarationAST : SemanticDeclarationAST {
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  override proc enterDeclarationInSemanticContext (?!EquatableExtensionMap _ioEquatableExtensionMap,
-    let ExtensionInitializerForBuildingContext _inExtensionInitializerMapForBuildingContext,
-    let ExtensionMethodMapForBuildingContext _inExtensionMethodMapForBuildingContext,
-    let ExtensionGetterMapForBuildingContext _inExtensionGetterMapForBuildingContext,
-    let ExtensionSetterMapForBuildingContext _inExtensionSetterMapForBuildingContext,
-                                  ?!UnifiedTypeMap ioTypeMap,
-    ?!SemanticContext ioSemanticContext) {
+  override proc enterDeclarationInSemanticContext (?!_ioEquatableExtensionMap : EquatableExtensionMap,
+    let _inExtensionInitializerMapForBuildingContext : ExtensionInitializerForBuildingContext,
+    let _inExtensionMethodMapForBuildingContext : ExtensionMethodMapForBuildingContext,
+    let _inExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
+    let _inExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
+                                  ?!ioTypeMap : UnifiedTypeMap,
+    ?!ioSemanticContext : SemanticContext) {
   //--- Result type
     !?ioTypeMap.makeEntry (self.mResultTypeName, ?let UnifiedTypeMapEntry resultType)
   //--- Enter constant in global constant map
@@ -166,25 +132,25 @@ final class GlobalConstantDeclarationAST : SemanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
   override proc enterDeclarationInGraph
-    (?!SemanticTypePrecedenceGraph _ioSemanticTypePrecedenceGraph,
-    ?!EquatableExtensionMap _ioEquatableExtensionMap,
-    ?!ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
-    ?!ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
-    ?!ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
-    ?!ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
-    ?![SemanticDeclarationAST] ioExtensionOverrideDefinitionList) {
+    (?!_ioSemanticTypePrecedenceGraph : SemanticTypePrecedenceGraph,
+    ?!_ioEquatableExtensionMap : EquatableExtensionMap,
+    ?!_ioExtensionInitializerForBuildingContext : ExtensionInitializerForBuildingContext,
+    ?!_ioExtensionMethodMapForBuildingContext : ExtensionMethodMapForBuildingContext,
+    ?!_ioExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
+    ?!_ioExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
+    ?!ioExtensionOverrideDefinitionList : [SemanticDeclarationAST]) {
     ioExtensionOverrideDefinitionList ++= self
   }
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  override proc semanticAnalysis (?![LocatedString] ioUsefulnessRootEntities,
-                                  ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-    let String _inProductDirectory,
-    let SemanticContext inSemanticContext,
-                                  ?!UnifiedTypeMap ioTypeMap,
-    let PredefinedTypes inPredefinedTypes,
-    ?![SemanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration
+  override proc semanticAnalysis (?!ioUsefulnessRootEntities : [LocatedString],
+                                  ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+    let _inProductDirectory : String,
+    let inSemanticContext : SemanticContext,
+                                  ?!ioTypeMap : UnifiedTypeMap,
+    let inPredefinedTypes : PredefinedTypes,
+    ?!ioSemanticDeclarationListForGeneration : [SemanticDeclarationForGeneration]
 ) {
   //--- Useful entities graph
     let nameForUsefulness = functionNameForUsefulEntitiesGraph (self.mGlobalConstanteName)
@@ -235,10 +201,10 @@ final class GlobalConstantDeclarationAST : SemanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 final class GlobalConstantDeclarationForGeneration : SemanticDeclarationWithHeaderForGeneration {
-  private let String mFunctionName
-  private let UnifiedTypeMapEntry mReturnType
-  private let String mResultVariableCppName
-  private let [SemanticInstructionForGeneration] mFunctionInstructionList
+  private let mFunctionName : String
+  private let mReturnType : UnifiedTypeMapEntry
+  private let mResultVariableCppName : String
+  private let mFunctionInstructionList : [SemanticInstructionForGeneration]
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -248,8 +214,8 @@ final class GlobalConstantDeclarationForGeneration : SemanticDeclarationWithHead
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendDeclaration1 (?!StringSet _ioInclusionSet,
-                                   !String outHeader) {
+  override proc appendDeclaration1 (?!_ioInclusionSet : StringSet,
+                                   !outHeader : String) {
     outHeader = functionDeclarationGeneration (
       self.mFunctionName,
       [FormalInputParameterForGeneration] (),
@@ -259,9 +225,9 @@ final class GlobalConstantDeclarationForGeneration : SemanticDeclarationWithHead
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendSpecificImplementation (let UnifiedTypeMap _inTypeMap,
-                                              ?!StringSet ioInclusionSet,
-                                              !String outImplementation) {
+  override proc appendSpecificImplementation (let _inTypeMap : UnifiedTypeMap,
+                                              ?!ioInclusionSet : StringSet,
+                                              !outImplementation : String) {
     ioInclusionSet ++= "func-" + self.mFunctionName.fileNameRepresentation
     generateFunction (
       "onceFunction_" + self.mFunctionName.identifierRepresentation,

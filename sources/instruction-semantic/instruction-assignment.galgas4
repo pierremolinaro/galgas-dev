@@ -24,10 +24,10 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction> (?!GalgasDeclarationAST ioDeclarations,
-                               !SemanticInstructionAST outInstruction) {
+  rule <semantic_instruction> (?!ioDeclarations : GalgasDeclarationAST,
+                               !outInstruction : SemanticInstructionAST) {
     $identifier$ (?let mTargetVariableName)
-    let AssignmentSupplementAST supplement
+    let supplement : AssignmentSupplementAST
     select
       supplement = .none
     or
@@ -55,12 +55,12 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction> (?!GalgasDeclarationAST ioDeclarations,
-                               !SemanticInstructionAST outInstruction) {
+  rule <semantic_instruction> (?!ioDeclarations : GalgasDeclarationAST,
+                               !outInstruction : SemanticInstructionAST) {
     $self$
     $.$
     $identifier$ (?let mTargetVariableName)
-    let AssignmentSupplementAST supplement
+    let supplement : AssignmentSupplementAST
     select
       supplement = .none
     or
@@ -103,29 +103,29 @@ enum AssignmentSupplementAST {
 //--------------------------------------------------------------------------------------------------
 
 final class AssignmentInstructionAST : SemanticInstructionAST {
-  private let LocatedString mTargetVariableName
-  private let AssignmentSupplementAST mSupplement
-  private let SemanticExpressionAST mSourceExpression
+  private let mTargetVariableName : LocatedString
+  private let mSupplement : AssignmentSupplementAST
+  private let mSourceExpression : SemanticExpressionAST
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInstructionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
+  override proc enterInstructionInSemanticContext (?!ioTypeMap : UnifiedTypeMap) {
     self.mSourceExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticInstruction (
-                        let LocatedString inUsefulnessCallerEntityName,
-                        ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                        let AnalysisContext inAnalysisContext,
-                        ?!UnifiedTypeMap ioTypeMap,
-                        ?![SemanticInstructionForGeneration] ioInstructionListForGeneration,
-                        ?!LocalVarManager ioVariableMap) {
+                        let inUsefulnessCallerEntityName : LocatedString,
+                        ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                        let inAnalysisContext : AnalysisContext,
+                        ?!ioTypeMap : UnifiedTypeMap,
+                        ?!ioInstructionListForGeneration : [SemanticInstructionForGeneration],
+                        ?!ioVariableMap : LocalVarManager) {
   //--- Get target variable type
     !?ioVariableMap.neutralAccess (self.mTargetVariableName, ?let receiverType, ?*, ?*)
     var targetType = receiverType
-    let AssignmentSupplementIR supplementIR
+    let supplementIR : AssignmentSupplementIR
     switch self.mSupplement
     case none :
       supplementIR = .none
@@ -141,7 +141,7 @@ final class AssignmentInstructionAST : SemanticInstructionAST {
       let writeSubcriptMap = targetType.definition.writeSubscriptMap
       let lkey = LocatedString (subcriptArgs.subcriptSignature, errorLocation)
       writeSubcriptMap.searchKey (lkey, ?let formalArgs, ?targetType)
-      var [CollectionValueElementForGeneration] expressionListForGeneration
+      var expressionListForGeneration : [CollectionValueElementForGeneration]
       if subcriptArgs.count != formalArgs.count then
         error errorLocation : formalArgs.count.string + "arguments are required" spoil expressionListForGeneration
       else
@@ -186,8 +186,8 @@ final class AssignmentInstructionAST : SemanticInstructionAST {
       !?expression
     )
   //--- Get target variable
-    let String targetVariableCppName
-    let String nameForCheckingFormalParameterUsing
+    let targetVariableCppName : String
+    let nameForCheckingFormalParameterUsing : String
     switch self.mSupplement
     case none :
       !?ioVariableMap.searchForWriteAccess (
@@ -232,25 +232,25 @@ final class AssignmentInstructionAST : SemanticInstructionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class SelfPropertyAssignmentInstructionAST : SemanticInstructionAST {
-  private let LocatedString mTargetSelfPropertyName
-  private let AssignmentSupplementAST mSupplement
-  private let SemanticExpressionAST mSourceExpression
+  private let mTargetSelfPropertyName : LocatedString
+  private let mSupplement : AssignmentSupplementAST
+  private let mSourceExpression : SemanticExpressionAST
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInstructionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
+  override proc enterInstructionInSemanticContext (?!ioTypeMap : UnifiedTypeMap) {
     self.mSourceExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticInstruction (
-                        let LocatedString inUsefulnessCallerEntityName,
-                        ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                        let AnalysisContext inAnalysisContext,
-                        ?!UnifiedTypeMap ioTypeMap,
-                        ?![SemanticInstructionForGeneration] ioInstructionListForGeneration,
-                        ?!LocalVarManager ioVariableMap) {
+                        let inUsefulnessCallerEntityName : LocatedString,
+                        ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                        let inAnalysisContext : AnalysisContext,
+                        ?!ioTypeMap : UnifiedTypeMap,
+                        ?!ioInstructionListForGeneration : [SemanticInstructionForGeneration],
+                        ?!ioVariableMap : LocalVarManager) {
     if let selfAvailable = inAnalysisContext.selfAvailability as? available then
       if not selfAvailable.selfMutability.propertiesAreMutable then
         error self.mInstructionLocation : "'self' property not mutable in this context"
@@ -263,7 +263,7 @@ final class SelfPropertyAssignmentInstructionAST : SemanticInstructionAST {
       let targetVariableCppName = inAnalysisContext.selfObjectCppPrefixForAccessingProperty
          + "mProperty_"+ self.mTargetSelfPropertyName.string.identifierRepresentation
     //--- Get target variable type
-      let AssignmentSupplementIR supplementIR
+      let supplementIR : AssignmentSupplementIR
       switch self.mSupplement
       case none :
         supplementIR = .none
@@ -279,7 +279,7 @@ final class SelfPropertyAssignmentInstructionAST : SemanticInstructionAST {
         let writeSubcriptMap = targetType.definition.writeSubscriptMap
         let lkey = LocatedString (subcriptArgs.subcriptSignature, errorLocation)
         writeSubcriptMap.searchKey (lkey, ?let formalArgs, ?targetType)
-        var [CollectionValueElementForGeneration] expressionListForGeneration
+        var expressionListForGeneration : [CollectionValueElementForGeneration]
         if subcriptArgs.count != formalArgs.count then
           error errorLocation : formalArgs.count.string + "arguments are required" spoil expressionListForGeneration
         else
@@ -354,21 +354,21 @@ enum AssignmentSupplementIR {
 //--------------------------------------------------------------------------------------------------
 
 class AssignmentInstructionForGeneration : SemanticInstructionForGeneration {
-  private let UnifiedTypeMapEntry mReceiverType
-  private let UnifiedTypeMapEntry mTargetType
-  private let String mTargetCppName
-  private let String mNameForCheckingFormalParameterUsing
-  private let AssignmentSupplementIR mSupplement
-  private let SemanticExpressionForGeneration mSourceExpression
-  private let Location mSourceLocation
+  private let mReceiverType : UnifiedTypeMapEntry
+  private let mTargetType : UnifiedTypeMapEntry
+  private let mTargetCppName : String
+  private let mNameForCheckingFormalParameterUsing : String
+  private let mSupplement : AssignmentSupplementIR
+  private let mSourceExpression : SemanticExpressionForGeneration
+  private let mSourceLocation : Location
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateInstruction (?!StringSet ioInclusionSet,
-                                     ?!U32 ioTemporaryVariableIndex,
-                                     ?!StringSet ioUnusedVariableCppNameSet,
-                                     let Bool _inGenerateSyntaxDirectedTranslationString,
-                                     ?!String ioGeneratedCode) {
+  override proc generateInstruction (?!ioInclusionSet : StringSet,
+                                     ?!ioTemporaryVariableIndex : U32,
+                                     ?!ioUnusedVariableCppNameSet : StringSet,
+                                     let _inGenerateSyntaxDirectedTranslationString : Bool,
+                                     ?!ioGeneratedCode : String) {
     self.mSourceExpression.generateExpression (
       !?ioGeneratedCode,
       !?ioInclusionSet,
@@ -393,7 +393,7 @@ class AssignmentInstructionForGeneration : SemanticInstructionForGeneration {
         ioGeneratedCode += " = " + sourceVar + " ;\n"
       end
     case subcript (expressions, subcriptSignature) :
-      var [String] cppVarNameList = []
+      var cppVarNameList : [String] = []
       for exp in expressions do
         exp.expression.generateExpression (
           !?ioGeneratedCode,

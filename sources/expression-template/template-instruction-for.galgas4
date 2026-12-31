@@ -23,13 +23,13 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <template_string_instruction> (?!GalgasDeclarationAST ioDeclarations,
-                                      !TemplateStringAbstractInstructionAST outInstruction) {
+  rule <template_string_instruction> (?!ioDeclarations : GalgasDeclarationAST,
+                                      !outInstruction : TemplateStringAbstractInstructionAST) {
     $for$
     let instructionLocation = Location.here
     var enumeratedObjectList = [TemplateStringForInstructionEnumeratedObjectAST] ()
     repeat
-      let Bool ascending
+      let ascending : Bool
       select
         ascending = true
       or
@@ -41,7 +41,7 @@ syntax extension galgas4Syntax {
     while
       $,$
     end
-    let SemanticExpressionAST whileExpression
+    let whileExpression : SemanticExpressionAST
     select
       whileExpression = TrueExpressionAST (Location.here)
     or
@@ -50,7 +50,7 @@ syntax extension galgas4Syntax {
     end
     let endof_while_expression = Location.here
   //--- Before
-    let [TemplateStringAbstractInstructionAST] beforeInstructionList
+    let beforeInstructionList : [TemplateStringAbstractInstructionAST]
     select
       beforeInstructionList = []
     or
@@ -60,7 +60,7 @@ syntax extension galgas4Syntax {
     let endof_before_branch = Location.here
   //--- do
     $do$
-    let LocatedString indexVariableName
+    let indexVariableName : LocatedString
     select
       indexVariableName = LocatedString ("", Location.here)
     or
@@ -71,7 +71,7 @@ syntax extension galgas4Syntax {
     <template_string_instruction_list> (!?ioDeclarations, ?let doInstructionList)
     let endof_do_branch = Location.here
   //--- Between
-    let [TemplateStringAbstractInstructionAST] betweenInstructionList
+    let betweenInstructionList : [TemplateStringAbstractInstructionAST]
     select
       betweenInstructionList = []
     or
@@ -80,7 +80,7 @@ syntax extension galgas4Syntax {
     end
     let endof_between_branch = Location.here
   //--- After
-    let [TemplateStringAbstractInstructionAST] afterInstructionList
+    let afterInstructionList : [TemplateStringAbstractInstructionAST]
     select
       afterInstructionList = []
     or
@@ -110,9 +110,9 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <template_for_instruction_element> (?!GalgasDeclarationAST ioDeclarations,
-                                           ?![TemplateStringForInstructionEnumeratedElementAST] ioElementList) {
-    let LocatedString typeName
+  rule <template_for_instruction_element> (?!ioDeclarations : GalgasDeclarationAST,
+                                           ?!ioElementList : [TemplateStringForInstructionEnumeratedElementAST]) {
+    let typeName : LocatedString
     select
       typeName = "".nowhere
     or
@@ -130,8 +130,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <template_for_instruction_enumerated_object> (?!GalgasDeclarationAST ioDeclarations,
-                                                     !AbstractTemplateStringEnumeratedCollectionAST outEnumeratedObject) {
+  rule <template_for_instruction_enumerated_object> (?!ioDeclarations : GalgasDeclarationAST,
+                                                     !outEnumeratedObject : AbstractTemplateStringEnumeratedCollectionAST) {
     $($
     var elementList = [TemplateStringForInstructionEnumeratedElementAST] ()
     repeat
@@ -152,15 +152,15 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <template_for_instruction_enumerated_object> (?!GalgasDeclarationAST ioDeclarations,
-                                                     !AbstractTemplateStringEnumeratedCollectionAST outEnumeratedObject) {
-    let LocatedString typeName
+  rule <template_for_instruction_enumerated_object> (?!ioDeclarations : GalgasDeclarationAST,
+                                                     !outEnumeratedObject : AbstractTemplateStringEnumeratedCollectionAST) {
+    let typeName : LocatedString
     select
       typeName = "".nowhere
     or
       <type_definition> (!?ioDeclarations, ?typeName)
     end
-    let LocatedString enumerationVariable
+    let enumerationVariable : LocatedString
     select
       $*$
       enumerationVariable = "".here
@@ -186,9 +186,9 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 struct TemplateStringForInstructionEnumeratedElementAST {
-  public let LocatedString mOptionalTypeName // Empty string if joker
-  public let Bool mDeclaredAsUnused // true if joker
-  public let LocatedString mOptionalConstantName  // Empty string if joker
+  public let mOptionalTypeName : LocatedString // Empty string if joker
+  public let mDeclaredAsUnused : Bool // true if joker
+  public let mOptionalConstantName : LocatedString  // Empty string if joker
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -197,18 +197,18 @@ abstract class AbstractTemplateStringEnumeratedCollectionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  abstract proc enterInSemanticContext (?!UnifiedTypeMap ioTypeMap)
+  abstract proc enterInSemanticContext (?!ioTypeMap : UnifiedTypeMap)
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  abstract proc analyzeEnumeration (let LocatedString inUsefulnessCallerEntityName,
-                                    ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                    let AnalysisContext inAnalysisContext,
-                                    ?!UnifiedTypeMap ioTypeMap,
-                                    ?!LocalVarManager ioVariableMap,
-                                    ?![LocalConstant] ioLocalConstantListForDoBranch,
-                                    !String outEnumeratorCppName,
-                                    !SemanticExpressionForGeneration outEnumerationExpression)
+  abstract proc analyzeEnumeration (let inUsefulnessCallerEntityName : LocatedString,
+                                    ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                                    let inAnalysisContext : AnalysisContext,
+                                    ?!ioTypeMap : UnifiedTypeMap,
+                                    ?!ioVariableMap : LocalVarManager,
+                                    ?!ioLocalConstantListForDoBranch : [LocalConstant],
+                                    !outEnumeratorCppName : String,
+                                    !outEnumerationExpression : SemanticExpressionForGeneration)
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -217,27 +217,27 @@ abstract class AbstractTemplateStringEnumeratedCollectionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class TemplateStringEnumeratedCollectionVarInExpAST : AbstractTemplateStringEnumeratedCollectionAST {
-  private let LocatedString mEnumerationOptionalTypeName // Empty string if implicit
-  private let LocatedString mEnumerationVariable  // Empty string if joker
-  private let SemanticExpressionAST mEnumeratedExpression
-  private let Location mEndOfEnumerationExpression
+  private let mEnumerationOptionalTypeName : LocatedString // Empty string if implicit
+  private let mEnumerationVariable : LocatedString  // Empty string if joker
+  private let mEnumeratedExpression : SemanticExpressionAST
+  private let mEndOfEnumerationExpression : Location
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
+  override proc enterInSemanticContext (?!ioTypeMap : UnifiedTypeMap) {
     self.mEnumeratedExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeEnumeration (let LocatedString inUsefulnessCallerEntityName,
-                                    ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                    let AnalysisContext inAnalysisContext,
-                                    ?!UnifiedTypeMap ioTypeMap,
-                                    ?!LocalVarManager ioVariableMap,
-                                    ?![LocalConstant] ioLocalConstantListForDoBranch,
-                                    !String outEnumeratorCppName,
-                                    !SemanticExpressionForGeneration outEnumerationExpression) {
+  override proc analyzeEnumeration (let inUsefulnessCallerEntityName : LocatedString,
+                                    ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                                    let inAnalysisContext : AnalysisContext,
+                                    ?!ioTypeMap : UnifiedTypeMap,
+                                    ?!ioVariableMap : LocalVarManager,
+                                    ?!ioLocalConstantListForDoBranch : [LocalConstant],
+                                    !outEnumeratorCppName : String,
+                                    !outEnumerationExpression : SemanticExpressionForGeneration) {
     self.mEnumeratedExpression.analyzeSemanticExpression (
       !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
       !?ioUsefulEntitiesGraph,
@@ -272,26 +272,26 @@ final class TemplateStringEnumeratedCollectionVarInExpAST : AbstractTemplateStri
 //--------------------------------------------------------------------------------------------------
 
 final class TemplateStringEnumeratedCollectionCstListInExpAST : AbstractTemplateStringEnumeratedCollectionAST {
-  private let [TemplateStringForInstructionEnumeratedElementAST] mElementList
-  private let SemanticExpressionAST mEnumeratedExpression
-  private let Location mEndOfEnumerationExpression
+  private let mElementList : [TemplateStringForInstructionEnumeratedElementAST]
+  private let mEnumeratedExpression : SemanticExpressionAST
+  private let mEndOfEnumerationExpression : Location
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
+  override proc enterInSemanticContext (?!ioTypeMap : UnifiedTypeMap) {
     self.mEnumeratedExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeEnumeration (let LocatedString inUsefulnessCallerEntityName,
-                                    ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                    let AnalysisContext inAnalysisContext,
-                                    ?!UnifiedTypeMap ioTypeMap,
-                                    ?!LocalVarManager ioVariableMap,
-                                    ?![LocalConstant] ioLocalConstantListForDoBranch,
-                                    !String outEnumeratorCppName,
-                                    !SemanticExpressionForGeneration outEnumerationExpression) {
+  override proc analyzeEnumeration (let inUsefulnessCallerEntityName : LocatedString,
+                                    ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                                    let inAnalysisContext : AnalysisContext,
+                                    ?!ioTypeMap : UnifiedTypeMap,
+                                    ?!ioVariableMap : LocalVarManager,
+                                    ?!ioLocalConstantListForDoBranch : [LocalConstant],
+                                    !outEnumeratorCppName : String,
+                                    !outEnumerationExpression : SemanticExpressionForGeneration) {
     self.mEnumeratedExpression.analyzeSemanticExpression (
       !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
       !?ioUsefulEntitiesGraph,
@@ -358,31 +358,31 @@ final class TemplateStringEnumeratedCollectionCstListInExpAST : AbstractTemplate
 //--------------------------------------------------------------------------------------------------
 
 struct TemplateStringForInstructionEnumeratedObjectAST {
-  let Bool mAscending
-  let AbstractTemplateStringEnumeratedCollectionAST mEnumeratedCollection
+  let mAscending : Bool
+  let mEnumeratedCollection : AbstractTemplateStringEnumeratedCollectionAST
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class TemplateStringForInstructionAST : TemplateStringAbstractInstructionAST {
-  private let Location mInstructionLocation
-  private let [TemplateStringForInstructionEnumeratedObjectAST] mEnumeratedObjectList
-  private let LocatedString mIndexVariableName
-  private let SemanticExpressionAST mWhileExpression
-  private let Location mEndOf_while_expression
-  private let [TemplateStringAbstractInstructionAST] mBeforeInstructionList
-  private let Location mEndOf_before_branch
-  private let [TemplateStringAbstractInstructionAST] mBetweenInstructionList
-  private let Location mEndOf_between_branch
-  private let [TemplateStringAbstractInstructionAST] mDoInstructionList
-  private let Location mEndOf_do_branch
-  private let [TemplateStringAbstractInstructionAST] mAfterInstructionList
-  private let Location mEndOf_after_branch
-  private let Location mEndOf_foreach_instruction
+  private let mInstructionLocation : Location
+  private let mEnumeratedObjectList : [TemplateStringForInstructionEnumeratedObjectAST]
+  private let mIndexVariableName : LocatedString
+  private let mWhileExpression : SemanticExpressionAST
+  private let mEndOf_while_expression : Location
+  private let mBeforeInstructionList : [TemplateStringAbstractInstructionAST]
+  private let mEndOf_before_branch : Location
+  private let mBetweenInstructionList : [TemplateStringAbstractInstructionAST]
+  private let mEndOf_between_branch : Location
+  private let mDoInstructionList : [TemplateStringAbstractInstructionAST]
+  private let mEndOf_do_branch : Location
+  private let mAfterInstructionList : [TemplateStringAbstractInstructionAST]
+  private let mEndOf_after_branch : Location
+  private let mEndOf_foreach_instruction : Location
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterExpressionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
+  override proc enterExpressionInSemanticContext (?!ioTypeMap : UnifiedTypeMap) {
     for object in self.mEnumeratedObjectList do
       object.mEnumeratedCollection.enterInSemanticContext (!?ioTypeMap)
     end
@@ -402,12 +402,12 @@ final class TemplateStringForInstructionAST : TemplateStringAbstractInstructionA
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc templateInstructionAnalysis (let LocatedString inUsefulnessCallerEntityName,
-                                             ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                             let AnalysisContext inAnalysisContext,
-                                             ?!UnifiedTypeMap ioTypeMap,
-                                             ?!LocalVarManager ioVariableMap,
-                                             ?![TemplateStringInstructionForGeneration] ioInstructionListForGeneration) {
+  override proc templateInstructionAnalysis (let inUsefulnessCallerEntityName : LocatedString,
+                                             ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                                             let inAnalysisContext : AnalysisContext,
+                                             ?!ioTypeMap : UnifiedTypeMap,
+                                             ?!ioVariableMap : LocalVarManager,
+                                             ?!ioInstructionListForGeneration : [TemplateStringInstructionForGeneration]) {
   //--- Begin override for foreach defined constants
     !?ioVariableMap.openOverrideForSelectBlock ()
     !?ioVariableMap.openBranch ()
@@ -451,8 +451,8 @@ final class TemplateStringForInstructionAST : TemplateStringAbstractInstructionA
     )
     !?ioVariableMap.closeOverride (self.mEndOf_after_branch)
   //--- Analyze enumerated objects
-    var [LocalConstant] localConstantListForDoBranch = @()
-    var [TemplateStringForInstructionEnumeratedObjectForGeneration] enumerationList = @()
+    var localConstantListForDoBranch : [LocalConstant] = @()
+    var enumerationList : [TemplateStringForInstructionEnumeratedObjectForGeneration] = @()
     for object in self.mEnumeratedObjectList do
       object.mEnumeratedCollection.analyzeEnumeration (
         inUsefulnessCallerEntityName,
@@ -503,7 +503,7 @@ final class TemplateStringForInstructionAST : TemplateStringAbstractInstructionA
     !?ioVariableMap.closeOverride (self.mEndOf_while_expression)
   //--- Handle index
     !?ioVariableMap.openOverrideForRepeatBlock ()
-    var String indexCppName = ""
+    var indexCppName : String = ""
     if self.mIndexVariableName.string != "" then
       indexCppName = "index_" + self.mInstructionLocation.startLocationIndex
       localConstantListForDoBranch ++= @(
@@ -552,9 +552,9 @@ final class TemplateStringForInstructionAST : TemplateStringAbstractInstructionA
 //--------------------------------------------------------------------------------------------------
 
 struct TemplateStringForInstructionEnumeratedObjectForGeneration {
-  public let String mEnumerationOrder
-  public let SemanticExpressionForGeneration mEnumeratedExpression
-  public let String mEnumeratorCppName
+  public let mEnumerationOrder : String
+  public let mEnumeratedExpression : SemanticExpressionForGeneration
+  public let mEnumeratorCppName : String
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -562,25 +562,25 @@ struct TemplateStringForInstructionEnumeratedObjectForGeneration {
 //--------------------------------------------------------------------------------------------------
 
 final class TemplateStringForInstructionForGeneration : TemplateStringInstructionForGeneration {
-  private let Location mInstructionLocation
-  private let [TemplateStringForInstructionEnumeratedObjectForGeneration] mEnumeratedObjectList
-  private let String mIndexVariableCppName  // Empty string if no index
-  private let SemanticExpressionForGeneration mWhileExpression
-  private let [TemplateStringInstructionForGeneration] mBeforeInstructionList
-  private let [TemplateStringInstructionForGeneration] mBetweenInstructionList
-  private let [TemplateStringInstructionForGeneration] mDoInstructionList
-  private let [TemplateStringInstructionForGeneration] mAfterInstructionList
+  private let mInstructionLocation : Location
+  private let mEnumeratedObjectList : [TemplateStringForInstructionEnumeratedObjectForGeneration]
+  private let mIndexVariableCppName : String  // Empty string if no index
+  private let mWhileExpression : SemanticExpressionForGeneration
+  private let mBeforeInstructionList : [TemplateStringInstructionForGeneration]
+  private let mBetweenInstructionList : [TemplateStringInstructionForGeneration]
+  private let mDoInstructionList : [TemplateStringInstructionForGeneration]
+  private let mAfterInstructionList : [TemplateStringInstructionForGeneration]
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc templateCodeGeneration (String inTargetVarCppName,
-                                        String inColumnVarCppName,
-                                        ?!String ioGeneratedCode,
-                                        ?!StringSet ioInclusionSet,
-                                        ?!U32 ioTemporaryVariableIndex,
-                                        ?!StringSet ioUnusedVariableCppNameSet,
-                                        ?!Bool ioUseColumnMarker) {
-    var [String] enumerationVarCppNameList = @()
+  override proc templateCodeGeneration (inTargetVarCppName : String,
+                                        inColumnVarCppName : String,
+                                        ?!ioGeneratedCode : String,
+                                        ?!ioInclusionSet : StringSet,
+                                        ?!ioTemporaryVariableIndex : U32,
+                                        ?!ioUnusedVariableCppNameSet : StringSet,
+                                        ?!ioUseColumnMarker : Bool) {
+    var enumerationVarCppNameList : [String] = @()
     for entry in self.mEnumeratedObjectList do
       entry.mEnumeratedExpression.generateExpression (
         !?ioGeneratedCode,

@@ -20,9 +20,9 @@
 //--------------------------------------------------------------------------------------------------
 
 final class TypeMethodCallInstructionAST : SemanticInstructionAST {
-  private let LocatedString mTypeName
-  private let LocatedString mMethodName
-  private let [ActualParameterAST] mActualParameterList
+  private let mTypeName : LocatedString
+  private let mMethodName : LocatedString
+  private let mActualParameterList : [ActualParameterAST]
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -33,8 +33,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction> (?!GalgasDeclarationAST ioDeclarations,
-                               !SemanticInstructionAST outInstruction) {
+  rule <semantic_instruction> (?!ioDeclarations : GalgasDeclarationAST,
+                               !outInstruction : SemanticInstructionAST) {
     let instructionLocation = Location.here
     $@type$ (?let LocatedString mTypeName) indexing (typeReferenceInTypeMethod)
     $.$
@@ -56,7 +56,7 @@ syntax extension galgas4Syntax {
 //! CONTEXT
 //--------------------------------------------------------------------------------------------------
 
-override proc TypeMethodCallInstructionAST.enterInstructionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
+override proc TypeMethodCallInstructionAST.enterInstructionInSemanticContext (?!ioTypeMap : UnifiedTypeMap) {
   for actual in self.mActualParameterList do
     actual.enterParameterInSemanticContext (!?ioTypeMap)
   end
@@ -67,12 +67,12 @@ override proc TypeMethodCallInstructionAST.enterInstructionInSemanticContext (?!
 //--------------------------------------------------------------------------------------------------
 
 override proc TypeMethodCallInstructionAST.analyzeSemanticInstruction (
-                        let LocatedString inUsefulnessCallerEntityName,
-                        ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                        let AnalysisContext inAnalysisContext,
-                        ?!UnifiedTypeMap ioTypeMap,
-                        ?![SemanticInstructionForGeneration] ioInstructionListForGeneration,
-                        ?!LocalVarManager ioVariableMap) {
+                        let inUsefulnessCallerEntityName : LocatedString,
+                        ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                        let inAnalysisContext : AnalysisContext,
+                        ?!ioTypeMap : UnifiedTypeMap,
+                        ?!ioInstructionListForGeneration : [SemanticInstructionForGeneration],
+                        ?!ioVariableMap : LocalVarManager) {
 //--- Get type proc map for the named type
   let type = ioTypeMap.typeMapEntryForLKey (self.mTypeName)
 //--- Get type proc signature
@@ -104,19 +104,19 @@ override proc TypeMethodCallInstructionAST.analyzeSemanticInstruction (
 //--------------------------------------------------------------------------------------------------
 
 final class TypeMethodCallInstructionForGeneration : SemanticInstructionForGeneration {
-  private let LocatedString mTypeName
-  private let LocatedString mMethodName
-  private let [ActualParameterForGeneration] mActualParameterList
-  private let Bool mHasCompilerArgument
+  private let mTypeName : LocatedString
+  private let mMethodName : LocatedString
+  private let mActualParameterList : [ActualParameterForGeneration]
+  private let mHasCompilerArgument : Bool
 }
 
 //································································································*
 
-override proc TypeMethodCallInstructionForGeneration.generateInstruction (?!StringSet ioInclusionSet,
-                                    ?!U32 ioTemporaryVariableIndex,
-                                    ?!StringSet ioUnusedVariableCppNameSet,
-                                    let Bool _inGenerateSyntaxDirectedTranslationString,
-                                    ?!String ioGeneratedCode) {
+override proc TypeMethodCallInstructionForGeneration.generateInstruction (?!ioInclusionSet : StringSet,
+                                    ?!ioTemporaryVariableIndex : U32,
+                                    ?!ioUnusedVariableCppNameSet : StringSet,
+                                    let _inGenerateSyntaxDirectedTranslationString : Bool,
+                                    ?!ioGeneratedCode : String) {
   ioGeneratedCode += "{\n"
 //--- Parameters
   var parameterCppNameList = [String] ()

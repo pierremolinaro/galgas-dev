@@ -23,15 +23,15 @@
 //--------------------------------------------------------------------------------------------------
 
 proc enterClassMethodWithInputArgument
-  (?!ClassMethodMap ioClassMethodMap,
-  ?!UnifiedTypeMap ioUnifiedTypeMap,
-  ?methodName:let String inClassMethodName,
-  ?argType:let String inArgumentTypeName,
-  ?argName:let String inArgumentName,
-  ?compilerArgument:let Bool inHasCompilerArgument
+  (?!ioClassMethodMap : ClassMethodMap,
+  ?!ioUnifiedTypeMap : UnifiedTypeMap,
+  ?methodName:let inClassMethodName : String,
+  ?argType:let inArgumentTypeName : String,
+  ?argName:let inArgumentName : String,
+  ?compilerArgument:let inHasCompilerArgument : Bool
 ) {
   !?ioUnifiedTypeMap.makeEntryFromString (inArgumentTypeName, ?let argumentTypeIndex)
-  var [FormalParameterSignatureElement] argList = @()
+  var argList : [FormalParameterSignatureElement] = @()
   argList ++= @("".nowhere, argumentTypeIndex, .argumentConstantIn, inArgumentName)
   !?ioClassMethodMap.insertOrReplace
     (@(inClassMethodName, .here),
@@ -69,14 +69,14 @@ proc enterClassMethodWithInputArgument
 //--------------------------------------------------------------------------------------------------
 
 proc enterClassMethodWithStringInputArgument
-  (?!ClassMethodMap ioClassMethodMap,
-  ?!UnifiedTypeMap ioUnifiedTypeMap,
-  ?classMethod:let String inClassMethodName,
-  ?argName:let String inStringArgumentName,
-  ?compilerArg:let Bool inHasCompilerArgument
+  (?!ioClassMethodMap : ClassMethodMap,
+  ?!ioUnifiedTypeMap : UnifiedTypeMap,
+  ?classMethod:let inClassMethodName : String,
+  ?argName:let inStringArgumentName : String,
+  ?compilerArg:let inHasCompilerArgument : Bool
 ) {
   !?ioUnifiedTypeMap.makeEntryFromString ("String", ?let argumentTypeIndex)
-  var [FormalParameterSignatureElement] argList = @()
+  var argList : [FormalParameterSignatureElement] = @()
   argList ++= @("".nowhere, argumentTypeIndex, .argumentConstantIn, inStringArgumentName)
   !?ioClassMethodMap.insertOrReplace
     (@(inClassMethodName, .here),

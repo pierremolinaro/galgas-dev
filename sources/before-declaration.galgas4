@@ -26,7 +26,7 @@ syntax extension galgas4Syntax {
   //   P R O L O G U E
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <declaration> (?!GalgasDeclarationAST ioDeclarations) {
+  rule <declaration> (?!ioDeclarations : GalgasDeclarationAST) {
     $before$
     ${$
     <semantic_instruction_list> (!?ioDeclarations, ?let [SemanticInstructionAST] prologueInstructionList)

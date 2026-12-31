@@ -22,8 +22,8 @@ abstract class LexicalInstructionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  abstract proc checkLexicalInstruction (?!LexiqueAnalysisContext ioLexiqueAnalysisContext,
-                                         ?!LexicalTagMap _ioTagMap)
+  abstract proc checkLexicalInstruction (?!ioLexiqueAnalysisContext : LexiqueAnalysisContext,
+                                         ?!_ioTagMap : LexicalTagMap)
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

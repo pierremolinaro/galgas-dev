@@ -24,21 +24,21 @@
 //--------------------------------------------------------------------------------------------------
 
 final class TemplateStringEmitStringAST : TemplateStringAbstractInstructionAST {
-  private let LocatedString mString
+  private let mString : LocatedString
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterExpressionInSemanticContext (?!UnifiedTypeMap _ioTypeMap) {
+  override proc enterExpressionInSemanticContext (?!_ioTypeMap : UnifiedTypeMap) {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc templateInstructionAnalysis (let LocatedString _inUsefulnessCallerEntityName,
-                                             ?!UsefulEntitiesGraph _ioUsefulEntitiesGraph,
-                                             let AnalysisContext _inAnalysisContext,
-                                             ?!UnifiedTypeMap _ioTypeMap,
-                                             ?!LocalVarManager _ioVariableMap,
-                                             ?![TemplateStringInstructionForGeneration] ioInstructionList) {
+  override proc templateInstructionAnalysis (let _inUsefulnessCallerEntityName : LocatedString,
+                                             ?!_ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                                             let _inAnalysisContext : AnalysisContext,
+                                             ?!_ioTypeMap : UnifiedTypeMap,
+                                             ?!_ioVariableMap : LocalVarManager,
+                                             ?!ioInstructionList : [TemplateStringInstructionForGeneration]) {
     ioInstructionList ++= TemplateStringEmitStringForGeneration (self.mString.string)
   }
 
@@ -49,17 +49,17 @@ final class TemplateStringEmitStringAST : TemplateStringAbstractInstructionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class TemplateStringEmitStringForGeneration : TemplateStringInstructionForGeneration {
-  private let String mString
+  private let mString : String
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc templateCodeGeneration (String inTargetVarCppName,
-                                        String _inColumnVarCppName,
-                                        ?!String ioGeneratedCode,
-                                        ?!StringSet _ioInclusionSet,
-                                        ?!U32 _ioTemporaryVariableIndex,
-                                        ?!StringSet _ioUnusedVariableCppNameSet,
-                                        ?!Bool _ioUseColumnMarker) {
+  override proc templateCodeGeneration (inTargetVarCppName : String,
+                                        _inColumnVarCppName : String,
+                                        ?!ioGeneratedCode : String,
+                                        ?!_ioInclusionSet : StringSet,
+                                        ?!_ioTemporaryVariableIndex : U32,
+                                        ?!_ioUnusedVariableCppNameSet : StringSet,
+                                        ?!_ioUseColumnMarker : Bool) {
     ioGeneratedCode += inTargetVarCppName  + ".appendCString (" + self.mString.utf8Representation + ") ;\n"
   }
 

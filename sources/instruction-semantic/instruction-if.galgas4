@@ -23,14 +23,14 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <if_instruction_core> (?!GalgasDeclarationAST ioDeclarations,
-                             !SemanticInstructionAST outInstruction ) {
+  rule <if_instruction_core> (?!ioDeclarations : GalgasDeclarationAST,
+                             !outInstruction : SemanticInstructionAST ) {
     let instructionLocation = Location.here
     <comma_separated_expression> (!?ioDeclarations, ?let testExpression)
     $then$
     <semantic_instruction_list> (!?ioDeclarations, ?let then_instructionList)
     let endOf_then_branchLocation = Location.here
-    let [SemanticInstructionAST] else_instructionList
+    let else_instructionList : [SemanticInstructionAST]
     select
       else_instructionList = @()
     or
@@ -53,8 +53,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction> (?!GalgasDeclarationAST ioDeclarations,
-                              !SemanticInstructionAST outInstruction ) {
+  rule <semantic_instruction> (?!ioDeclarations : GalgasDeclarationAST,
+                              !outInstruction : SemanticInstructionAST ) {
     $if$
     <if_instruction_core> (!?ioDeclarations, ?outInstruction)
     $end$
@@ -69,15 +69,15 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class IfInstructionAST : SemanticInstructionAST {
-  public let [CommaSeparatedExpressionElement] mExpressions
-  public let [SemanticInstructionAST] m_then_instructionList
-  public let Location mEndOf_then_branch
-  public let [SemanticInstructionAST] m_else_instructionList
-  public let Location mEndOf_if_instruction
+  public let mExpressions : [CommaSeparatedExpressionElement]
+  public let m_then_instructionList : [SemanticInstructionAST]
+  public let mEndOf_then_branch : Location
+  public let m_else_instructionList : [SemanticInstructionAST]
+  public let mEndOf_if_instruction : Location
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInstructionInSemanticContext (?!UnifiedTypeMap ioTypeMap ) {
+  override proc enterInstructionInSemanticContext (?!ioTypeMap : UnifiedTypeMap ) {
     self.mExpressions.enterExpressionListInSemanticContext (!?ioTypeMap)
     self.m_then_instructionList.enterInstructionListInSemanticContext (!?ioTypeMap)
     self.m_else_instructionList.enterInstructionListInSemanticContext (!?ioTypeMap)
@@ -109,12 +109,12 @@ final class IfInstructionAST : SemanticInstructionAST {
   //
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSemanticInstruction (let LocatedString inUsefulnessCallerEntityName,
-                            ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                            let AnalysisContext inAnalysisContext,
-                            ?!UnifiedTypeMap ioTypeMap,
-                            ?![SemanticInstructionForGeneration] ioInstructionListForGeneration,
-                            ?!LocalVarManager ioVariableMap ) {
+  override proc analyzeSemanticInstruction (let inUsefulnessCallerEntityName : LocatedString,
+                            ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                            let inAnalysisContext : AnalysisContext,
+                            ?!ioTypeMap : UnifiedTypeMap,
+                            ?!ioInstructionListForGeneration : [SemanticInstructionForGeneration],
+                            ?!ioVariableMap : LocalVarManager ) {
   //--- Test expression
    self.mExpressions.analyzeSemanticExpressionList (
      inUsefulnessCallerEntityName,
@@ -190,18 +190,18 @@ final class IfInstructionAST : SemanticInstructionAST {
 //································································································
 
 final class IfInstructionForGeneration : SemanticInstructionForGeneration {
-  private let Location mInstructionLocation
-  private let [CommaSeparatedExpressionElementForGeneration] mExpressions
-  private let [SemanticInstructionForGeneration] m_then_instructionList
-  private let [SemanticInstructionForGeneration] m_else_instructionList
+  private let mInstructionLocation : Location
+  private let mExpressions : [CommaSeparatedExpressionElementForGeneration]
+  private let m_then_instructionList : [SemanticInstructionForGeneration]
+  private let m_else_instructionList : [SemanticInstructionForGeneration]
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateInstruction (?!StringSet ioInclusionSet,
-                                      ?!U32 ioTemporaryVariableIndex,
-                                      ?!StringSet ioUnusedVariableCppNameSet,
-                                      let Bool inGenerateSyntaxDirectedTranslationString,
-                                      ?!String ioGeneratedCode ) {
+  override proc generateInstruction (?!ioInclusionSet : StringSet,
+                                      ?!ioTemporaryVariableIndex : U32,
+                                      ?!ioUnusedVariableCppNameSet : StringSet,
+                                      let inGenerateSyntaxDirectedTranslationString : Bool,
+                                      ?!ioGeneratedCode : String ) {
   //--- Generate test expression
     self.mExpressions.generateInstruction (
       !?ioInclusionSet,

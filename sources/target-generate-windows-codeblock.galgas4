@@ -21,16 +21,16 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-proc generateGalgasCodeBlocksWindowsTarget (let String inProjectDirectory,
-                                            ?buildDirName: let String inBuildDirectoryName,
-                                            let String inProjectName,
-                                            let [String] inToolCppFileList,
-                                            ?libpmPath: let String inLIBPMpath,
-                                            [String] inHandCodedSourceToolFileList,
-                                            String inHandCodedSourceDirectory) {
-  let String dir = inProjectDirectory + "/project-codeblocks-windows"
+proc generateGalgasCodeBlocksWindowsTarget (let inProjectDirectory : String,
+                                            ?buildDirName: let inBuildDirectoryName : String,
+                                            let inProjectName : String,
+                                            let inToolCppFileList : [String],
+                                            ?libpmPath: let inLIBPMpath : String,
+                                            inHandCodedSourceToolFileList : [String],
+                                            inHandCodedSourceDirectory : String) {
+  let dir : String = inProjectDirectory + "/project-codeblocks-windows"
   dir.makeDirectory ()
-  let String s = codeblocks_project (
+  let s : String = codeblocks_project (
     inProjectName,
     inToolCppFileList,
     inLIBPMpath,
@@ -45,16 +45,16 @@ proc generateGalgasCodeBlocksWindowsTarget (let String inProjectDirectory,
 
 //--------------------------------------------------------------------------------------------------
 
-proc generateGalgasCodeBlocksLinuxI686Target (let String inProjectDirectory,
-                                              ?buildDirName: let String inBuildDirectoryName,
-                                              let String inProjectName,
-                                              let [String] inToolCppFileList,
-                                              let String inLIBPMpath,
-                                              let [String] inHandCodedSourceToolFileList,
-                                              let String inHandCodedSourceDirectory) {
-  let String dir = inProjectDirectory + "/project-codeblocks-linux32"
+proc generateGalgasCodeBlocksLinuxI686Target (let inProjectDirectory : String,
+                                              ?buildDirName: let inBuildDirectoryName : String,
+                                              let inProjectName : String,
+                                              let inToolCppFileList : [String],
+                                              let inLIBPMpath : String,
+                                              let inHandCodedSourceToolFileList : [String],
+                                              let inHandCodedSourceDirectory : String) {
+  let dir : String = inProjectDirectory + "/project-codeblocks-linux32"
   dir.makeDirectory ()
-  let String s = codeblocks_project (
+  let s : String = codeblocks_project (
     inProjectName,
     inToolCppFileList,
     inLIBPMpath,
@@ -69,16 +69,16 @@ proc generateGalgasCodeBlocksLinuxI686Target (let String inProjectDirectory,
 
 //--------------------------------------------------------------------------------------------------
 
-proc generateGalgasCodeBlocksLinuxX86_64Target (String inProjectDirectory,
-                                                ?buildDirName: let String inBuildDirectoryName,
-                                                String inProjectName,
-                                                [String] inToolCppFileList,
-                                                String inLIBPMpath,
-                                                [String] inHandCodedSourceToolFileList,
-                                                String inHandCodedSourceDirectory) {
-  let String dir = inProjectDirectory + "/project-codeblocks-linux64"
+proc generateGalgasCodeBlocksLinuxX86_64Target (inProjectDirectory : String,
+                                                ?buildDirName: let inBuildDirectoryName : String,
+                                                inProjectName : String,
+                                                inToolCppFileList : [String],
+                                                inLIBPMpath : String,
+                                                inHandCodedSourceToolFileList : [String],
+                                                inHandCodedSourceDirectory : String) {
+  let dir : String = inProjectDirectory + "/project-codeblocks-linux64"
   dir.makeDirectory ()
-  let String s = codeblocks_project (
+  let s : String = codeblocks_project (
     inProjectName,
     inToolCppFileList,
     inLIBPMpath,

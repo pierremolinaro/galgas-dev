@@ -20,17 +20,17 @@
 //--------------------------------------------------------------------------------------------------
 
 final class AndShortExpressionAST : SemanticExpressionAST {
-  public let Location mOperatorLocation
-  public let SemanticExpressionAST mLeftExpression
-  public let SemanticExpressionAST mRightExpression
+  public let mOperatorLocation : Location
+  public let mLeftExpression : SemanticExpressionAST
+  public let mRightExpression : SemanticExpressionAST
 }
 
 //································································································
 
 final class AndExpressionAST : SemanticExpressionAST {
-  public let Location mOperatorLocation
-  public let SemanticExpressionAST mLeftExpression
-  public let SemanticExpressionAST mRightExpression
+  public let mOperatorLocation : Location
+  public let mLeftExpression : SemanticExpressionAST
+  public let mRightExpression : SemanticExpressionAST
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -70,8 +70,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <expression_and> (?!GalgasDeclarationAST ioDeclarations,
-                        !SemanticExpressionAST outExpression ) {
+  rule <expression_and> (?!ioDeclarations : GalgasDeclarationAST,
+                        !outExpression : SemanticExpressionAST ) {
     <relation_factor> (!?ioDeclarations, ? outExpression)
     repeat
     while
@@ -98,7 +98,7 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 override proc AndExpressionAST.enterExpressionInSemanticContext
-  (?!UnifiedTypeMap ioTypeMap
+  (?!ioTypeMap : UnifiedTypeMap
 ) {
   self.mLeftExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   self.mRightExpression.enterExpressionInSemanticContext (!?ioTypeMap)
@@ -107,13 +107,13 @@ override proc AndExpressionAST.enterExpressionInSemanticContext
 //································································································
 
 override proc AndExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let LocatedString inUsefulnessCallerEntityName,
-  ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-  ?inferenceType: let UnifiedTypeMapEntry inInferenceType,
-  let AnalysisContext inAnalysisContext,
-                                ?!UnifiedTypeMap ioTypeMap,
-  ?!LocalVarManager ioVariableMap,
-  !SemanticExpressionForGeneration outExpression ) {
+  (?usefulnessCallerEntityName: let inUsefulnessCallerEntityName : LocatedString,
+  ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+  ?inferenceType: let inInferenceType : UnifiedTypeMapEntry,
+  let inAnalysisContext : AnalysisContext,
+                                ?!ioTypeMap : UnifiedTypeMap,
+  ?!ioVariableMap : LocalVarManager,
+  !outExpression : SemanticExpressionForGeneration ) {
 //--- Left expression analysis
   self.mLeftExpression.analyzeSemanticExpression
     (!usefulnessCallerEntityName: inUsefulnessCallerEntityName,
@@ -155,7 +155,7 @@ override proc AndExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 override proc AndShortExpressionAST.enterExpressionInSemanticContext
-  (?!UnifiedTypeMap ioTypeMap
+  (?!ioTypeMap : UnifiedTypeMap
 ) {
   self.mLeftExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   self.mRightExpression.enterExpressionInSemanticContext (!?ioTypeMap)
@@ -164,13 +164,13 @@ override proc AndShortExpressionAST.enterExpressionInSemanticContext
 //································································································
 
 override proc AndShortExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let LocatedString inUsefulnessCallerEntityName,
-  ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-  ?inferenceType: let UnifiedTypeMapEntry inInferenceType,
-  let AnalysisContext inAnalysisContext,
-                                ?!UnifiedTypeMap ioTypeMap,
-  ?!LocalVarManager ioVariableMap,
-  !SemanticExpressionForGeneration outExpression ) {
+  (?usefulnessCallerEntityName: let inUsefulnessCallerEntityName : LocatedString,
+  ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+  ?inferenceType: let inInferenceType : UnifiedTypeMapEntry,
+  let inAnalysisContext : AnalysisContext,
+                                ?!ioTypeMap : UnifiedTypeMap,
+  ?!ioVariableMap : LocalVarManager,
+  !outExpression : SemanticExpressionForGeneration ) {
 //--- Left expression analysis
   self.mLeftExpression.analyzeSemanticExpression
     (!usefulnessCallerEntityName: inUsefulnessCallerEntityName,
@@ -212,18 +212,18 @@ override proc AndShortExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 final class AndShortExpressionForGeneration : SemanticExpressionForGeneration {
-  public let SemanticExpressionForGeneration mLeftExpression
-  public let SemanticExpressionForGeneration mRightExpression
+  public let mLeftExpression : SemanticExpressionForGeneration
+  public let mRightExpression : SemanticExpressionForGeneration
 }
 
 //································································································
 
 override proc AndShortExpressionForGeneration.generateExpression
-  (?!String ioGeneratedCode,
-  ?!StringSet ioInclusionSet,
-  ?!U32 ioTemporaryVariableIndex,
-  ?!StringSet ioUnusedVariableCppNameSet,
-  !String outCppExpression ) {
+  (?!ioGeneratedCode : String,
+  ?!ioInclusionSet : StringSet,
+  ?!ioTemporaryVariableIndex : U32,
+  ?!ioUnusedVariableCppNameSet : StringSet,
+  !outCppExpression : String ) {
   self.mLeftExpression.mResultType.addHeaderFileName (!?ioInclusionSet)
 //--- Left operand
   self.mLeftExpression.generateExpression

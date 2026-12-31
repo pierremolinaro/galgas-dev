@@ -20,13 +20,13 @@
 //--------------------------------------------------------------------------------------------------
 
 final class TrueExpressionAST : SemanticExpressionAST {
-  private let Location mLocation
+  private let mLocation : Location
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class FalseExpressionAST : SemanticExpressionAST {
-  private let Location mLocation
+  private let mLocation : Location
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -35,16 +35,16 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <primary> (?!GalgasDeclarationAST _ioDeclarations,
-                 !SemanticExpressionAST outExpression ) {
+  rule <primary> (?!_ioDeclarations : GalgasDeclarationAST,
+                 !outExpression : SemanticExpressionAST ) {
     $true$
     outExpression = TrueExpressionAST (.here)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <primary> (?!GalgasDeclarationAST _ioDeclarations,
-                 !SemanticExpressionAST outExpression ) {
+  rule <primary> (?!_ioDeclarations : GalgasDeclarationAST,
+                 !outExpression : SemanticExpressionAST ) {
     $false$
     outExpression = FalseExpressionAST (.here)
   }
@@ -58,20 +58,20 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 override proc TrueExpressionAST.enterExpressionInSemanticContext
-  (?!UnifiedTypeMap _ioTypeMap
+  (?!_ioTypeMap : UnifiedTypeMap
 ) {
 }
 
 //································································································
 
 override proc TrueExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let LocatedString _inUsefulnessCallerEntityName,
-  ?!UsefulEntitiesGraph _ioUsefulEntitiesGraph,
-  ?inferenceType: let UnifiedTypeMapEntry _inType,
-  let AnalysisContext inAnalysisContext,
-                                ?!UnifiedTypeMap _ioTypeMap,
-  ?!LocalVarManager _ioVariableMap,
-  !SemanticExpressionForGeneration outExpression
+  (?usefulnessCallerEntityName: let _inUsefulnessCallerEntityName : LocatedString,
+  ?!_ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+  ?inferenceType: let _inType : UnifiedTypeMapEntry,
+  let inAnalysisContext : AnalysisContext,
+                                ?!_ioTypeMap : UnifiedTypeMap,
+  ?!_ioVariableMap : LocalVarManager,
+  !outExpression : SemanticExpressionForGeneration
 ) {
   outExpression = TrueExpressionForGeneration (inAnalysisContext.predefinedTypes.mBoolType, self.mLocation)
 }
@@ -79,20 +79,20 @@ override proc TrueExpressionAST.analyzeSemanticExpression
 //--------------------------------------------------------------------------------------------------
 
 override proc FalseExpressionAST.enterExpressionInSemanticContext
-  (?!UnifiedTypeMap _ioTypeMap
+  (?!_ioTypeMap : UnifiedTypeMap
 ) {
 }
 
 //································································································
 
 override proc FalseExpressionAST.analyzeSemanticExpression
-  (?usefulnessCallerEntityName: let LocatedString _inUsefulnessCallerEntityName,
-  ?!UsefulEntitiesGraph _ioUsefulEntitiesGraph,
-  ?inferenceType: let UnifiedTypeMapEntry _inType,
-  let AnalysisContext inAnalysisContext,
-                                ?!UnifiedTypeMap _ioTypeMap,
-  ?!LocalVarManager _ioVariableMap,
-  !SemanticExpressionForGeneration outExpression
+  (?usefulnessCallerEntityName: let _inUsefulnessCallerEntityName : LocatedString,
+  ?!_ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+  ?inferenceType: let _inType : UnifiedTypeMapEntry,
+  let inAnalysisContext : AnalysisContext,
+                                ?!_ioTypeMap : UnifiedTypeMap,
+  ?!_ioVariableMap : LocalVarManager,
+  !outExpression : SemanticExpressionForGeneration
 ) {
   outExpression = FalseExpressionForGeneration (inAnalysisContext.predefinedTypes.mBoolType, self.mLocation)
 }
@@ -107,11 +107,11 @@ final class TrueExpressionForGeneration : SemanticExpressionForGeneration {
 //································································································
 
 override proc TrueExpressionForGeneration.generateExpression
-  (?!String _ioGeneratedCode,
-  ?!StringSet _ioInclusionSet,
-  ?!U32 _ioTemporaryVariableIndex,
-  ?!StringSet _ioUnusedVariableCppNameSet,
-  !String outCppExpression ) {
+  (?!_ioGeneratedCode : String,
+  ?!_ioInclusionSet : StringSet,
+  ?!_ioTemporaryVariableIndex : U32,
+  ?!_ioUnusedVariableCppNameSet : StringSet,
+  !outCppExpression : String ) {
   outCppExpression = "GGS_Bool (true)"
 }
 
@@ -123,11 +123,11 @@ final class FalseExpressionForGeneration : SemanticExpressionForGeneration {
 //································································································
 
 override proc FalseExpressionForGeneration.generateExpression
-  (?!String _ioGeneratedCode,
-  ?!StringSet _ioInclusionSet,
-  ?!U32 _ioTemporaryVariableIndex,
-  ?!StringSet _ioUnusedVariableCppNameSet,
-  !String outCppExpression ) {
+  (?!_ioGeneratedCode : String,
+  ?!_ioInclusionSet : StringSet,
+  ?!_ioTemporaryVariableIndex : U32,
+  ?!_ioUnusedVariableCppNameSet : StringSet,
+  !outCppExpression : String ) {
   outCppExpression = "GGS_Bool (false)"
 }
 

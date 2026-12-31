@@ -23,7 +23,7 @@ syntax extension galgas4Syntax {
   //    E X T E R N    F U N C T I O N    D E C L A R A T I O N
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <declaration> (?!GalgasDeclarationAST ioDeclarations) {
+  rule <declaration> (?!ioDeclarations : GalgasDeclarationAST) {
     $extern$
     $func$
     var isUsefull = false
@@ -58,11 +58,11 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 class ExternFunctionDeclarationAST : SemanticDeclarationAST {
-  public let LocatedString mFunctionName
-  public let [FormalInputParameterAST] mFormalArgumentList
-  public let LocatedString mResultTypeName
-  public let Bool usefullFunc #initArgLabel
-  private let Bool isPrivate #initArgLabel
+  public let mFunctionName : LocatedString
+  public let mFormalArgumentList : [FormalInputParameterAST]
+  public let mResultTypeName : LocatedString
+  public let usefullFunc : Bool #initArgLabel
+  private let isPrivate : Bool #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -72,13 +72,13 @@ class ExternFunctionDeclarationAST : SemanticDeclarationAST {
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  override proc enterDeclarationInGraph (?!SemanticTypePrecedenceGraph _ioSemanticTypePrecedenceGraph,
-                                         ?!EquatableExtensionMap _ioEquatableExtensionMap,
-                                         ?!ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
-                                         ?!ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
-                                         ?!ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
-                                         ?!ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
-                                         ?![SemanticDeclarationAST] ioExtensionOverrideDefinitionList) {
+  override proc enterDeclarationInGraph (?!_ioSemanticTypePrecedenceGraph : SemanticTypePrecedenceGraph,
+                                         ?!_ioEquatableExtensionMap : EquatableExtensionMap,
+                                         ?!_ioExtensionInitializerForBuildingContext : ExtensionInitializerForBuildingContext,
+                                         ?!_ioExtensionMethodMapForBuildingContext : ExtensionMethodMapForBuildingContext,
+                                         ?!_ioExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
+                                         ?!_ioExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
+                                         ?!ioExtensionOverrideDefinitionList : [SemanticDeclarationAST]) {
     ioExtensionOverrideDefinitionList ++= self
   }
   
@@ -86,13 +86,13 @@ class ExternFunctionDeclarationAST : SemanticDeclarationAST {
   // Handles also function declaration
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterDeclarationInSemanticContext (?!EquatableExtensionMap _ioEquatableExtensionMap,
-                                                   ExtensionInitializerForBuildingContext _inExtensionInitializerMapForBuildingContext,
-                                                   ExtensionMethodMapForBuildingContext _inExtensionMethodMapForBuildingContext,
-                                                   ExtensionGetterMapForBuildingContext _inExtensionGetterMapForBuildingContext,
-                                                   ExtensionSetterMapForBuildingContext _inExtensionSetterMapForBuildingContext,
-                                                  ?!UnifiedTypeMap ioTypeMap,
-                                                  ?!SemanticContext ioSemanticContext) {
+  override proc enterDeclarationInSemanticContext (?!_ioEquatableExtensionMap : EquatableExtensionMap,
+                                                   _inExtensionInitializerMapForBuildingContext : ExtensionInitializerForBuildingContext,
+                                                   _inExtensionMethodMapForBuildingContext : ExtensionMethodMapForBuildingContext,
+                                                   _inExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
+                                                   _inExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
+                                                  ?!ioTypeMap : UnifiedTypeMap,
+                                                  ?!ioSemanticContext : SemanticContext) {
   //--- Build signature
     var functionSignature = [FunctionSignatureElement] ()
     for formal in self.mFormalArgumentList do
@@ -112,13 +112,13 @@ class ExternFunctionDeclarationAST : SemanticDeclarationAST {
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  override proc semanticAnalysis (?![LocatedString] ioUsefulnessRootEntities,
-                                  ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  String _inProductDirectory,
-                                  SemanticContext _inSemanticContext,
-                                  ?!UnifiedTypeMap ioTypeMap,
-                                  PredefinedTypes _inPredefinedTypes,
-                                  ?![SemanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
+  override proc semanticAnalysis (?!ioUsefulnessRootEntities : [LocatedString],
+                                  ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                                  _inProductDirectory : String,
+                                  _inSemanticContext : SemanticContext,
+                                  ?!ioTypeMap : UnifiedTypeMap,
+                                  _inPredefinedTypes : PredefinedTypes,
+                                  ?!ioSemanticDeclarationListForGeneration : [SemanticDeclarationForGeneration]) {
   //--- Useful entities graph
     let nameForUsefulness = functionNameForUsefulEntitiesGraph (self.mFunctionName)
     !?ioUsefulEntitiesGraph.addNode (nameForUsefulness, nameForUsefulness)
@@ -154,9 +154,9 @@ class ExternFunctionDeclarationAST : SemanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 class FunctionPrototypeDeclarationForGeneration : SemanticDeclarationWithHeaderForGeneration {
-  protected let String mFunctionName
-  protected let [FormalInputParameterForGeneration] mFormalArgumentList
-  protected let UnifiedTypeMapEntry mReturnType
+  protected let mFunctionName : String
+  protected let mFormalArgumentList : [FormalInputParameterForGeneration]
+  protected let mReturnType : UnifiedTypeMapEntry
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -166,8 +166,8 @@ class FunctionPrototypeDeclarationForGeneration : SemanticDeclarationWithHeaderF
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendDeclaration1 (?!StringSet _ioInclusionSet,
-                                    !String outHeader) {
+  override proc appendDeclaration1 (?!_ioInclusionSet : StringSet,
+                                    !outHeader : String) {
     outHeader = functionDeclarationGeneration (
       self.mFunctionName,
       self.mFormalArgumentList,

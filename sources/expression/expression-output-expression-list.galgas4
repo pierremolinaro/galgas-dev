@@ -20,9 +20,9 @@
 //--------------------------------------------------------------------------------------------------
 
 struct ActualOutputArgumentAST {
-  public let LocatedString mActualSelector
-  public let SemanticExpressionAST mExpression
-  public let Location mEndOfExpressionLocation
+  public let mActualSelector : LocatedString
+  public let mExpression : SemanticExpressionAST
+  public let mEndOfExpressionLocation : Location
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -45,7 +45,7 @@ func [ActualOutputArgumentAST].subcriptSignature () -> String {
 
 //--------------------------------------------------------------------------------------------------
 
-proc [ActualOutputArgumentAST].enterInSemanticContext (?!UnifiedTypeMap ioTypeMap ) {
+proc [ActualOutputArgumentAST].enterInSemanticContext (?!ioTypeMap : UnifiedTypeMap ) {
   for exp in self do
     exp.mExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   end
@@ -59,12 +59,12 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <output_expression_list> (?!GalgasDeclarationAST ioDeclarations,
-                                 ![ActualOutputArgumentAST] outExpressionList ) {
+  rule <output_expression_list> (?!ioDeclarations : GalgasDeclarationAST,
+                                 !outExpressionList : [ActualOutputArgumentAST] ) {
     outExpressionList = @()
     select
       repeat
-        let LocatedString selector
+        let selector : LocatedString
         select
           $!selector:$ (?selector)
 //        or § 
@@ -84,11 +84,11 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <non_empty_output_expression_list> (?!GalgasDeclarationAST ioDeclarations,
-                                           ![ActualOutputArgumentAST] outExpressionList) {
+  rule <non_empty_output_expression_list> (?!ioDeclarations : GalgasDeclarationAST,
+                                           !outExpressionList : [ActualOutputArgumentAST]) {
     outExpressionList = @()
     repeat
-      let LocatedString selector
+      let selector : LocatedString
       select
         $!selector:$ (?selector)
 //      or §

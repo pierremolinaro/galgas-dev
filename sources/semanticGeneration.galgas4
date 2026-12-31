@@ -23,13 +23,13 @@
 //--------------------------------------------------------------------------------------------------
 
 final class SyntaxDeclarationForGeneration : SemanticDeclarationForGeneration {
-  public let String mSyntaxComponentName
-  public let String mLexiqueName
-  public let NonterminalMap mNonterminalDeclarationMap
-  public let [RuleDeclarationAST] mRuleDeclarationList
-  public let U32 mSelectMethodCount
-  public let Bool mHasIndexing
-  public let Bool mHasTranslateFeature
+  public let mSyntaxComponentName : String
+  public let mLexiqueName : String
+  public let mNonterminalDeclarationMap : NonterminalMap
+  public let mRuleDeclarationList : [RuleDeclarationAST]
+  public let mSelectMethodCount : U32
+  public let mHasIndexing : Bool
+  public let mHasTranslateFeature : Bool
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -57,11 +57,11 @@ final class SyntaxDeclarationForGeneration : SemanticDeclarationForGeneration {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendDeclaration1 (?!StringSet ioInclusionSet,
-                                     !String outHeader ) {
+  override proc appendDeclaration1 (?!ioInclusionSet : StringSet,
+                                     !outHeader : String ) {
     ioInclusionSet ++= "lexique-" + self.mLexiqueName.fileNameRepresentation
     var selectMethodList = [U32] ()
-    var U32 idx = 0
+    var idx : U32 = 0
     loop 
     while idx < self.mSelectMethodCount do
       selectMethodList ++= idx
@@ -80,9 +80,9 @@ final class SyntaxDeclarationForGeneration : SemanticDeclarationForGeneration {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendSpecificImplementation (let UnifiedTypeMap _inTypeMap,
-                                              ?!StringSet ioInclusionSet,
-                                              !String outImplementation ) {
+  override proc appendSpecificImplementation (let _inTypeMap : UnifiedTypeMap,
+                                              ?!ioInclusionSet : StringSet,
+                                              !outImplementation : String ) {
     ioInclusionSet ++= "syntax-" + self.mSyntaxComponentName.fileNameRepresentation
     outImplementation = ""
   //---
@@ -90,7 +90,7 @@ final class SyntaxDeclarationForGeneration : SemanticDeclarationForGeneration {
     for ruleDeclaration in self.mRuleDeclarationList do
     //--- Generate rule label implementation
       for labelImplementation in ruleDeclaration.mLabelImplementationList do
-        let String ruleName = "cParser_" + self.mSyntaxComponentName.identifierRepresentation
+        let ruleName : String = "cParser_" + self.mSyntaxComponentName.identifierRepresentation
           + "::rule_" + self.mSyntaxComponentName.identifierRepresentation + "_"
           + ruleDeclaration.mNonterminalName.identifierRepresentation
           + "_i" + ruleDeclaration.mRuleIndex.string + "_" + labelImplementation.mLabelName.string.identifierRepresentation
@@ -114,7 +114,7 @@ final class SyntaxDeclarationForGeneration : SemanticDeclarationForGeneration {
       if self.mHasIndexing then
         let r = ruleDeclaration.mLabelImplementationList.first
         let instructionList = r.mInstructionListForGeneration
-        let String ruleName = "cParser_" + self.mSyntaxComponentName.identifierRepresentation
+        let ruleName : String = "cParser_" + self.mSyntaxComponentName.identifierRepresentation
         + "::rule_" + self.mSyntaxComponentName.identifierRepresentation + "_"
         + ruleDeclaration.mNonterminalName.identifierRepresentation
         + "_i" + ruleDeclaration.mRuleIndex.string + "_indexing"
@@ -148,20 +148,20 @@ final class SyntaxDeclarationForGeneration : SemanticDeclarationForGeneration {
 //--------------------------------------------------------------------------------------------------
 
 proc generateProcedure
-  (?static:let Bool inGenerateStatic,
-  let String inProcedureMangledName,
-  ?!StringSet ioInclusionSet,
-  let [FormalParameterForGeneration] inFormalArgumentList,
-  let [SemanticInstructionForGeneration] inInstructionList,
-  let Bool inProcedureIsConst,
-  let String inCompilerTypeName,
-  let Bool inGenerateLocationArgs,
-  let Bool inGenerateResetTemplateString,
-  let Bool inGenerateSyntaxDirectedTranslationString,
-  !String outGeneratedCode
+  (?static:let inGenerateStatic : Bool,
+  let inProcedureMangledName : String,
+  ?!ioInclusionSet : StringSet,
+  let inFormalArgumentList : [FormalParameterForGeneration],
+  let inInstructionList : [SemanticInstructionForGeneration],
+  let inProcedureIsConst : Bool,
+  let inCompilerTypeName : String,
+  let inGenerateLocationArgs : Bool,
+  let inGenerateResetTemplateString : Bool,
+  let inGenerateSyntaxDirectedTranslationString : Bool,
+  !outGeneratedCode : String
 ) {
 //--- Build unused variable set
-  var StringSet unusedVariableCppNameSet = @()
+  var unusedVariableCppNameSet : StringSet = @()
   if inGenerateSyntaxDirectedTranslationString then
     unusedVariableCppNameSet ++= gSyntaxDirectedTranslationResultVarName
   end
@@ -174,7 +174,7 @@ proc generateProcedure
     end
   end
 //--- Generate body
-  var U32 temporaryVariableIndex = 0
+  var temporaryVariableIndex : U32 = 0
   var routineBody = ""
   !?routineBody.incIndentation (2)
   for entry in inInstructionList do
@@ -197,7 +197,7 @@ proc generateProcedure
     outGeneratedCode += "static "
   end
   outGeneratedCode += "void " + inProcedureMangledName + " ("
-  let U32 colRef = outGeneratedCode.currentColumn
+  let colRef : U32 = outGeneratedCode.currentColumn
 //---
   for formal in inFormalArgumentList do
     switch formal.mFormalArgumentPassingMode
@@ -268,20 +268,20 @@ proc generateProcedure
 //
 //--------------------------------------------------------------------------------------------------
 
-proc generateFunction (let String inFunctionCppRepresentationName,
-                      ?!StringSet ioInclusionSet,
-                      let [FormalInputParameterForGeneration] inFormalArgumentList,
-                      let [SemanticInstructionForGeneration] inInstructionList,
-                      let String inCompilerTypeName,
-                      let UnifiedTypeMapEntry inResultType,
-                      let String inResultVariableCppName,
-                      ?static: let Bool inIsStatic,
-                      ?const: let Bool inIsConst,
-                      !String outGeneratedCode ) {
+proc generateFunction (let inFunctionCppRepresentationName : String,
+                      ?!ioInclusionSet : StringSet,
+                      let inFormalArgumentList : [FormalInputParameterForGeneration],
+                      let inInstructionList : [SemanticInstructionForGeneration],
+                      let inCompilerTypeName : String,
+                      let inResultType : UnifiedTypeMapEntry,
+                      let inResultVariableCppName : String,
+                      ?static: let inIsStatic : Bool,
+                      ?const: let inIsConst : Bool,
+                      !outGeneratedCode : String ) {
   outGeneratedCode = ""
   inResultType.addHeaderFileName (!?ioInclusionSet)
 //--- Build unused variable set
-  var StringSet unusedVariableCppNameSet = @()
+  var unusedVariableCppNameSet : StringSet = @()
   unusedVariableCppNameSet ++= gCompilerCppName
 //--- Release 'in' and 'const in' arguments at the end of the routine
   for formal in inFormalArgumentList do
@@ -289,8 +289,8 @@ proc generateFunction (let String inFunctionCppRepresentationName,
     unusedVariableCppNameSet ++= formal.mFormalArgumentCppName
   end
 //--- Generate body
-  var U32 temporaryVariableIndex = 0
-  var String routineBody = ""
+  var temporaryVariableIndex : U32 = 0
+  var routineBody : String = ""
   !?routineBody.incIndentation (2)
   for entry in inInstructionList do
     entry.generateInstruction (
@@ -308,7 +308,7 @@ proc generateFunction (let String inFunctionCppRepresentationName,
   end
   outGeneratedCode += "GGS_" + inResultType.identifierRepresentation + " "
   outGeneratedCode += inFunctionCppRepresentationName + " ("
-  let U32 colRef = outGeneratedCode.currentColumn
+  let colRef : U32 = outGeneratedCode.currentColumn
 //---
   for formal in inFormalArgumentList do
     if formal.mIsConstant then
@@ -352,18 +352,18 @@ proc generateFunction (let String inFunctionCppRepresentationName,
 
 //--------------------------------------------------------------------------------------------------
 
-proc generateExtensionGetter (let String inFunctionCppRepresentationName,
-                                ?!StringSet ioInclusionSet,
-                                let [FormalInputParameterForGeneration] inFormalArgumentList,
-                                let [SemanticInstructionForGeneration] inInstructionList,
-                                let String inCompilerTypeName,
-                                let UnifiedTypeMapEntry inResultType,
-                                let String inResultVariableCppName,
-                                !String outGeneratedCode) {
+proc generateExtensionGetter (let inFunctionCppRepresentationName : String,
+                                ?!ioInclusionSet : StringSet,
+                                let inFormalArgumentList : [FormalInputParameterForGeneration],
+                                let inInstructionList : [SemanticInstructionForGeneration],
+                                let inCompilerTypeName : String,
+                                let inResultType : UnifiedTypeMapEntry,
+                                let inResultVariableCppName : String,
+                                !outGeneratedCode : String) {
   outGeneratedCode = ""
   inResultType.addHeaderFileName (!?ioInclusionSet)
 //--- Build unused variable set
-  var StringSet unusedVariableCppNameSet = @()
+  var unusedVariableCppNameSet : StringSet = @()
   unusedVariableCppNameSet ++= gCompilerCppName
 //--- Release 'in' and 'const in' arguments at the end of the routine
   for formal in inFormalArgumentList do
@@ -371,8 +371,8 @@ proc generateExtensionGetter (let String inFunctionCppRepresentationName,
     unusedVariableCppNameSet ++= formal.mFormalArgumentCppName
   end
 //--- Generate body
-  var U32 temporaryVariableIndex = 0
-  var String routineBody = ""
+  var temporaryVariableIndex : U32 = 0
+  var routineBody : String = ""
   !?routineBody.incIndentation (2)
   for entry in inInstructionList do
     entry.generateInstruction (
@@ -387,7 +387,7 @@ proc generateExtensionGetter (let String inFunctionCppRepresentationName,
 //--- Generate header
   outGeneratedCode += "GGS_" + inResultType.identifierRepresentation + " "
   outGeneratedCode += inFunctionCppRepresentationName + " ("
-  let U32 colRef = outGeneratedCode.currentColumn
+  let colRef : U32 = outGeneratedCode.currentColumn
 //---
   for formal in inFormalArgumentList do
     if formal.mIsConstant then
@@ -429,23 +429,23 @@ proc generateExtensionGetter (let String inFunctionCppRepresentationName,
 // E X T E N S I O N    M E T H O D    I M P L E M E N T A T I O N
 //--------------------------------------------------------------------------------------------------
 
-proc generateExtensionMethodNew (let UnifiedTypeMapEntry inReceiverType,
-                                ?!StringSet ioInclusionSet,
-                                let String inMethodName,
-                                let [FormalParameterForGeneration] inFormalArgumentList,
-                                let [SemanticInstructionForGeneration] inInstructionList,
-                                !String outGeneratedCode ) {
+proc generateExtensionMethodNew (let inReceiverType : UnifiedTypeMapEntry,
+                                ?!ioInclusionSet : StringSet,
+                                let inMethodName : String,
+                                let inFormalArgumentList : [FormalParameterForGeneration],
+                                let inInstructionList : [SemanticInstructionForGeneration],
+                                !outGeneratedCode : String ) {
   let className = inReceiverType.definition.typeName.string
 //--- Build unused variable set
-  var StringSet unusedVariableCppNameSet = @()
+  var unusedVariableCppNameSet : StringSet = @()
   unusedVariableCppNameSet ++= gCompilerCppName
   unusedVariableCppNameSet ++= "object"
   for entry in inFormalArgumentList do
     unusedVariableCppNameSet ++= entry.mFormalArgumentCppName
   end
 //--- Generate body
-  var U32 temporaryVariableIndex = 0
-  var String routineBody = ""
+  var temporaryVariableIndex : U32 = 0
+  var routineBody : String = ""
   !?routineBody.incIndentation (2)
   for entry in inInstructionList do
     entry.generateInstruction (
@@ -458,8 +458,8 @@ proc generateExtensionMethodNew (let UnifiedTypeMapEntry inReceiverType,
   end
   !?routineBody.decIndentation (2)
 //--- Generate inclusions
-  var UnifiedTypeMapEntry baseType = inReceiverType
-  var Bool searching = true
+  var baseType : UnifiedTypeMapEntry = inReceiverType
+  var searching : Bool = true
   loop while searching do
     if baseType.definition.superType != .null then
       if baseType.definition.superType.definition.instanceMethodMap.contains (inMethodName) then
@@ -478,7 +478,7 @@ proc generateExtensionMethodNew (let UnifiedTypeMapEntry inReceiverType,
   end
 //--- Generate header
   outGeneratedCode = "void cPtr_" + className.identifierRepresentation + "::method_" + inMethodName.identifierRepresentation + " ("
-  let U32 colRef = outGeneratedCode.currentColumn
+  let colRef : U32 = outGeneratedCode.currentColumn
 //---
   for formal in inFormalArgumentList do
     switch formal.mFormalArgumentPassingMode
@@ -1019,11 +1019,11 @@ end
 //--------------------------------------------------------------------------------------------------
 
 final class LexiqueDeclarationForGeneration : SemanticDeclarationWithHeaderForGeneration {
-  public let String mLexiqueName
-  public let String mSuperLexiqueName
-  public let String mHeaderContents
-  public let String mCppContents
-  public let String mSwiftUIImplementation
+  public let mLexiqueName : String
+  public let mSuperLexiqueName : String
+  public let mHeaderContents : String
+  public let mCppContents : String
+  public let mSwiftUIImplementation : String
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -1034,8 +1034,8 @@ final class LexiqueDeclarationForGeneration : SemanticDeclarationWithHeaderForGe
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc appendDeclaration1
-    (?!StringSet ioInclusionSet,
-    !String outHeader ) {
+    (?!ioInclusionSet : StringSet,
+    !outHeader : String ) {
     outHeader = self.mHeaderContents
     if self.mSuperLexiqueName != "" then
       ioInclusionSet ++= "lexique-" + self.mSuperLexiqueName.fileNameRepresentation
@@ -1045,9 +1045,9 @@ final class LexiqueDeclarationForGeneration : SemanticDeclarationWithHeaderForGe
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc appendSpecificImplementation
-    (let UnifiedTypeMap _inTypeMap,
-    ?!StringSet ioInclusionSet,
-    !String outHeader ) {
+    (let _inTypeMap : UnifiedTypeMap,
+    ?!ioInclusionSet : StringSet,
+    !outHeader : String ) {
     ioInclusionSet ++= "lexique-" + self.mLexiqueName.fileNameRepresentation
     outHeader = self.mCppContents
   }
@@ -1055,9 +1055,9 @@ final class LexiqueDeclarationForGeneration : SemanticDeclarationWithHeaderForGe
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc appendSpecificFiles
-    (let String inProductDirectory,
-    ?!StringSet ioAllProductFileSet,
-    ?!swift: [String] ioSwiftAppProductFileList) {
+    (let inProductDirectory : String,
+    ?!ioAllProductFileSet : StringSet,
+    ?!swift: ioSwiftAppProductFileList : [String]) {
   //--- Generate SwiftUI implementation file
     ioAllProductFileSet ++= "lexique-" + self.mLexiqueName.fileNameRepresentation + "-swiftui.swift"
     ioSwiftAppProductFileList ++= "lexique-" + self.mLexiqueName.fileNameRepresentation + "-swiftui.swift"
@@ -1083,9 +1083,9 @@ final class LexiqueDeclarationForGeneration : SemanticDeclarationWithHeaderForGe
 //--------------------------------------------------------------------------------------------------
 
 final class PrimitiveTypeForGeneration : SemanticTypeForGeneration {
-  public let String mPredefinedTypeName
-  public let String mCppDeclarationString
-  public let Bool isPackage #initArgLabel
+  public let mPredefinedTypeName : String
+  public let mCppDeclarationString : String
+  public let isPackage : Bool #initArgLabel
 
   //----------------------------------------------------------------------------------------------
 
@@ -1124,12 +1124,12 @@ final class PrimitiveTypeForGeneration : SemanticTypeForGeneration {
 //! Generate Predefined types
 //--------------------------------------------------------------------------------------------------
 
-proc generatePredefinedTypeFiles (let String inDirectory,
-                                  let [SemanticDeclarationForGeneration] inSemanticDeclarationListForGeneration,
-                                  let SortedLexicalStyleArray inLexicalStyleNameSortedArray,
-                                  ?![String] ioToolHeaderFileList,
-                                  ?![String] ioToolCppFileList,
-                                  ?!StringSet ioAllProductFileSet) {
+proc generatePredefinedTypeFiles (let inDirectory : String,
+                                  let inSemanticDeclarationListForGeneration : [SemanticDeclarationForGeneration],
+                                  let inLexicalStyleNameSortedArray : SortedLexicalStyleArray,
+                                  ?!ioToolHeaderFileList : [String],
+                                  ?!ioToolCppFileList : [String],
+                                  ?!ioAllProductFileSet : StringSet) {
 //----------------------------------------------------------------- Generate header file
   var generatedCode = primitiveTypesHeaderPrologue ()
   generatedCode += "\n"

@@ -1,13 +1,13 @@
 map MyMap #overridable {
-  public let String value
+  public let value : String
   #insertSetter put #errorMessage ""
 }
 
 proc bugMap() {
-  var MyMap a = ()
+  var a : MyMap = ()
   !?a.put (@("var", .here), "Hello")
-  let MyMap b = a
-  var MyMap c = MyMap (!overridenMap: b)
+  let b : MyMap = a
+  var c : MyMap = MyMap (!overridenMap: b)
   !?c.setValueForKey ("World", LocatedString ("var", .here))
   println (a.description)
 }

@@ -23,12 +23,12 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-proc performProjectCreation (let String inProjectPath ) {
-  let String projectName = inProjectPath.lastPathComponent
+proc performProjectCreation (let inProjectPath : String ) {
+  let projectName : String = inProjectPath.lastPathComponent
   let s1 = projectCreation_project (projectName)
   s1.writeToFile (inProjectPath +"/+" +projectName +".galgas4project")
 //--- galgas_sources
-  let String galgas_sources_DIR = inProjectPath + "/sources"
+  let galgas_sources_DIR : String = inProjectPath + "/sources"
   galgas_sources_DIR.makeDirectory ()
   let s2 = projectCreation_cocoa (projectName)
   s2.writeToFile (galgas_sources_DIR +"/" +projectName +"-cocoa.galgas4")
@@ -50,17 +50,17 @@ proc performProjectCreation (let String inProjectPath ) {
 
 //--------------------------------------------------------------------------------------------------
 
-proc projectCreation (let String inProjectPath ) {
+proc projectCreation (let inProjectPath : String ) {
   if inProjectPath.count > 0 then
     if not BuildOptionValue.quiet then
       println ("*** PERFORM PROJECT CREATION (--create-project=" + inProjectPath +" option) ***")
     end
   //--- First check the project name is correct (not empty, only letters, digits and '_')
-    let String projectName = inProjectPath.lastPathComponent
-    var Bool ok = projectName.characterAtIndex (0).isalpha
-    var U32 idx = 1
+    let projectName : String = inProjectPath.lastPathComponent
+    var ok : Bool = projectName.characterAtIndex (0).isalpha
+    var idx : U32 = 1
     loop while (idx < projectName.count) & ok do
-      let Char c = projectName.characterAtIndex (idx)
+      let c : Char = projectName.characterAtIndex (idx)
       ok = c.isalnum | (c == '_')
       idx += 1
     end

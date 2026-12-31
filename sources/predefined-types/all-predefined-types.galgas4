@@ -22,7 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-proc appendPredefinedTypesASTs (?!GalgasDeclarationAST ioDeclarations) {
+proc appendPredefinedTypesASTs (?!ioDeclarations : GalgasDeclarationAST) {
   ioDeclarations.mDeclarationList ++= U64TypeDeclarationAST (!isPredefined: true)
   appendPredefinedArrayTypeAST (!?ioDeclarations, "U64")
 
@@ -67,8 +67,8 @@ proc appendPredefinedTypesASTs (?!GalgasDeclarationAST ioDeclarations) {
 
 //--------------------------------------------------------------------------------------------------
 
-private proc appendPredefinedArrayTypeAST (?!GalgasDeclarationAST ioDeclarations,
-                                           let String inElementTypeName) {
+private proc appendPredefinedArrayTypeAST (?!ioDeclarations : GalgasDeclarationAST,
+                                           let inElementTypeName : String) {
   let arrayTypeName = makeArrayTypeName (inElementTypeName)
   ioDeclarations.implicitTypeDeclarationSet ++= arrayTypeName
   ioDeclarations.mDeclarationList ++= ArrayTypeDeclarationAST (
@@ -81,8 +81,8 @@ private proc appendPredefinedArrayTypeAST (?!GalgasDeclarationAST ioDeclarations
 
 //--------------------------------------------------------------------------------------------------
 
-private proc appendStructASTForTypeWithLocation (?![SemanticDeclarationAST] ioDeclarationListASTs,
-                                                 let String inElementTypeName) {
+private proc appendStructASTForTypeWithLocation (?!ioDeclarationListASTs : [SemanticDeclarationAST],
+                                                 let inElementTypeName : String) {
   var propertyList = [PropertyInCollectionAST] ()
   propertyList ++= @(
     !mutability: .mutableProperty,
@@ -145,7 +145,7 @@ private proc appendStructASTForTypeWithLocation (?![SemanticDeclarationAST] ioDe
 
 //--------------------------------------------------------------------------------------------------
 
-private proc append_StringString_StructAST (?![SemanticDeclarationAST] ioDeclarationListASTs) {
+private proc append_StringString_StructAST (?!ioDeclarationListASTs : [SemanticDeclarationAST]) {
   var propertyList = [PropertyInCollectionAST] ()
   propertyList ++= @(
     !mutability: .mutableProperty,
@@ -176,8 +176,8 @@ private proc append_StringString_StructAST (?![SemanticDeclarationAST] ioDeclara
 
 //--------------------------------------------------------------------------------------------------
 
-private proc appendStructASTForRangeType (?![SemanticDeclarationAST] ioDeclarationListASTs) {
-  var [PropertyInCollectionAST] propertyList = @()
+private proc appendStructASTForRangeType (?!ioDeclarationListASTs : [SemanticDeclarationAST]) {
+  var propertyList : [PropertyInCollectionAST] = @()
   propertyList ++= @(
     !mutability: .mutableProperty,
     !typeName: "U32".here,

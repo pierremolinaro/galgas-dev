@@ -21,8 +21,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <factor> (?!GalgasDeclarationAST ioDeclarations,
-                !SemanticExpressionAST outExpression ) {
+  rule <factor> (?!ioDeclarations : GalgasDeclarationAST,
+                !outExpression : SemanticExpressionAST ) {
     let operatorLocation = Location.here
     $~$
     <factor> (!?ioDeclarations, ?outExpression)
@@ -38,25 +38,25 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class TildeExpressionAST : SemanticExpressionAST {
-  private let Location mOperatorLocation
-  private let SemanticExpressionAST mExpression
+  private let mOperatorLocation : Location
+  private let mExpression : SemanticExpressionAST
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterExpressionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
+  override proc enterExpressionInSemanticContext (?!ioTypeMap : UnifiedTypeMap) {
     self.mExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticExpression
-    (?usefulnessCallerEntityName: let LocatedString inUsefulnessCallerEntityName,
-    ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-    ?inferenceType: let UnifiedTypeMapEntry inType,
-    let AnalysisContext inAnalysisContext,
-                                  ?!UnifiedTypeMap ioTypeMap,
-    ?!LocalVarManager ioVariableMap,
-    !SemanticExpressionForGeneration outExpression
+    (?usefulnessCallerEntityName: let inUsefulnessCallerEntityName : LocatedString,
+    ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+    ?inferenceType: let inType : UnifiedTypeMapEntry,
+    let inAnalysisContext : AnalysisContext,
+                                  ?!ioTypeMap : UnifiedTypeMap,
+    ?!ioVariableMap : LocalVarManager,
+    !outExpression : SemanticExpressionForGeneration
   ) {
   //--- Expression analysis
     self.mExpression.analyzeSemanticExpression
@@ -69,7 +69,7 @@ final class TildeExpressionAST : SemanticExpressionAST {
       ?let SemanticExpressionForGeneration expression
     )
   //--- Check operator availability
-    let UnifiedTypeMapEntry type = expression.mResultType
+    let type : UnifiedTypeMapEntry = expression.mResultType
     if let exp = expression as? LiteralBigIntExpressionForGeneration then
       outExpression = LiteralBigIntExpressionForGeneration (
         exp.mResultType,
@@ -100,17 +100,17 @@ final class TildeExpressionAST : SemanticExpressionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class TildeExpressionForGeneration : SemanticExpressionForGeneration {
-  private let SemanticExpressionForGeneration mExpression
+  private let mExpression : SemanticExpressionForGeneration
 }
 
 //································································································
 
 override proc TildeExpressionForGeneration.generateExpression
-  (?!String ioGeneratedCode,
-  ?!StringSet ioInclusionSet,
-  ?!U32 ioTemporaryVariableIndex,
-  ?!StringSet ioUnusedVariableCppNameSet,
-  !String outCppExpression ) {
+  (?!ioGeneratedCode : String,
+  ?!ioInclusionSet : StringSet,
+  ?!ioTemporaryVariableIndex : U32,
+  ?!ioUnusedVariableCppNameSet : StringSet,
+  !outCppExpression : String ) {
   self.mExpression.mResultType.addHeaderFileName (!?ioInclusionSet)
 //--- Operand
   self.mExpression.generateExpression (!?ioGeneratedCode, !?ioInclusionSet, !?ioTemporaryVariableIndex, !?ioUnusedVariableCppNameSet, ?let operand)

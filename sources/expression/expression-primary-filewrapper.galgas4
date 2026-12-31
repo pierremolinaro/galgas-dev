@@ -23,8 +23,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <primary> (?!GalgasDeclarationAST _ioDeclarations,
-                 !SemanticExpressionAST outExpression ) {
+  rule <primary> (?!_ioDeclarations : GalgasDeclarationAST,
+                 !outExpression : SemanticExpressionAST ) {
     $filewrapper$
     $@type$ (?let filewrapperName) indexing (filewrapperReference)
     $[$
@@ -45,26 +45,26 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class FilewrapperInExpressionAST : SemanticExpressionAST {
-  private let LocatedString mFilewrapperName
-  private let LocatedString mFilewrapperPath
+  private let mFilewrapperName : LocatedString
+  private let mFilewrapperPath : LocatedString
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterExpressionInSemanticContext (?!UnifiedTypeMap _ioTypeMap) {
+  override proc enterExpressionInSemanticContext (?!_ioTypeMap : UnifiedTypeMap) {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let LocatedString _inUsefulnessCallerEntityName,
-                                           ?!UsefulEntitiesGraph _ioUsefulEntitiesGraph,
-                                           ?inferenceType: let UnifiedTypeMapEntry _inType,
-                                           let AnalysisContext inAnalysisContext,
-                                           ?!UnifiedTypeMap ioTypeMap,
-                                           ?!LocalVarManager _ioVariableMap,
-                                           !SemanticExpressionForGeneration outExpression) {
+  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let _inUsefulnessCallerEntityName : LocatedString,
+                                           ?!_ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                                           ?inferenceType: let _inType : UnifiedTypeMapEntry,
+                                           let inAnalysisContext : AnalysisContext,
+                                           ?!ioTypeMap : UnifiedTypeMap,
+                                           ?!_ioVariableMap : LocalVarManager,
+                                           !outExpression : SemanticExpressionForGeneration) {
   //--- Parse filewrapper path (à améliorer avec une meilleure implémentation des types)
-    var [String] directoryList
-    let String fileName
+    var directoryList : [String]
+    let fileName : String
     if self.mFilewrapperPath.string.count == 0 then
       error self.mFilewrapperPath : "path is empty" spoil directoryList, fileName
     elsif self.mFilewrapperPath.string.firstCharacterOrNul == '/' then
@@ -90,7 +90,7 @@ final class FilewrapperInExpressionAST : SemanticExpressionAST {
       end
     end
   //--- Search for file
-    var String builtPath = ""
+    var builtPath : String = ""
     loop while directoryList.count > 0 do
       !?directoryList.removeFirst (?let directoryName)
       builtPath += directoryName + "/"
@@ -106,8 +106,8 @@ final class FilewrapperInExpressionAST : SemanticExpressionAST {
         directoryList = [] // For exiting loop
       end
     end
-    let U32 fileIndex
-    let Bool isTextFile
+    let fileIndex : U32
+    let isTextFile : Bool
     if filewrapperFileMap.contains (fileName) then
       filewrapperFileMap.searchKey (LocatedString (fileName, Location.here), ?*, ?isTextFile, ?*, ?fileIndex)
     else
@@ -116,7 +116,7 @@ final class FilewrapperInExpressionAST : SemanticExpressionAST {
       spoil fileIndex, isTextFile
     end
   //----- Self type
-    let UnifiedTypeMapEntry fileWrapperType = ioTypeMap.typeMapEntryForLKey (self.mFilewrapperName)
+    let fileWrapperType : UnifiedTypeMapEntry = ioTypeMap.typeMapEntryForLKey (self.mFilewrapperName)
   //---
     outExpression = FilewrapperStaticPathInExpressionForGeneration (
       if isTextFile
@@ -140,18 +140,18 @@ final class FilewrapperInExpressionAST : SemanticExpressionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class FilewrapperStaticPathInExpressionForGeneration : SemanticExpressionForGeneration {
-  private let UnifiedTypeMapEntry filewrapperType
-  private let String mFilewrapperName
-  private let U32 mFilewrapperFileIndex
-  private let Bool mIsTextFile
+  private let filewrapperType : UnifiedTypeMapEntry
+  private let mFilewrapperName : String
+  private let mFilewrapperFileIndex : U32
+  private let mIsTextFile : Bool
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateExpression (?!String _ioGeneratedCode,
-                                    ?!StringSet ioInclusionSet,
-                                    ?!U32 _ioTemporaryVariableIndex,
-                                    ?!StringSet _ioUnusedVariableCppNameSet,
-                                    !String outCppExpression) {
+  override proc generateExpression (?!_ioGeneratedCode : String,
+                                    ?!ioInclusionSet : StringSet,
+                                    ?!_ioTemporaryVariableIndex : U32,
+                                    ?!_ioUnusedVariableCppNameSet : StringSet,
+                                    !outCppExpression : String) {
   //---
     self.filewrapperType.addHeaderFileName (!?ioInclusionSet)
     outCppExpression = if self.mIsTextFile then "GGS_String" else "GGS_Data" end

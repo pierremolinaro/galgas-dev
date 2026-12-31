@@ -21,8 +21,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <syntax_instruction> (?!GalgasDeclarationAST ioDeclarations,
-                             !SyntaxInstructionAST outInstruction) {
+  rule <syntax_instruction> (?!ioDeclarations : GalgasDeclarationAST,
+                             !outInstruction : SyntaxInstructionAST) {
     $send$
     let instructionLocation = Location.here
     <expression> (!?ioDeclarations, ?let SemanticExpressionAST sentExpression)
@@ -41,32 +41,32 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class SyntaxSendInstructionAST : SyntaxInstructionAST {
-  private let SemanticExpressionAST mExpression
+  private let mExpression : SemanticExpressionAST
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc transformInstructionForGrammarAnalysis (
-    ?!usedTerminalMap:TerminalSymbolsMapForGrammarAnalysis _ioActuallyUsedTerminalSymbolMap,
-    ?nonTerminalSymbolMap:let NonTerminalSymbolMapForGrammarAnalysis _inNonTerminalSymbolMap,
-    ?!addedTerminalIndex:U32 _ioAddedNonTerminalIndex,
-    ?![AbstractSyntaxInstructionForGrammarAnalysis] _ioSyntaxInstructionList) {
+    ?!usedTerminalMap:_ioActuallyUsedTerminalSymbolMap : TerminalSymbolsMapForGrammarAnalysis,
+    ?nonTerminalSymbolMap:let _inNonTerminalSymbolMap : NonTerminalSymbolMapForGrammarAnalysis,
+    ?!addedTerminalIndex:_ioAddedNonTerminalIndex : U32,
+    ?!_ioSyntaxInstructionList : [AbstractSyntaxInstructionForGrammarAnalysis]) {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSyntaxInstruction (let LocatedString inUsefulnessCallerEntityName,
-                                  ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  let AnalysisContext inAnalysisContext,
-                                  ?!UnifiedTypeMap ioTypeMap,
-                                  let Bool inHasTranslateFeature,
-                                  let TerminalMap _inTerminalMap,
-                                  let String _inLexiqueName,
-                                  let NonterminalMap _inNonterminalMap,
-                                  let String _inComponentName,
-                                  let StringSet _inIndexNameSet,
-                                  ?![SemanticInstructionForGeneration] ioInstructionListForGeneration,
-                                  ?!LocalVarManager ioVariableMap,
-                                  ?!U32 _ioSelectMethodCount) {
+  override proc analyzeSyntaxInstruction (let inUsefulnessCallerEntityName : LocatedString,
+                                  ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                                  let inAnalysisContext : AnalysisContext,
+                                  ?!ioTypeMap : UnifiedTypeMap,
+                                  let inHasTranslateFeature : Bool,
+                                  let _inTerminalMap : TerminalMap,
+                                  let _inLexiqueName : String,
+                                  let _inNonterminalMap : NonterminalMap,
+                                  let _inComponentName : String,
+                                  let _inIndexNameSet : StringSet,
+                                  ?!ioInstructionListForGeneration : [SemanticInstructionForGeneration],
+                                  ?!ioVariableMap : LocalVarManager,
+                                  ?!_ioSelectMethodCount : U32) {
     if not inHasTranslateFeature then
       error self.mInstructionLocation
       : "'send' instruction is only allowed when syntax componant has 'translate' feature"
@@ -102,15 +102,15 @@ final class SyntaxSendInstructionAST : SyntaxInstructionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class SyntaxSendInstructionForGeneration : SyntaxInstructionForGeneration {
-  private let SemanticExpressionForGeneration mExpression
+  private let mExpression : SemanticExpressionForGeneration
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateInstruction (?!StringSet ioInclusionSet,
-                                       ?!U32 ioTemporaryVariableIndex,
-                                       ?!StringSet ioUnusedVariableCppNameSet,
-                                       let Bool _inGenerateSyntaxDirectedTranslationString,
-                                       ?!String ioGeneratedCode) {
+  override proc generateInstruction (?!ioInclusionSet : StringSet,
+                                       ?!ioTemporaryVariableIndex : U32,
+                                       ?!ioUnusedVariableCppNameSet : StringSet,
+                                       let _inGenerateSyntaxDirectedTranslationString : Bool,
+                                       ?!ioGeneratedCode : String) {
     self.mExpression.generateExpression
       (!?ioGeneratedCode,
       !?ioInclusionSet,

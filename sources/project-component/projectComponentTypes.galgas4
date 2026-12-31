@@ -39,8 +39,8 @@ optionset ProjectTargets {
 //-----------------------------------------------------------------*
 
 map LexicalStyleMap {
-  public let LocatedString mComment
-  public let U32 mStyleIndex // Always > 0
+  public let mComment : LocatedString
+  public let mStyleIndex : U32 // Always > 0
   #insertSetter insert #errorMessage "the '%K' style is already declared in %L"
   #searchMethod search #errorMessage "the '%K' style is not declared"
 }
@@ -48,37 +48,37 @@ map LexicalStyleMap {
 //--------------------------------------------------------------------------------------------------
 
 struct ProjectBuildOption {
-  let LocatedString mIdentifier
-  let LocatedChar mInvocationChar
-  let LocatedString mInvocationString
-  let LocatedString mExplanationString
+  let mIdentifier : LocatedString
+  let mInvocationChar : LocatedChar
+  let mInvocationString : LocatedString
+  let mExplanationString : LocatedString
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct ProjectBuildSource {
-  let LocatedString mSourceExtension
-  let LocatedString mGrammar
-  let Bool mPerformParsing
-  let LocatedString mProcedureName
+  let mSourceExtension : LocatedString
+  let mGrammar : LocatedString
+  let mPerformParsing : Bool
+  let mProcedureName : LocatedString
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct ProjectSettings {
-  let String productName #initArgLabel
-  let U32 majorVersion #initArgLabel
-  let U32 minorVersion #initArgLabel
-  let U32 revision #initArgLabel
-  let ProjectTargets targets #initArgLabel
-  let LocatedString libpmCustomPath #initArgLabel
-  let LocatedString macAppBundleBaseName #initArgLabel
-  let LocatedString macAppCodeSign #initArgLabel
-  let LexicalStyleMap lexicalStyleMap #initArgLabel
-  let [ProjectBuildOption] boolBuildOptionArray #initArgLabel
-  let [ProjectBuildOption] stringBuildOptionArray #initArgLabel
-  let [ProjectBuildOption] u32BuildOptionArray #initArgLabel
-  let [ProjectBuildSource] projectBuildSourceArray #initArgLabel
+  let productName : String #initArgLabel
+  let majorVersion : U32 #initArgLabel
+  let minorVersion : U32 #initArgLabel
+  let revision : U32 #initArgLabel
+  let targets : ProjectTargets #initArgLabel
+  let libpmCustomPath : LocatedString #initArgLabel
+  let macAppBundleBaseName : LocatedString #initArgLabel
+  let macAppCodeSign : LocatedString #initArgLabel
+  let lexicalStyleMap : LexicalStyleMap #initArgLabel
+  let boolBuildOptionArray : [ProjectBuildOption] #initArgLabel
+  let stringBuildOptionArray : [ProjectBuildOption] #initArgLabel
+  let u32BuildOptionArray : [ProjectBuildOption] #initArgLabel
+  let projectBuildSourceArray : [ProjectBuildSource] #initArgLabel
 }
 
 //--------------------------------------------------------------------------------------------------

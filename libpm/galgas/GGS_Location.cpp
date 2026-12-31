@@ -341,9 +341,9 @@ GGS_U_33__32_ GGS_Location::getter_endLine (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Location GGS_Location::getter_union (const GGS_Location & inOtherLocation,
-                                         Compiler * inCompiler
-                                         COMMA_LOCATION_ARGS) const {
+GGS_Location GGS_Location::getter_unioning (const GGS_Location & inOtherLocation,
+                                            Compiler * inCompiler
+                                            COMMA_LOCATION_ARGS) const {
   GGS_Location result ;
   if (isValid () && inOtherLocation.isValid ()) {
     if (mInternalLocation->mSourceText != inOtherLocation.mInternalLocation->mSourceText) {

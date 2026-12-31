@@ -21,7 +21,7 @@
 //--------------------------------------------------------------------------------------------------
 
 final class BuildOptionValueDeclarationAST : SemanticDeclarationAST {
-  private let LocatedString buildOptionValueName
+  private let buildOptionValueName : LocatedString
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -32,13 +32,13 @@ final class BuildOptionValueDeclarationAST : SemanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInGraph (
-        ?!SemanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
-        ?!EquatableExtensionMap _ioEquatableExtensionMap,
-        ?!ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
-        ?!ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
-        ?!ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
-        ?!ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
-        ?![SemanticDeclarationAST] _ioExtensionOverrideDefinitionList ) {
+        ?!ioSemanticTypePrecedenceGraph : SemanticTypePrecedenceGraph,
+        ?!_ioEquatableExtensionMap : EquatableExtensionMap,
+        ?!_ioExtensionInitializerForBuildingContext : ExtensionInitializerForBuildingContext,
+        ?!_ioExtensionMethodMapForBuildingContext : ExtensionMethodMapForBuildingContext,
+        ?!_ioExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
+        ?!_ioExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
+        ?!_ioExtensionOverrideDefinitionList : [SemanticDeclarationAST] ) {
     let key = LocatedString ("@" + self.buildOptionValueName, self.buildOptionValueName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
@@ -46,15 +46,15 @@ final class BuildOptionValueDeclarationAST : SemanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInSemanticContext (
-        ?!EquatableExtensionMap _ioEquatableExtensionMap,
-        let ExtensionInitializerForBuildingContext _inExtensionInitializerMapForBuildingContext,
-        let ExtensionMethodMapForBuildingContext _inExtensionMethodMapForBuildingContext,
-        let ExtensionGetterMapForBuildingContext _inExtensionGetterMapForBuildingContext,
-        let ExtensionSetterMapForBuildingContext _inExtensionSetterMapForBuildingContext,
-        ?!UnifiedTypeMap ioTypeMap,
-        ?!SemanticContext ioSemanticContext) {
+        ?!_ioEquatableExtensionMap : EquatableExtensionMap,
+        let _inExtensionInitializerMapForBuildingContext : ExtensionInitializerForBuildingContext,
+        let _inExtensionMethodMapForBuildingContext : ExtensionMethodMapForBuildingContext,
+        let _inExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
+        let _inExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
+        ?!ioTypeMap : UnifiedTypeMap,
+        ?!ioSemanticContext : SemanticContext) {
   //---
-    var ClassFunctionMap classFunctionMap = @()
+    var classFunctionMap : ClassFunctionMap = @()
     !?ioTypeMap.makeEntry ("Bool".nowhere, ?let boolType)
     for boolOption in ioSemanticContext.projectSettings.boolBuildOptionArray do
       !?classFunctionMap.insertKey (
@@ -83,10 +83,10 @@ final class BuildOptionValueDeclarationAST : SemanticDeclarationAST {
       )
     end  
   //---
-    let SetterMap setterMap = @()
-    let InstanceMethodMap instanceMethodMap = @()
-    let GetterMap getterMap = @()
-    let InitializerMap initializerMap = @()
+    let setterMap : SetterMap = @()
+    let instanceMethodMap : InstanceMethodMap = @()
+    let getterMap : GetterMap = @()
+    let initializerMap : InitializerMap = @()
     let features = TypeFeatures ()
   //--- Enter type in type map
     let typeDefinition = UnifiedTypeDefinition (
@@ -122,13 +122,13 @@ final class BuildOptionValueDeclarationAST : SemanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![LocatedString] ioUsefulnessRootEntities,
-                                  ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  let String _inProductDirectory,
-                                  let SemanticContext inSemanticContext,
-                                  ?!UnifiedTypeMap ioTypeMap,
-                                  let PredefinedTypes _inPredefinedTypes,
-                                  ?![SemanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
+  override proc semanticAnalysis (?!ioUsefulnessRootEntities : [LocatedString],
+                                  ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                                  let _inProductDirectory : String,
+                                  let inSemanticContext : SemanticContext,
+                                  ?!ioTypeMap : UnifiedTypeMap,
+                                  let _inPredefinedTypes : PredefinedTypes,
+                                  ?!ioSemanticDeclarationListForGeneration : [SemanticDeclarationForGeneration]) {
   //--- Useful entities graph
     let nameForUsefulness = typeNameForUsefulEntitiesGraph (self.buildOptionValueName)
     !?ioUsefulEntitiesGraph.addNode (nameForUsefulness, nameForUsefulness)
@@ -155,14 +155,14 @@ final class BuildOptionValueDeclarationAST : SemanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 final class BuildOptionTypeForGeneration : SemanticTypeForGeneration {
-  public let [ProjectBuildOption] boolBuildOptionArray #initArgLabel
-  public let [ProjectBuildOption] u32BuildOptionArray #initArgLabel
-  public let [ProjectBuildOption] stringBuildOptionArray #initArgLabel
+  public let boolBuildOptionArray : [ProjectBuildOption] #initArgLabel
+  public let u32BuildOptionArray : [ProjectBuildOption] #initArgLabel
+  public let stringBuildOptionArray : [ProjectBuildOption] #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendDeclaration1 (?!StringSet _ioInclusionSet,
-                                    !String outHeader) {
+  override proc appendDeclaration1 (?!_ioInclusionSet : StringSet,
+                                    !outHeader : String) {
     let selfTypeDefinition = self.mSelfTypeEntry.definition
     outHeader = optionTypeHeader1 (
       selfTypeDefinition.typeName.string,
@@ -179,9 +179,9 @@ final class BuildOptionTypeForGeneration : SemanticTypeForGeneration {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendSpecificImplementation (let UnifiedTypeMap _inTypeMap,
-                                              ?!StringSet ioInclusionSet,
-                                              !String outImplementation) {
+  override proc appendSpecificImplementation (let _inTypeMap : UnifiedTypeMap,
+                                              ?!ioInclusionSet : StringSet,
+                                              !outImplementation : String) {
     self.mSelfTypeEntry.addHeaderFileName (!?ioInclusionSet)
     let selfTypeDefinition = self.mSelfTypeEntry.definition
     outImplementation = optionTypeSpecificImplementation (
@@ -194,9 +194,9 @@ final class BuildOptionTypeForGeneration : SemanticTypeForGeneration {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendSpecificFiles (let String inProductDirectory,
-                                     ?!StringSet ioAllProductFileSet,
-                                     ?!swift: [String] ioSwiftAppProductFileList) {
+  override proc appendSpecificFiles (let inProductDirectory : String,
+                                     ?!ioAllProductFileSet : StringSet,
+                                     ?!swift: ioSwiftAppProductFileList : [String]) {
   //--- Generate Cocoa header
     if Application.errorCount == 0 then // , not self.mIsPredefined then
     //--- Generate Swift Cocoa Implementation

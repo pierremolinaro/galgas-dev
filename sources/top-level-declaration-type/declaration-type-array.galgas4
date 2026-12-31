@@ -32,13 +32,13 @@ func makeArrayTypeLName (?let LocatedString inTypeName) -> LocatedString {
 //--------------------------------------------------------------------------------------------------
 
 final class ArrayTypeDeclarationAST : SemanticDeclarationAST {
-  private let LocatedString arrayTypeName #initArgLabel
-  private let LocatedString elementTypeName #initArgLabel
-  private let Bool isUsefull #initArgLabel
+  private let arrayTypeName : LocatedString #initArgLabel
+  private let elementTypeName : LocatedString #initArgLabel
+  private let isUsefull : Bool #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc declareType (?!UnifiedTypeMap ioTypeMap) {
+  override proc declareType (?!ioTypeMap : UnifiedTypeMap) {
     !?ioTypeMap.declareNewType (
       !typeName: self.arrayTypeName,
       !isPredefined: self.isPredefined,
@@ -60,13 +60,13 @@ final class ArrayTypeDeclarationAST : SemanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInGraph (
-                    ?!SemanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
-                    ?!EquatableExtensionMap _ioEquatableExtensionMap,
-                    ?!ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
-                    ?!ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
-                    ?!ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
-                    ?!ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
-                    ?![SemanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
+                    ?!ioSemanticTypePrecedenceGraph : SemanticTypePrecedenceGraph,
+                    ?!_ioEquatableExtensionMap : EquatableExtensionMap,
+                    ?!_ioExtensionInitializerForBuildingContext : ExtensionInitializerForBuildingContext,
+                    ?!_ioExtensionMethodMapForBuildingContext : ExtensionMethodMapForBuildingContext,
+                    ?!_ioExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
+                    ?!_ioExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
+                    ?!_ioExtensionOverrideDefinitionList : [SemanticDeclarationAST]) {
     let key = LocatedString ("@" + self.arrayTypeName, self.arrayTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
     !?ioSemanticTypePrecedenceGraph.noteNode (LocatedString ("@" + self.elementTypeName, self.elementTypeName))
@@ -75,13 +75,13 @@ final class ArrayTypeDeclarationAST : SemanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInSemanticContext (
-      ?!EquatableExtensionMap ioEquatableExtensionMap,
-      let ExtensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
-      let ExtensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
-      let ExtensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
-      let ExtensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
-      ?!UnifiedTypeMap ioTypeMap,
-      ?!SemanticContext ioSemanticContext) {
+      ?!ioEquatableExtensionMap : EquatableExtensionMap,
+      let inExtensionInitializerMapForBuildingContext : ExtensionInitializerForBuildingContext,
+      let inExtensionMethodMapForBuildingContext : ExtensionMethodMapForBuildingContext,
+      let inExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
+      let inExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
+      ?!ioTypeMap : UnifiedTypeMap,
+      ?!ioSemanticContext : SemanticContext) {
   //--- uint type
     !?ioTypeMap.makeEntryFromString ("U32", ?let uintType)
   //--- Element type
@@ -135,9 +135,9 @@ final class ArrayTypeDeclarationAST : SemanticDeclarationAST {
       !hasCompilerArgument: true
     )
   //------------------------ Instance methods
-    var InstanceMethodMap instanceMethodMap = @()
+    var instanceMethodMap : InstanceMethodMap = @()
   //---------------------------------------- Setters
-    var SetterMap setterMap = @()
+    var setterMap : SetterMap = @()
     !?setterMap.insertKey (
       "removeAll".here,
       .definedAsMember,
@@ -186,23 +186,23 @@ final class ArrayTypeDeclarationAST : SemanticDeclarationAST {
       .isBasic
     )
   //--- Add initializer without argument
-    var InitializerMap initializerMap = @()
-    let [FunctionSignatureElement] emptyArgumentList = @()
+    var initializerMap : InitializerMap = @()
+    let emptyArgumentList : [FunctionSignatureElement] = @()
     !?initializerMap.insertKey (
       @(emptyArgumentList.initializerSignature, self.arrayTypeName),
       emptyArgumentList,
       !hasCompilerArgument: false
     )
   //--- Read subcript
-    var ReadSubscriptMap readSubscriptMap = @()
-    let [FunctionSignatureElement] subscriptArgumentList = [@("".nowhere, uintType, "inIndex", true)]
+    var readSubscriptMap : ReadSubscriptMap = @()
+    let subscriptArgumentList : [FunctionSignatureElement] = [@("".nowhere, uintType, "inIndex", true)]
     !?readSubscriptMap.insertKey (
       subscriptArgumentList.subcriptSignature.nowhere,
       subscriptArgumentList,
       elementType
     )
   //--- Write subcript
-    var WriteSubscriptMap writeSubcriptMap = @()
+    var writeSubcriptMap : WriteSubscriptMap = @()
     !?writeSubcriptMap.insertKey (
       subscriptArgumentList.subcriptSignature.nowhere,
       subscriptArgumentList,
@@ -268,18 +268,18 @@ final class ArrayTypeDeclarationAST : SemanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc addAssociatedElement (?!GalgasDeclarationAST _ioDeclarations) {
+  override proc addAssociatedElement (?!_ioDeclarations : GalgasDeclarationAST) {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![LocatedString] ioUsefulnessRootEntities,
-                                  ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  let String _inProductDirectory,
-                                  let SemanticContext _inSemanticContext,
-                                  ?!UnifiedTypeMap ioTypeMap,
-                                  let PredefinedTypes _inPredefinedTypes,
-                                  ?![SemanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
+  override proc semanticAnalysis (?!ioUsefulnessRootEntities : [LocatedString],
+                                  ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                                  let _inProductDirectory : String,
+                                  let _inSemanticContext : SemanticContext,
+                                  ?!ioTypeMap : UnifiedTypeMap,
+                                  let _inPredefinedTypes : PredefinedTypes,
+                                  ?!ioSemanticDeclarationListForGeneration : [SemanticDeclarationForGeneration]) {
   //--- Useful entities graph
     let nameForUsefulness = typeNameForUsefulEntitiesGraph (self.arrayTypeName)
     !?ioUsefulEntitiesGraph.addNode (nameForUsefulness, nameForUsefulness)
@@ -318,12 +318,12 @@ final class ArrayTypeDeclarationAST : SemanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 final class ArrayTypeForGeneration : SemanticTypeForGeneration {
-  private let UnifiedTypeMapEntry elementType
+  private let elementType : UnifiedTypeMapEntry
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendDeclaration1 (?!StringSet _ioInclusionSet,
-                                     !String outHeader) {
+  override proc appendDeclaration1 (?!_ioInclusionSet : StringSet,
+                                     !outHeader : String) {
     let selfTypeDefinition = self.mSelfTypeEntry.definition
     outHeader = arrayTypeHeader1 (
       selfTypeDefinition.typeName.string,
@@ -349,9 +349,9 @@ final class ArrayTypeForGeneration : SemanticTypeForGeneration {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendSpecificImplementation  (let UnifiedTypeMap _inTypeMap,
-                                          ?!StringSet ioInclusionSet,
-                                          !String outImplementation) {
+  override proc appendSpecificImplementation  (let _inTypeMap : UnifiedTypeMap,
+                                          ?!ioInclusionSet : StringSet,
+                                          !outImplementation : String) {
     self.elementType.addHeaderFileName (!?ioInclusionSet)
     self.mSelfTypeEntry.addHeaderFileName (!?ioInclusionSet)
     let selfTypeDefinition = self.mSelfTypeEntry.definition

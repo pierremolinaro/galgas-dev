@@ -12,7 +12,7 @@ proc testsuite_list() {
   !?strList.append ("c")
   !?strList.append ("d")
   println ("*************************************** begin of list direct access")
-  var String s = strList [0]
+  var s : String = strList [0]
   println (s.description)
   s = strList [1]
   println (s.description)
@@ -28,7 +28,7 @@ proc testsuite_list() {
   println ("*************************************** begin of list compare")
   let aList = [String] ["az"]
   let bList = [String] ["az"]
-  let Bool comp = aList == bList
+  let comp : Bool = aList == bList
   println (comp.description)
   println ("*************************************** begin of collection value")
   var s1 = [String] ["a"]

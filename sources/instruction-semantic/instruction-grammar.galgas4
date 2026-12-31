@@ -21,22 +21,22 @@
 
 abstract class AbstractGrammarInstructionSyntaxDirectedTranslationResult {
 
-  abstract proc generateCode (let Bool inGenerateSyntaxDirectedTranslationString,
-                              let String inAccessMethodName,
-                              ?!StringSet ioUnusedVariableCppNameSet,
-                              ?!String ioGeneratedCode)
+  abstract proc generateCode (let inGenerateSyntaxDirectedTranslationString : Bool,
+                              let inAccessMethodName : String,
+                              ?!ioUnusedVariableCppNameSet : StringSet,
+                              ?!ioGeneratedCode : String)
 
-  abstract proc analyzeSDT (let AnalysisContext inAnalysisContext,
-                            ?!UnifiedTypeMap _ioTypeMap,
-                            let Bool inHasTranslateFeature,
-                            ?!LocalVarManager ioVariableMap)
+  abstract proc analyzeSDT (let inAnalysisContext : AnalysisContext,
+                            ?!_ioTypeMap : UnifiedTypeMap,
+                            let inHasTranslateFeature : Bool,
+                            ?!ioVariableMap : LocalVarManager)
 
-  abstract proc analyzeGrammarInstructionSDT (let AnalysisContext inAnalysisContext,
-                                              ?!UnifiedTypeMap ioTypeMap,
-                                              let Bool inHasTranslateFeature,
-                                              let String inSyntaxDirectedTranslationResultVarName,
-                                              ?![String] ioAssignementList,
-                                              ?!LocalVarManager ioVariableMap)
+  abstract proc analyzeGrammarInstructionSDT (let inAnalysisContext : AnalysisContext,
+                                              ?!ioTypeMap : UnifiedTypeMap,
+                                              let inHasTranslateFeature : Bool,
+                                              let inSyntaxDirectedTranslationResultVarName : String,
+                                              ?!ioAssignementList : [String],
+                                              ?!ioVariableMap : LocalVarManager)
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -49,54 +49,54 @@ final class GrammarInstructionSyntaxDirectedTranslationResultNone :
 
 final class GrammarInstructionSyntaxDirectedTranslationDropResult :
   AbstractGrammarInstructionSyntaxDirectedTranslationResult {
-  private let Location mLocation
+  private let mLocation : Location
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class GrammarInstructionSyntaxDirectedTranslationResultInVar :
   AbstractGrammarInstructionSyntaxDirectedTranslationResult {
-  private let LocatedString mActualParameterName
+  private let mActualParameterName : LocatedString
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class GrammarInstructionSyntaxDirectedTranslationResultInDeclaredVar :
   AbstractGrammarInstructionSyntaxDirectedTranslationResult {
-  private let LocatedString mActualParameterTypeName
-  private let LocatedString mActualParameterName
+  private let mActualParameterTypeName : LocatedString
+  private let mActualParameterName : LocatedString
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class GrammarInstructionSyntaxDirectedTranslationResultInDeclaredConst :
   AbstractGrammarInstructionSyntaxDirectedTranslationResult {
-  private let LocatedString mActualParameterTypeName
-  private let LocatedString mActualParameterName
+  private let mActualParameterTypeName : LocatedString
+  private let mActualParameterName : LocatedString
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class GrammarInFileInstructionAST : SemanticInstructionAST {
-  private let LocatedString mGrammarComponentName
-  private let LocatedString mLabelName
-  private let SemanticExpressionAST mSourceExpression
-  private let Location mEndOfSourceExpression
-  private let [ActualParameterAST] mActualParameterList
-  private let AbstractGrammarInstructionSyntaxDirectedTranslationResult mAbstractGrammarInstructionSyntaxDirectedTranslationResult
+  private let mGrammarComponentName : LocatedString
+  private let mLabelName : LocatedString
+  private let mSourceExpression : SemanticExpressionAST
+  private let mEndOfSourceExpression : Location
+  private let mActualParameterList : [ActualParameterAST]
+  private let mAbstractGrammarInstructionSyntaxDirectedTranslationResult : AbstractGrammarInstructionSyntaxDirectedTranslationResult
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class GrammarInStringInstructionAST : SemanticInstructionAST {
-  private let LocatedString mGrammarComponentName
-  private let LocatedString mLabelName
-  private let SemanticExpressionAST mSourceExpression
-  private let Location mEndOfSourceExpression
-  private let SemanticExpressionAST mNameExpression
-  private let Location mEndOfNameExpression
-  private let [ActualParameterAST] mActualParameterList
-  private let AbstractGrammarInstructionSyntaxDirectedTranslationResult mAbstractGrammarInstructionSyntaxDirectedTranslationResult
+  private let mGrammarComponentName : LocatedString
+  private let mLabelName : LocatedString
+  private let mSourceExpression : SemanticExpressionAST
+  private let mEndOfSourceExpression : Location
+  private let mNameExpression : SemanticExpressionAST
+  private let mEndOfNameExpression : Location
+  private let mActualParameterList : [ActualParameterAST]
+  private let mAbstractGrammarInstructionSyntaxDirectedTranslationResult : AbstractGrammarInstructionSyntaxDirectedTranslationResult
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -107,12 +107,12 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction> (?!GalgasDeclarationAST ioDeclarations,
-                               !SemanticInstructionAST outInstruction) {
+  rule <semantic_instruction> (?!ioDeclarations : GalgasDeclarationAST,
+                               !outInstruction : SemanticInstructionAST) {
     $grammar$
     let instructionLocation = Location.here
     $identifier$ (?let LocatedString grammarComponentName) indexing (grammarComponentReference)
-    let LocatedString labelName
+    let labelName : LocatedString
     select
       labelName = "".here
     or
@@ -125,17 +125,17 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <grammar_instruction_core> (?!GalgasDeclarationAST ioDeclarations,
-                                   let Location inInstructionLocation,
-                                   let [ActualParameterAST] actualParameterList,
-                                   let LocatedString inGrammarComponentName,
-                                   let LocatedString inLabelName,
-                                   !SemanticInstructionAST outInstruction) {
+  rule <grammar_instruction_core> (?!ioDeclarations : GalgasDeclarationAST,
+                                   let inInstructionLocation : Location,
+                                   let actualParameterList : [ActualParameterAST],
+                                   let inGrammarComponentName : LocatedString,
+                                   let inLabelName : LocatedString,
+                                   !outInstruction : SemanticInstructionAST) {
     $in$
     <expression> (!?ioDeclarations, ?let SemanticExpressionAST sourceExpression)
     let endOfSourceExpression = Location.here
   //--- Get syntax directed translation result string
-    let AbstractGrammarInstructionSyntaxDirectedTranslationResult grammarInstructionSyntaxDirectedTranslationResult
+    let grammarInstructionSyntaxDirectedTranslationResult : AbstractGrammarInstructionSyntaxDirectedTranslationResult
     select
       grammarInstructionSyntaxDirectedTranslationResult = GrammarInstructionSyntaxDirectedTranslationResultNone ()
     or
@@ -155,20 +155,20 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <grammar_instruction_core> (?!GalgasDeclarationAST ioDeclarations,
-                                   let Location inInstructionLocation,
-                                   let [ActualParameterAST] actualParameterList,
-                                   let LocatedString inGrammarComponentName,
-                                   let LocatedString inLabelName,
-                                   !SemanticInstructionAST outInstruction) {
+  rule <grammar_instruction_core> (?!ioDeclarations : GalgasDeclarationAST,
+                                   let inInstructionLocation : Location,
+                                   let actualParameterList : [ActualParameterAST],
+                                   let inGrammarComponentName : LocatedString,
+                                   let inLabelName : LocatedString,
+                                   !outInstruction : SemanticInstructionAST) {
     $on$
     <expression> (!?ioDeclarations, ?let SemanticExpressionAST sourceExpression)
-    let Location endOfSourceExpression = .here
+    let endOfSourceExpression : Location = .here
     $:$
     <expression> (!?ioDeclarations, ?let SemanticExpressionAST nameExpression)
-    let Location endOfNameExpression = .here
+    let endOfNameExpression : Location = .here
   //--- Get syntax directed translation result string
-    let AbstractGrammarInstructionSyntaxDirectedTranslationResult grammarInstructionSyntaxDirectedTranslationResult
+    let grammarInstructionSyntaxDirectedTranslationResult : AbstractGrammarInstructionSyntaxDirectedTranslationResult
     select
       grammarInstructionSyntaxDirectedTranslationResult = GrammarInstructionSyntaxDirectedTranslationResultNone ()
     or
@@ -196,7 +196,7 @@ syntax extension galgas4Syntax {
 //! CONTEXT
 //--------------------------------------------------------------------------------------------------
 
-  override proc GrammarInFileInstructionAST.enterInstructionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
+  override proc GrammarInFileInstructionAST.enterInstructionInSemanticContext (?!ioTypeMap : UnifiedTypeMap) {
     self.mSourceExpression.enterExpressionInSemanticContext (!?ioTypeMap)
     for actual in self.mActualParameterList do
       actual.enterParameterInSemanticContext (!?ioTypeMap)
@@ -205,7 +205,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc GrammarInStringInstructionAST.enterInstructionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
+  override proc GrammarInStringInstructionAST.enterInstructionInSemanticContext (?!ioTypeMap : UnifiedTypeMap) {
     self.mSourceExpression.enterExpressionInSemanticContext (!?ioTypeMap)
     for actual in self.mActualParameterList do
       actual.enterParameterInSemanticContext (!?ioTypeMap)
@@ -217,12 +217,12 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 override proc GrammarInFileInstructionAST.analyzeSemanticInstruction (
-                        let LocatedString inUsefulnessCallerEntityName,
-                        ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                        let AnalysisContext inAnalysisContext,
-                        ?!UnifiedTypeMap ioTypeMap,
-                        ?![SemanticInstructionForGeneration] ioInstructionListForGeneration,
-                        ?!LocalVarManager ioVariableMap) {
+                        let inUsefulnessCallerEntityName : LocatedString,
+                        ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                        let inAnalysisContext : AnalysisContext,
+                        ?!ioTypeMap : UnifiedTypeMap,
+                        ?!ioInstructionListForGeneration : [SemanticInstructionForGeneration],
+                        ?!ioVariableMap : LocalVarManager) {
   let usefulnessName = grammarNameForUsefulEntitiesGraph (self.mGrammarComponentName)
   !?ioUsefulEntitiesGraph.addEdge (!from: inUsefulnessCallerEntityName, !to: usefulnessName)
 //--- Search grammar in grammar map
@@ -294,12 +294,12 @@ override proc GrammarInFileInstructionAST.analyzeSemanticInstruction (
 //·································································································
 
 override proc GrammarInStringInstructionAST.analyzeSemanticInstruction (
-                        let LocatedString inUsefulnessCallerEntityName,
-                        ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                        let AnalysisContext inAnalysisContext,
-                        ?!UnifiedTypeMap ioTypeMap,
-                        ?![SemanticInstructionForGeneration] ioInstructionListForGeneration,
-                        ?!LocalVarManager ioVariableMap) {
+                        let inUsefulnessCallerEntityName : LocatedString,
+                        ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                        let inAnalysisContext : AnalysisContext,
+                        ?!ioTypeMap : UnifiedTypeMap,
+                        ?!ioInstructionListForGeneration : [SemanticInstructionForGeneration],
+                        ?!ioVariableMap : LocalVarManager) {
   let grammarUsefulnessName = grammarNameForUsefulEntitiesGraph (self.mGrammarComponentName)
   !?ioUsefulEntitiesGraph.addEdge (!from: inUsefulnessCallerEntityName, !to: grammarUsefulnessName)
 //--- Search grammar in grammar map
@@ -391,23 +391,23 @@ override proc GrammarInStringInstructionAST.analyzeSemanticInstruction (
 //--------------------------------------------------------------------------------------------------
 
   final class GrammarInstructionWithSourceFileForGeneration : SemanticInstructionForGeneration {
-    private let Location mInstructionLocation
-    private let String mGrammarName
-    private let String mLabelName
-    private let SemanticExpressionForGeneration mSourceFileExpression
-    private let [ActualParameterForGeneration] mActualParameterList
-    private let Bool mGrammarHasTranslateFeature
-    private let [String] mAssignementList
-    private let String mSyntaxDirectedTranslationResultVarName
+    private let mInstructionLocation : Location
+    private let mGrammarName : String
+    private let mLabelName : String
+    private let mSourceFileExpression : SemanticExpressionForGeneration
+    private let mActualParameterList : [ActualParameterForGeneration]
+    private let mGrammarHasTranslateFeature : Bool
+    private let mAssignementList : [String]
+    private let mSyntaxDirectedTranslationResultVarName : String
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc GrammarInstructionWithSourceFileForGeneration.generateInstruction (?!StringSet ioInclusionSet,
-    ?!U32 ioTemporaryVariableIndex,
-    ?!StringSet ioUnusedVariableCppNameSet,
-    let Bool _inGenerateSyntaxDirectedTranslationString,
-    ?!String ioGeneratedCode) {
+  override proc GrammarInstructionWithSourceFileForGeneration.generateInstruction (?!ioInclusionSet : StringSet,
+    ?!ioTemporaryVariableIndex : U32,
+    ?!ioUnusedVariableCppNameSet : StringSet,
+    let _inGenerateSyntaxDirectedTranslationString : Bool,
+    ?!ioGeneratedCode : String) {
     ioInclusionSet ++= "grammar-" + self.mGrammarName.fileNameRepresentation
   //--- Source string
     self.mSourceFileExpression.generateExpression
@@ -460,23 +460,23 @@ override proc GrammarInStringInstructionAST.analyzeSemanticInstruction (
 //--------------------------------------------------------------------------------------------------
 
 final class GrammarInstructionWithSourceExpressionForGeneration : SemanticInstructionForGeneration {
-  private let Location mInstructionLocation
-  private let String mGrammarName
-  private let String mLabelName
-  private let SemanticExpressionForGeneration mSourceStringExpression
-  private let SemanticExpressionForGeneration mNameStringExpression
-  private let [ActualParameterForGeneration] mActualParameterList
-  private let Bool mGrammarHasTranslateFeature
-  private let [String] mAssignementList
-  private let String mSyntaxDirectedTranslationResultVarName
+  private let mInstructionLocation : Location
+  private let mGrammarName : String
+  private let mLabelName : String
+  private let mSourceStringExpression : SemanticExpressionForGeneration
+  private let mNameStringExpression : SemanticExpressionForGeneration
+  private let mActualParameterList : [ActualParameterForGeneration]
+  private let mGrammarHasTranslateFeature : Bool
+  private let mAssignementList : [String]
+  private let mSyntaxDirectedTranslationResultVarName : String
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateInstruction (?!StringSet ioInclusionSet,
-                                     ?!U32 ioTemporaryVariableIndex,
-                                     ?!StringSet ioUnusedVariableCppNameSet,
-                                     Bool _inGenerateSyntaxDirectedTranslationString,
-                                     ?!String ioGeneratedCode) {
+  override proc generateInstruction (?!ioInclusionSet : StringSet,
+                                     ?!ioTemporaryVariableIndex : U32,
+                                     ?!ioUnusedVariableCppNameSet : StringSet,
+                                     _inGenerateSyntaxDirectedTranslationString : Bool,
+                                     ?!ioGeneratedCode : String) {
     ioInclusionSet ++= "grammar-" + self.mGrammarName.fileNameRepresentation
   //--- Source string
     self.mSourceStringExpression.generateExpression

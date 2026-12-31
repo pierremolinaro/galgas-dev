@@ -17,7 +17,7 @@ xmlns="http://www.w3.org/2000/svg">
 //--------------------------------------------------------------------------------------------------
 
 map RoutineMap {
-  public let [Instruction] mInstructionList
+  public let mInstructionList : [Instruction]
   #insertSetter insertKey #errorMessage "the '%K' routine has been already declared"
   #searchMethod searchKey #errorMessage "the '%K' routine is not declared"
 }
@@ -26,11 +26,11 @@ map RoutineMap {
 
 abstract class Instruction {
 
-  abstract proc codeDisplay (?!Bool ioPenDown,
-                             ?!F64 _ioX,
-                             ?!F64 _ioY,
-                             ?!F64 _ioAngle,
-                             ?!String _SVG)
+  abstract proc codeDisplay (?!ioPenDown : Bool,
+                             ?!_ioX : F64,
+                             ?!_ioY : F64,
+                             ?!_ioAngle : F64,
+                             ?!_SVG : String)
 
 }
 
@@ -42,11 +42,11 @@ final class PenUp : Instruction {
 //--------------------------------------------------------------------------------------------------
 
 override proc PenUp.codeDisplay
-  (?!Bool ioPenDown,
-  ?!F64 _ioX,
-  ?!F64 _ioY,
-  ?!F64 _ioAngle,
-  ?!String _SVG
+  (?!ioPenDown : Bool,
+  ?!_ioX : F64,
+  ?!_ioY : F64,
+  ?!_ioAngle : F64,
+  ?!_SVG : String
 ) {
   ioPenDown = false
 }
@@ -59,11 +59,11 @@ final class PenDown : Instruction {
 //--------------------------------------------------------------------------------------------------
 
 override proc PenDown.codeDisplay
-  (?!Bool ioPenDown,
-  ?!F64 _ioX,
-  ?!F64 _ioY,
-  ?!F64 _ioAngle,
-  ?!String _SVG
+  (?!ioPenDown : Bool,
+  ?!_ioX : F64,
+  ?!_ioY : F64,
+  ?!_ioAngle : F64,
+  ?!_SVG : String
 ) {
   ioPenDown = true
 }
@@ -71,17 +71,17 @@ override proc PenDown.codeDisplay
 //--------------------------------------------------------------------------------------------------
 
 final class Rotate : Instruction {
-  public let LocatedU32 mAngle
+  public let mAngle : LocatedU32
 }
 
 //--------------------------------------------------------------------------------------------------
 
 override proc Rotate.codeDisplay
-  (?!Bool _ioPenDown,
-  ?!F64 _ioX,
-  ?!F64 _ioY,
-  ?!F64 ioAngle,
-  ?!String _SVG
+  (?!_ioPenDown : Bool,
+  ?!_ioX : F64,
+  ?!_ioY : F64,
+  ?!ioAngle : F64,
+  ?!_SVG : String
 ) {
   ioAngle = ioAngle + self.mAngle.u32.f64
 }
@@ -89,20 +89,20 @@ override proc Rotate.codeDisplay
 //--------------------------------------------------------------------------------------------------
 
 final class Forward : Instruction {
-  public let LocatedU32 mLength
+  public let mLength : LocatedU32
 }
 
 //--------------------------------------------------------------------------------------------------
 
 override proc Forward.codeDisplay
-  (?!Bool ioPenDown,
-  ?!F64 ioX,
-  ?!F64 ioY,
-  ?!F64 ioAngle,
-  ?!String svg
+  (?!ioPenDown : Bool,
+  ?!ioX : F64,
+  ?!ioY : F64,
+  ?!ioAngle : F64,
+  ?!svg : String
 ) {
-  let F64 x = ioX + self.mLength.u32.f64 * ioAngle.cosDegree
-  let F64 y = ioY + self.mLength.u32.f64 * ioAngle.sinDegree
+  let x : F64 = ioX + self.mLength.u32.f64 * ioAngle.cosDegree
+  let y : F64 = ioY + self.mLength.u32.f64 * ioAngle.sinDegree
   if ioPenDown then
     svg += "<line x1=\"" + ioX + "\" y1=\"" + ioY + "\" x2=\"" + x + "\" y2=\""
         + y + "\" style=\"stroke:#1F56D2\" stroke-linecap=\"round\" />\n"

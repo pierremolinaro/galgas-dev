@@ -5,6 +5,6 @@
 //  grammar dangling_else_solution_grammar () in inSourceFile
 //}
 
-proc buildProject (?sourceFilePath: String _inSourceFile) {
+proc buildProject (?sourceFilePath: _inSourceFile : String) {
 }
 

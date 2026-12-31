@@ -18,13 +18,13 @@
 //--------------------------------------------------------------------------------------------------
 
 final class OptionalTypeDeclarationAST : SemanticDeclarationAST {
-  private let LocatedString optionalTypeName #initArgLabel
-  private let LocatedString unwrappedTypeName #initArgLabel
-  private let Bool isUsefull #initArgLabel
+  private let optionalTypeName : LocatedString #initArgLabel
+  private let unwrappedTypeName : LocatedString #initArgLabel
+  private let isUsefull : Bool #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc declareType (?!UnifiedTypeMap ioTypeMap) {
+  override proc declareType (?!ioTypeMap : UnifiedTypeMap) {
     !?ioTypeMap.declareNewType (
       !typeName: self.optionalTypeName,
       !isPredefined: self.isPredefined,
@@ -46,13 +46,13 @@ final class OptionalTypeDeclarationAST : SemanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInGraph
-    (?!SemanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
-    ?!EquatableExtensionMap _ioEquatableExtensionMap,
-    ?!ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
-    ?!ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
-    ?!ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
-    ?!ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
-    ?![SemanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
+    (?!ioSemanticTypePrecedenceGraph : SemanticTypePrecedenceGraph,
+    ?!_ioEquatableExtensionMap : EquatableExtensionMap,
+    ?!_ioExtensionInitializerForBuildingContext : ExtensionInitializerForBuildingContext,
+    ?!_ioExtensionMethodMapForBuildingContext : ExtensionMethodMapForBuildingContext,
+    ?!_ioExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
+    ?!_ioExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
+    ?!_ioExtensionOverrideDefinitionList : [SemanticDeclarationAST]) {
     let selfKey = LocatedString ("@" + self.optionalTypeName, self.optionalTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (selfKey, self)
     let unwrappedKey = LocatedString ("@" + self.unwrappedTypeName, self.unwrappedTypeName.location)
@@ -61,18 +61,18 @@ final class OptionalTypeDeclarationAST : SemanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterDeclarationInSemanticContext (?!EquatableExtensionMap ioEquatableExtensionMap,
-    let ExtensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
-    let ExtensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
-    let ExtensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
-    let ExtensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
-    ?!UnifiedTypeMap ioTypeMap,
-    ?!SemanticContext ioSemanticContext) {
+  override proc enterDeclarationInSemanticContext (?!ioEquatableExtensionMap : EquatableExtensionMap,
+    let inExtensionInitializerMapForBuildingContext : ExtensionInitializerForBuildingContext,
+    let inExtensionMethodMapForBuildingContext : ExtensionMethodMapForBuildingContext,
+    let inExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
+    let inExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
+    ?!ioTypeMap : UnifiedTypeMap,
+    ?!ioSemanticContext : SemanticContext) {
   //--- Getters
     commonGetterMapForAllTypes (!?ioTypeMap, ?var GetterMap getterMap)
   //--- Properties
     !?ioTypeMap.makeEntry ("Bool".nowhere, ?let boolTypeEntry)
-    var PropertyMap propertyMap = @()
+    var propertyMap : PropertyMap = @()
     !?propertyMap.insertKey
       (@("isSome", self.optionalTypeName),
       .publicAccess,
@@ -86,9 +86,9 @@ final class OptionalTypeDeclarationAST : SemanticDeclarationAST {
       boolTypeEntry
     )
   //--- Add extensions
-    var InstanceMethodMap instanceMethodMap = @()
-    var SetterMap setterMap = @()
-    var InitializerMap initializerMap = @()
+    var instanceMethodMap : InstanceMethodMap = @()
+    var setterMap : SetterMap = @()
+    var initializerMap : InitializerMap = @()
     addExtensions (
       inExtensionInitializerMapForBuildingContext,
       inExtensionMethodMapForBuildingContext,
@@ -152,19 +152,19 @@ final class OptionalTypeDeclarationAST : SemanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc addAssociatedElement (?!GalgasDeclarationAST _ioDeclarations) {
+  override proc addAssociatedElement (?!_ioDeclarations : GalgasDeclarationAST) {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc semanticAnalysis (
-    ?![LocatedString] ioUsefulnessRootEntities,
-    ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-    let String _inProductDirectory,
-    let SemanticContext _inSemanticContext,
-                                  ?!UnifiedTypeMap ioTypeMap,
-    let PredefinedTypes _inPredefinedTypes,
-    ?![SemanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
+    ?!ioUsefulnessRootEntities : [LocatedString],
+    ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+    let _inProductDirectory : String,
+    let _inSemanticContext : SemanticContext,
+                                  ?!ioTypeMap : UnifiedTypeMap,
+    let _inPredefinedTypes : PredefinedTypes,
+    ?!ioSemanticDeclarationListForGeneration : [SemanticDeclarationForGeneration]) {
   //--- Useful entities graph
     let nameForUsefulness = typeNameForUsefulEntitiesGraph (self.optionalTypeName)
     !?ioUsefulEntitiesGraph.addNode (nameForUsefulness, nameForUsefulness)
@@ -193,13 +193,13 @@ final class OptionalTypeDeclarationAST : SemanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 final class OptionalTypeForGeneration : SemanticTypeForGeneration {
-  private let UnifiedTypeMapEntry unwrappedType
-  private let UnifiedTypeMapEntry weakType // is null if no weak type
+  private let unwrappedType : UnifiedTypeMapEntry
+  private let weakType : UnifiedTypeMapEntry // is null if no weak type
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendDeclaration1 (?!StringSet ioInclusionSet,
-                                     !String outHeader) {
+  override proc appendDeclaration1 (?!ioInclusionSet : StringSet,
+                                     !outHeader : String) {
     self.unwrappedType.addHeaderFileName1 (!?ioInclusionSet)
     let selfTypeDefinition = self.mSelfTypeEntry.definition
     outHeader = optionalTypeHeader1 (
@@ -226,9 +226,9 @@ final class OptionalTypeForGeneration : SemanticTypeForGeneration {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendSpecificImplementation (let UnifiedTypeMap _inTypeMap,
-                                              ?!StringSet ioInclusionSet,
-                                              !String outImplementation) {
+  override proc appendSpecificImplementation (let _inTypeMap : UnifiedTypeMap,
+                                              ?!ioInclusionSet : StringSet,
+                                              !outImplementation : String) {
     self.unwrappedType.addHeaderFileName (!?ioInclusionSet)
     self.mSelfTypeEntry.addHeaderFileName (!?ioInclusionSet)
     if self.weakType != .null then

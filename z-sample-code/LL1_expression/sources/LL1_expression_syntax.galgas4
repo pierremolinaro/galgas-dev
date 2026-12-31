@@ -7,8 +7,8 @@ rule <StartSymbol> () {
 }
 
 rule <Constant>
-  (!CExpression outExpressionTree,
-  !U32 outValue ) {
+  (!outExpressionTree : CExpression,
+  !outValue : U32 ) {
   $number$ (?let LocatedU32 cst)
   send " "
   outExpressionTree = CConst ( cst)
@@ -16,8 +16,8 @@ rule <Constant>
 }
 
 rule <Expression>
-  (!CExpression outExpressionTree,
-  !U32 outValue ) {
+  (!outExpressionTree : CExpression,
+  !outValue : U32 ) {
   <Terme> (?outExpressionTree, ?outValue)
   repeat
   while
@@ -31,8 +31,8 @@ rule <Expression>
 }
 
 rule <Terme>
-  (!CExpression outExpressionTree,
-  !U32 outValue ) {
+  (!outExpressionTree : CExpression,
+  !outValue : U32 ) {
   <Facteur> (?outExpressionTree, ?outValue)
   repeat
   while
@@ -45,8 +45,8 @@ rule <Terme>
   end
 }
 
-rule <Facteur> (!CExpression outExpressionTree,
-                !U32 outValue) {
+rule <Facteur> (!outExpressionTree : CExpression,
+                !outValue : U32) {
   select
     $($ :> (?*) (?*)
     <Expression> (?outExpressionTree, ?outValue)

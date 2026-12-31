@@ -23,13 +23,13 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction> (?!GalgasDeclarationAST ioDeclarations,
-                               !SemanticInstructionAST outInstruction) {
+  rule <semantic_instruction> (?!ioDeclarations : GalgasDeclarationAST,
+                               !outInstruction : SemanticInstructionAST) {
     $switch$
     let instructionLocation = Location.here
     <expression> (!?ioDeclarations, ?let switchExpression)
     let endOfSwitchExpression = Location.here
-    var [SwitchBranchAST] switchBranches = @()
+    var switchBranches : [SwitchBranchAST] = @()
     repeat
       $case$
       <switch_case> (
@@ -54,9 +54,9 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <switch_case> (?!GalgasDeclarationAST ioDeclarations,
-                      ![LocatedString] outConstantNameList,
-                      ![SwitchExtractedValuesAST] outAssociatedValuesExtraction) {
+  rule <switch_case> (?!ioDeclarations : GalgasDeclarationAST,
+                      !outConstantNameList : [LocatedString],
+                      !outAssociatedValuesExtraction : [SwitchExtractedValuesAST]) {
     outConstantNameList = @()
     repeat
       $identifier$ (?let LocatedString constantName)
@@ -69,8 +69,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <switch_extracted_values> (?!GalgasDeclarationAST ioDeclarations,
-                                  ![SwitchExtractedValuesAST] outAssociatedValuesExtraction) {
+  rule <switch_extracted_values> (?!ioDeclarations : GalgasDeclarationAST,
+                                  !outAssociatedValuesExtraction : [SwitchExtractedValuesAST]) {
     outAssociatedValuesExtraction = @()
     select
     or
@@ -86,7 +86,7 @@ syntax extension galgas4Syntax {
           $*$
           outAssociatedValuesExtraction ++= @("".here, "".here, false)
          or
-          let LocatedString typeName
+          let typeName : LocatedString
           select
             <type_definition> (!?ioDeclarations, ?typeName)
           or
@@ -112,31 +112,31 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 struct SwitchExtractedValuesAST {
-  public let LocatedString mExtractedValueTypeName
-  public let LocatedString mExtractedValueName
-  public let Bool mMarkedAsUnused
+  public let mExtractedValueTypeName : LocatedString
+  public let mExtractedValueName : LocatedString
+  public let mMarkedAsUnused : Bool
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct SwitchBranchAST {
-  public let [LocatedString] mSwitchConstantList
-  public let [SwitchExtractedValuesAST] mAssociatedValuesExtraction
-  public let [SemanticInstructionAST] mInstructions
-  public let Location mEndOfBranch
+  public let mSwitchConstantList : [LocatedString]
+  public let mAssociatedValuesExtraction : [SwitchExtractedValuesAST]
+  public let mInstructions : [SemanticInstructionAST]
+  public let mEndOfBranch : Location
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class SwitchInstructionAST : SemanticInstructionAST {
-  private let SemanticExpressionAST mSwitchExpression
-  private let Location mEndOfSwitchExpression
-  private let [SwitchBranchAST] mBranches
-  private let Location mEndOf_switch_instruction
+  private let mSwitchExpression : SemanticExpressionAST
+  private let mEndOfSwitchExpression : Location
+  private let mBranches : [SwitchBranchAST]
+  private let mEndOf_switch_instruction : Location
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInstructionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
+  override proc enterInstructionInSemanticContext (?!ioTypeMap : UnifiedTypeMap) {
     self.mSwitchExpression.enterExpressionInSemanticContext (!?ioTypeMap)
     for branch in self.mBranches do
       branch.mInstructions.enterInstructionListInSemanticContext (!?ioTypeMap)
@@ -145,12 +145,12 @@ final class SwitchInstructionAST : SemanticInstructionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSemanticInstruction (let LocatedString inUsefulnessCallerEntityName,
-                            ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                            let AnalysisContext inAnalysisContext,
-                            ?!UnifiedTypeMap ioTypeMap,
-                            ?![SemanticInstructionForGeneration] ioInstructionListForGeneration,
-                            ?!LocalVarManager ioVariableMap) {
+  override proc analyzeSemanticInstruction (let inUsefulnessCallerEntityName : LocatedString,
+                            ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                            let inAnalysisContext : AnalysisContext,
+                            ?!ioTypeMap : UnifiedTypeMap,
+                            ?!ioInstructionListForGeneration : [SemanticInstructionForGeneration],
+                            ?!ioVariableMap : LocalVarManager) {
   //--- Analyze switch expression
     self.mSwitchExpression.analyzeSemanticExpression (
       !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
@@ -165,13 +165,13 @@ final class SwitchInstructionAST : SemanticInstructionAST {
     if switchExpression.mResultType.definition.typeKind is enumType then
       let enumConstantMap = switchExpression.mResultType.definition.enumConstantMap
     //--- Enum constant map
-      var StringSet constantsNamedInSwitchInstruction = @()
+      var constantsNamedInSwitchInstruction : StringSet = @()
     //--- Analyze branches
       !?ioVariableMap.openOverrideForSelectBlock ()
-      var [SwitchBranchForGeneration] switchBranchesForGeneration = @()
+      var switchBranchesForGeneration : [SwitchBranchForGeneration] = @()
       for branch in self.mBranches do
         !?ioVariableMap.openBranch ()
-        var [ExtractedAssociatedValueForGeneration] extractedAssociatedValuesForGeneration = @()
+        var extractedAssociatedValuesForGeneration : [ExtractedAssociatedValueForGeneration] = @()
         for constantName in branch.mSwitchConstantList do
           if enumConstantMap.contains (constantName.string) then
             if constantsNamedInSwitchInstruction.contains (constantName.string) then
@@ -261,7 +261,7 @@ final class SwitchInstructionAST : SemanticInstructionAST {
     //--- Check all constants have been named
       let forgottenConstants = enumConstantMap.keySet - constantsNamedInSwitchInstruction
       if forgottenConstants.count > 0 then
-        var String s = ""
+        var s : String = ""
         for key in forgottenConstants do
           s += "\n  - " + key
         end
@@ -293,34 +293,34 @@ final class SwitchInstructionAST : SemanticInstructionAST {
 //--------------------------------------------------------------------------------------------------
 
 struct ExtractedAssociatedValueForGeneration {
-  public let UnifiedTypeMapEntry mType
-  public let String mCppName
-  public let String name
+  public let mType : UnifiedTypeMapEntry
+  public let mCppName : String
+  public let name : String
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct SwitchBranchForGeneration {
-  public let [LocatedString] mSwitchConstantList
-  public let [ExtractedAssociatedValueForGeneration] mExtractedAssociatedValuesForGeneration
-  public let U32 mEndOfBranchLocationIndex
-  public let [SemanticInstructionForGeneration] mInstructions
+  public let mSwitchConstantList : [LocatedString]
+  public let mExtractedAssociatedValuesForGeneration : [ExtractedAssociatedValueForGeneration]
+  public let mEndOfBranchLocationIndex : U32
+  public let mInstructions : [SemanticInstructionForGeneration]
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class SwitchInstructionForGeneration : SemanticInstructionForGeneration {
-  private let UnifiedTypeMapEntry mEnumType
-  private let SemanticExpressionForGeneration mSwitchExpression
-  private let [SwitchBranchForGeneration] mBranches
+  private let mEnumType : UnifiedTypeMapEntry
+  private let mSwitchExpression : SemanticExpressionForGeneration
+  private let mBranches : [SwitchBranchForGeneration]
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateInstruction (?!StringSet ioInclusionSet,
-                                       ?!U32 ioTemporaryVariableIndex,
-                                       ?!StringSet ioUnusedVariableCppNameSet,
-                                       let Bool inGenerateSyntaxDirectedTranslationString,
-                                       ?!String ioGeneratedCode) {
+  override proc generateInstruction (?!ioInclusionSet : StringSet,
+                                       ?!ioTemporaryVariableIndex : U32,
+                                       ?!ioUnusedVariableCppNameSet : StringSet,
+                                       let inGenerateSyntaxDirectedTranslationString : Bool,
+                                       ?!ioGeneratedCode : String) {
   //--- Switch expression
     self.mSwitchExpression.generateExpression
       (!?ioGeneratedCode,

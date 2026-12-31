@@ -18,7 +18,7 @@ proc testsuite_bigint_type() {
   println ((-123_456_789_012_345_678).spacedString (3))
   println ("--- extract8ForUnsignedRepresentation")
 // Parcours dans le sens des indices croissants : little endian
-  var [U32] a = (0xFF_EEDD_CCBB_AA99_8877_6655_4433_2211).extract8ForUnsignedRepresentation
+  var a : [U32] = (0xFF_EEDD_CCBB_AA99_8877_6655_4433_2211).extract8ForUnsignedRepresentation
   var s = ""
   for n in a
     do s += n.hexString
@@ -127,7 +127,7 @@ proc testsuite_bigint_type() {
   println (s) // 0xFFFFFFAA 0xBBCCDDEF
   println ("--- extract64ForUnsignedRepresentation")
   // Parcours dans le sens des indices croissants : little endian
-  var [U64] aa = (0xFF_EEDD_CCBB_AA99_8877_6655_4433_2211).extract64ForUnsignedRepresentation
+  var aa : [U64] = (0xFF_EEDD_CCBB_AA99_8877_6655_4433_2211).extract64ForUnsignedRepresentation
   s = ""
   for n in aa
     do s += n.hexString
@@ -203,8 +203,8 @@ proc testsuite_bigint_type() {
   println (((-2000) % (-183)).string) // -170
   println ((2000 % (-183)).string) // 170
   println ("--- divideBy")
-  var BigInt quotient
-  var BigInt remainder
+  var quotient : BigInt
+  var remainder : BigInt
   let cst1 = 9876543210_9876543210 ; cst1.divideBy (
     1234567890,
     ?quotient:quotient,

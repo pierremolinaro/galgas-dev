@@ -20,8 +20,8 @@
 //--------------------------------------------------------------------------------------------------
 
 final class SelectInstruction : SyntaxInstructionAST {
-  public let [SyntaxInstructionListAST] mSelectBranchList
-  public let Location mEndOf_select_instruction
+  public let mSelectBranchList : [SyntaxInstructionListAST]
+  public let mEndOf_select_instruction : Location
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -32,8 +32,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <syntax_instruction> (?!GalgasDeclarationAST ioDeclarations,
-                            !SyntaxInstructionAST outInstruction ) {
+  rule <syntax_instruction> (?!ioDeclarations : GalgasDeclarationAST,
+                            !outInstruction : SyntaxInstructionAST ) {
     $select$
     let mSelectInstructionLocation = Location.here
     var mSelectBranchList = [SyntaxInstructionListAST] ()
@@ -63,11 +63,11 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 override proc SelectInstruction.transformInstructionForGrammarAnalysis
-  (?!usedTerminalMap:TerminalSymbolsMapForGrammarAnalysis ioActuallyUsedTerminalSymbolMap,
-  ?nonTerminalSymbolMap:let NonTerminalSymbolMapForGrammarAnalysis inNonTerminalSymbolMap,
-  ?!addedTerminalIndex:U32 ioAddedNonTerminalIndex,
-  ?![AbstractSyntaxInstructionForGrammarAnalysis] ioSyntaxInstructionList ) {
-  let U32 addedNonTerminalIndex = ioAddedNonTerminalIndex
+  (?!usedTerminalMap:ioActuallyUsedTerminalSymbolMap : TerminalSymbolsMapForGrammarAnalysis,
+  ?nonTerminalSymbolMap:let inNonTerminalSymbolMap : NonTerminalSymbolMapForGrammarAnalysis,
+  ?!addedTerminalIndex:ioAddedNonTerminalIndex : U32,
+  ?!ioSyntaxInstructionList : [AbstractSyntaxInstructionForGrammarAnalysis] ) {
+  let addedNonTerminalIndex : U32 = ioAddedNonTerminalIndex
   ioAddedNonTerminalIndex += 1
 
   var selectBranchList = [[AbstractSyntaxInstructionForGrammarAnalysis]] ()
@@ -95,20 +95,20 @@ override proc SelectInstruction.transformInstructionForGrammarAnalysis
 //--------------------------------------------------------------------------------------------------
 
 override proc SelectInstruction.analyzeSyntaxInstruction
-  (let LocatedString inUsefulnessCallerEntityName,
-  ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-  let AnalysisContext inAnalysisContext,
-                                ?!UnifiedTypeMap ioTypeMap,
-  let Bool inHasTranslateFeature,
-  let TerminalMap inTerminalMap,
-  let String inLexiqueName,
-  let NonterminalMap inNonterminalMap,
-  let String  inComponentName,
-  let StringSet inIndexNameSet,
-  ?![SemanticInstructionForGeneration] ioInstructionListForGeneration,
-  ?!LocalVarManager ioVariableMap,
-  ?!U32 ioSelectMethodCount ) {
-  let U32 choiceIndex = ioSelectMethodCount
+  (let inUsefulnessCallerEntityName : LocatedString,
+  ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+  let inAnalysisContext : AnalysisContext,
+                                ?!ioTypeMap : UnifiedTypeMap,
+  let inHasTranslateFeature : Bool,
+  let inTerminalMap : TerminalMap,
+  let inLexiqueName : String,
+  let inNonterminalMap : NonterminalMap,
+  let inComponentName : String,
+  let inIndexNameSet : StringSet,
+  ?!ioInstructionListForGeneration : [SemanticInstructionForGeneration],
+  ?!ioVariableMap : LocalVarManager,
+  ?!ioSelectMethodCount : U32 ) {
+  let choiceIndex : U32 = ioSelectMethodCount
   ioSelectMethodCount += 1
 //--- Begin block
   !?ioVariableMap.openOverrideForSelectBlock ()
@@ -149,9 +149,9 @@ override proc SelectInstruction.analyzeSyntaxInstruction
 //--------------------------------------------------------------------------------------------------
 
 final class SelectInstructionForGeneration : SyntaxInstructionForGeneration {
-  public let String mSyntaxComponentName
-  public let U32 mChoiceIndex
-  public let [SemanticInstructionListForGeneration] mListOfSemanticInstructionListForGeneration
+  public let mSyntaxComponentName : String
+  public let mChoiceIndex : U32
+  public let mListOfSemanticInstructionListForGeneration : [SemanticInstructionListForGeneration]
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -159,8 +159,8 @@ final class SelectInstructionForGeneration : SyntaxInstructionForGeneration {
 //--------------------------------------------------------------------------------------------------
 
 override proc SelectInstructionForGeneration.appendSyntaxSignature
-  (let String inPosfix,
-  ?![SemanticInstructionForGeneration] ioInstructionListForGeneration ) {
+  (let inPosfix : String,
+  ?!ioInstructionListForGeneration : [SemanticInstructionForGeneration] ) {
   var listOfSemanticInstructionListForGeneration = [SemanticInstructionListForGeneration] ()
   for entry in self.mListOfSemanticInstructionListForGeneration do
     listOfSemanticInstructionListForGeneration ++= @(
@@ -215,11 +215,11 @@ override func SelectInstructionForGeneration.compareInstructionSyntaxSignature
 //! CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-override proc SelectInstructionForGeneration.generateInstruction (?!StringSet ioInclusionSet,
-                                       ?!U32 ioTemporaryVariableIndex,
-                                       ?!StringSet ioUnusedVariableCppNameSet,
-                                       let Bool inGenerateSyntaxDirectedTranslationString,
-                                       ?!String ioGeneratedCode) {
+override proc SelectInstructionForGeneration.generateInstruction (?!ioInclusionSet : StringSet,
+                                       ?!ioTemporaryVariableIndex : U32,
+                                       ?!ioUnusedVariableCppNameSet : StringSet,
+                                       let inGenerateSyntaxDirectedTranslationString : Bool,
+                                       ?!ioGeneratedCode : String) {
   !?ioUnusedVariableCppNameSet.removeKey (gCompilerCppName)
   ioGeneratedCode += "switch (select_" + self.mSyntaxComponentName.identifierRepresentation + "_"
   ioGeneratedCode += self.mChoiceIndex.string + " (" + gCompilerCppName + ")) {\n"

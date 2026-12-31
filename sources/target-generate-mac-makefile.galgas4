@@ -21,10 +21,10 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-proc generateMakefileMacTarget (let String inProjectDirectory,
-                                ?buildDirName: let String inBuildDirectoryName,
-                                let String inProjectName) {
-  let String dir = inProjectDirectory + "/makefile-macosx"
+proc generateMakefileMacTarget (let inProjectDirectory : String,
+                                ?buildDirName: let inBuildDirectoryName : String,
+                                let inProjectName : String) {
+  let dir : String = inProjectDirectory + "/makefile-macosx"
   dir.makeDirectory ()
   let s1 = build_macosx (inProjectName, inBuildDirectoryName)
   s1.writeToExecutableFileWhenDifferentContents (dir +"/build.py", ?*)

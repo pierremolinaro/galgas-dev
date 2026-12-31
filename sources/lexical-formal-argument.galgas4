@@ -27,13 +27,13 @@ abstract class LexicalRoutineOrFunctionFormalInputArgumentAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  abstract proc checkLexicalRoutineFormalArgument (?!LexiqueAnalysisContext ioLexiqueAnalysisContext,
-                                                   LexicalTypeEnum inLexicalRoutineFormalArgumentType)
+  abstract proc checkLexicalRoutineFormalArgument (?!ioLexiqueAnalysisContext : LexiqueAnalysisContext,
+                                                   inLexicalRoutineFormalArgumentType : LexicalTypeEnum)
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  abstract proc checkLexicalFunctionFormalArgument (?!LexiqueAnalysisContext ioLexiqueAnalysisContext,
-                                                    LexicalTypeEnum inLexicalRoutineFormalArgumentType)
+  abstract proc checkLexicalFunctionFormalArgument (?!ioLexiqueAnalysisContext : LexiqueAnalysisContext,
+                                                    inLexicalRoutineFormalArgumentType : LexicalTypeEnum)
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -44,12 +44,12 @@ abstract class LexicalRoutineOrFunctionFormalInputArgumentAST {
 //--------------------------------------------------------------------------------------------------
 
 final class LexicalAttributeInputArgumentAST : LexicalRoutineOrFunctionFormalInputArgumentAST {
-  private let LocatedString mAttributeName
+  private let mAttributeName : LocatedString
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalRoutineFormalArgument (?!LexiqueAnalysisContext ioLexiqueAnalysisContext,
-                                                   LexicalTypeEnum inLexicalRoutineFormalArgumentType) {
+  override proc checkLexicalRoutineFormalArgument (?!ioLexiqueAnalysisContext : LexiqueAnalysisContext,
+                                                   inLexicalRoutineFormalArgumentType : LexicalTypeEnum) {
   //--- Check attribute definition
     ioLexiqueAnalysisContext.mLexicalAttributeMap.searchKey
       (self.mAttributeName,
@@ -68,8 +68,8 @@ final class LexicalAttributeInputArgumentAST : LexicalRoutineOrFunctionFormalInp
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalFunctionFormalArgument (?!LexiqueAnalysisContext ioLexiqueAnalysisContext,
-                                                    LexicalTypeEnum inLexicalRoutineFormalArgumentType) {
+  override proc checkLexicalFunctionFormalArgument (?!ioLexiqueAnalysisContext : LexiqueAnalysisContext,
+                                                    inLexicalRoutineFormalArgumentType : LexicalTypeEnum) {
   //--- Check attribute definition
     ioLexiqueAnalysisContext.mLexicalAttributeMap.searchKey
       (self.mAttributeName,
@@ -95,12 +95,12 @@ final class LexicalAttributeInputArgumentAST : LexicalRoutineOrFunctionFormalInp
 //--------------------------------------------------------------------------------------------------
 
 final class LexicalCharacterInputArgumentAST : LexicalRoutineOrFunctionFormalInputArgumentAST {
-  private let LocatedChar mCharacter
+  private let mCharacter : LocatedChar
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalRoutineFormalArgument (?!LexiqueAnalysisContext _ioLexiqueAnalysisContext,
-                                                   LexicalTypeEnum inLexicalRoutineFormalArgumentType) {
+  override proc checkLexicalRoutineFormalArgument (?!_ioLexiqueAnalysisContext : LexiqueAnalysisContext,
+                                                   inLexicalRoutineFormalArgumentType : LexicalTypeEnum) {
   //--- Type check
     if LexicalTypeEnum.lexicalType_char != inLexicalRoutineFormalArgumentType then
       error self.mCharacter:"type error, a literal character has @Char"
@@ -113,8 +113,8 @@ final class LexicalCharacterInputArgumentAST : LexicalRoutineOrFunctionFormalInp
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalFunctionFormalArgument (?!LexiqueAnalysisContext _ioLexiqueAnalysisContext,
-                                                    LexicalTypeEnum inLexicalRoutineFormalArgumentType ) {
+  override proc checkLexicalFunctionFormalArgument (?!_ioLexiqueAnalysisContext : LexiqueAnalysisContext,
+                                                    inLexicalRoutineFormalArgumentType : LexicalTypeEnum ) {
   //--- Type check
     if LexicalTypeEnum.lexicalType_char != inLexicalRoutineFormalArgumentType then
       error self.mCharacter:"type error, a literal character has @Char"
@@ -134,13 +134,13 @@ final class LexicalCharacterInputArgumentAST : LexicalRoutineOrFunctionFormalInp
 //--------------------------------------------------------------------------------------------------
 
 final class LexicalUnsignedInputArgumentAST : LexicalRoutineOrFunctionFormalInputArgumentAST {
-  private let LocatedBigInt mUnsigned
+  private let mUnsigned : LocatedBigInt
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 
-  override proc checkLexicalRoutineFormalArgument (?!LexiqueAnalysisContext _ioLexiqueAnalysisContext,
-                                                   LexicalTypeEnum inLexicalRoutineFormalArgumentType) {
+  override proc checkLexicalRoutineFormalArgument (?!_ioLexiqueAnalysisContext : LexiqueAnalysisContext,
+                                                   inLexicalRoutineFormalArgumentType : LexicalTypeEnum) {
   //--- Type check
     if LexicalTypeEnum.lexicalType_u32 != inLexicalRoutineFormalArgumentType then
       error self.mUnsigned:"type error, a literal unsigned value has @U32"
@@ -153,8 +153,8 @@ final class LexicalUnsignedInputArgumentAST : LexicalRoutineOrFunctionFormalInpu
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalFunctionFormalArgument (?!LexiqueAnalysisContext _ioLexiqueAnalysisContext,
-                                                    LexicalTypeEnum inLexicalRoutineFormalArgumentType) {
+  override proc checkLexicalFunctionFormalArgument (?!_ioLexiqueAnalysisContext : LexiqueAnalysisContext,
+                                                    inLexicalRoutineFormalArgumentType : LexicalTypeEnum) {
   //--- Type check
     if LexicalTypeEnum.lexicalType_u32 != inLexicalRoutineFormalArgumentType then
       error self.mUnsigned:"type error, a literal character has @U32"
@@ -174,12 +174,12 @@ final class LexicalUnsignedInputArgumentAST : LexicalRoutineOrFunctionFormalInpu
 //--------------------------------------------------------------------------------------------------
 
 final class LexicalCurrentCharacterInputArgumentAST : LexicalRoutineOrFunctionFormalInputArgumentAST {
-  private let Location mLocation
+  private let mLocation : Location
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalRoutineFormalArgument (?!LexiqueAnalysisContext _ioLexiqueAnalysisContext,
-                                                   LexicalTypeEnum inLexicalRoutineFormalArgumentType) {
+  override proc checkLexicalRoutineFormalArgument (?!_ioLexiqueAnalysisContext : LexiqueAnalysisContext,
+                                                   inLexicalRoutineFormalArgumentType : LexicalTypeEnum) {
   //--- Type check
     if LexicalTypeEnum. lexicalType_char != inLexicalRoutineFormalArgumentType then
       error self.mLocation:"type error, current character value has @Char"
@@ -192,8 +192,8 @@ final class LexicalCurrentCharacterInputArgumentAST : LexicalRoutineOrFunctionFo
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalFunctionFormalArgument (?!LexiqueAnalysisContext _ioLexiqueAnalysisContext,
-                                                    LexicalTypeEnum inLexicalRoutineFormalArgumentType ) {
+  override proc checkLexicalFunctionFormalArgument (?!_ioLexiqueAnalysisContext : LexiqueAnalysisContext,
+                                                    inLexicalRoutineFormalArgumentType : LexicalTypeEnum ) {
   //--- Type check
     if LexicalTypeEnum.lexicalType_char != inLexicalRoutineFormalArgumentType then
       error self.mLocation:"type error, current character value has @Char"
@@ -213,13 +213,13 @@ final class LexicalCurrentCharacterInputArgumentAST : LexicalRoutineOrFunctionFo
 //--------------------------------------------------------------------------------------------------
 
 final class LexicalFunctionInputArgumentAST : LexicalRoutineOrFunctionFormalInputArgumentAST {
-  private let LocatedString mFunctionName
-  private let [LexicalRoutineOrFunctionFormalInputArgumentAST] mFunctionActualArgumentList
+  private let mFunctionName : LocatedString
+  private let mFunctionActualArgumentList : [LexicalRoutineOrFunctionFormalInputArgumentAST]
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalRoutineFormalArgument (?!LexiqueAnalysisContext ioLexiqueAnalysisContext,
-                                                   LexicalTypeEnum inLexicalRoutineFormalArgumentType) {
+  override proc checkLexicalRoutineFormalArgument (?!ioLexiqueAnalysisContext : LexiqueAnalysisContext,
+                                                   inLexicalRoutineFormalArgumentType : LexicalTypeEnum) {
   //--- Check attribute definition
     ioLexiqueAnalysisContext.mLexicalFunctionMap.searchKey (
       self.mFunctionName,
@@ -254,8 +254,8 @@ final class LexicalFunctionInputArgumentAST : LexicalRoutineOrFunctionFormalInpu
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalFunctionFormalArgument (?!LexiqueAnalysisContext ioLexiqueAnalysisContext,
-                                                    LexicalTypeEnum inLexicalRoutineFormalArgumentType ) {
+  override proc checkLexicalFunctionFormalArgument (?!ioLexiqueAnalysisContext : LexiqueAnalysisContext,
+                                                    inLexicalRoutineFormalArgumentType : LexicalTypeEnum ) {
   //--- Check attribute definition
     ioLexiqueAnalysisContext.mLexicalFunctionMap.searchKey (
       self.mFunctionName,

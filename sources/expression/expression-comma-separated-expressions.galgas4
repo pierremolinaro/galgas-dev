@@ -23,13 +23,13 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <comma_separated_expression> (?!GalgasDeclarationAST ioDeclarations,
-                                     ![CommaSeparatedExpressionElement] outExpressionList) {
+  rule <comma_separated_expression> (?!ioDeclarations : GalgasDeclarationAST,
+                                     !outExpressionList : [CommaSeparatedExpressionElement]) {
     outExpressionList = @()
     repeat
       select
-        let LocatedString varName
-        let Bool isConstant
+        let varName : LocatedString
+        let isConstant : Bool
         select
           $var$
           $identifier$ (?varName)
@@ -114,7 +114,7 @@ enum CommaSeparatedExpressionElement {
 
 //--------------------------------------------------------------------------------------------------
 
-proc [CommaSeparatedExpressionElement].enterExpressionListInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
+proc [CommaSeparatedExpressionElement].enterExpressionListInSemanticContext (?!ioTypeMap : UnifiedTypeMap) {
   for entry in self do
     switch entry
     case regularExpression (expression, *) :
@@ -130,12 +130,12 @@ proc [CommaSeparatedExpressionElement].enterExpressionListInSemanticContext (?!U
 
 //--------------------------------------------------------------------------------------------------
 
-proc [CommaSeparatedExpressionElement].analyzeSemanticExpressionList (let LocatedString inUsefulnessCallerEntityName,
-                                     ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                     let AnalysisContext inAnalysisContext,
-                                     ?!UnifiedTypeMap ioTypeMap,
-                                     ?!LocalVarManager ioVariableMap,
-                                     ![CommaSeparatedExpressionElementForGeneration] outTestListForGeneration) {
+proc [CommaSeparatedExpressionElement].analyzeSemanticExpressionList (let inUsefulnessCallerEntityName : LocatedString,
+                                     ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                                     let inAnalysisContext : AnalysisContext,
+                                     ?!ioTypeMap : UnifiedTypeMap,
+                                     ?!ioVariableMap : LocalVarManager,
+                                     !outTestListForGeneration : [CommaSeparatedExpressionElementForGeneration]) {
   outTestListForGeneration = @()
   for entry in self do
     switch entry
@@ -280,8 +280,8 @@ proc [CommaSeparatedExpressionElement].analyzeSemanticExpressionList (let Locate
           castType = ioTypeMap.typeMapEntryForLKey (typeName)
           testType = castType
         //--- Check expression type is a descendant of named type
-          var UnifiedTypeMapEntry t = castType
-          var Bool found = t == analyzedExpression.mResultType
+          var t : UnifiedTypeMapEntry = castType
+          var found : Bool = t == analyzedExpression.mResultType
           loop
           while (not found) & t.definition.superType != .null do
             t = t.definition.superType
@@ -358,11 +358,11 @@ enum CommaSeparatedExpressionElementForGeneration {
 
 //--------------------------------------------------------------------------------------------------
 
-proc [CommaSeparatedExpressionElementForGeneration].generateInstruction (?!StringSet ioInclusionSet,
-                            ?!U32 ioTemporaryVariableIndex,
-                            ?!StringSet ioUnusedVariableCppNameSet,
-                            ?!String ioGeneratedCode,
-                            !String outTestVar) {
+proc [CommaSeparatedExpressionElementForGeneration].generateInstruction (?!ioInclusionSet : StringSet,
+                            ?!ioTemporaryVariableIndex : U32,
+                            ?!ioUnusedVariableCppNameSet : StringSet,
+                            ?!ioGeneratedCode : String,
+                            !outTestVar : String) {
 //--- Generate test expression
   outTestVar = "test_" + ioTemporaryVariableIndex.string
   ioTemporaryVariableIndex += 1

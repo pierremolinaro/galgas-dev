@@ -38,17 +38,17 @@ func Location.commaSourceFile () -> String {
 
 //--------------------------------------------------------------------------------------------------
 
-let String gCompilerCppName = "inCompiler"
+let gCompilerCppName : String = "inCompiler"
 
 //--------------------------------------------------------------------------------------------------
 
-let String gSyntaxDirectedTranslationResultVarName = "ioSyntaxDirectedTranslationResult"
+let gSyntaxDirectedTranslationResultVarName : String = "ioSyntaxDirectedTranslationResult"
 
 //--------------------------------------------------------------------------------------------------
 
 extension [SemanticInstructionAST] {
  
-  proc enterInstructionListInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
+  proc enterInstructionListInSemanticContext (?!ioTypeMap : UnifiedTypeMap) {
     for instruction in self do
       instruction.enterInstructionInSemanticContext (!?ioTypeMap)
     end
@@ -63,7 +63,7 @@ extension [SemanticInstructionAST] {
 //--------------------------------------------------------------------------------------------------
 
 map GrammarLabelMap {
-  public let [FormalParameterSignatureElement] mLabelSignature
+  public let mLabelSignature : [FormalParameterSignatureElement]
   #insertSetter insertKey #errorMessage "the '%K' grammar label has been already declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' grammar label is not declared"
 }
@@ -71,9 +71,9 @@ map GrammarLabelMap {
 //--------------------------------------------------------------------------------------------------
 
 map GrammarMap {
-  public let GrammarLabelMap mLabelMap
-  public let Bool mHasIndexing
-  public let Bool mHasTranslateFeature
+  public let mLabelMap : GrammarLabelMap
+  public let mHasIndexing : Bool
+  public let mHasTranslateFeature : Bool
   #insertSetter insertGrammar #errorMessage "the '%K' grammar has been already declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' grammar is not declared"
 }
@@ -85,9 +85,9 @@ map GrammarMap {
 //--------------------------------------------------------------------------------------------------
 
 map FunctionMap {
-  public let [FunctionSignatureElement] mFunctionSignature
-  public let UnifiedTypeMapEntry mResultType
-  public let Bool mIsInternal
+  public let mFunctionSignature : [FunctionSignatureElement]
+  public let mResultType : UnifiedTypeMapEntry
+  public let mIsInternal : Bool
   #insertSetter insertKey #errorMessage "the '%K' function has been already declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' function is not declared"
 }
@@ -99,11 +99,11 @@ map FunctionMap {
 //--------------------------------------------------------------------------------------------------
 
 map LexiqueComponentMapForSemanticAnalysis {
-  public let TerminalMap mTerminalMap
-  public let [IndexingAST] mIndexingListAST
-  public let [TerminalDeclarationAST] mTerminalListAST
-  private let [LexicalAttributeAST] mLexicalAttributeListAST
-  private let [LexicalListDeclarationAST] mLexicalListDeclarationListAST
+  public let mTerminalMap : TerminalMap
+  public let mIndexingListAST : [IndexingAST]
+  public let mTerminalListAST : [TerminalDeclarationAST]
+  private let mLexicalAttributeListAST : [LexicalAttributeAST]
+  private let mLexicalListDeclarationListAST : [LexicalListDeclarationAST]
   #insertSetter insertKey #errorMessage "redefinition of the '%K' lexique component: it has been already declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' lexique component is not imported"
 }
@@ -115,10 +115,10 @@ map LexiqueComponentMapForSemanticAnalysis {
 //--------------------------------------------------------------------------------------------------
 
 map SyntaxComponentMap {
-  let LocatedString mLexiqueName
-  let [NonterminalDeclarationAST] mNonterminalDeclarationList
-  let [SyntaxRuleAST] mRuleList
-  let Bool mHasTranslateFeature
+  let mLexiqueName : LocatedString
+  let mNonterminalDeclarationList : [NonterminalDeclarationAST]
+  let mRuleList : [SyntaxRuleAST]
+  let mHasTranslateFeature : Bool
   #insertSetter insertKey #errorMessage "the '%K' syntax component has already been parsed"
   #searchMethod searchKey #errorMessage "the '%K' syntax component is not parsed"
 }
@@ -130,14 +130,14 @@ map SyntaxComponentMap {
 //--------------------------------------------------------------------------------------------------
 
 struct SemanticContext {
-  var RoutineMap mRoutineMap = @()
-  var FunctionMap mFunctionMap = @()
-  var GlobalConstantMap mGlobalConstantMap = @()
-  var FilewrapperMap mFilewrapperMap = @()
-  var GrammarMap mGrammarMap = @()
-  var LexiqueComponentMapForSemanticAnalysis mLexiqueComponentMapForSemanticAnalysis = @()
-  var SyntaxComponentMap mSyntaxComponentMapForSemanticAnalysis = @()
-  let ProjectSettings projectSettings
+  var mRoutineMap : RoutineMap = @()
+  var mFunctionMap : FunctionMap = @()
+  var mGlobalConstantMap : GlobalConstantMap = @()
+  var mFilewrapperMap : FilewrapperMap = @()
+  var mGrammarMap : GrammarMap = @()
+  var mLexiqueComponentMapForSemanticAnalysis : LexiqueComponentMapForSemanticAnalysis = @()
+  var mSyntaxComponentMapForSemanticAnalysis : SyntaxComponentMap = @()
+  let projectSettings : ProjectSettings
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -157,8 +157,8 @@ struct SemanticContext {
 //--------------------------------------------------------------------------------------------------
 
 map GlobalConstantMap {
-  let UnifiedTypeMapEntry mType
-  let Bool mIsPrivate
+  let mType : UnifiedTypeMapEntry
+  let mIsPrivate : Bool
   #insertSetter insert #errorMessage "the '%K' global constant has been already declared in %L"
 }
 
@@ -167,14 +167,14 @@ map GlobalConstantMap {
 //--------------------------------------------------------------------------------------------------
 
 map ExtensionInitializerMapForType {
-  public let [FormalInputParameterAST] mFormalParameterList
+  public let mFormalParameterList : [FormalInputParameterAST]
   #insertSetter insertKey #errorMessage "the '%K' initializer has been already declared in %L"
 }
 
 //--------------------------------------------------------------------------------------------------
 
 map ExtensionInitializerForBuildingContext {
-  public let ExtensionInitializerMapForType mExtensionInitializerMapForType
+  public let mExtensionInitializerMapForType : ExtensionInitializerMapForType
   #insertSetter insertKey #errorMessage "internal error"
   #searchMethod searchKey #errorMessage "internal error"
   #searchSubscript searchKey #errorMessage "internal error"
@@ -186,15 +186,15 @@ map ExtensionInitializerForBuildingContext {
 //--------------------------------------------------------------------------------------------------
 
 map ExtensionMethodMapForType {
-  public let [FormalParameterAST] mFormalParameterList
-  public let MethodQualifier mQualifier
+  public let mFormalParameterList : [FormalParameterAST]
+  public let mQualifier : MethodQualifier
   #insertSetter insertKey #errorMessage "the '%K' proc has been already declared in %L"
 }
 
 //--------------------------------------------------------------------------------------------------
 
 map ExtensionMethodMapForBuildingContext {
-  public let ExtensionMethodMapForType mExtensionMethodMapForType
+  public let mExtensionMethodMapForType : ExtensionMethodMapForType
   #insertSetter insertKey #errorMessage "internal error"
   #searchMethod searchKey #errorMessage "internal error"
   #searchSubscript searchKey #errorMessage "internal error"
@@ -206,14 +206,14 @@ map ExtensionMethodMapForBuildingContext {
 //--------------------------------------------------------------------------------------------------
 
 map ExtensionSetterMapForType {
-  public let [FormalParameterAST] mFormalParameterList
+  public let mFormalParameterList : [FormalParameterAST]
   #insertSetter insertKey #errorMessage "the '%K' mutating proc has been already declared in %L"
 }
 
 //--------------------------------------------------------------------------------------------------
 
 map ExtensionSetterMapForBuildingContext {
-  public let ExtensionSetterMapForType mExtensionSetterMapForType
+  public let mExtensionSetterMapForType : ExtensionSetterMapForType
   #insertSetter insertKey #errorMessage "internal error"
   #searchMethod searchKey #errorMessage "internal error"
   #searchSubscript searchKey #errorMessage "internal error"
@@ -227,16 +227,16 @@ map ExtensionSetterMapForBuildingContext {
 //--------------------------------------------------------------------------------------------------
 
 map ExtensionGetterMapForType {
-  public let LocatedString mResultTypeName
-  public let [FormalInputParameterAST] mInputFormalParameterList
-  public let MethodQualifier mQualifier
+  public let mResultTypeName : LocatedString
+  public let mInputFormalParameterList : [FormalInputParameterAST]
+  public let mQualifier : MethodQualifier
   #insertSetter insertKey #errorMessage "the '%K' func has been already declared in %L"
 }
 
 //--------------------------------------------------------------------------------------------------
 
 map ExtensionGetterMapForBuildingContext {
-  public let ExtensionGetterMapForType mExtensionGetterMapForType
+  public let mExtensionGetterMapForType : ExtensionGetterMapForType
   #insertSetter insertKey #errorMessage "internal error"
   #searchMethod searchKey #errorMessage "internal error"
   #searchSubscript searchKey #errorMessage "internal error"
@@ -261,24 +261,24 @@ override func Galgas3SyntaxComponentAST.keyRepresentation () -> String {
 //
 //--------------------------------------------------------------------------------------------------
 
-proc addExtensions (let ExtensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
-     let ExtensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
-     let ExtensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
-     let ExtensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
-     ?!SemanticContext _ioSemanticContext,
-     ?!UnifiedTypeMap ioTypeMap,
-     let LocatedString inTypeName,
-     ?isClass: let Bool inIsClass,
-     ?!InitializerMap ioInitializerMap,
-     ?!GetterMap ioGetterMap,
-     ?!SetterMap ioSetterMap,
-     ?!InstanceMethodMap ioInstanceMethodMap,
-     ?acceptSetters: let Bool inAcceptSetters) {
+proc addExtensions (let inExtensionInitializerMapForBuildingContext : ExtensionInitializerForBuildingContext,
+     let inExtensionMethodMapForBuildingContext : ExtensionMethodMapForBuildingContext,
+     let inExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
+     let inExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
+     ?!_ioSemanticContext : SemanticContext,
+     ?!ioTypeMap : UnifiedTypeMap,
+     let inTypeName : LocatedString,
+     ?isClass: let inIsClass : Bool,
+     ?!ioInitializerMap : InitializerMap,
+     ?!ioGetterMap : GetterMap,
+     ?!ioSetterMap : SetterMap,
+     ?!ioInstanceMethodMap : InstanceMethodMap,
+     ?acceptSetters: let inAcceptSetters : Bool) {
 //-----------------------  Extension getters
   if inExtensionGetterMapForBuildingContext.contains (inTypeName.string) then
     inExtensionGetterMapForBuildingContext.searchKey (inTypeName, ?let extensionGetterMapForType)
     for extensionGetter in extensionGetterMapForType do
-      var [FunctionSignatureElement] formalArgumentList = @()
+      var formalArgumentList : [FunctionSignatureElement] = @()
       for formalInputArgument in extensionGetter.mInputFormalParameterList do
         !?ioTypeMap.makeEntry (formalInputArgument.mFormalArgumentTypeName, ?let typeIndex)
         formalArgumentList ++= @(
@@ -368,7 +368,7 @@ proc addExtensions (let ExtensionInitializerForBuildingContext inExtensionInitia
   if inExtensionSetterMapForBuildingContext.contains (inTypeName.string) then
     inExtensionSetterMapForBuildingContext.searchKey (inTypeName, ?let extensionSetterMapForType)
     for extensionSetter in extensionSetterMapForType do
-      var [FormalParameterSignatureElement] formalArgumentList = @()
+      var formalArgumentList : [FormalParameterSignatureElement] = @()
       for parameter in extensionSetter.mFormalParameterList do
         !?ioTypeMap.makeEntry (parameter.mFormalArgumentTypeName, ?let typeIndex)
         formalArgumentList ++= @(
@@ -393,7 +393,7 @@ proc addExtensions (let ExtensionInitializerForBuildingContext inExtensionInitia
   if inExtensionInitializerMapForBuildingContext.contains (inTypeName.string) then
     inExtensionInitializerMapForBuildingContext.searchKey (inTypeName, ?let initializerMapForType)
     for initializer in initializerMapForType do
-      var [FunctionSignatureElement] formalArgumentList = @()
+      var formalArgumentList : [FunctionSignatureElement] = @()
       for formal in initializer.mFormalParameterList do
         !?ioTypeMap.makeEntry (formal.mFormalArgumentTypeName, ?let typeIndex)
         formalArgumentList ++= @(formal.mFormalSelector, typeIndex, formal.mFormalArgumentName.string, formal.mIsConstant)
@@ -406,13 +406,13 @@ proc addExtensions (let ExtensionInitializerForBuildingContext inExtensionInitia
 //--------------------------------------------------------------------------------------------------
 
 override proc Galgas3SyntaxComponentAST.enterDeclarationInSemanticContext
-  (?!EquatableExtensionMap _ioEquatableExtensionMap,
-  let ExtensionInitializerForBuildingContext _inExtensionInitializerMapForBuildingContext,
-  let ExtensionMethodMapForBuildingContext _inExtensionMethodMapForBuildingContext,
-  let ExtensionGetterMapForBuildingContext _inExtensionGetterMapForBuildingContext,
-  let ExtensionSetterMapForBuildingContext _inExtensionSetterMapForBuildingContext,
-                                ?!UnifiedTypeMap _ioTypeMap,
-  ?!SemanticContext ioSemanticContext
+  (?!_ioEquatableExtensionMap : EquatableExtensionMap,
+  let _inExtensionInitializerMapForBuildingContext : ExtensionInitializerForBuildingContext,
+  let _inExtensionMethodMapForBuildingContext : ExtensionMethodMapForBuildingContext,
+  let _inExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
+  let _inExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
+                                ?!_ioTypeMap : UnifiedTypeMap,
+  ?!ioSemanticContext : SemanticContext
 ) {
   !?ioSemanticContext.mSyntaxComponentMapForSemanticAnalysis.insertKey
     (self.mSyntaxComponentName,
@@ -426,19 +426,19 @@ override proc Galgas3SyntaxComponentAST.enterDeclarationInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 override proc Galgas3GrammarComponentAST.enterDeclarationInSemanticContext
-  (?!EquatableExtensionMap _ioEquatableExtensionMap,
-  let ExtensionInitializerForBuildingContext _inExtensionInitializerMapForBuildingContext,
-  let ExtensionMethodMapForBuildingContext _inExtensionMethodMapForBuildingContext,
-  let ExtensionGetterMapForBuildingContext _inExtensionGetterMapForBuildingContext,
-  let ExtensionSetterMapForBuildingContext _inExtensionSetterMapForBuildingContext,
-                                ?!UnifiedTypeMap ioTypeMap,
-  ?!SemanticContext ioSemanticContext
+  (?!_ioEquatableExtensionMap : EquatableExtensionMap,
+  let _inExtensionInitializerMapForBuildingContext : ExtensionInitializerForBuildingContext,
+  let _inExtensionMethodMapForBuildingContext : ExtensionMethodMapForBuildingContext,
+  let _inExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
+  let _inExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
+                                ?!ioTypeMap : UnifiedTypeMap,
+  ?!ioSemanticContext : SemanticContext
 ) {
 //--- Analyze start symbol labels
-  var GrammarLabelMap grammarLabelMap = @()
+  var grammarLabelMap : GrammarLabelMap = @()
   for startSymbolLabel in self.mStartSymbolLabelList do
   //--- Analyze signature
-    var [FormalParameterSignatureElement] formalArgumentList = @()
+    var formalArgumentList : [FormalParameterSignatureElement] = @()
     for formal in startSymbolLabel.mFormalArgumentList do
       !?ioTypeMap.makeEntry (formal.mFormalArgumentTypeName, ?let argumentType)
       formalArgumentList ++= @(
@@ -478,7 +478,7 @@ graph SemanticTypePrecedenceGraph : SemanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 proc SemanticDeclarationAST.addAssociatedElement
-  (?!GalgasDeclarationAST _ioDeclarations) {
+  (?!_ioDeclarations : GalgasDeclarationAST) {
 }
 
 //--------------------------------------------------------------------------------------------------

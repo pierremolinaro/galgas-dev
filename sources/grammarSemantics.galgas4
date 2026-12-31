@@ -28,16 +28,16 @@
 //--------------------------------------------------------------------------------------------------
 
 abstract class AbstractSyntaxInstructionForGrammarAnalysis #generatedInSeparateFile {
-  public let Location mStartLocation
+  public let mStartLocation : Location
 
-  abstract proc tikzNodeForSyntaxInstruction (?![Row] ioRowList,
-                                              ?fromRow:let U32 inRow,
-                                              ?!column:U32 ioColumn,
-                                              ?!node: String ioCurrentNode,
-                                              ?!arrowShape: String ioArrowShape,
-                                              ?!arrows:String ioArrows,
-                                              ?!U32 ioMaxUsedRowIndex,
-                                              ?debug:let Bool inDebug)
+  abstract proc tikzNodeForSyntaxInstruction (?!ioRowList : [Row],
+                                              ?fromRow:let inRow : U32,
+                                              ?!column:ioColumn : U32,
+                                              ?!node: ioCurrentNode : String,
+                                              ?!arrowShape: ioArrowShape : String,
+                                              ?!arrows:ioArrows : String,
+                                              ?!ioMaxUsedRowIndex : U32,
+                                              ?debug:let inDebug : Bool)
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -47,16 +47,16 @@ abstract class AbstractSyntaxInstructionForGrammarAnalysis #generatedInSeparateF
 //--------------------------------------------------------------------------------------------------
 
 struct ProductionRuleForGrammarAnalysis {
-  public let LocatedString mLeftNonterminalSymbol
-  public let U32 mLeftNonterminalSymbolIndex
-  public let [AbstractSyntaxInstructionForGrammarAnalysis] mInstructionList
-  public let U32 mProductionIndex
+  public let mLeftNonterminalSymbol : LocatedString
+  public let mLeftNonterminalSymbolIndex : U32
+  public let mInstructionList : [AbstractSyntaxInstructionForGrammarAnalysis]
+  public let mProductionIndex : U32
 }
 
 //--------------------------------------------------------------------------------------------------
 
 map UnusedNonTerminalSymbolMapForGrammarAnalysis {
-  public let U32 mNonTerminalIndex
+  public let mNonTerminalIndex : U32
   #insertSetter insertKey #errorMessage "the '<%K>' non terminal symbol has already been declared as unused in %L"
 }
 
@@ -67,9 +67,9 @@ map UnusedNonTerminalSymbolMapForGrammarAnalysis {
 //--------------------------------------------------------------------------------------------------
 
 struct SortedNonTerminalSymbolForGrammarAnalysis {
-  let LocatedString mNonTerminalSymbol
-  let U32 mNonTerminalIndex
-  let NonterminalSymbolLabelMapForGrammarAnalysis mNonterminalSymbolParametersMap
+  let mNonTerminalSymbol : LocatedString
+  let mNonTerminalIndex : U32
+  let mNonterminalSymbolParametersMap : NonterminalSymbolLabelMapForGrammarAnalysis
 }
 
 sortedarray NonTerminalSymbolSortedArrayForGrammarAnalysis : SortedNonTerminalSymbolForGrammarAnalysis {
@@ -83,8 +83,8 @@ sortedarray NonTerminalSymbolSortedArrayForGrammarAnalysis : SortedNonTerminalSy
 //--------------------------------------------------------------------------------------------------
 
 final class NonTerminalInstructionForGrammarAnalysis : AbstractSyntaxInstructionForGrammarAnalysis {
-  public let LocatedString mNonterminalSymbolName
-  public let U32 mNonterminalSymbolIndex
+  public let mNonterminalSymbolName : LocatedString
+  public let mNonterminalSymbolIndex : U32
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -94,8 +94,8 @@ final class NonTerminalInstructionForGrammarAnalysis : AbstractSyntaxInstruction
 //--------------------------------------------------------------------------------------------------
 
 final class SelectInstructionForGrammarAnalysis : AbstractSyntaxInstructionForGrammarAnalysis {
-  public let [[AbstractSyntaxInstructionForGrammarAnalysis]] mSelectBranchList
-  public let U32 mAddedNonTerminalSymbolIndex
+  public let mSelectBranchList : [[AbstractSyntaxInstructionForGrammarAnalysis]]
+  public let mAddedNonTerminalSymbolIndex : U32
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -105,8 +105,8 @@ final class SelectInstructionForGrammarAnalysis : AbstractSyntaxInstructionForGr
 //--------------------------------------------------------------------------------------------------
 
 final class RepeatInstructionForGrammarAnalysis : AbstractSyntaxInstructionForGrammarAnalysis {
-  public let [[AbstractSyntaxInstructionForGrammarAnalysis]] mRepeatBranchList
-  public let U32 mAddedNonTerminalSymbolIndex
+  public let mRepeatBranchList : [[AbstractSyntaxInstructionForGrammarAnalysis]]
+  public let mAddedNonTerminalSymbolIndex : U32
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -116,8 +116,8 @@ final class RepeatInstructionForGrammarAnalysis : AbstractSyntaxInstructionForGr
 //--------------------------------------------------------------------------------------------------
 
 struct SyntaxComponentForGrammarAnalysis {
-  public let [ProductionRuleForGrammarAnalysis] mProductionRulesList
-  public let LocatedString mSyntaxComponentName
+  public let mProductionRulesList : [ProductionRuleForGrammarAnalysis]
+  public let mSyntaxComponentName : LocatedString
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -127,7 +127,7 @@ struct SyntaxComponentForGrammarAnalysis {
 //--------------------------------------------------------------------------------------------------
 
 map TerminalSymbolsMapForGrammarAnalysis {
-  public let U32 mTerminalIndex
+  public let mTerminalIndex : U32
   #insertSetter insertKey #errorMessage "the terminal symbol '$%K$' is already declared in %L"
   #searchMethod searchKey #errorMessage "the terminal symbol '$%K$' is not declared"
 }

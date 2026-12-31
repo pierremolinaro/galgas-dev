@@ -24,73 +24,73 @@
 //--------------------------------------------------------------------------------------------------
 
 struct LexicalMessageDeclarationAST {
-  public let LocatedString mMessageName
-  public let LocatedString mMessageValue
+  public let mMessageName : LocatedString
+  public let mMessageValue : LocatedString
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct LexicalAttributeAST {
-  public let LocatedString mTypeName
-  public let LocatedString mName
+  public let mTypeName : LocatedString
+  public let mName : LocatedString
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct TerminalDeclarationAST {
-  public let LocatedString mName
-  public let [SentLexicalAttributeAST] mSentAttributeList
-  public let LocatedString mSyntaxErrorMessage
-  public let LocatedString mStyle // Empty string if no style
-  public let Bool nonAtomicSelection #initArgLabel
+  public let mName : LocatedString
+  public let mSentAttributeList : [SentLexicalAttributeAST]
+  public let mSyntaxErrorMessage : LocatedString
+  public let mStyle : LocatedString // Empty string if no style
+  public let nonAtomicSelection : Bool #initArgLabel
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct LexicalListEntryAST {
-  public let LocatedString mEntrySpelling
-  public let LocatedString mTerminalSpelling
-  public let Bool nonAtomicSelection #initArgLabel
+  public let mEntrySpelling : LocatedString
+  public let mTerminalSpelling : LocatedString
+  public let nonAtomicSelection : Bool #initArgLabel
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct SentLexicalAttributeAST {
-  public let LocatedString mFormalSelector
-  public let LocatedString mAttributeName
+  public let mFormalSelector : LocatedString
+  public let mAttributeName : LocatedString
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct LexicalListDeclarationAST {
-  public let LocatedString mName
-  public let LocatedString mStyle // Empty string if no style
-  public let LocatedString mSyntaxErrorMessage
-  public let [SentLexicalAttributeAST] mSentAttributeList
-  public let [LexicalListEntryAST] mEntryList
+  public let mName : LocatedString
+  public let mStyle : LocatedString // Empty string if no style
+  public let mSyntaxErrorMessage : LocatedString
+  public let mSentAttributeList : [SentLexicalAttributeAST]
+  public let mEntryList : [LexicalListEntryAST]
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct LexicalSendSearchAST {
-  let LocatedString mAttributeName
-  let LocatedString mSearchListName
+  let mAttributeName : LocatedString
+  let mSearchListName : LocatedString
 }
 
 //--------------------------------------------------------------------------------------------------
 
 abstract class LexicalSendDefaultActionAST {
 
-  abstract proc checkLexicalDefaultAction (?!LexiqueAnalysisContext _ioLexiqueAnalysisContext)
+  abstract proc checkLexicalDefaultAction (?!_ioLexiqueAnalysisContext : LexiqueAnalysisContext)
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class LexicalSendTerminalByDefaultAST : LexicalSendDefaultActionAST {
-  private let LocatedString mDefaultSentTerminal
+  private let mDefaultSentTerminal : LocatedString
 
   override proc checkLexicalDefaultAction
-    (?!LexiqueAnalysisContext ioLexiqueAnalysisContext ) {
+    (?!ioLexiqueAnalysisContext : LexiqueAnalysisContext ) {
     ioLexiqueAnalysisContext.mTerminalMap.searchKey (self.mDefaultSentTerminal, ?*)
   }
 
@@ -99,9 +99,9 @@ final class LexicalSendTerminalByDefaultAST : LexicalSendDefaultActionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class LexicalErrorByDefaultAST : LexicalSendDefaultActionAST {
-  private let LocatedString mDefaultErrorMessageName
+  private let mDefaultErrorMessageName : LocatedString
 
-  override proc checkLexicalDefaultAction (?!LexiqueAnalysisContext ioLexiqueAnalysisContext) {
+  override proc checkLexicalDefaultAction (?!ioLexiqueAnalysisContext : LexiqueAnalysisContext) {
     !?ioLexiqueAnalysisContext.mLexicalMessageMap.setMMessageIsUsedForKey (true, self.mDefaultErrorMessageName.string)
   }
 
@@ -110,22 +110,22 @@ final class LexicalErrorByDefaultAST : LexicalSendDefaultActionAST {
 //--------------------------------------------------------------------------------------------------
 
 struct LexicalWhileBranchAST {
-  public let LexicalExpressionAST mWhileExpression
-  public let [LexicalInstructionAST] mWhileInstructionList
+  public let mWhileExpression : LexicalExpressionAST
+  public let mWhileInstructionList : [LexicalInstructionAST]
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct LexicalSelectBranchAST {
-  public let LexicalExpressionAST mSelectExpression
-  public let [LexicalInstructionAST] mSelectInstructionList
+  public let mSelectExpression : LexicalExpressionAST
+  public let mSelectInstructionList : [LexicalInstructionAST]
 }
 
 //--------------------------------------------------------------------------------------------------
 
 struct IndexingAST {
-  public let LocatedString mIndexName
-  public let LocatedString mIndexComment
+  public let mIndexName : LocatedString
+  public let mIndexComment : LocatedString
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -135,15 +135,15 @@ struct IndexingAST {
 //--------------------------------------------------------------------------------------------------
 
 struct LexicalSentValue {
-  public let LocatedString mLexicalFormalSelector
-  public let String mLexicalAttributeName
-  public let LexicalTypeEnum mLexicalType
+  public let mLexicalFormalSelector : LocatedString
+  public let mLexicalAttributeName : String
+  public let mLexicalType : LexicalTypeEnum
 }
 
 //--------------------------------------------------------------------------------------------------
 
 map TerminalMap {
-  public let [LexicalSentValue] mSentAttributeList
+  public let mSentAttributeList : [LexicalSentValue]
   #insertSetter insertKey #errorMessage "the '%K' terminal has been already declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' terminal is not declared"
 }
@@ -153,14 +153,14 @@ map TerminalMap {
 //--------------------------------------------------------------------------------------------------
 
 map LexicalTypeMap {
-  public let LexicalTypeEnum mLexicalType
+  public let mLexicalType : LexicalTypeEnum
   #insertSetter insertKey #errorMessage "the '@%K' lexical type is already declared in %L"
   #searchMethod searchKey #errorMessage "there is no '@%K' lexical type"
 }
 
 //--------------------------------------------------------------------------------------------------
 
-let LexicalTypeMap gLexicalTypeMap = {
+let gLexicalTypeMap : LexicalTypeMap = {
   result = @()
   !?result.insertKey ("String".nowhere, .lexicalType_string)
   !?result.insertKey ("Char".nowhere, .lexicalType_char)
@@ -175,7 +175,7 @@ let LexicalTypeMap gLexicalTypeMap = {
 //--------------------------------------------------------------------------------------------------
 
 map LexicalAttributeMap {
-  public let LexicalTypeEnum mLexicalType
+  public let mLexicalType : LexicalTypeEnum
   #insertSetter insertKey #errorMessage "the '%K' lexical attribute has been already declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' lexical attribute is not declared"
 }
@@ -184,15 +184,15 @@ map LexicalAttributeMap {
 //   B U I L D    L E X I C A L    A T T R I B U T E    M A P
 //--------------------------------------------------------------------------------------------------
 
-proc buildLexicalPropertyMap (let LexicalTypeMap inLexicalTypeMap,
-                              let [LexicalAttributeAST] inLexicalAttributeList,
-                              ?!LexicalAttributeMap ioLexicalAttributeMap) {
+proc buildLexicalPropertyMap (let inLexicalTypeMap : LexicalTypeMap,
+                              let inLexicalAttributeList : [LexicalAttributeAST],
+                              ?!ioLexicalAttributeMap : LexicalAttributeMap) {
   for lexicalAttribute in inLexicalAttributeList do
     if inLexicalTypeMap.contains (lexicalAttribute.mTypeName.string) then
       inLexicalTypeMap.searchKey (lexicalAttribute.mTypeName, ?let LexicalTypeEnum lexicalType)
       !?ioLexicalAttributeMap.insertKey (lexicalAttribute.mName, lexicalType)
     else
-      var String m = ""
+      var m : String = ""
       m += "the @" + lexicalAttribute.mTypeName + " type is not a valid lexical property type; are allowed:"
       for entry in inLexicalTypeMap do
         m += " @" + entry.lkey

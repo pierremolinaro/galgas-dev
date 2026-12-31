@@ -22,7 +22,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_instruction> (?![LexicalInstructionAST] ioInstructionList) {
+  rule <lexical_instruction> (?!ioInstructionList : [LexicalInstructionAST]) {
     $warning$
     $identifier$ (?let warningMessageName)
     ioInstructionList ++= LexicalWarningInstructionAST (warningMessageName)
@@ -37,12 +37,12 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class LexicalWarningInstructionAST : LexicalInstructionAST {
-  private let LocatedString mWarningMessageName
+  private let mWarningMessageName : LocatedString
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalInstruction (?!LexiqueAnalysisContext ioLexiqueAnalysisContext,
-                                         ?!LexicalTagMap _ioTagMap) {
+  override proc checkLexicalInstruction (?!ioLexiqueAnalysisContext : LexiqueAnalysisContext,
+                                         ?!_ioTagMap : LexicalTagMap) {
     !?ioLexiqueAnalysisContext.mLexicalMessageMap.setMMessageIsUsedForKey (true, self.mWarningMessageName.string)
   }
   

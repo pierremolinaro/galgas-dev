@@ -10,103 +10,6 @@
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TemplateStringBlockInstructionForGeneration reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_TemplateStringBlockInstructionForGeneration : public GGS_TemplateStringInstructionForGeneration {
-//--------------------------------- Default constructor
-  public: GGS_TemplateStringBlockInstructionForGeneration (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_TemplateStringBlockInstructionForGeneration (const class cPtr_TemplateStringBlockInstructionForGeneration * inSourcePtr) ;
-
-//--------------------------------- Property access
-  public: class GGS_SemanticExpressionForGeneration readProperty_mExpression (void) const ;
-
-  public: class GGS_Location readProperty_mLocation (void) const ;
-
-  public: class GGS__5B_TemplateStringInstructionForGeneration_5D_ readProperty_mBlockInstructionList (void) const ;
-
-
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_TemplateStringBlockInstructionForGeneration init_21__21__21_ (const class GGS_SemanticExpressionForGeneration & inOperand0,
-                                                                                   const class GGS_Location & inOperand1,
-                                                                                   const class GGS__5B_TemplateStringInstructionForGeneration_5D_ & inOperand2,
-                                                                                   Compiler * inCompiler
-                                                                                   COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_TemplateStringBlockInstructionForGeneration & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subcripts
-
-
-//--------------------------------- Write subcripts
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @TemplateStringBlockInstructionForGeneration class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_TemplateStringBlockInstructionForGeneration : public cPtr_TemplateStringInstructionForGeneration {
-
-//--------------------------------- Initializers
-  public: void TemplateStringBlockInstructionForGeneration_init_21__21__21_ (const class GGS_SemanticExpressionForGeneration & inOperand0,
-                                                                             const class GGS_Location & inOperand1,
-                                                                             const class GGS__5B_TemplateStringInstructionForGeneration_5D_ & inOperand2,
-                                                                             Compiler * inCompiler) ;
-
-
-//--- Extension proc templateCodeGeneration
-  public: virtual void method_templateCodeGeneration (const class GGS_String arg_inTargetVarCppName,
-           const class GGS_String arg_inColumnVarCppName,
-           class GGS_String & arg_ioGeneratedCode,
-           class GGS_StringSet & arg_ioInclusionSet,
-           class GGS_U_33__32_ & arg__ioTemporaryVariableIndex,
-           class GGS_StringSet & arg__ioUnusedVariableCppNameSet,
-           class GGS_Bool & arg__ioUseColumnMarker,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-
-//--- Properties
-  public: GGS_SemanticExpressionForGeneration mProperty_mExpression ;
-  public: GGS_Location mProperty_mLocation ;
-  public: GGS__5B_TemplateStringInstructionForGeneration_5D_ mProperty_mBlockInstructionList ;
-
-
-//--- Default constructor
-  public: cPtr_TemplateStringBlockInstructionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_TemplateStringBlockInstructionForGeneration (const GGS_SemanticExpressionForGeneration & in_mExpression,
-                                                            const GGS_Location & in_mLocation,
-                                                            const GGS__5B_TemplateStringInstructionForGeneration_5D_ & in_mBlockInstructionList,
-                                                            Compiler * inCompiler
-                                                            COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Description
-  public: virtual const char * internalDescription (void) const override { return "@TemplateStringBlockInstructionForGeneration" ; }
-
-
-
-} ;
-
-
-//--------------------------------------------------------------------------------------------------
 // Phase 1: [TemplateStringForInstructionEnumeratedObjectAST] array
 //--------------------------------------------------------------------------------------------------
 
@@ -10612,6 +10515,138 @@ class GGS_ExtensionGetterMapForType_5F_element_3F_ {
 
   public: bool isValuated (void) const ;
   public: inline GGS_ExtensionGetterMapForType_5F_element unwrappedValue (void) const {
+    return mValue ;
+  }
+
+//--------------------------------- GALGAS read only properties
+  public: inline GGS_Bool readProperty_isNil (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
+  }
+
+  public: inline GGS_Bool readProperty_isSome (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
+  }
+
+  
+//--- Methods that every type should implement
+  public: bool isValid (void) const ;
+  
+  public: void drop (void) ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+//--------------------------------- 'description' getter
+  public: GGS_String getter_description (LOCATION_ARGS) const ;
+
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @ExtensionGetterMapForBuildingContext_element struct
+//--------------------------------------------------------------------------------------------------
+
+class GGS_ExtensionGetterMapForBuildingContext_5F_element final {
+//--------------------------------- Properties
+  public: GGS_LocatedString mProperty_lkey ;
+  public: inline GGS_LocatedString readProperty_lkey (void) const {
+    return mProperty_lkey ;
+  }
+
+  public: GGS_ExtensionGetterMapForType mProperty_mExtensionGetterMapForType ;
+  public: inline GGS_ExtensionGetterMapForType readProperty_mExtensionGetterMapForType (void) const {
+    return mProperty_mExtensionGetterMapForType ;
+  }
+
+//--------------------------------- Accessors
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
+
+//--------------------------------- Default constructor
+  public: GGS_ExtensionGetterMapForBuildingContext_5F_element (void) ;
+
+//--------------------------------- Property setters
+  public: inline void setter_setLkey (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_lkey = inValue ;
+  }
+
+  public: inline void setter_setMExtensionGetterMapForType (const GGS_ExtensionGetterMapForType & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mExtensionGetterMapForType = inValue ;
+  }
+
+//--------------------------------- Set initialized properties
+  private: void setInitializedProperties (Compiler * inCompiler) ;
+
+//--------------------------------- Native constructor
+  public: GGS_ExtensionGetterMapForBuildingContext_5F_element (const GGS_LocatedString & in_lkey,
+                                                               const GGS_ExtensionGetterMapForType & in_mExtensionGetterMapForType) ;
+
+//--------------------------------- Copy constructor
+  public: GGS_ExtensionGetterMapForBuildingContext_5F_element (const GGS_ExtensionGetterMapForBuildingContext_5F_element & inSource) ;
+
+//--------------------------------- Assignment operator
+  public: GGS_ExtensionGetterMapForBuildingContext_5F_element & operator = (const GGS_ExtensionGetterMapForBuildingContext_5F_element & inSource) ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_ExtensionGetterMapForBuildingContext_5F_element init_21__21_ (const class GGS_LocatedString & inOperand0,
+                                                                                   const class GGS_ExtensionGetterMapForType & inOperand1,
+                                                                                   Compiler * inCompiler
+                                                                                   COMMA_LOCATION_ARGS) ;
+
+//--------------------------------- 'description' getter
+  public: GGS_String getter_description (LOCATION_ARGS) const ;
+
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: ExtensionGetterMapForBuildingContext_element? optional
+//--------------------------------------------------------------------------------------------------
+
+class GGS_ExtensionGetterMapForBuildingContext_5F_element_3F_ {
+//--------------------------------- Private property
+  private: GGS_ExtensionGetterMapForBuildingContext_5F_element mValue ;
+  private: OptionalState mState ;
+
+//--------------------------------- Default constructor
+  public: GGS_ExtensionGetterMapForBuildingContext_5F_element_3F_ (void) ;
+
+//--------------------------------- Constructor from unwrapped type
+  public: GGS_ExtensionGetterMapForBuildingContext_5F_element_3F_ (const GGS_ExtensionGetterMapForBuildingContext_5F_element & inSource) ;
+
+//--------------------------------- nil initializer
+  public: static GGS_ExtensionGetterMapForBuildingContext_5F_element_3F_ init_nil (void) ;
+
+  public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
+
+  public: bool isValuated (void) const ;
+  public: inline GGS_ExtensionGetterMapForBuildingContext_5F_element unwrappedValue (void) const {
     return mValue ;
   }
 

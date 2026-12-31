@@ -26,32 +26,32 @@ class Type {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  public let LocatedString typeName #initArgLabel
-  public let Bool isPredefined #initArgLabel
-  public let Bool isConcrete #initArgLabel // false if abstract class
-  public let Bool isFinal #initArgLabel // true if not class
-  public var Type? superType = nil
-  public let TypeKindEnum typeKind #initArgLabel
-  public var ConstantIndexMap enumConstantMap = @()
-  public var Bool supportArrayLiteral = false
-  public var [TypedProperty] allTypedPropertyList = []
-  public var PropertyMap propertyMap = @() // struct, class
-  public var [TypedProperty] currentTypedPropertyList = @()
-  public var InitializerMap initializerMap = @()
-  public var ClassFunctionMap classFunctionMap = @()
-  public var GetterMap getterMap = @()
-  public var SetterMap setterMap = @()
-  public var InstanceMethodMap instanceMethodMap = @()
-  public var ClassMethodMap classMethodMap = @()
-  public var Type? unwrappedType = nil // nil if not optional
-  public var ReadSubscriptMap readSubscriptMap = @() // Read access
-  public var WriteSubscriptMap writeSubscriptMap = @() // Write access
-  public var [EnumerationDescriptor] enumerationDescriptorList = [] // Empty List if cannot be enumerated
-  public var TypeFeatures features = @()
-  public let Bool generateHeaderInSeparateFile #initArgLabel // Significant only for classes
-  public var Type? typeForEnumeratedElement = nil
-  public let String headerFileName #initArgLabel // Name of C++ header file that contains type declaration
-  public let HeaderKind headerKind #initArgLabel
+  public let typeName : LocatedString #initArgLabel
+  public let isPredefined : Bool #initArgLabel
+  public let isConcrete : Bool #initArgLabel // false if abstract class
+  public let isFinal : Bool #initArgLabel // true if not class
+  public var superType : Type? = nil
+  public let typeKind : TypeKindEnum #initArgLabel
+  public var enumConstantMap : ConstantIndexMap = @()
+  public var supportArrayLiteral : Bool = false
+  public var allTypedPropertyList : [TypedProperty] = []
+  public var propertyMap : PropertyMap = @() // struct, class
+  public var currentTypedPropertyList : [TypedProperty] = @()
+  public var initializerMap : InitializerMap = @()
+  public var classFunctionMap : ClassFunctionMap = @()
+  public var getterMap : GetterMap = @()
+  public var setterMap : SetterMap = @()
+  public var instanceMethodMap : InstanceMethodMap = @()
+  public var classMethodMap : ClassMethodMap = @()
+  public var unwrappedType : Type? = nil // nil if not optional
+  public var readSubscriptMap : ReadSubscriptMap = @() // Read access
+  public var writeSubscriptMap : WriteSubscriptMap = @() // Write access
+  public var enumerationDescriptorList : [EnumerationDescriptor] = [] // Empty List if cannot be enumerated
+  public var features : TypeFeatures = @()
+  public let generateHeaderInSeparateFile : Bool #initArgLabel // Significant only for classes
+  public var typeForEnumeratedElement : Type? = nil
+  public let headerFileName : String #initArgLabel // Name of C++ header file that contains type declaration
+  public let headerKind : HeaderKind #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -62,32 +62,32 @@ class Type {
 //--------------------------------------------------------------------------------------------------
 
 struct UnifiedTypeDefinition {
-  public let LocatedString typeName #initArgLabel
-  public let Bool isPredefined #initArgLabel
-  public let Bool isConcrete #initArgLabel // false if abstract class
-  public let Bool isFinal #initArgLabel // true if not class
-  public let UnifiedTypeMapEntry superType #initArgLabel
-  public let TypeKindEnum typeKind #initArgLabel
-  public let ConstantIndexMap enumConstantMap #initArgLabel
-  public let Bool supportArrayLiteral #initArgLabel
-  public let [TypedProperty] allTypedPropertyList #initArgLabel
-  public let PropertyMap propertyMap #initArgLabel // struct, class
-  public let [TypedProperty] currentTypedPropertyList #initArgLabel
-  public let InitializerMap initializerMap #initArgLabel
-  public let ClassFunctionMap classFunctionMap #initArgLabel
-  public let GetterMap getterMap #initArgLabel
-  public let SetterMap setterMap #initArgLabel
-  public let InstanceMethodMap instanceMethodMap #initArgLabel
-  public let ClassMethodMap classMethodMap #initArgLabel
-  public let UnifiedTypeMapEntry unwrappedType #initArgLabel // null if not optional
-  public let ReadSubscriptMap readSubscriptMap #initArgLabel // Read access
-  public let WriteSubscriptMap writeSubscriptMap #initArgLabel // Write access
-  public let [EnumerationDescriptor] enumerationDescriptorList #initArgLabel // Empty List if cannot be enumerated
-  public let TypeFeatures features #initArgLabel
-  public let Bool generateHeaderInSeparateFile #initArgLabel // Significant only for classes
-  public let UnifiedTypeMapEntry typeForEnumeratedElement #initArgLabel
-  public let String headerFileName #initArgLabel // Name of C++ header file that contains type declaration
-  public let HeaderKind headerKind #initArgLabel
+  public let typeName : LocatedString #initArgLabel
+  public let isPredefined : Bool #initArgLabel
+  public let isConcrete : Bool #initArgLabel // false if abstract class
+  public let isFinal : Bool #initArgLabel // true if not class
+  public let superType : UnifiedTypeMapEntry #initArgLabel
+  public let typeKind : TypeKindEnum #initArgLabel
+  public let enumConstantMap : ConstantIndexMap #initArgLabel
+  public let supportArrayLiteral : Bool #initArgLabel
+  public let allTypedPropertyList : [TypedProperty] #initArgLabel
+  public let propertyMap : PropertyMap #initArgLabel // struct, class
+  public let currentTypedPropertyList : [TypedProperty] #initArgLabel
+  public let initializerMap : InitializerMap #initArgLabel
+  public let classFunctionMap : ClassFunctionMap #initArgLabel
+  public let getterMap : GetterMap #initArgLabel
+  public let setterMap : SetterMap #initArgLabel
+  public let instanceMethodMap : InstanceMethodMap #initArgLabel
+  public let classMethodMap : ClassMethodMap #initArgLabel
+  public let unwrappedType : UnifiedTypeMapEntry #initArgLabel // null if not optional
+  public let readSubscriptMap : ReadSubscriptMap #initArgLabel // Read access
+  public let writeSubscriptMap : WriteSubscriptMap #initArgLabel // Write access
+  public let enumerationDescriptorList : [EnumerationDescriptor] #initArgLabel // Empty List if cannot be enumerated
+  public let features : TypeFeatures #initArgLabel
+  public let generateHeaderInSeparateFile : Bool #initArgLabel // Significant only for classes
+  public let typeForEnumeratedElement : UnifiedTypeMapEntry #initArgLabel
+  public let headerFileName : String #initArgLabel // Name of C++ header file that contains type declaration
+  public let headerKind : HeaderKind #initArgLabel
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -171,8 +171,8 @@ optionset TypeFeatures {
 //--------------------------------------------------------------------------------------------------
 
 map ReadSubscriptMap {
-  public let [FunctionSignatureElement] argumentTypeList
-  public let UnifiedTypeMapEntry valueType
+  public let argumentTypeList : [FunctionSignatureElement]
+  public let valueType : UnifiedTypeMapEntry
   #insertSetter insertKey #errorMessage "the '%K' subcript has been already defined"
   #searchMethod searchKey #errorMessage "the '%K' subcript is not declared"
 }
@@ -182,8 +182,8 @@ map ReadSubscriptMap {
 //--------------------------------------------------------------------------------------------------
 
 map WriteSubscriptMap {
-  public let [FunctionSignatureElement] argumentTypeList
-  public let UnifiedTypeMapEntry valueType
+  public let argumentTypeList : [FunctionSignatureElement]
+  public let valueType : UnifiedTypeMapEntry
   #insertSetter insertKey #errorMessage "the '%K' subcript has been already defined"
   #searchMethod searchKey #errorMessage "the '%K' subcript is not declared"
 }

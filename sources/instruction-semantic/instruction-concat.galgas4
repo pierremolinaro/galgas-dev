@@ -23,15 +23,15 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction> (?!GalgasDeclarationAST ioDeclarations,
-                               !SemanticInstructionAST outInstruction) {
+  rule <semantic_instruction> (?!ioDeclarations : GalgasDeclarationAST,
+                               !outInstruction : SemanticInstructionAST) {
     <semantic_instruction_beginning_with_identifier> (!?ioDeclarations, !prefixedBySelf: false, ?outInstruction)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction> (?!GalgasDeclarationAST ioDeclarations,
-                               !SemanticInstructionAST outInstruction) {
+  rule <semantic_instruction> (?!ioDeclarations : GalgasDeclarationAST,
+                               !outInstruction : SemanticInstructionAST) {
     $self$
     $.$
     <semantic_instruction_beginning_with_identifier> (!?ioDeclarations, !prefixedBySelf: true, ?outInstruction)
@@ -39,12 +39,12 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction_beginning_with_identifier> (?!GalgasDeclarationAST ioDeclarations,
-                                                         ?prefixedBySelf: let Bool inHasSelfPrefix,
-                                                         !SemanticInstructionAST outInstruction) {
+  rule <semantic_instruction_beginning_with_identifier> (?!ioDeclarations : GalgasDeclarationAST,
+                                                         ?prefixedBySelf: let inHasSelfPrefix : Bool,
+                                                         !outInstruction : SemanticInstructionAST) {
     $identifier$ (?let LocatedString receiverName)
     let instructionLocation = Location.here
-    var [LocatedString] propertyList = @()
+    var propertyList : [LocatedString] = @()
     repeat
     while
       $.$
@@ -151,7 +151,7 @@ syntax extension galgas4Syntax {
           )
         else
           !?propertyList.removeLast (?let methodName)
-          var SemanticExpressionAST receiverExpression = SelfInExpressionAST (Location.here)
+          var receiverExpression : SemanticExpressionAST = SelfInExpressionAST (Location.here)
           receiverExpression = StructPropertyAccessExpressionAST (receiverName.location, receiverExpression, receiverName)
           for entry in propertyList do
             receiverExpression = StructPropertyAccessExpressionAST (entry.location, receiverExpression, entry)
@@ -171,7 +171,7 @@ syntax extension galgas4Syntax {
         )
       else
         !?propertyList.removeLast (?let methodName)
-        var SemanticExpressionAST receiverExpression = VarInExpressionAST (receiverName)
+        var receiverExpression : SemanticExpressionAST = VarInExpressionAST (receiverName)
         for entry in propertyList do
           receiverExpression = StructPropertyAccessExpressionAST (entry.location, receiverExpression, entry)
         end
@@ -249,31 +249,31 @@ enum OpAssignmentOperator {
 //--------------------------------------------------------------------------------------------------
 
 final class OpAssignExpressionInstructionAST : SemanticInstructionAST {
-  private let Bool mPrefixedBySelf
-  private let LocatedString mReceiverName
-  private let [LocatedString] mStructAttributeList
-  private let OpAssignmentOperator mOperator
-  private let SemanticExpressionAST mExpression
+  private let mPrefixedBySelf : Bool
+  private let mReceiverName : LocatedString
+  private let mStructAttributeList : [LocatedString]
+  private let mOperator : OpAssignmentOperator
+  private let mExpression : SemanticExpressionAST
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInstructionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
+  override proc enterInstructionInSemanticContext (?!ioTypeMap : UnifiedTypeMap) {
     self.mExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticInstruction (
-                        let LocatedString inUsefulnessCallerEntityName,
-                        ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                        let AnalysisContext inAnalysisContext,
-                        ?!UnifiedTypeMap ioTypeMap,
-                        ?![SemanticInstructionForGeneration] ioInstructionListForGeneration,
-                        ?!LocalVarManager ioVariableMap) {
+                        let inUsefulnessCallerEntityName : LocatedString,
+                        ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                        let inAnalysisContext : AnalysisContext,
+                        ?!ioTypeMap : UnifiedTypeMap,
+                        ?!ioInstructionListForGeneration : [SemanticInstructionForGeneration],
+                        ?!ioVariableMap : LocalVarManager) {
   //--- Check target variable, or self.property
-    var UnifiedTypeMapEntry targetType
-    let String targetVariableCppName
-    let String nameForCheckingFormalParameterUsing
+    var targetType : UnifiedTypeMapEntry
+    let targetVariableCppName : String
+    let nameForCheckingFormalParameterUsing : String
     if self.mPrefixedBySelf then
       if let selfAvailable = inAnalysisContext.selfAvailability as? available then
         if not selfAvailable.selfMutability.propertiesAreMutable then
@@ -349,30 +349,30 @@ final class OpAssignExpressionInstructionAST : SemanticInstructionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class PlusPlusEqualElementInstructionAST : SemanticInstructionAST {
-  private let Bool mPrefixedBySelf
-  private let LocatedString mReceiverName
-  private let [LocatedString] mStructAttributeList
-  private let SemanticExpressionAST mExpression
+  private let mPrefixedBySelf : Bool
+  private let mReceiverName : LocatedString
+  private let mStructAttributeList : [LocatedString]
+  private let mExpression : SemanticExpressionAST
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInstructionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
+  override proc enterInstructionInSemanticContext (?!ioTypeMap : UnifiedTypeMap) {
     self.mExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticInstruction (
-                        let LocatedString inUsefulnessCallerEntityName,
-                        ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                        let AnalysisContext inAnalysisContext,
-                        ?!UnifiedTypeMap ioTypeMap,
-                        ?![SemanticInstructionForGeneration] ioInstructionListForGeneration,
-                        ?!LocalVarManager ioVariableMap) {
+                        let inUsefulnessCallerEntityName : LocatedString,
+                        ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                        let inAnalysisContext : AnalysisContext,
+                        ?!ioTypeMap : UnifiedTypeMap,
+                        ?!ioInstructionListForGeneration : [SemanticInstructionForGeneration],
+                        ?!ioVariableMap : LocalVarManager) {
   //--- Check target variable, or self.property
-    var UnifiedTypeMapEntry targetType
-    let String targetVariableCppName
-    let String nameForCheckingFormalParameterUsing
+    var targetType : UnifiedTypeMapEntry
+    let targetVariableCppName : String
+    let nameForCheckingFormalParameterUsing : String
     if self.mPrefixedBySelf then
       if let selfAvailable = inAnalysisContext.selfAvailability as? available then
         let propertyMap = selfAvailable.type.definition.propertyMap
@@ -452,21 +452,21 @@ final class PlusPlusEqualElementInstructionAST : SemanticInstructionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class OpAssignInstructionForGeneration : SemanticInstructionForGeneration {
-  private let Location mInstructionLocation
-  private let UnifiedTypeMapEntry mTargetType
-  private let String mTargetVariableCppName
-  private let String mNameForCheckingFormalParameterUsing
-  private let [LocatedString] mStructAttributeList
-  private let SemanticExpressionForGeneration mSourceExpression
-  private let String mGeneratedMethod
+  private let mInstructionLocation : Location
+  private let mTargetType : UnifiedTypeMapEntry
+  private let mTargetVariableCppName : String
+  private let mNameForCheckingFormalParameterUsing : String
+  private let mStructAttributeList : [LocatedString]
+  private let mSourceExpression : SemanticExpressionForGeneration
+  private let mGeneratedMethod : String
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateInstruction (?!StringSet ioInclusionSet,
-    ?!U32 ioTemporaryVariableIndex,
-    ?!StringSet ioUnusedVariableCppNameSet,
-    let Bool _inGenerateSyntaxDirectedTranslationString,
-    ?!String ioGeneratedCode) {
+  override proc generateInstruction (?!ioInclusionSet : StringSet,
+    ?!ioTemporaryVariableIndex : U32,
+    ?!ioUnusedVariableCppNameSet : StringSet,
+    let _inGenerateSyntaxDirectedTranslationString : Bool,
+    ?!ioGeneratedCode : String) {
     self.mTargetType.addHeaderFileName (!?ioInclusionSet)
     self.mSourceExpression.generateExpression
       (!?ioGeneratedCode,
@@ -494,20 +494,20 @@ final class OpAssignInstructionForGeneration : SemanticInstructionForGeneration 
 //--------------------------------------------------------------------------------------------------
 
 final class PlusPlusAssignInstructionForGeneration : SemanticInstructionForGeneration {
-  private let Location mInstructionLocation
-  private let UnifiedTypeMapEntry mTargetType
-  private let String mTargetVariableCppName
-  private let String mNameForCheckingFormalParameterUsing
-  private let [LocatedString] mStructAttributeList
-  private let SemanticExpressionForGeneration mSourceExpression
+  private let mInstructionLocation : Location
+  private let mTargetType : UnifiedTypeMapEntry
+  private let mTargetVariableCppName : String
+  private let mNameForCheckingFormalParameterUsing : String
+  private let mStructAttributeList : [LocatedString]
+  private let mSourceExpression : SemanticExpressionForGeneration
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateInstruction (?!StringSet ioInclusionSet,
-    ?!U32 ioTemporaryVariableIndex,
-    ?!StringSet ioUnusedVariableCppNameSet,
-    let Bool _inGenerateSyntaxDirectedTranslationString,
-    ?!String ioGeneratedCode) {
+  override proc generateInstruction (?!ioInclusionSet : StringSet,
+    ?!ioTemporaryVariableIndex : U32,
+    ?!ioUnusedVariableCppNameSet : StringSet,
+    let _inGenerateSyntaxDirectedTranslationString : Bool,
+    ?!ioGeneratedCode : String) {
     self.mTargetType.addHeaderFileName (!?ioInclusionSet)
     self.mSourceExpression.generateExpression
       (!?ioGeneratedCode,

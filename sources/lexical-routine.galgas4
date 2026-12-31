@@ -23,19 +23,19 @@
 
 struct LexicalRoutineAST {
 
-  let LocatedString mLexicalRoutineName
-  let [LexicalInstructionAST] mInstructionList
+  let mLexicalRoutineName : LocatedString
+  let mInstructionList : [LexicalInstructionAST]
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  proc checkLexicalRule (?!LexiqueAnalysisContext ioLexiqueAnalysisContext) {
+  proc checkLexicalRule (?!ioLexiqueAnalysisContext : LexiqueAnalysisContext) {
     !?ioLexiqueAnalysisContext.mLexicalRoutineMap.insertKey (
       self.mLexicalRoutineName,
       [],
       [],
       !tokenArgument: true
     )
-    var LexicalTagMap tagMap = @()
+    var tagMap : LexicalTagMap = @()
     for entry in self.mInstructionList do
       entry.checkLexicalInstruction (!?ioLexiqueAnalysisContext, !?tagMap)
     end

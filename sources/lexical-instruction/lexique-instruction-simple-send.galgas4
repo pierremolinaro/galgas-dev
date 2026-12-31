@@ -24,7 +24,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_send_instruction> (!LexicalInstructionAST outInstruction) {
+  rule <lexical_send_instruction> (!outInstruction : LexicalInstructionAST) {
     $\$terminal\$$ (?let LocatedString sentTerminal)
     outInstruction = LexicalSimpleSendInstructionAST (sentTerminal)
   }
@@ -38,12 +38,12 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class LexicalSimpleSendInstructionAST : LexicalInstructionAST {
-  private let LocatedString mSentTerminal
+  private let mSentTerminal : LocatedString
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalInstruction (?!LexiqueAnalysisContext ioLexiqueAnalysisContext,
-                                         ?!LexicalTagMap _ioTagMap)  {
+  override proc checkLexicalInstruction (?!ioLexiqueAnalysisContext : LexiqueAnalysisContext,
+                                         ?!_ioTagMap : LexicalTagMap)  {
     ioLexiqueAnalysisContext.mTerminalMap.searchKey (self.mSentTerminal, ?*)
   }
   

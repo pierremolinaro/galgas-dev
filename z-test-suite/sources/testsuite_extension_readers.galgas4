@@ -28,14 +28,14 @@ func U32.carré () -> U32 {
 
 proc testsuite_extension_readers() {
   println ("*************************************** begin of extension reader test")
-  let B_B b = @()
+  let b : B_B = @()
   println (b.description)
-  let String s = b.otherReader (2, "-")
+  let s : String = b.otherReader (2, "-")
   println (s.description)
   if false then
     error b : "non displayed message"
   end
-  let U32 a = 9
+  let a : U32 = 9
   println ("Carré de 9: " + a.carré + "")
 }
 

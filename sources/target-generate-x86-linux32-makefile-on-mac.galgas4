@@ -21,10 +21,10 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-proc generateMakefileLinux32OnMacOSXTarget (String inProjectDirectory,
-                                            ?buildDirName: let String inBuildDirectoryName,
-                                            String inProjectName) {
-  let String dir = inProjectDirectory + "/makefile-x86linux32-on-macosx"
+proc generateMakefileLinux32OnMacOSXTarget (inProjectDirectory : String,
+                                            ?buildDirName: let inBuildDirectoryName : String,
+                                            inProjectName : String) {
+  let dir : String = inProjectDirectory + "/makefile-x86linux32-on-macosx"
   dir.makeDirectory ()
   let s1 = build_x86linux32_on_mac (inProjectName, inBuildDirectoryName)
   s1.writeToExecutableFileWhenDifferentContents (dir +"/build.py", ?*)

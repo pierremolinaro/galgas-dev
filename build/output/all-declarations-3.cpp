@@ -1,259 +1,5 @@
 #include "all-declarations-3.h"
 //--------------------------------------------------------------------------------------------------
-//  Extension Getter @[AbstractLexicalRuleAST].useLoopLocalVar
-//--------------------------------------------------------------------------------------------------
-
-GGS_Bool extensionGetter_useLoopLocalVar (const GGS__5B_AbstractLexicalRuleAST_5D_ & inObject,
-                                          Compiler * inCompiler
-                                          COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_Bool result ; // Returned variable
-  result = GGS_Bool (false) ;
-  const GGS__5B_AbstractLexicalRuleAST_5D_ temp_0 = inObject ;
-  UpEnumerator__5B_AbstractLexicalRuleAST_5D_ enumerator_2116 (temp_0) ;
-  bool bool_1 = result.operator_not (SOURCE_FILE ("lexical-abstract-rule.galgas4", 42)).isValidAndTrue () ;
-  if (enumerator_2116.hasCurrentObject () && bool_1) {
-    while (enumerator_2116.hasCurrentObject () && bool_1) {
-      result = callExtensionGetter_lexicalRuleUsesLoopLocalVar ((const cPtr_AbstractLexicalRuleAST *) enumerator_2116.current (HERE).ptr (), inCompiler COMMA_SOURCE_FILE ("lexical-abstract-rule.galgas4", 43)) ;
-      enumerator_2116.gotoNextObject () ;
-      if (enumerator_2116.hasCurrentObject ()) {
-        bool_1 = result.operator_not (SOURCE_FILE ("lexical-abstract-rule.galgas4", 42)).isValidAndTrue () ;
-      }
-    }
-  }
-//---
-  return result ;
-}
-
-
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_GuiSimpleAttributeAST::GGS_GuiSimpleAttributeAST (void) :
-mProperty_mKey (),
-mProperty_mValue () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_GuiSimpleAttributeAST::GGS_GuiSimpleAttributeAST (const GGS_GuiSimpleAttributeAST & inSource) :
-mProperty_mKey (inSource.mProperty_mKey),
-mProperty_mValue (inSource.mProperty_mValue) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_GuiSimpleAttributeAST & GGS_GuiSimpleAttributeAST::operator = (const GGS_GuiSimpleAttributeAST & inSource) {
-  mProperty_mKey = inSource.mProperty_mKey ;
-  mProperty_mValue = inSource.mProperty_mValue ;
-  return *this ;
-}
-
-//---Synthetized initializer -----------------------------------------------------------------------
-
-GGS_GuiSimpleAttributeAST GGS_GuiSimpleAttributeAST::init_21__21_ (const GGS_LocatedString & in_mKey,
-                                                                   const GGS_LocatedString & in_mValue,
-                                                                   Compiler * inCompiler
-                                                                   COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_GuiSimpleAttributeAST result ;
-  result.setInitializedProperties (inCompiler) ;
-  result.mProperty_mKey = in_mKey ;
-  result.mProperty_mValue = in_mValue ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_GuiSimpleAttributeAST::setInitializedProperties (Compiler * /* inCompiler */) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_GuiSimpleAttributeAST::GGS_GuiSimpleAttributeAST (const GGS_LocatedString & inOperand0,
-                                                      const GGS_LocatedString & inOperand1) :
-mProperty_mKey (inOperand0),
-mProperty_mValue (inOperand1) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_GuiSimpleAttributeAST::isValid (void) const {
-  return mProperty_mKey.isValid () && mProperty_mValue.isValid () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_GuiSimpleAttributeAST::drop (void) {
-  mProperty_mKey.drop () ;
-  mProperty_mValue.drop () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_String GGS_GuiSimpleAttributeAST::getter_description (UNUSED_LOCATION_ARGS) const {
-  String s ;
-  if (!isValid ()) {
-    s = "<not built>" ;
-  }else{
-    s = "@GuiSimpleAttributeAST" ;
-  }
-  return GGS_String (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_GuiCompoundAttributeAST::GGS_GuiCompoundAttributeAST (void) :
-mProperty_mKey (),
-mProperty_mAttributeName (),
-mProperty_mValue () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_GuiCompoundAttributeAST::GGS_GuiCompoundAttributeAST (const GGS_GuiCompoundAttributeAST & inSource) :
-mProperty_mKey (inSource.mProperty_mKey),
-mProperty_mAttributeName (inSource.mProperty_mAttributeName),
-mProperty_mValue (inSource.mProperty_mValue) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_GuiCompoundAttributeAST & GGS_GuiCompoundAttributeAST::operator = (const GGS_GuiCompoundAttributeAST & inSource) {
-  mProperty_mKey = inSource.mProperty_mKey ;
-  mProperty_mAttributeName = inSource.mProperty_mAttributeName ;
-  mProperty_mValue = inSource.mProperty_mValue ;
-  return *this ;
-}
-
-//---Synthetized initializer -----------------------------------------------------------------------
-
-GGS_GuiCompoundAttributeAST GGS_GuiCompoundAttributeAST::init_21__21__21_ (const GGS_LocatedString & in_mKey,
-                                                                           const GGS_LocatedString & in_mAttributeName,
-                                                                           const GGS_LocatedString & in_mValue,
-                                                                           Compiler * inCompiler
-                                                                           COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_GuiCompoundAttributeAST result ;
-  result.setInitializedProperties (inCompiler) ;
-  result.mProperty_mKey = in_mKey ;
-  result.mProperty_mAttributeName = in_mAttributeName ;
-  result.mProperty_mValue = in_mValue ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_GuiCompoundAttributeAST::setInitializedProperties (Compiler * /* inCompiler */) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_GuiCompoundAttributeAST::GGS_GuiCompoundAttributeAST (const GGS_LocatedString & inOperand0,
-                                                          const GGS_LocatedString & inOperand1,
-                                                          const GGS_LocatedString & inOperand2) :
-mProperty_mKey (inOperand0),
-mProperty_mAttributeName (inOperand1),
-mProperty_mValue (inOperand2) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_GuiCompoundAttributeAST::isValid (void) const {
-  return mProperty_mKey.isValid () && mProperty_mAttributeName.isValid () && mProperty_mValue.isValid () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_GuiCompoundAttributeAST::drop (void) {
-  mProperty_mKey.drop () ;
-  mProperty_mAttributeName.drop () ;
-  mProperty_mValue.drop () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_String GGS_GuiCompoundAttributeAST::getter_description (UNUSED_LOCATION_ARGS) const {
-  String s ;
-  if (!isValid ()) {
-    s = "<not built>" ;
-  }else{
-    s = "@GuiCompoundAttributeAST" ;
-  }
-  return GGS_String (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_TerminalLabelAST::GGS_TerminalLabelAST (void) :
-mProperty_mTerminal (),
-mProperty_mDisplayFlags () {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_TerminalLabelAST::GGS_TerminalLabelAST (const GGS_TerminalLabelAST & inSource) :
-mProperty_mTerminal (inSource.mProperty_mTerminal),
-mProperty_mDisplayFlags (inSource.mProperty_mDisplayFlags) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_TerminalLabelAST & GGS_TerminalLabelAST::operator = (const GGS_TerminalLabelAST & inSource) {
-  mProperty_mTerminal = inSource.mProperty_mTerminal ;
-  mProperty_mDisplayFlags = inSource.mProperty_mDisplayFlags ;
-  return *this ;
-}
-
-//---Synthetized initializer -----------------------------------------------------------------------
-
-GGS_TerminalLabelAST GGS_TerminalLabelAST::init_21__21_ (const GGS_LocatedString & in_mTerminal,
-                                                         const GGS_U_33__32_ & in_mDisplayFlags,
-                                                         Compiler * inCompiler
-                                                         COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_TerminalLabelAST result ;
-  result.setInitializedProperties (inCompiler) ;
-  result.mProperty_mTerminal = in_mTerminal ;
-  result.mProperty_mDisplayFlags = in_mDisplayFlags ;
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_TerminalLabelAST::setInitializedProperties (Compiler * /* inCompiler */) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_TerminalLabelAST::GGS_TerminalLabelAST (const GGS_LocatedString & inOperand0,
-                                            const GGS_U_33__32_ & inOperand1) :
-mProperty_mTerminal (inOperand0),
-mProperty_mDisplayFlags (inOperand1) {
-}
-
-//--------------------------------------------------------------------------------------------------
-
-bool GGS_TerminalLabelAST::isValid (void) const {
-  return mProperty_mTerminal.isValid () && mProperty_mDisplayFlags.isValid () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_TerminalLabelAST::drop (void) {
-  mProperty_mTerminal.drop () ;
-  mProperty_mDisplayFlags.drop () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_String GGS_TerminalLabelAST::getter_description (UNUSED_LOCATION_ARGS) const {
-  String s ;
-  if (!isValid ()) {
-    s = "<not built>" ;
-  }else{
-    s = "@TerminalLabelAST" ;
-  }
-  return GGS_String (s) ;
-}
-
-//--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_TerminalLabelAST_5D_' array
 //--------------------------------------------------------------------------------------------------
 
@@ -16837,6 +16583,137 @@ mProperty_mBlockInstructionList () {
 AbstractStrongPtrClass * cPtr_TemplateStringBlockInstructionAST::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
   AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_TemplateStringBlockInstructionAST (mProperty_mExpression, mProperty_mLocation, mProperty_mBlockInstructionList, inCompiler COMMA_THERE)) ;
+  return ptr ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @TemplateStringBlockInstructionForGeneration reference class
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_TemplateStringBlockInstructionForGeneration::objectCompare (const GGS_TemplateStringBlockInstructionForGeneration & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const size_t myObjectPtr = size_t (mObjectPtr) ;
+    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
+    if (myObjectPtr < operandObjectPtr) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (myObjectPtr > operandObjectPtr) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_TemplateStringBlockInstructionForGeneration::GGS_TemplateStringBlockInstructionForGeneration (void) :
+GGS_TemplateStringInstructionForGeneration () {
+}
+
+//--- Synthetized initializer ----------------------------------------------------------------------
+
+GGS_TemplateStringBlockInstructionForGeneration GGS_TemplateStringBlockInstructionForGeneration::
+init_21__21__21_ (const GGS_SemanticExpressionForGeneration & in_mExpression,
+                  const GGS_Location & in_mLocation,
+                  const GGS__5B_TemplateStringInstructionForGeneration_5D_ & in_mBlockInstructionList,
+                  Compiler * inCompiler
+                  COMMA_LOCATION_ARGS) {
+  cPtr_TemplateStringBlockInstructionForGeneration * object = nullptr ;
+  macroMyNew (object, cPtr_TemplateStringBlockInstructionForGeneration (inCompiler COMMA_THERE)) ;
+  object->TemplateStringBlockInstructionForGeneration_init_21__21__21_ (in_mExpression, in_mLocation, in_mBlockInstructionList, inCompiler) ;
+  const GGS_TemplateStringBlockInstructionForGeneration result (object) ;
+  macroDetachSharedObject (object) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_TemplateStringBlockInstructionForGeneration::
+TemplateStringBlockInstructionForGeneration_init_21__21__21_ (const GGS_SemanticExpressionForGeneration & in_mExpression,
+                                                              const GGS_Location & in_mLocation,
+                                                              const GGS__5B_TemplateStringInstructionForGeneration_5D_ & in_mBlockInstructionList,
+                                                              Compiler * /* inCompiler */) {
+  mProperty_mExpression = in_mExpression ;
+  mProperty_mLocation = in_mLocation ;
+  mProperty_mBlockInstructionList = in_mBlockInstructionList ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_TemplateStringBlockInstructionForGeneration::GGS_TemplateStringBlockInstructionForGeneration (const cPtr_TemplateStringBlockInstructionForGeneration * inSourcePtr) :
+GGS_TemplateStringInstructionForGeneration (inSourcePtr) {
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_TemplateStringBlockInstructionForGeneration) ;
+}
+//--------------------------------------------------------------------------------------------------
+
+GGS_SemanticExpressionForGeneration GGS_TemplateStringBlockInstructionForGeneration::readProperty_mExpression (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_SemanticExpressionForGeneration () ;
+  }else{
+    cPtr_TemplateStringBlockInstructionForGeneration * p = (cPtr_TemplateStringBlockInstructionForGeneration *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_TemplateStringBlockInstructionForGeneration) ;
+    return p->mProperty_mExpression ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_Location GGS_TemplateStringBlockInstructionForGeneration::readProperty_mLocation (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_Location () ;
+  }else{
+    cPtr_TemplateStringBlockInstructionForGeneration * p = (cPtr_TemplateStringBlockInstructionForGeneration *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_TemplateStringBlockInstructionForGeneration) ;
+    return p->mProperty_mLocation ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS__5B_TemplateStringInstructionForGeneration_5D_ GGS_TemplateStringBlockInstructionForGeneration::readProperty_mBlockInstructionList (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS__5B_TemplateStringInstructionForGeneration_5D_ () ;
+  }else{
+    cPtr_TemplateStringBlockInstructionForGeneration * p = (cPtr_TemplateStringBlockInstructionForGeneration *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_TemplateStringBlockInstructionForGeneration) ;
+    return p->mProperty_mBlockInstructionList ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//Pointer class for @TemplateStringBlockInstructionForGeneration class
+//--------------------------------------------------------------------------------------------------
+
+cPtr_TemplateStringBlockInstructionForGeneration::cPtr_TemplateStringBlockInstructionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_TemplateStringInstructionForGeneration (inCompiler COMMA_THERE),
+mProperty_mExpression (),
+mProperty_mLocation (),
+mProperty_mBlockInstructionList () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+cPtr_TemplateStringBlockInstructionForGeneration::cPtr_TemplateStringBlockInstructionForGeneration (const GGS_SemanticExpressionForGeneration & in_mExpression,
+                                                                                                    const GGS_Location & in_mLocation,
+                                                                                                    const GGS__5B_TemplateStringInstructionForGeneration_5D_ & in_mBlockInstructionList,
+                                                                                                    Compiler * inCompiler
+                                                                                                    COMMA_LOCATION_ARGS) :
+cPtr_TemplateStringInstructionForGeneration (inCompiler COMMA_THERE),
+mProperty_mExpression (),
+mProperty_mLocation (),
+mProperty_mBlockInstructionList () {
+  mProperty_mExpression = in_mExpression ;
+  mProperty_mLocation = in_mLocation ;
+  mProperty_mBlockInstructionList = in_mBlockInstructionList ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+AbstractStrongPtrClass * cPtr_TemplateStringBlockInstructionForGeneration::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
+  macroMyNew (ptr, cPtr_TemplateStringBlockInstructionForGeneration (mProperty_mExpression, mProperty_mLocation, mProperty_mBlockInstructionList, inCompiler COMMA_THERE)) ;
   return ptr ;
 }
 

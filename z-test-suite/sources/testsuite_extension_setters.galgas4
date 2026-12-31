@@ -3,8 +3,8 @@
 proc testsuite_extension_setters() {
   println ("*************************************** begin of extension setter test")
   let v = TestExtensionSetter (1, "Hello")
-  var U32 u = 2
-  let String s = " World"
+  var u : U32 = 2
+  let s : String = " World"
   v.setter2 (!?u, s)
   println (u.description)
   println (v.description)
@@ -15,33 +15,33 @@ proc testsuite_extension_setters() {
 }
 
 abstract class AbstractTestExtensionSetter {
-  public var U32 mInteger
+  public var mInteger : U32
 
   abstract proc m ()
 
 }
 
 class TestExtensionSetter : AbstractTestExtensionSetter {
-  public var String mString
+  public var mString : String
 }
 
-proc TestExtensionSetter.setter3 (let U32 inArg) {
+proc TestExtensionSetter.setter3 (let inArg : U32) {
   !?self.mString.appendSpacesUntilColumn (inArg)
 }
 
 
-proc TestExtensionSetter.setter1 (?!U32 ioArg) {
+proc TestExtensionSetter.setter1 (?!ioArg : U32) {
   self.mInteger = self.mInteger + ioArg
   ioArg += 1
 //--- Ces instructions doivent engendrer une erreur de compilation
 }
 
 final class OverridingTestExtensionSetter : AbstractOverridingTestExtensionSetter {
-  public let U32 mOtherInteger
+  public let mOtherInteger : U32
 }
 
 
-proc TestExtensionSetter.setter2 (?!U32 ioArg, String inS) {
+proc TestExtensionSetter.setter2 (?!ioArg : U32, inS : String) {
   self.setter1 (!?ioArg)
   self.mString += inS
 }
@@ -53,7 +53,7 @@ override proc OverridingTestExtensionSetter.m() { }
 override abstract proc AbstractOverridingTestExtensionSetter.m()
 
 abstract class AbstractOverridingTestExtensionSetter : TestExtensionSetter {
-  public let String mOtherString
+  public let mOtherString : String
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -61,7 +61,7 @@ abstract class AbstractOverridingTestExtensionSetter : TestExtensionSetter {
 //--------------------------------------------------------------------------------------------------
 
 private proc typeCastInSetterCall () {
-  let BaseClassForTypeCastInSetterCall object = InheritedClassForTypeCastInSetterCall ()
+  let object : BaseClassForTypeCastInSetterCall = InheritedClassForTypeCastInSetterCall ()
   let x = object as! InheritedClassForTypeCastInSetterCall ; x.unSetter ()
 
 }

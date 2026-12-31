@@ -23,18 +23,19 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <template_string_instruction> (?!GalgasDeclarationAST ioDeclarations,
-                                      !TemplateStringAbstractInstructionAST outInstruction) {
+  rule <template_string_instruction> (?!ioDeclarations : GalgasDeclarationAST,
+                                      !outInstruction : TemplateStringAbstractInstructionAST) {
     $switch$
   //--- Switch expression
     <expression> (!?ioDeclarations, ?let switchExpression)
-    let Location endOfSwitchExpression = .here
+    let endOfSwitchExpression : Location = .here
   //--- Loop on "case" clauses
-    var [TemplateStringInstructionSwitchBranchAST] templateInstructionSwitchBranchList = @()
+    var templateInstructionSwitchBranchList : [TemplateStringInstructionSwitchBranchAST] = @()
     repeat
     while
       $case$
       <template_switch_case> (
+        !?ioDeclarations,
         ?let [LocatedString] constantNameList,
         ?let [SwitchExtractedValuesAST] associatedValuesExtraction
       )
@@ -53,8 +54,9 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <template_switch_case> (![LocatedString] outConstantNameList,
-                               ![SwitchExtractedValuesAST] outAssociatedValuesExtraction ) {
+  rule <template_switch_case> (?!ioDeclarations : GalgasDeclarationAST,
+                               !outConstantNameList : [LocatedString],
+                               !outAssociatedValuesExtraction : [SwitchExtractedValuesAST] ) {
     outConstantNameList = @()
     repeat
       $identifier$ (?let LocatedString constantName)
@@ -77,15 +79,22 @@ syntax extension galgas4Syntax {
           $*$
           outAssociatedValuesExtraction ++= @("".here, "".here, false)
          or
-          let LocatedString typeName
+          $identifier$ (?let LocatedString constantName)
+          let typeName : LocatedString
           select
-            $@type$ (?typeName)
+            $:$
+            <type_definition> (!?ioDeclarations, ?typeName)
           or
             typeName = "".here
           end
-          $identifier$ (?let LocatedString constantName)
           let constantMarkedAsUnused = constantName.string.hasPrefix ("_")
           outAssociatedValuesExtraction ++= @(typeName, constantName, constantMarkedAsUnused)
+//        or
+//          <type_definition> (!?ioDeclarations, ?let typeName)
+//          $identifier$ (?let LocatedString constantName)
+////    warning Location.here.unioning (typeName.location) : "OLD SYLE"
+//          let constantMarkedAsUnused = constantName.string.hasPrefix ("_")
+//          outAssociatedValuesExtraction ++= @(typeName, constantName, constantMarkedAsUnused)
         end
       while
       end
@@ -102,22 +111,22 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 struct TemplateStringInstructionSwitchBranchAST {
-  public let [LocatedString] constantList
-  public let [SwitchExtractedValuesAST] associatedValuesExtraction
-  public let [TemplateStringAbstractInstructionAST] instructionList
-  public let Location endOfBranch
+  public let constantList : [LocatedString]
+  public let associatedValuesExtraction : [SwitchExtractedValuesAST]
+  public let instructionList : [TemplateStringAbstractInstructionAST]
+  public let endOfBranch : Location
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class TemplateStringInstructionSwitchAST : TemplateStringAbstractInstructionAST {
-  private let SemanticExpressionAST mSwitchExpression
-  private let Location switchExpressionEndLocation
-  private let [TemplateStringInstructionSwitchBranchAST] templateInstructionSwitchBranchList
+  private let mSwitchExpression : SemanticExpressionAST
+  private let switchExpressionEndLocation : Location
+  private let templateInstructionSwitchBranchList : [TemplateStringInstructionSwitchBranchAST]
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterExpressionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
+  override proc enterExpressionInSemanticContext (?!ioTypeMap : UnifiedTypeMap) {
     self.mSwitchExpression.enterExpressionInSemanticContext (!?ioTypeMap)
 //    for branch in self.templateInstructionSwitchBranchList do
 //      branch.instructionList.enterExpressionInSemanticContext (!?ioTypeMap)
@@ -127,12 +136,12 @@ final class TemplateStringInstructionSwitchAST : TemplateStringAbstractInstructi
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc templateInstructionAnalysis (let LocatedString inUsefulnessCallerEntityName,
-                                             ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                             let AnalysisContext inAnalysisContext,
-                                             ?!UnifiedTypeMap ioTypeMap,
-                                             ?!LocalVarManager ioVariableMap,
-                                             ?![TemplateStringInstructionForGeneration] ioInstructionList) {
+  override proc templateInstructionAnalysis (let inUsefulnessCallerEntityName : LocatedString,
+                                             ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                                             let inAnalysisContext : AnalysisContext,
+                                             ?!ioTypeMap : UnifiedTypeMap,
+                                             ?!ioVariableMap : LocalVarManager,
+                                             ?!ioInstructionList : [TemplateStringInstructionForGeneration]) {
   //---
     self.mSwitchExpression.analyzeSemanticExpression (
       !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
@@ -145,11 +154,11 @@ final class TemplateStringInstructionSwitchAST : TemplateStringAbstractInstructi
     )
     if switchExpression.mResultType.definition.typeKind is enumType then
       let enumConstantMap = switchExpression.mResultType.definition.enumConstantMap
-      var StringSet constantsNamedInSwitchInstruction = @()
+      var constantsNamedInSwitchInstruction : StringSet = @()
     //--- Analyze branches
-      var [TemplateStringInstructionSwitchBranchForGeneration] templateInstructionSwitchBranchList = @()
+      var templateInstructionSwitchBranchList : [TemplateStringInstructionSwitchBranchForGeneration] = @()
       for templateInstructionSwitchBranch in self.templateInstructionSwitchBranchList do
-        var [ExtractedAssociatedValueForGeneration] extractedAssociatedValuesForGeneration = @()
+        var extractedAssociatedValuesForGeneration : [ExtractedAssociatedValueForGeneration] = @()
         for constantName in templateInstructionSwitchBranch.constantList do
           if enumConstantMap.contains (constantName.string) then
             if constantsNamedInSwitchInstruction.contains (constantName.string) then
@@ -227,7 +236,7 @@ final class TemplateStringInstructionSwitchAST : TemplateStringAbstractInstructi
     //--- Check all constants have been named
       let forgottenConstants = enumConstantMap.keySet - constantsNamedInSwitchInstruction
       if forgottenConstants.count > 0 then
-        var String s = ""
+        var s : String = ""
         for key in forgottenConstants do
           s += "\n  - " + key
         end
@@ -255,28 +264,28 @@ final class TemplateStringInstructionSwitchAST : TemplateStringAbstractInstructi
 //--------------------------------------------------------------------------------------------------
 
 struct TemplateStringInstructionSwitchBranchForGeneration {
-  public let [LocatedString] mConstantList
-  public let [ExtractedAssociatedValueForGeneration] mExtractedAssociatedValuesForGeneration
-  public let U32 mEndOfBranchLocationIndex
-  public let [TemplateStringInstructionForGeneration] mInstructionList
+  public let mConstantList : [LocatedString]
+  public let mExtractedAssociatedValuesForGeneration : [ExtractedAssociatedValueForGeneration]
+  public let mEndOfBranchLocationIndex : U32
+  public let mInstructionList : [TemplateStringInstructionForGeneration]
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class TemplateStringInstructionSwitchForGeneration : TemplateStringInstructionForGeneration {
-  private let UnifiedTypeMapEntry enumType
-  private let SemanticExpressionForGeneration mSwitchExpression
-  private let [TemplateStringInstructionSwitchBranchForGeneration] templateInstructionSwitchBranchList
+  private let enumType : UnifiedTypeMapEntry
+  private let mSwitchExpression : SemanticExpressionForGeneration
+  private let templateInstructionSwitchBranchList : [TemplateStringInstructionSwitchBranchForGeneration]
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  override proc templateCodeGeneration (String inTargetVarCppName,
-                                        String inColumnVarCppName,
-                                        ?!String ioGeneratedCode,
-                                        ?!StringSet ioInclusionSet,
-                                        ?!U32 ioTemporaryVariableIndex,
-                                        ?!StringSet ioUnusedVariableCppNameSet,
-                                        ?!Bool ioUseColumnMarker) {
+  override proc templateCodeGeneration (inTargetVarCppName : String,
+                                        inColumnVarCppName : String,
+                                        ?!ioGeneratedCode : String,
+                                        ?!ioInclusionSet : StringSet,
+                                        ?!ioTemporaryVariableIndex : U32,
+                                        ?!ioUnusedVariableCppNameSet : StringSet,
+                                        ?!ioUseColumnMarker : Bool) {
   //--- Expression
     self.mSwitchExpression.generateExpression (
       !?ioGeneratedCode,

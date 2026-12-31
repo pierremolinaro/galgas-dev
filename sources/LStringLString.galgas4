@@ -5,8 +5,8 @@
 //--------------------------------------------------------------------------------------------------
 
 struct LStringLString {
-  let LocatedString mValue0
-  let LocatedString mValue1
+  let mValue0 : LocatedString
+  let mValue1 : LocatedString
 }
 
 //--------------------------------------------------------------------------------------------------

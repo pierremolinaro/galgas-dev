@@ -23,8 +23,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction> (?!GalgasDeclarationAST ioDeclarations,
-                               !SemanticInstructionAST outInstruction) {
+  rule <semantic_instruction> (?!ioDeclarations : GalgasDeclarationAST,
+                               !outInstruction : SemanticInstructionAST) {
     $super$
     $.$
     $identifier$ (?let methodName)
@@ -44,12 +44,12 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class SuperMethodCallInstructionAST : SemanticInstructionAST {
-  private let LocatedString mMethodName
-  private let [ActualParameterAST] mActualParameterList
+  private let mMethodName : LocatedString
+  private let mActualParameterList : [ActualParameterAST]
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInstructionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
+  override proc enterInstructionInSemanticContext (?!ioTypeMap : UnifiedTypeMap) {
     for actual in self.mActualParameterList do
       actual.enterParameterInSemanticContext (!?ioTypeMap)
     end
@@ -58,14 +58,14 @@ final class SuperMethodCallInstructionAST : SemanticInstructionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticInstruction  (
-                        let LocatedString inUsefulnessCallerEntityName,
-                        ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                        let AnalysisContext inAnalysisContext,
-                        ?!UnifiedTypeMap ioTypeMap,
-                        ?![SemanticInstructionForGeneration] ioInstructionListForGeneration,
-                        ?!LocalVarManager ioVariableMap) {
+                        let inUsefulnessCallerEntityName : LocatedString,
+                        ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                        let inAnalysisContext : AnalysisContext,
+                        ?!ioTypeMap : UnifiedTypeMap,
+                        ?!ioInstructionListForGeneration : [SemanticInstructionForGeneration],
+                        ?!ioVariableMap : LocalVarManager) {
   //--- Get self type
-    let UnifiedTypeMapEntry selfType
+    let selfType : UnifiedTypeMapEntry
     switch inAnalysisContext.selfAvailability
     case none :
       error self.mMethodName : "'super' is not available in this context" spoil selfType
@@ -133,19 +133,19 @@ final class SuperMethodCallInstructionAST : SemanticInstructionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class SuperMethodCallInstructionForGeneration : SemanticInstructionForGeneration {
-  private let Location mInstructionLocation
-  private let String mMethodName
-  private let [ActualParameterForGeneration] mActualParameterList
-  private let Bool mHasCompilerArgument
-  private let UnifiedTypeMapEntry mBaseType
+  private let mInstructionLocation : Location
+  private let mMethodName : String
+  private let mActualParameterList : [ActualParameterForGeneration]
+  private let mHasCompilerArgument : Bool
+  private let mBaseType : UnifiedTypeMapEntry
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateInstruction (?!StringSet ioInclusionSet,
-                                       ?!U32 ioTemporaryVariableIndex,
-                                       ?!StringSet ioUnusedVariableCppNameSet,
-                                       let Bool _inGenerateSyntaxDirectedTranslationString,
-                                       ?!String ioGeneratedCode) {
+  override proc generateInstruction (?!ioInclusionSet : StringSet,
+                                       ?!ioTemporaryVariableIndex : U32,
+                                       ?!ioUnusedVariableCppNameSet : StringSet,
+                                       let _inGenerateSyntaxDirectedTranslationString : Bool,
+                                       ?!ioGeneratedCode : String) {
   //---
     var parameterCppNameList = [String] ()
     var jokerParametersToReleaseList = [String] ()

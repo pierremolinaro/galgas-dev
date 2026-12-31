@@ -22,14 +22,14 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_instruction> (?![LexicalInstructionAST] ioInstructionList) {
+  rule <lexical_instruction> (?!ioInstructionList : [LexicalInstructionAST]) {
     $select$
-    var [LexicalSelectBranchAST] lexicalWhileBranchList = @()
+    var lexicalWhileBranchList : [LexicalSelectBranchAST] = @()
     repeat
       $case$
       <lexical_expression> (?let LexicalExpressionAST selectExpression)
       $:$
-      var [LexicalInstructionAST] selectInstructionList = @()
+      var selectInstructionList : [LexicalInstructionAST] = @()
       repeat
       while
         <lexical_instruction> (!?selectInstructionList)
@@ -38,7 +38,7 @@ syntax extension galgas4Syntax {
     while
     end
     $default$
-    var [LexicalInstructionAST] defaultInstructionList = @()
+    var defaultInstructionList : [LexicalInstructionAST] = @()
     repeat
     while
       <lexical_instruction> (!?defaultInstructionList)
@@ -59,13 +59,13 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class LexicalSelectInstructionAST : LexicalInstructionAST {
-  private let [LexicalSelectBranchAST] mLexicalSelectBranchList
-  private let [LexicalInstructionAST] mDefaultInstructionList
+  private let mLexicalSelectBranchList : [LexicalSelectBranchAST]
+  private let mDefaultInstructionList : [LexicalInstructionAST]
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalInstruction (?!LexiqueAnalysisContext ioLexiqueAnalysisContext,
-                                         ?!LexicalTagMap ioTagMap)  {
+  override proc checkLexicalInstruction (?!ioLexiqueAnalysisContext : LexiqueAnalysisContext,
+                                         ?!ioTagMap : LexicalTagMap)  {
     for lexicalSelectBranch in self.mLexicalSelectBranchList do
       lexicalSelectBranch.mSelectExpression.checkLexicalExpression (!?ioLexiqueAnalysisContext)
       var tagMap = LexicalTagMap (!overridenMap: ioTagMap)

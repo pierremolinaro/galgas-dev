@@ -27,7 +27,7 @@ syntax projectComponentSyntax : projectComponentScanner {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <project_component_start_symbol> (!ProjectSettings outProject) {
+  rule <project_component_start_symbol> (!outProject : ProjectSettings) {
     var targets = ProjectTargets ()
     var macAppBundleBaseName = "".nowhere
     var macAppBundleBaseNameDefined = false
@@ -35,16 +35,16 @@ syntax projectComponentSyntax : projectComponentScanner {
     var libpmCustomPathDefined = false
     var macAppCodeSign = "".nowhere
     var macAppCodeSignDefined = false
-    var U32 majorVersion = 0
-    var U32 minorVersion = 0
-    var U32 revision = 0
+    var majorVersion : U32 = 0
+    var minorVersion : U32 = 0
+    var revision : U32 = 0
     var versionDefined = false
     var productName = "".nowhere
     var productNameDefined = false
-    var LexicalStyleMap lexicalStyleMap = @()
-    var [ProjectBuildOption] boolBuildOptionArray = @()
-    var [ProjectBuildOption] stringBuildOptionArray = @()
-    var [ProjectBuildOption] u32BuildOptionArray = @()
+    var lexicalStyleMap : LexicalStyleMap = @()
+    var boolBuildOptionArray : [ProjectBuildOption] = @()
+    var stringBuildOptionArray : [ProjectBuildOption] = @()
+    var u32BuildOptionArray : [ProjectBuildOption] = @()
   //--- Predefined options
     boolBuildOptionArray ++= @("display_version".here, LocatedChar ('\0', .here), "version".here, "Display version".here)
   //---
@@ -131,10 +131,10 @@ syntax projectComponentSyntax : projectComponentScanner {
       "'lexical-only', 'syntax-only' or 'latex'".here
     )
   //---
-    var [ProjectBuildSource] projectBuildSourceArray = []
-    var StringSet optionInvocationStringSet = @()
-    var StringSet optionInvocationCharSet = @()
-    var StringSet optionIdentifierSet = @()
+    var projectBuildSourceArray : [ProjectBuildSource] = []
+    var optionInvocationStringSet : StringSet = @()
+    var optionInvocationCharSet : StringSet = @()
+    var optionIdentifierSet : StringSet = @()
     for boolOption in boolBuildOptionArray do
       optionIdentifierSet ++= boolOption.mIdentifier
       optionInvocationStringSet ++= boolOption.mInvocationString
@@ -160,13 +160,13 @@ syntax projectComponentSyntax : projectComponentScanner {
       end 
       optionIdentifierSet ++= optionIdentifier.string
       $:$
-      let LocatedChar invocationChar
+      let invocationChar : LocatedChar
       select
         $'char'$ (?invocationChar)
       or
         invocationChar = LocatedChar ('\0', .here)
       end
-      let LocatedString invocationString
+      let invocationString : LocatedString
       select
         $literal-string$ (?invocationString)
       or
@@ -198,13 +198,13 @@ syntax projectComponentSyntax : projectComponentScanner {
       end 
       optionIdentifierSet ++= optionIdentifier.string
       $:$
-      let LocatedChar invocationChar
+      let invocationChar : LocatedChar
       select
         $'char'$ (?invocationChar)
       or
         invocationChar = LocatedChar ('\0', .here)
       end
-      let LocatedString invocationString
+      let invocationString : LocatedString
       select
         $literal-string$ (?invocationString)
       or
@@ -236,13 +236,13 @@ syntax projectComponentSyntax : projectComponentScanner {
       end 
       optionIdentifierSet ++= optionIdentifier.string
       $:$
-      let LocatedChar invocationChar
+      let invocationChar : LocatedChar
       select
         $'char'$ (?invocationChar)
       or
         invocationChar = LocatedChar ('\0', .here)
       end
-      let LocatedString invocationString
+      let invocationString : LocatedString
       select
         $literal-string$ (?invocationString)
       or
@@ -290,7 +290,7 @@ syntax projectComponentSyntax : projectComponentScanner {
       $.$
       $literalInt$ (?let rev)
       if versionDefined then
-        error rev.location.union (major.location) : "duplicated attribute"
+        error rev.location.unioning (major.location) : "duplicated attribute"
       end
       majorVersion = major.bigint.u32
       minorVersion = minor.bigint.u32
@@ -388,7 +388,7 @@ syntax projectComponentSyntax : projectComponentScanner {
       $literal-string$ (?let sourceExtension)
       $#grammar$
       $identifier$ (?let grammarName)
-      let Bool performParsing
+      let performParsing : Bool
       select
         performParsing = true
       or

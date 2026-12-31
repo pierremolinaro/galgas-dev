@@ -26,8 +26,8 @@ syntax extension galgas4Syntax {
   //   G R A M M A R    C O M P O N E N T
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <declaration> (?!GalgasDeclarationAST ioDeclarations) {
-    let LocatedBool hasIndexing
+  rule <declaration> (?!ioDeclarations : GalgasDeclarationAST) {
+    let hasIndexing : LocatedBool
     select
       hasIndexing = LocatedBool (false, .here)
     or
@@ -38,7 +38,7 @@ syntax extension galgas4Syntax {
     $identifier$ (?let LocatedString mGrammarName) indexing (grammarComponentDefinition)
     $literal-string$ (?let LocatedString mGrammarClass)
   //--- Feature translate
-    let Bool hasTranslateFeature
+    let hasTranslateFeature : Bool
     select
       hasTranslateFeature = false
     or
@@ -47,7 +47,7 @@ syntax extension galgas4Syntax {
     end
     ${$
   //--- Imports
-    var [LocatedString] syntaxComponents = []
+    var syntaxComponents : [LocatedString] = []
     var unusedNonterminalList = [LocatedString] ()
     repeat
     while
@@ -86,11 +86,11 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <grammar_start_symbol_label> (?!GalgasDeclarationAST ioDeclarations,
-                                     let LocatedString inLabelName,
-                                     ?![NonTerminalLabelAST] ioLabelList) {
-    var StringSet argumentNameSet = @()
-    var [FormalParameterAST] formalParameterList = @()
+  rule <grammar_start_symbol_label> (?!ioDeclarations : GalgasDeclarationAST,
+                                     let inLabelName : LocatedString,
+                                     ?!ioLabelList : [NonTerminalLabelAST]) {
+    var argumentNameSet : StringSet = @()
+    var formalParameterList : [FormalParameterAST] = @()
     $($
     select
     or
@@ -110,9 +110,9 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <label_formal_parameter> (?!GalgasDeclarationAST ioDeclarations,
-                                !LocatedString outArgumentName,
-                                ?![FormalParameterAST] ioStartSymbolLabelFormalParameterList) {
+  rule <label_formal_parameter> (?!ioDeclarations : GalgasDeclarationAST,
+                                !outArgumentName : LocatedString,
+                                ?!ioStartSymbolLabelFormalParameterList : [FormalParameterAST]) {
     $?selector:$ (?let selector)
     $var$
     <type_definition> (!?ioDeclarations, ?let LocatedString typeName)
@@ -128,9 +128,9 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <label_formal_parameter> (?!GalgasDeclarationAST ioDeclarations,
-                                !LocatedString outArgumentName,
-                                ?![FormalParameterAST] ioStartSymbolLabelFormalParameterList) {
+  rule <label_formal_parameter> (?!ioDeclarations : GalgasDeclarationAST,
+                                !outArgumentName : LocatedString,
+                                ?!ioStartSymbolLabelFormalParameterList : [FormalParameterAST]) {
     $?$
     let selector = "".here
     <type_definition> (!?ioDeclarations, ?let LocatedString typeName)
@@ -146,9 +146,9 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <label_formal_parameter> (?!GalgasDeclarationAST ioDeclarations,
-                                 !LocatedString outArgumentName,
-                                 ?![FormalParameterAST] ioStartSymbolLabelFormalParameterList) {
+  rule <label_formal_parameter> (?!ioDeclarations : GalgasDeclarationAST,
+                                 !outArgumentName : LocatedString,
+                                 ?!ioStartSymbolLabelFormalParameterList : [FormalParameterAST]) {
     $?selector:$ (?let selector)
     $let$
     <type_definition> (!?ioDeclarations, ?let LocatedString typeName)
@@ -164,14 +164,15 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <label_formal_parameter> (?!GalgasDeclarationAST ioDeclarations,
-                                !LocatedString outArgumentName,
-                                ?![FormalParameterAST] ioStartSymbolLabelFormalParameterList) {
+  rule <label_formal_parameter> (?!ioDeclarations : GalgasDeclarationAST,
+                                !outArgumentName : LocatedString,
+                                ?!ioStartSymbolLabelFormalParameterList : [FormalParameterAST]) {
     $?$
     let selector = "".here
     $let$
-    <type_definition> (!?ioDeclarations, ?let LocatedString typeName)
     $identifier$ (?outArgumentName)
+    $:$
+    <type_definition> (!?ioDeclarations, ?let LocatedString typeName)
     ioStartSymbolLabelFormalParameterList ++= @(
       selector,
       .argumentConstantIn,
@@ -183,9 +184,9 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <label_formal_parameter> (?!GalgasDeclarationAST ioDeclarations,
-                                !LocatedString outArgumentName,
-                                ?![FormalParameterAST] ioStartSymbolLabelFormalParameterList) {
+  rule <label_formal_parameter> (?!ioDeclarations : GalgasDeclarationAST,
+                                !outArgumentName : LocatedString,
+                                ?!ioStartSymbolLabelFormalParameterList : [FormalParameterAST]) {
     $?!selector:$ (?let selector)
     <type_definition> (!?ioDeclarations, ?let LocatedString typeName)
     $identifier$ (?outArgumentName)
@@ -200,9 +201,9 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <label_formal_parameter> (?!GalgasDeclarationAST ioDeclarations,
-                                !LocatedString outArgumentName,
-                                ?![FormalParameterAST] ioStartSymbolLabelFormalParameterList) {
+  rule <label_formal_parameter> (?!ioDeclarations : GalgasDeclarationAST,
+                                !outArgumentName : LocatedString,
+                                ?!ioStartSymbolLabelFormalParameterList : [FormalParameterAST]) {
     $?!$
     let selector = "".here
     <type_definition> (!?ioDeclarations, ?let LocatedString typeName)
@@ -218,9 +219,9 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <label_formal_parameter> (?!GalgasDeclarationAST ioDeclarations,
-                                !LocatedString outArgumentName,
-                                ?![FormalParameterAST] ioStartSymbolLabelFormalParameterList) {
+  rule <label_formal_parameter> (?!ioDeclarations : GalgasDeclarationAST,
+                                !outArgumentName : LocatedString,
+                                ?!ioStartSymbolLabelFormalParameterList : [FormalParameterAST]) {
     $!selector:$ (?let selector)
     <type_definition> (!?ioDeclarations, ?let LocatedString typeName)
     $identifier$ (?outArgumentName)
@@ -235,9 +236,9 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <label_formal_parameter> (?!GalgasDeclarationAST ioDeclarations,
-                                 !LocatedString outArgumentName,
-                                 ?![FormalParameterAST] ioStartSymbolLabelFormalParameterList) {
+  rule <label_formal_parameter> (?!ioDeclarations : GalgasDeclarationAST,
+                                 !outArgumentName : LocatedString,
+                                 ?!ioStartSymbolLabelFormalParameterList : [FormalParameterAST]) {
     $!$
     let selector = "".here
     <type_definition> (!?ioDeclarations, ?let LocatedString typeName)
@@ -252,14 +253,14 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class Galgas3GrammarComponentAST : SemanticDeclarationAST {
-  private let LocatedBool mHasIndexing
-  private let LocatedString mGrammarComponentName
-  private let LocatedString mGrammarClass
-  private let [LocatedString] mSyntaxComponents
-  private let LocatedString mStartSymbolName
-  private let [NonTerminalLabelAST] mStartSymbolLabelList
-  private let [LocatedString] mUnusedNonterminalList
-  private let Bool mHasTranslateFeature
+  private let mHasIndexing : LocatedBool
+  private let mGrammarComponentName : LocatedString
+  private let mGrammarClass : LocatedString
+  private let mSyntaxComponents : [LocatedString]
+  private let mStartSymbolName : LocatedString
+  private let mStartSymbolLabelList : [NonTerminalLabelAST]
+  private let mUnusedNonterminalList : [LocatedString]
+  private let mHasTranslateFeature : Bool
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -269,13 +270,13 @@ final class Galgas3GrammarComponentAST : SemanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  override proc enterDeclarationInGraph (?!SemanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
-    ?!EquatableExtensionMap _ioEquatableExtensionMap,
-    ?!ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
-    ?!ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
-    ?!ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
-    ?!ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
-    ?![SemanticDeclarationAST] _ioExtensionOverrideDefinitionList ) {
+  override proc enterDeclarationInGraph (?!ioSemanticTypePrecedenceGraph : SemanticTypePrecedenceGraph,
+    ?!_ioEquatableExtensionMap : EquatableExtensionMap,
+    ?!_ioExtensionInitializerForBuildingContext : ExtensionInitializerForBuildingContext,
+    ?!_ioExtensionMethodMapForBuildingContext : ExtensionMethodMapForBuildingContext,
+    ?!_ioExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
+    ?!_ioExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
+    ?!_ioExtensionOverrideDefinitionList : [SemanticDeclarationAST] ) {
     let key = LocatedString ("grammar " + self.mGrammarComponentName, self.mGrammarComponentName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
     for value in self.mSyntaxComponents do
@@ -285,13 +286,13 @@ final class Galgas3GrammarComponentAST : SemanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![LocatedString] _ioUsefulnessRootEntities,
-                                  ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  let String inProductDirectory,
-                                  let SemanticContext inSemanticContext,
-                                  ?!UnifiedTypeMap ioTypeMap,
-                                  let PredefinedTypes _inPredefinedTypes,
-                                  ?![SemanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration ) {
+  override proc semanticAnalysis (?!_ioUsefulnessRootEntities : [LocatedString],
+                                  ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                                  let inProductDirectory : String,
+                                  let inSemanticContext : SemanticContext,
+                                  ?!ioTypeMap : UnifiedTypeMap,
+                                  let _inPredefinedTypes : PredefinedTypes,
+                                  ?!ioSemanticDeclarationListForGeneration : [SemanticDeclarationForGeneration] ) {
     if not BuildOptionValue.quiet then
       println ("*** Analyzing '" + self.mGrammarComponentName + "' grammar")
     end
@@ -299,16 +300,16 @@ final class Galgas3GrammarComponentAST : SemanticDeclarationAST {
     let grammarNameForUsefulness = grammarNameForUsefulEntitiesGraph (self.mGrammarComponentName)
     !?ioUsefulEntitiesGraph.addNode (grammarNameForUsefulness, grammarNameForUsefulness)
   //--------------------------------------------------------- Parse syntax components
-    var TerminalSymbolsMapForGrammarAnalysis actuallyUsedTerminalSymbolMap = @()
-    var NonTerminalSymbolMapForGrammarAnalysis nonTerminalMapForGrammarAnalysis = @()
-    var LocatedString lexiqueComponentName =  "".nowhere // Empty string means unknown
-    var [SyntaxComponentForGrammarAnalysis] syntaxComponentListForGrammarAnalysis = @()
-    var [NonTerminalToAdd] nonTerminalToAddList = @()
-    var U32 addedNonTerminalCount = 0
+    var actuallyUsedTerminalSymbolMap : TerminalSymbolsMapForGrammarAnalysis = @()
+    var nonTerminalMapForGrammarAnalysis : NonTerminalSymbolMapForGrammarAnalysis = @()
+    var lexiqueComponentName : LocatedString =  "".nowhere // Empty string means unknown
+    var syntaxComponentListForGrammarAnalysis : [SyntaxComponentForGrammarAnalysis] = @()
+    var nonTerminalToAddList : [NonTerminalToAdd] = @()
+    var addedNonTerminalCount : U32 = 0
     for syntaxComponentName in self.mSyntaxComponents do
       let syntaxNameForUsefulness = syntaxNameForUsefulEntitiesGraph (syntaxComponentName)
       !?ioUsefulEntitiesGraph.addEdge (!from: grammarNameForUsefulness, !to: syntaxNameForUsefulness)
-      let U32 addedNonTerminalCountRef = addedNonTerminalCount
+      let addedNonTerminalCountRef : U32 = addedNonTerminalCount
       inSemanticContext.mSyntaxComponentMapForSemanticAnalysis.searchKey (
         syntaxComponentName,
         ?let LocatedString lexiqueName,
@@ -351,7 +352,7 @@ final class Galgas3GrammarComponentAST : SemanticDeclarationAST {
         !?syntaxComponentListForGrammarAnalysis,
         !?addedNonTerminalCount
       )
-      var U32 i = 0
+      var i : U32 = 0
       loop while i < (addedNonTerminalCount - addedNonTerminalCountRef) do
         nonTerminalToAddList ++= @(syntaxComponentName, i)
         i += 1
@@ -372,13 +373,13 @@ final class Galgas3GrammarComponentAST : SemanticDeclarationAST {
       startSymbolAltMap
     )
   //--------------------------------------------------------- Unused Non Terminal Symbols
-    var UnusedNonTerminalSymbolMapForGrammarAnalysis unusedNonTerminalSymbolsForGrammar = @()
+    var unusedNonTerminalSymbolsForGrammar : UnusedNonTerminalSymbolMapForGrammarAnalysis = @()
     for unusedNonterminal in self.mUnusedNonterminalList do
       nonTerminalMapForGrammarAnalysis.searchKey (unusedNonterminal, ?let U32 nonterminalIndex, ?*)
       !?unusedNonTerminalSymbolsForGrammar.insertKey (unusedNonterminal, nonterminalIndex)
     end
   //--------------------------------------------------------- Non terminal symbols, sorted by index
-    var NonTerminalSymbolSortedArrayForGrammarAnalysis nonTerminalSymbolSortedListForGrammarAnalysis = @()
+    var nonTerminalSymbolSortedListForGrammarAnalysis : NonTerminalSymbolSortedArrayForGrammarAnalysis = @()
     for nonTerminal in nonTerminalMapForGrammarAnalysis do
       nonTerminalSymbolSortedListForGrammarAnalysis ++= @(nonTerminal.lkey, nonTerminal.mNonTerminalIndex, nonTerminal.mNonterminalSymbolParametersMap)
     end
@@ -405,7 +406,7 @@ final class Galgas3GrammarComponentAST : SemanticDeclarationAST {
     //--------------------------------------------------------- Header of implementation file
   //  Loop throuht all rules for detecting input arguments: as the generated C++ code uses a copy constructor
   // for these arguments, we need to include the corresponding type declaration.
-    var StringSet implementationFileHeader = @()
+    var implementationFileHeader : StringSet = @()
     for nonTerminal in nonTerminalMapForGrammarAnalysis do
       for parameterList in nonTerminal.mNonterminalSymbolParametersMap do
         for formal in parameterList.mFormalParametersList do
@@ -476,8 +477,8 @@ final class Galgas3GrammarComponentAST : SemanticDeclarationAST {
 
 //--------------------------------------------------------------------------------------------------
 
-private proc emitClassGraphFile (let String inDotDocumentFilePath,
-                                let UnifiedTypeMap inTypeMap ) {
+private proc emitClassGraphFile (let inDotDocumentFilePath : String,
+                                let inTypeMap : UnifiedTypeMap ) {
   inDotDocumentFilePath.deletingLastPathComponent.makeDirectory ()
   var document = "digraph G {\n"
   document += "  rankdir=LR ;\n"
@@ -511,19 +512,19 @@ private proc emitClassGraphFile (let String inDotDocumentFilePath,
 //--------------------------------------------------------------------------------------------------
 
 extern proc grammarAnalysisAndGeneration (
-  let LocatedString inGrammarName,
-  let LocatedString inGrammarClass,
-  let U32 startSymbolIndex,
-  let String inLexiqueName,
-  let TerminalSymbolsMapForGrammarAnalysis inTerminalSymbolMap,
-  let [SyntaxComponentForGrammarAnalysis] ioSyntaxComponentsList,
-  let UnusedNonTerminalSymbolMapForGrammarAnalysis inUnusedNonTerminalSymbolsForGrammar,
-  let String inHTMLfileName,
-  let NonTerminalSymbolSortedArrayForGrammarAnalysis inNonTerminalSymbolSortedListForGrammarAnalysis,
-  let String inSyntaxDirectedTranslationVarName, // Empty if not syntax directed translation
-  !String outGrammarCppFile,
-  !String outGrammarHTMLHelperContents,
-  !String outSwiftGrammarDescription
+  let inGrammarName : LocatedString,
+  let inGrammarClass : LocatedString,
+  let startSymbolIndex : U32,
+  let inLexiqueName : String,
+  let inTerminalSymbolMap : TerminalSymbolsMapForGrammarAnalysis,
+  let ioSyntaxComponentsList : [SyntaxComponentForGrammarAnalysis],
+  let inUnusedNonTerminalSymbolsForGrammar : UnusedNonTerminalSymbolMapForGrammarAnalysis,
+  let inHTMLfileName : String,
+  let inNonTerminalSymbolSortedListForGrammarAnalysis : NonTerminalSymbolSortedArrayForGrammarAnalysis,
+  let inSyntaxDirectedTranslationVarName : String, // Empty if not syntax directed translation
+  !outGrammarCppFile : String,
+  !outGrammarHTMLHelperContents : String,
+  !outSwiftGrammarDescription : String
 )
 
 //--------------------------------------------------------------------------------------------------

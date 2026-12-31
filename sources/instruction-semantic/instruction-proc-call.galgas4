@@ -20,12 +20,12 @@
 //--------------------------------------------------------------------------------------------------
 
 final class ProcCallInstructionAST : SemanticInstructionAST {
-  private let LocatedString mRoutineName
-  private let [ActualParameterAST] mActualParameterList
+  private let mRoutineName : LocatedString
+  private let mActualParameterList : [ActualParameterAST]
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInstructionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
+  override proc enterInstructionInSemanticContext (?!ioTypeMap : UnifiedTypeMap) {
     for actual in self.mActualParameterList do
       actual.enterParameterInSemanticContext (!?ioTypeMap)
     end
@@ -33,12 +33,12 @@ final class ProcCallInstructionAST : SemanticInstructionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSemanticInstruction (let LocatedString inUsefulnessCallerEntityName,
-                                              ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                              let AnalysisContext inAnalysisContext,
-                                              ?!UnifiedTypeMap ioTypeMap,
-                                              ?![SemanticInstructionForGeneration] ioInstructionListForGeneration,
-                                              ?!LocalVarManager ioVariableMap) {
+  override proc analyzeSemanticInstruction (let inUsefulnessCallerEntityName : LocatedString,
+                                              ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                                              let inAnalysisContext : AnalysisContext,
+                                              ?!ioTypeMap : UnifiedTypeMap,
+                                              ?!ioInstructionListForGeneration : [SemanticInstructionForGeneration],
+                                              ?!ioVariableMap : LocalVarManager) {
    //--- Get routine signature
     inAnalysisContext.semanticContext.mRoutineMap.searchKey (
        self.mRoutineName,
@@ -86,22 +86,22 @@ final class ProcCallInstructionAST : SemanticInstructionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class ProcCallInstructionForGeneration : SemanticInstructionForGeneration {
-  private let LocatedString routineMangledName #initArgLabel
-  private let [ActualParameterForGeneration] mActualParameterList
+  private let routineMangledName : LocatedString #initArgLabel
+  private let mActualParameterList : [ActualParameterForGeneration]
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateInstruction (?!StringSet ioInclusionSet,
-                                     ?!U32 ioTemporaryVariableIndex,
-                                     ?!StringSet ioUnusedVariableCppNameSet,
-                                     Bool _inGenerateSyntaxDirectedTranslationString,
-                                     ?!String ioGeneratedCode) {
+  override proc generateInstruction (?!ioInclusionSet : StringSet,
+                                     ?!ioTemporaryVariableIndex : U32,
+                                     ?!ioUnusedVariableCppNameSet : StringSet,
+                                     _inGenerateSyntaxDirectedTranslationString : Bool,
+                                     ?!ioGeneratedCode : String) {
     ioInclusionSet ++= "proc-" + self.routineMangledName.string.fileNameRepresentation
     ioGeneratedCode += "{\n"
   //--- Parameters
-    var [String] parameterCppNameList = @()
-    var [String] jokerParametersToReleaseList = @()
-    var [String] inputVariableList = @()
+    var parameterCppNameList : [String] = @()
+    var jokerParametersToReleaseList : [String] = @()
+    var inputVariableList : [String] = @()
     for entry in self.mActualParameterList do
       entry.generateActualParameter (
         !?ioInclusionSet,

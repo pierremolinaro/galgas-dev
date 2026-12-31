@@ -21,8 +21,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <primary> (?!GalgasDeclarationAST _ioDeclarations,
-                 !SemanticExpressionAST outExpression ) {
+  rule <primary> (?!_ioDeclarations : GalgasDeclarationAST,
+                 !outExpression : SemanticExpressionAST ) {
     $identifier$ (?let identifier)
     outExpression = VarInExpressionAST (identifier)
   }
@@ -36,23 +36,23 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class VarInExpressionAST : SemanticExpressionAST {
-  private let LocatedString mVarName
+  private let mVarName : LocatedString
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterExpressionInSemanticContext (?!UnifiedTypeMap _ioTypeMap) {
+  override proc enterExpressionInSemanticContext (?!_ioTypeMap : UnifiedTypeMap) {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticExpression (
-        ?usefulnessCallerEntityName: let LocatedString inUsefulnessCallerEntityName,
-        ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-        ?inferenceType: let UnifiedTypeMapEntry _inType,
-        let AnalysisContext _inAnalysisContext,
-        ?!UnifiedTypeMap _ioTypeMap,
-        ?!LocalVarManager ioVariableMap,
-        !SemanticExpressionForGeneration outExpression ) {
+        ?usefulnessCallerEntityName: let inUsefulnessCallerEntityName : LocatedString,
+        ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+        ?inferenceType: let _inType : UnifiedTypeMapEntry,
+        let _inAnalysisContext : AnalysisContext,
+        ?!_ioTypeMap : UnifiedTypeMap,
+        ?!ioVariableMap : LocalVarManager,
+        !outExpression : SemanticExpressionForGeneration ) {
     !?ioVariableMap.searchForReadAccess (
       self.mVarName,
       ?let UnifiedTypeMapEntry type,
@@ -81,16 +81,16 @@ final class VarInExpressionAST : SemanticExpressionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class VarInExpressionForGeneration : SemanticExpressionForGeneration {
-  public let String mCppVarName
-  public let String mNameForCheckingFormalParameterUsing
+  public let mCppVarName : String
+  public let mNameForCheckingFormalParameterUsing : String
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateExpression (?!String _ioGeneratedCode,
-                                    ?!StringSet ioInclusionSet,
-                                    ?!U32 _ioTemporaryVariableIndex,
-                                    ?!StringSet ioUnusedVariableCppNameSet,
-                                    !String outCppExpression) {
+  override proc generateExpression (?!_ioGeneratedCode : String,
+                                    ?!ioInclusionSet : StringSet,
+                                    ?!_ioTemporaryVariableIndex : U32,
+                                    ?!ioUnusedVariableCppNameSet : StringSet,
+                                    !outCppExpression : String) {
     self.mResultType.addHeaderFileName (!?ioInclusionSet)
     !?ioUnusedVariableCppNameSet.removeKey (self.mNameForCheckingFormalParameterUsing)
   //--- Global constant ?

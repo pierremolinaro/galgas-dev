@@ -27,8 +27,8 @@ syntax extension galgas4Syntax {
   //  Primary beginning with a type
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <primary> (?!GalgasDeclarationAST ioDeclarations,
-                  !SemanticExpressionAST outExpression) {
+  rule <primary> (?!ioDeclarations : GalgasDeclarationAST,
+                  !outExpression : SemanticExpressionAST) {
     <simple_type_definition> (!?ioDeclarations, ?let typeName)
     select
       <primary_beginning_by_type> (typeName, !?ioDeclarations, ?outExpression)
@@ -45,9 +45,9 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <simple_type_followed_by_dot_type> (let LocatedString inTypeName,
-                                          ?!GalgasDeclarationAST ioDeclarations,
-                                          !SemanticExpressionAST outExpression ) {
+  rule <simple_type_followed_by_dot_type> (let inTypeName : LocatedString,
+                                          ?!ioDeclarations : GalgasDeclarationAST,
+                                          !outExpression : SemanticExpressionAST ) {
   //--- Type name
     <simple_type_definition> (!?ioDeclarations, ?let t)
     let typeName = makeEmbeddedTypeLName (!outer: inTypeName, !inner: t)
@@ -68,8 +68,8 @@ syntax extension galgas4Syntax {
   //  Primary beginning with @(
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <primary> (?!GalgasDeclarationAST ioDeclarations,
-                 !SemanticExpressionAST outExpression ) {
+  rule <primary> (?!ioDeclarations : GalgasDeclarationAST,
+                 !outExpression : SemanticExpressionAST ) {
     $@($
     let initLocation = Location.here
     <output_expression_list> (!?ioDeclarations, ?let expressionList)
@@ -86,17 +86,17 @@ syntax extension galgas4Syntax {
   //  Primary beginning with a dot
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <primary> (?!GalgasDeclarationAST ioDeclarations,
-                 !SemanticExpressionAST outExpression ) {
+  rule <primary> (?!ioDeclarations : GalgasDeclarationAST,
+                 !outExpression : SemanticExpressionAST ) {
     $.$
     <primary_beginning_by_dot> (!?ioDeclarations, ?outExpression)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <primary_beginning_by_type> (let LocatedString inTypeName,
-                                   ?!GalgasDeclarationAST ioDeclarations,
-                                   !SemanticExpressionAST outExpression ) {
+  rule <primary_beginning_by_type> (let inTypeName : LocatedString,
+                                   ?!ioDeclarations : GalgasDeclarationAST,
+                                   !outExpression : SemanticExpressionAST ) {
     $($
     <output_expression_list> (!?ioDeclarations, ?let expressionList)
     let endOfExpression = Location.here
@@ -110,8 +110,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <primary> (?!GalgasDeclarationAST _ioDeclarations,
-                 !SemanticExpressionAST outExpression ) {
+  rule <primary> (?!_ioDeclarations : GalgasDeclarationAST,
+                 !outExpression : SemanticExpressionAST ) {
     $($
     let endOfExpression = Location.here
     $)$
@@ -129,13 +129,13 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class InitializerCallAST : SemanticExpressionAST {
-  private let LocatedString mTypeName
-  private let [ActualOutputArgumentAST] mExpressions
-  private let Location mEndOfExpressions
+  private let mTypeName : LocatedString
+  private let mExpressions : [ActualOutputArgumentAST]
+  private let mEndOfExpressions : Location
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterExpressionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
+  override proc enterExpressionInSemanticContext (?!ioTypeMap : UnifiedTypeMap) {
     if self.mTypeName.string != "" then
       !?ioTypeMap.makeEntry (self.mTypeName, ?*)
     end
@@ -144,13 +144,13 @@ final class InitializerCallAST : SemanticExpressionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let LocatedString inUsefulnessCallerEntityName,
-                                           ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                           ?inferenceType: let UnifiedTypeMapEntry inType,
-                                           let AnalysisContext inAnalysisContext,
-                                           ?!UnifiedTypeMap ioTypeMap,
-                                           ?!LocalVarManager ioVariableMap,
-                                           !SemanticExpressionForGeneration outExpression) {
+  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let inUsefulnessCallerEntityName : LocatedString,
+                                           ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                                           ?inferenceType: let inType : UnifiedTypeMapEntry,
+                                           let inAnalysisContext : AnalysisContext,
+                                           ?!ioTypeMap : UnifiedTypeMap,
+                                           ?!ioVariableMap : LocalVarManager,
+                                           !outExpression : SemanticExpressionForGeneration) {
     analyzeInitializerInvocation (
       inUsefulnessCallerEntityName,
       !?ioUsefulEntitiesGraph,
@@ -185,19 +185,19 @@ final class InitializerCallAST : SemanticExpressionAST {
 
 //--------------------------------------------------------------------------------------------------
 
-private proc analyzeInitializerInvocation (let LocatedString inUsefulnessCallerEntityName,
-                      ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                      let UnifiedTypeMapEntry inType,
-                      let AnalysisContext inAnalysisContext,
-                      ?!UnifiedTypeMap ioTypeMap,
-                      ?!LocalVarManager ioVariableMap,
-                      let LocatedString inTypeName,
-                      let [ActualOutputArgumentAST] inInvocationArguments,
-                      let Location inEndOfExpressions,
-                      !UnifiedTypeMapEntry outInstanciedType,
-                      !LocatedString outInitializerName,
-                      ![SemanticExpressionForGeneration] outConstructorEffectiveParameterList,
-                      !Bool outHasCompilerArgument) {
+private proc analyzeInitializerInvocation (let inUsefulnessCallerEntityName : LocatedString,
+                      ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                      let inType : UnifiedTypeMapEntry,
+                      let inAnalysisContext : AnalysisContext,
+                      ?!ioTypeMap : UnifiedTypeMap,
+                      ?!ioVariableMap : LocalVarManager,
+                      let inTypeName : LocatedString,
+                      let inInvocationArguments : [ActualOutputArgumentAST],
+                      let inEndOfExpressions : Location,
+                      !outInstanciedType : UnifiedTypeMapEntry,
+                      !outInitializerName : LocatedString,
+                      !outConstructorEffectiveParameterList : [SemanticExpressionForGeneration],
+                      !outHasCompilerArgument : Bool) {
   outInstanciedType = inType
   if inTypeName.string != "" then
     outInstanciedType = ioTypeMap.typeMapEntryForLKey (inTypeName)
@@ -222,7 +222,7 @@ private proc analyzeInitializerInvocation (let LocatedString inUsefulnessCallerE
     //--- Search initializer
       outInitializerName = @(inInvocationArguments.initializerSignature, inEndOfExpressions)
       let initializerMap = instanciedTypeDefinition.initializerMap
-      let [FunctionSignatureElement] formalSignature
+      let formalSignature : [FunctionSignatureElement]
       if initializerMap.contains (outInitializerName) then
         initializerMap.searchKey (outInitializerName, ?formalSignature, ?hasCompilerArgument: outHasCompilerArgument)
       else
@@ -262,7 +262,7 @@ private proc analyzeInitializerInvocation (let LocatedString inUsefulnessCallerE
         )
         outConstructorEffectiveParameterList ++= exp
         if formalArg.mFormalSelector.string != effectiveParameter.mActualSelector.string then
-          let String s = "!" + if formalArg.mFormalSelector.string != ""
+          let s : String = "!" + if formalArg.mFormalSelector.string != ""
             then formalArg.mFormalSelector.string + ":"
             else ""
           end
@@ -279,19 +279,19 @@ private proc analyzeInitializerInvocation (let LocatedString inUsefulnessCallerE
 //--------------------------------------------------------------------------------------------------
 
 final class InitializerCallForGeneration : SemanticExpressionForGeneration {
-  private let String initializerName
-  private let [SemanticExpressionForGeneration] mEffectiveParameterList
-  private let Bool mHasCompilerArgument
+  private let initializerName : String
+  private let mEffectiveParameterList : [SemanticExpressionForGeneration]
+  private let mHasCompilerArgument : Bool
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateExpression (?!String ioGeneratedCode,
-                                    ?!StringSet ioInclusionSet,
-                                    ?!U32 ioTemporaryVariableIndex,
-                                    ?!StringSet ioUnusedVariableCppNameSet,
-                                    !String outCppExpression ) {
+  override proc generateExpression (?!ioGeneratedCode : String,
+                                    ?!ioInclusionSet : StringSet,
+                                    ?!ioTemporaryVariableIndex : U32,
+                                    ?!ioUnusedVariableCppNameSet : StringSet,
+                                    !outCppExpression : String ) {
     self.mResultType.addHeaderFileName (!?ioInclusionSet)
-    var [String] parameterList = @()
+    var parameterList : [String] = @()
     for expression in self.mEffectiveParameterList do
       expression.generateExpression (
         !?ioGeneratedCode,

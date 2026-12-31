@@ -1,7 +1,7 @@
 
 struct StructTest {
-  public var String mString
-  public let U32 mInt = 34
+  public var mString : String
+  public let mInt : U32 = 34
 
   init (?let String inString) {
     self.mString = inString

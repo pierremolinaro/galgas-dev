@@ -23,24 +23,24 @@
 //--------------------------------------------------------------------------------------------------
 
 struct LocalConstant {
-  public let UnifiedTypeMapEntry mType
-  public let LocatedString mName
-  public let Bool mNoWarningIfUnused
-  public let String mCppName
+  public let mType : UnifiedTypeMapEntry
+  public let mName : LocatedString
+  public let mNoWarningIfUnused : Bool
+  public let mCppName : String
 }
 
 //--------------------------------------------------------------------------------------------------
 
 proc analyzeSemanticInstructionList
-  (let LocatedString inUsefulnessCallerEntityName,
-  ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-  let AnalysisContext inAnalysisContext,
-                                ?!UnifiedTypeMap ioTypeMap,
-  ?localConstantList: let [LocalConstant] inLocalConstantList,
-  let [SemanticInstructionAST] inSemanticInstructionListAST,
-  let Location inEndOfBranchLocation,
-  ?!LocalVarManager ioVariableMap,
-  ![SemanticInstructionForGeneration] outInstructionListForGeneration
+  (let inUsefulnessCallerEntityName : LocatedString,
+  ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+  let inAnalysisContext : AnalysisContext,
+                                ?!ioTypeMap : UnifiedTypeMap,
+  ?localConstantList: let inLocalConstantList : [LocalConstant],
+  let inSemanticInstructionListAST : [SemanticInstructionAST],
+  let inEndOfBranchLocation : Location,
+  ?!ioVariableMap : LocalVarManager,
+  !outInstructionListForGeneration : [SemanticInstructionForGeneration]
 ) {
 //--- Begin branch
   !?ioVariableMap.openBranch ()
@@ -61,14 +61,14 @@ proc analyzeSemanticInstructionList
 
 //--------------------------------------------------------------------------------------------------
 
-proc analyzeSemanticInstructionListWithoutBranch (let LocatedString inUsefulnessCallerEntityName,
-                                                  ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                                  let AnalysisContext inAnalysisContext,
-                                                  ?!UnifiedTypeMap ioTypeMap,
-                                                  ?localConstantList: let [LocalConstant] inLocalConstantList,
-                                                  let [SemanticInstructionAST] inSemanticInstructionListAST,
-                                                  ?!LocalVarManager ioVariableMap,
-                                                 ![SemanticInstructionForGeneration] outInstructionListForGeneration) {
+proc analyzeSemanticInstructionListWithoutBranch (let inUsefulnessCallerEntityName : LocatedString,
+                                                  ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                                                  let inAnalysisContext : AnalysisContext,
+                                                  ?!ioTypeMap : UnifiedTypeMap,
+                                                  ?localConstantList: let inLocalConstantList : [LocalConstant],
+                                                  let inSemanticInstructionListAST : [SemanticInstructionAST],
+                                                  ?!ioVariableMap : LocalVarManager,
+                                                 !outInstructionListForGeneration : [SemanticInstructionForGeneration]) {
   outInstructionListForGeneration = @()
 //--- Declare local constants
   for localConstant in inLocalConstantList do
@@ -105,10 +105,10 @@ func FormalArgumentPassingModeAST.correspondingEffectiveParameterString () -> St
 //--------------------------------------------------------------------------------------------------
 
 proc checkExpressionIsBoolean
-  (let AnalysisContext inAnalysisContext,
-  let Location inErrorLocation,
-  let SemanticExpressionForGeneration inExpression,
-  !SemanticExpressionForGeneration outExpression ) {
+  (let inAnalysisContext : AnalysisContext,
+  let inErrorLocation : Location,
+  let inExpression : SemanticExpressionForGeneration,
+  !outExpression : SemanticExpressionForGeneration ) {
   let expressionType = inExpression.mResultType
 //--- Boolean type
   let boolType = inAnalysisContext.predefinedTypes.mBoolType
@@ -177,23 +177,23 @@ proc checkExpressionIsBoolean
 //--------------------------------------------------------------------------------------------------
 
 override proc GrammarInstructionSyntaxDirectedTranslationResultNone.analyzeGrammarInstructionSDT
-  (let AnalysisContext _inAnalysisContext,
-                                ?!UnifiedTypeMap _ioTypeMap,
-  let Bool _inHasTranslateFeature,
-  let String _inSyntaxDirectedTranslationResultVarName,
-  ?![String] _ioAssignementList,
-  ?!LocalVarManager _ioVariableMap ) {
+  (let _inAnalysisContext : AnalysisContext,
+                                ?!_ioTypeMap : UnifiedTypeMap,
+  let _inHasTranslateFeature : Bool,
+  let _inSyntaxDirectedTranslationResultVarName : String,
+  ?!_ioAssignementList : [String],
+  ?!_ioVariableMap : LocalVarManager ) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
 override proc GrammarInstructionSyntaxDirectedTranslationDropResult.analyzeGrammarInstructionSDT
-  (let AnalysisContext _inAnalysisContext,
-                                ?!UnifiedTypeMap _ioTypeMap,
-  let Bool inHasTranslateFeature,
-  let String _inSyntaxDirectedTranslationResultVarName,
-  ?![String] _ioAssignementList,
-  ?!LocalVarManager _ioVariableMap ) {
+  (let _inAnalysisContext : AnalysisContext,
+                                ?!_ioTypeMap : UnifiedTypeMap,
+  let inHasTranslateFeature : Bool,
+  let _inSyntaxDirectedTranslationResultVarName : String,
+  ?!_ioAssignementList : [String],
+  ?!_ioVariableMap : LocalVarManager ) {
   if not inHasTranslateFeature then
     error self.mLocation : "the ':>' construct requires the grammar to be declared with 'translate' feature"
   end
@@ -202,12 +202,12 @@ override proc GrammarInstructionSyntaxDirectedTranslationDropResult.analyzeGramm
 //--------------------------------------------------------------------------------------------------
 
 override proc GrammarInstructionSyntaxDirectedTranslationResultInVar.analyzeGrammarInstructionSDT
-  (let AnalysisContext inAnalysisContext,
-                                ?!UnifiedTypeMap _ioTypeMap,
-  let Bool inHasTranslateFeature,
-  let String inSyntaxDirectedTranslationResultVarName,
-  ?![String] ioAssignementList,
-  ?!LocalVarManager ioVariableMap ) {
+  (let inAnalysisContext : AnalysisContext,
+                                ?!_ioTypeMap : UnifiedTypeMap,
+  let inHasTranslateFeature : Bool,
+  let inSyntaxDirectedTranslationResultVarName : String,
+  ?!ioAssignementList : [String],
+  ?!ioVariableMap : LocalVarManager ) {
   if not inHasTranslateFeature then
     error self.mActualParameterName : "the ':>' construct requires the grammar to be declared with 'translate' feature"
   end
@@ -224,12 +224,12 @@ override proc GrammarInstructionSyntaxDirectedTranslationResultInVar.analyzeGram
 //--------------------------------------------------------------------------------------------------
 
 override proc GrammarInstructionSyntaxDirectedTranslationResultInDeclaredVar.analyzeGrammarInstructionSDT
-  (let AnalysisContext inAnalysisContext,
-  ?!UnifiedTypeMap ioTypeMap,
-  let Bool inHasTranslateFeature,
-  let String inSyntaxDirectedTranslationResultVarName,
-  ?![String] ioAssignementList,
-  ?!LocalVarManager ioVariableMap ) {
+  (let inAnalysisContext : AnalysisContext,
+  ?!ioTypeMap : UnifiedTypeMap,
+  let inHasTranslateFeature : Bool,
+  let inSyntaxDirectedTranslationResultVarName : String,
+  ?!ioAssignementList : [String],
+  ?!ioVariableMap : LocalVarManager ) {
   if not inHasTranslateFeature then
     error self.mActualParameterName : "the ':>' construct requires the grammar to be declared with 'translate' feature"
   end
@@ -248,12 +248,12 @@ override proc GrammarInstructionSyntaxDirectedTranslationResultInDeclaredVar.ana
 //--------------------------------------------------------------------------------------------------
 
 override proc GrammarInstructionSyntaxDirectedTranslationResultInDeclaredConst.analyzeGrammarInstructionSDT
-  (let AnalysisContext inAnalysisContext,
-                                ?!UnifiedTypeMap ioTypeMap,
-  let Bool inHasTranslateFeature,
-  let String inSyntaxDirectedTranslationResultVarName,
-  ?![String] ioAssignementList,
-  ?!LocalVarManager ioVariableMap ) {
+  (let inAnalysisContext : AnalysisContext,
+                                ?!ioTypeMap : UnifiedTypeMap,
+  let inHasTranslateFeature : Bool,
+  let inSyntaxDirectedTranslationResultVarName : String,
+  ?!ioAssignementList : [String],
+  ?!ioVariableMap : LocalVarManager ) {
   if not inHasTranslateFeature then
     error self.mActualParameterName : "the ':>' construct requires the grammar to be declared with 'translate' feature"
   end

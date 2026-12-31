@@ -21,7 +21,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <declaration> (?!GalgasDeclarationAST ioDeclarations) {
+  rule <declaration> (?!ioDeclarations : GalgasDeclarationAST) {
     $proc$
     <simple_type_definition> (!?ioDeclarations, ?var LocatedString typeName)
     $.$
@@ -49,8 +49,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <method_declaration> (let LocatedString inTypeName,
-                             ?!GalgasDeclarationAST ioDeclarations) {
+  rule <method_declaration> (let inTypeName : LocatedString,
+                             ?!ioDeclarations : GalgasDeclarationAST) {
     $proc$
     $identifier$ (?let LocatedString methodName) indexing (extensionMethodDefinition)
     <formal_parameter_list> (!?ioDeclarations, ?let [FormalParameterAST] formalParameterList)
@@ -75,11 +75,11 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class ExtensionMethodAST : SemanticDeclarationAST {
-  private let LocatedString mTypeName
-  private let LocatedString mExtensionMethodName
-  private let [FormalParameterAST] mExtensionMethodFormalParameterList
-  private let [SemanticInstructionAST] mExtensionMethodInstructionList
-  private let Location mEndOfMethodLocation
+  private let mTypeName : LocatedString
+  private let mExtensionMethodName : LocatedString
+  private let mExtensionMethodFormalParameterList : [FormalParameterAST]
+  private let mExtensionMethodInstructionList : [SemanticInstructionAST]
+  private let mEndOfMethodLocation : Location
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -90,13 +90,13 @@ final class ExtensionMethodAST : SemanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInGraph (
-     ?!SemanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
-     ?!EquatableExtensionMap _ioEquatableExtensionMap,
-     ?!ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
-     ?!ExtensionMethodMapForBuildingContext ioExtensionMethodMapForBuildingContext,
-     ?!ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
-     ?!ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
-     ?![SemanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
+     ?!ioSemanticTypePrecedenceGraph : SemanticTypePrecedenceGraph,
+     ?!_ioEquatableExtensionMap : EquatableExtensionMap,
+     ?!_ioExtensionInitializerForBuildingContext : ExtensionInitializerForBuildingContext,
+     ?!ioExtensionMethodMapForBuildingContext : ExtensionMethodMapForBuildingContext,
+     ?!_ioExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
+     ?!_ioExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
+     ?!_ioExtensionOverrideDefinitionList : [SemanticDeclarationAST]) {
     let key = LocatedString (
       "extension proc @" + self.mTypeName + " " + self.mExtensionMethodName,
       self.mExtensionMethodName.location
@@ -122,34 +122,34 @@ final class ExtensionMethodAST : SemanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInSemanticContext (
-    ?!EquatableExtensionMap _ioEquatableExtensionMap,
-    let ExtensionInitializerForBuildingContext _inExtensionInitializerMapForBuildingContext,
-    let ExtensionMethodMapForBuildingContext _inExtensionMethodMapForBuildingContext,
-    let ExtensionGetterMapForBuildingContext _inExtensionGetterMapForBuildingContext,
-    let ExtensionSetterMapForBuildingContext _inExtensionSetterMapForBuildingContext,
-    ?!UnifiedTypeMap _ioTypeMap,
-    ?!SemanticContext _ioSemanticContext) {
+    ?!_ioEquatableExtensionMap : EquatableExtensionMap,
+    let _inExtensionInitializerMapForBuildingContext : ExtensionInitializerForBuildingContext,
+    let _inExtensionMethodMapForBuildingContext : ExtensionMethodMapForBuildingContext,
+    let _inExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
+    let _inExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
+    ?!_ioTypeMap : UnifiedTypeMap,
+    ?!_ioSemanticContext : SemanticContext) {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![LocatedString] _ioUsefulnessRootEntities,
-                                    ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                    let String _inProductDirectory,
-                                    let SemanticContext inSemanticContext,
-                                    ?!UnifiedTypeMap ioTypeMap,
-                                    let PredefinedTypes inPredefinedTypes,
-                 ?![SemanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
+  override proc semanticAnalysis (?!_ioUsefulnessRootEntities : [LocatedString],
+                                    ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                                    let _inProductDirectory : String,
+                                    let inSemanticContext : SemanticContext,
+                                    ?!ioTypeMap : UnifiedTypeMap,
+                                    let inPredefinedTypes : PredefinedTypes,
+                 ?!ioSemanticDeclarationListForGeneration : [SemanticDeclarationForGeneration]) {
   //--- Useful entities graph
     let nameForUsefulness = methodNameForUsefulEntitiesGraph (self.mTypeName, self.mExtensionMethodName)
     !?ioUsefulEntitiesGraph.addNode (nameForUsefulness, nameForUsefulness)
     let typeNameForUsefulness = typeNameForUsefulEntitiesGraph ( self.mTypeName)
     !?ioUsefulEntitiesGraph.addEdge (!from: typeNameForUsefulness, !to: nameForUsefulness)
   //--- Self type
-    let UnifiedTypeMapEntry selfType = ioTypeMap.typeMapEntryForLKey ( self.mTypeName)
-    let String selfObjectNameString
-    let String selfObjectPropertyAccessorString
-    let Bool implementedAsFunction
+    let selfType : UnifiedTypeMapEntry = ioTypeMap.typeMapEntryForLKey ( self.mTypeName)
+    let selfObjectNameString : String
+    let selfObjectPropertyAccessorString : String
+    let implementedAsFunction : Bool
   //--- Check self type is a class
     let isClass = selfType.definition.typeKind is classType
     if isClass then
@@ -203,18 +203,18 @@ final class ExtensionMethodAST : SemanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 override proc ExtensionMethodAST.buildExtensionListMaps (
-  ?!GenericExtensionMethodListMap _ioAbstractExtensionSetterListMap,
-  ?!GenericExtensionMethodListMap _ioExtensionSetterListMap,
-  ?!GenericExtensionMethodListMap _ioOverridingExtensionSetterListMap,
-  ?!GenericExtensionMethodListMap _ioOverridingAbstractExtensionSetterListMap,
-  ?!GenericExtensionMethodListMap _ioAbstractExtensionMethodListMapAST,
-  ?!GenericExtensionMethodListMap ioExtensionMethodListMap,
-  ?!GenericExtensionMethodListMap _ioOverridingExtensionMethodListMap,
-  ?!GenericExtensionMethodListMap _ioOverridingAbstractExtensionMethodListMap,
-  ?!GenericExtensionMethodListMap _ioAbstractExtensionGetterListMap,
-  ?!GenericExtensionMethodListMap _ioExtensionGetterListMap,
-  ?!GenericExtensionMethodListMap _ioOverridingExtensionGetterListMap,
-  ?!GenericExtensionMethodListMap _ioOverridingAbstractExtensionGetterListMap) {
+  ?!_ioAbstractExtensionSetterListMap : GenericExtensionMethodListMap,
+  ?!_ioExtensionSetterListMap : GenericExtensionMethodListMap,
+  ?!_ioOverridingExtensionSetterListMap : GenericExtensionMethodListMap,
+  ?!_ioOverridingAbstractExtensionSetterListMap : GenericExtensionMethodListMap,
+  ?!_ioAbstractExtensionMethodListMapAST : GenericExtensionMethodListMap,
+  ?!ioExtensionMethodListMap : GenericExtensionMethodListMap,
+  ?!_ioOverridingExtensionMethodListMap : GenericExtensionMethodListMap,
+  ?!_ioOverridingAbstractExtensionMethodListMap : GenericExtensionMethodListMap,
+  ?!_ioAbstractExtensionGetterListMap : GenericExtensionMethodListMap,
+  ?!_ioExtensionGetterListMap : GenericExtensionMethodListMap,
+  ?!_ioOverridingExtensionGetterListMap : GenericExtensionMethodListMap,
+  ?!_ioOverridingAbstractExtensionGetterListMap : GenericExtensionMethodListMap) {
 //  ioExtensionMethodListMap += !self.mTypeName.string !self.mExtensionMethodName
   !?ioExtensionMethodListMap.insertKey (self.mTypeName.string, self.mExtensionMethodName)
 }
@@ -224,12 +224,12 @@ override proc ExtensionMethodAST.buildExtensionListMaps (
 //--------------------------------------------------------------------------------------------------
 
 final class ExtensionMethodForGeneration : SemanticDeclarationWithHeaderForGeneration {
-  private let UnifiedTypeMapEntry mReceiverType
-  private let String mExtensionMethodName
-  private let Bool mImplementedAsFunction
-  private let [FormalParameterForGeneration] mExtensionMethodFormalParameterList
-  private let [TypedProperty] mTypedAttributeList
-  private let [SemanticInstructionForGeneration] mSemanticInstructionListForGeneration
+  private let mReceiverType : UnifiedTypeMapEntry
+  private let mExtensionMethodName : String
+  private let mImplementedAsFunction : Bool
+  private let mExtensionMethodFormalParameterList : [FormalParameterForGeneration]
+  private let mTypedAttributeList : [TypedProperty]
+  private let mSemanticInstructionListForGeneration : [SemanticInstructionForGeneration]
 }
 
 //································································································
@@ -240,8 +240,8 @@ override func ExtensionMethodForGeneration.headerKind () ->HeaderKind {
 
 //································································································
 
-override proc ExtensionMethodForGeneration.appendDeclaration1 (?!StringSet _ioInclusionSet,
-                                                                  !String outHeader) {
+override proc ExtensionMethodForGeneration.appendDeclaration1 (?!_ioInclusionSet : StringSet,
+                                                                  !outHeader : String) {
   if self.mImplementedAsFunction then
     outHeader = extensionMethodAsFunctionDeclaration (
       self.mReceiverType.definition.typeName.string,
@@ -259,11 +259,11 @@ override proc ExtensionMethodForGeneration.appendDeclaration1 (?!StringSet _ioIn
 
 //································································································
 
-override proc ExtensionMethodForGeneration.appendSpecificImplementation (let UnifiedTypeMap _inTypeMap,
-                                                    ?!StringSet ioInclusionSet,
-                                                    !String outImplementation) {
+override proc ExtensionMethodForGeneration.appendSpecificImplementation (let _inTypeMap : UnifiedTypeMap,
+                                                    ?!ioInclusionSet : StringSet,
+                                                    !outImplementation : String) {
   if self.mImplementedAsFunction then
-    var [FormalParameterForGeneration] extensionMethodFormalParameterList = self.mExtensionMethodFormalParameterList
+    var extensionMethodFormalParameterList : [FormalParameterForGeneration] = self.mExtensionMethodFormalParameterList
     !?extensionMethodFormalParameterList.insert (
       @("".nowhere, .argumentConstantIn, self.mReceiverType, "self".here, "inObject"),
       !at: 0
@@ -292,8 +292,8 @@ override proc ExtensionMethodForGeneration.appendSpecificImplementation (let Uni
     for entry in self.mExtensionMethodFormalParameterList do
       entry.mFormalArgumentType.addHeaderFileName (!?ioInclusionSet)
     end
-    var UnifiedTypeMapEntry baseType = self.mReceiverType
-    var Bool searching = true
+    var baseType : UnifiedTypeMapEntry = self.mReceiverType
+    var searching : Bool = true
     loop while searching do
       if baseType.definition.superType != .null then
         if baseType.definition.superType.definition.instanceMethodMap.contains (self.mExtensionMethodName) then

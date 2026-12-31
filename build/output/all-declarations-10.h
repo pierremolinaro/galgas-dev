@@ -2429,8 +2429,9 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual void nt_template_5F_switch_5F_case_indexing (Lexique_galgasScanner_34_ * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_template_5F_switch_5F_case_ (GGS__5B_LocatedString_5D_ & outArgument0,
-                                                       GGS__5B_SwitchExtractedValuesAST_5D_ & outArgument1,
+  public: virtual void nt_template_5F_switch_5F_case_ (GGS_GalgasDeclarationAST & ioArgument0,
+                                                       GGS__5B_LocatedString_5D_ & outArgument1,
+                                                       GGS__5B_SwitchExtractedValuesAST_5D_ & outArgument2,
                                                        Lexique_galgasScanner_34_ * inCompiler) ;
 
 //------------------------------------- 'term' non terminal
@@ -2942,18 +2943,6 @@ class cGrammar_galgas_34_Grammar : public cParser_galgas_34_Syntax {
   public: virtual int32_t select_galgas_34_Syntax_236 (Lexique_galgasScanner_34_ *) ;
 
   public: virtual int32_t select_galgas_34_Syntax_237 (Lexique_galgasScanner_34_ *) ;
-
-  public: virtual int32_t select_galgas_34_Syntax_238 (Lexique_galgasScanner_34_ *) ;
-
-  public: virtual int32_t select_galgas_34_Syntax_239 (Lexique_galgasScanner_34_ *) ;
-
-  public: virtual int32_t select_galgas_34_Syntax_240 (Lexique_galgasScanner_34_ *) ;
-
-  public: virtual int32_t select_galgas_34_Syntax_241 (Lexique_galgasScanner_34_ *) ;
-
-  public: virtual int32_t select_galgas_34_Syntax_242 (Lexique_galgasScanner_34_ *) ;
-
-  public: virtual int32_t select_galgas_34_Syntax_243 (Lexique_galgasScanner_34_ *) ;
 } ;
 
 //--------------------------------------------------------------------------------------------------

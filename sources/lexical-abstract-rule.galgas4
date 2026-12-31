@@ -24,7 +24,7 @@
 
 abstract class AbstractLexicalRuleAST {
 
-  abstract proc checkLexicalRule (?!LexiqueAnalysisContext ioLexiqueAnalysisContext)
+  abstract proc checkLexicalRule (?!ioLexiqueAnalysisContext : LexiqueAnalysisContext)
 
   abstract func generateLexicalRuleCode (?let String inScannerClassName,
                                          ?let LexiqueAnalysisContext _inLexiqueAnalysisContext) -> String

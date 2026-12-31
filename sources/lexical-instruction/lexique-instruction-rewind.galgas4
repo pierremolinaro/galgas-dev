@@ -24,7 +24,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_instruction> (?![LexicalInstructionAST] ioInstructionList) {
+  rule <lexical_instruction> (?!ioInstructionList : [LexicalInstructionAST]) {
     $rewind$
     $identifier$ (?let tagName)
     $send$
@@ -41,13 +41,13 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class LexicalRewindInstructionAST : LexicalInstructionAST {
-  private let LocatedString mLexicalTagName
-  private let LocatedString mTerminalName
+  private let mLexicalTagName : LocatedString
+  private let mTerminalName : LocatedString
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalInstruction (?!LexiqueAnalysisContext ioLexiqueAnalysisContext,
-                                         ?!LexicalTagMap ioTagMap) {
+  override proc checkLexicalInstruction (?!ioLexiqueAnalysisContext : LexiqueAnalysisContext,
+                                         ?!ioTagMap : LexicalTagMap) {
     ioTagMap.searchKey (self.mLexicalTagName)
     ioLexiqueAnalysisContext.mTerminalMap.searchKey (self.mTerminalName, ?*)
   }

@@ -23,19 +23,19 @@
 //--------------------------------------------------------------------------------------------------
 
 final class GrammarForGeneration : SemanticDeclarationWithHeaderForGeneration {
-  private let String mGrammarName
-  private let String mLexiqueName
-  private let NonTerminalSymbolMapForGrammarAnalysis mNonTerminalMapForGrammarAnalysis
-  private let [NonTerminalToAdd] mNonTerminalToAddList
-  private let [LocatedString] mSyntaxComponents
-  private let String mStartSymbolName
-  private let Bool mHasTranslateFeature
-  private let String mCppFileContents
+  private let mGrammarName : String
+  private let mLexiqueName : String
+  private let mNonTerminalMapForGrammarAnalysis : NonTerminalSymbolMapForGrammarAnalysis
+  private let mNonTerminalToAddList : [NonTerminalToAdd]
+  private let mSyntaxComponents : [LocatedString]
+  private let mStartSymbolName : String
+  private let mHasTranslateFeature : Bool
+  private let mCppFileContents : String
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendDeclaration1 (?!StringSet ioInclusionSet,
-                                     !String outHeader ) {
+  override proc appendDeclaration1 (?!ioInclusionSet : StringSet,
+                                     !outHeader : String ) {
     for entry in self.mSyntaxComponents do
       ioInclusionSet ++= "syntax-" + entry.string.fileNameRepresentation
     end
@@ -52,9 +52,9 @@ final class GrammarForGeneration : SemanticDeclarationWithHeaderForGeneration {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendSpecificImplementation (let UnifiedTypeMap inUnifiedTypeMap,
-                                              ?!StringSet ioInclusionSet,
-                                              !String outImplementation) {
+  override proc appendSpecificImplementation (let inUnifiedTypeMap : UnifiedTypeMap,
+                                              ?!ioInclusionSet : StringSet,
+                                              !outImplementation : String) {
     ioInclusionSet ++= "grammar-" + self.mGrammarName.fileNameRepresentation
     for nonTerminal in self.mNonTerminalMapForGrammarAnalysis do
       for nonterminalSymbolParameter in nonTerminal.mNonterminalSymbolParametersMap do

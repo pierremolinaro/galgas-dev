@@ -23,8 +23,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <template_string_instruction> (?!GalgasDeclarationAST ioDeclarations,
-                                      !TemplateStringAbstractInstructionAST outInstruction) {
+  rule <template_string_instruction> (?!ioDeclarations : GalgasDeclarationAST,
+                                      !outInstruction : TemplateStringAbstractInstructionAST) {
     $if$
     <template_string_if_instruction_core> (!?ioDeclarations, ?outInstruction)
     $end$
@@ -32,13 +32,13 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <template_string_if_instruction_core> (?!GalgasDeclarationAST ioDeclarations,
-                                              !TemplateStringAbstractInstructionAST outInstruction ) {
+  rule <template_string_if_instruction_core> (?!ioDeclarations : GalgasDeclarationAST,
+                                              !outInstruction : TemplateStringAbstractInstructionAST ) {
     <comma_separated_expression> (!?ioDeclarations, ?let testExpression)
     $then$
     <template_string_instruction_list> (!?ioDeclarations, ?let then_instructionList)
     let endOf_then_branchLocation = Location.here
-    let [TemplateStringAbstractInstructionAST] else_instructionList
+    let else_instructionList : [TemplateStringAbstractInstructionAST]
     select
       else_instructionList = @()
     or
@@ -67,15 +67,15 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class TemplateStringIfInstructionAST : TemplateStringAbstractInstructionAST {
-  public let [CommaSeparatedExpressionElement] mExpressions
-  public let [TemplateStringAbstractInstructionAST] m_then_instructionList
-  public let Location mEndOf_then_branch
-  public let [TemplateStringAbstractInstructionAST] m_else_instructionList
-  public let Location mEndOf_if_instruction
+  public let mExpressions : [CommaSeparatedExpressionElement]
+  public let m_then_instructionList : [TemplateStringAbstractInstructionAST]
+  public let mEndOf_then_branch : Location
+  public let m_else_instructionList : [TemplateStringAbstractInstructionAST]
+  public let mEndOf_if_instruction : Location
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterExpressionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
+  override proc enterExpressionInSemanticContext (?!ioTypeMap : UnifiedTypeMap) {
     self.mExpressions.enterExpressionListInSemanticContext (!?ioTypeMap)
     for instruction in self.m_then_instructionList do
       instruction.enterExpressionInSemanticContext (!?ioTypeMap)
@@ -109,12 +109,12 @@ final class TemplateStringIfInstructionAST : TemplateStringAbstractInstructionAS
   //
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc templateInstructionAnalysis (let LocatedString inUsefulnessCallerEntityName,
-                                             ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                             let AnalysisContext inAnalysisContext,
-                                             ?!UnifiedTypeMap ioTypeMap,
-                                             ?!LocalVarManager ioVariableMap,
-                                             ?![TemplateStringInstructionForGeneration] ioInstructionListForGeneration) {
+  override proc templateInstructionAnalysis (let inUsefulnessCallerEntityName : LocatedString,
+                                             ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                                             let inAnalysisContext : AnalysisContext,
+                                             ?!ioTypeMap : UnifiedTypeMap,
+                                             ?!ioVariableMap : LocalVarManager,
+                                             ?!ioInstructionListForGeneration : [TemplateStringInstructionForGeneration]) {
   //--- Test expression
    self.mExpressions.analyzeSemanticExpressionList (
      inUsefulnessCallerEntityName,
@@ -185,20 +185,20 @@ final class TemplateStringIfInstructionAST : TemplateStringAbstractInstructionAS
 //································································································
 
 final class TemplateStringIfInstructionForGeneration : TemplateStringInstructionForGeneration {
-  private let Location mInstructionLocation
-  private let [CommaSeparatedExpressionElementForGeneration] mExpressions
-  private let [TemplateStringInstructionForGeneration] m_then_instructionList
-  private let [TemplateStringInstructionForGeneration] m_else_instructionList
+  private let mInstructionLocation : Location
+  private let mExpressions : [CommaSeparatedExpressionElementForGeneration]
+  private let m_then_instructionList : [TemplateStringInstructionForGeneration]
+  private let m_else_instructionList : [TemplateStringInstructionForGeneration]
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc templateCodeGeneration (String inTargetVarCppName,
-                                        String inColumnVarCppName,
-                                        ?!String ioGeneratedCode,
-                                        ?!StringSet ioInclusionSet,
-                                        ?!U32 ioTemporaryVariableIndex,
-                                        ?!StringSet ioUnusedVariableCppNameSet,
-                                        ?!Bool ioUseColumnMarker) {
+  override proc templateCodeGeneration (inTargetVarCppName : String,
+                                        inColumnVarCppName : String,
+                                        ?!ioGeneratedCode : String,
+                                        ?!ioInclusionSet : StringSet,
+                                        ?!ioTemporaryVariableIndex : U32,
+                                        ?!ioUnusedVariableCppNameSet : StringSet,
+                                        ?!ioUseColumnMarker : Bool) {
   //--- Generate test expression
     self.mExpressions.generateInstruction (
       !?ioInclusionSet,

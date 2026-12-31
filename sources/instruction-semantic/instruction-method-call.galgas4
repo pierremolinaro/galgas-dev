@@ -18,13 +18,13 @@
 //--------------------------------------------------------------------------------------------------
 
 final class MethodCallInstructionAST : SemanticInstructionAST {
-  private let SemanticExpressionAST mReceiverExpression
-  private let LocatedString mMethodName
-  private let [ActualParameterAST] mActualParameterList
+  private let mReceiverExpression : SemanticExpressionAST
+  private let mMethodName : LocatedString
+  private let mActualParameterList : [ActualParameterAST]
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInstructionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
+  override proc enterInstructionInSemanticContext (?!ioTypeMap : UnifiedTypeMap) {
     self.mReceiverExpression.enterExpressionInSemanticContext (!?ioTypeMap)
     for actual in self.mActualParameterList do
       actual.enterParameterInSemanticContext (!?ioTypeMap)
@@ -34,12 +34,12 @@ final class MethodCallInstructionAST : SemanticInstructionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticInstruction (
-                        let LocatedString inUsefulnessCallerEntityName,
-                        ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                        let AnalysisContext inAnalysisContext,
-                        ?!UnifiedTypeMap ioTypeMap,
-                        ?![SemanticInstructionForGeneration] ioInstructionListForGeneration,
-                        ?!LocalVarManager ioVariableMap) {
+                        let inUsefulnessCallerEntityName : LocatedString,
+                        ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                        let inAnalysisContext : AnalysisContext,
+                        ?!ioTypeMap : UnifiedTypeMap,
+                        ?!ioInstructionListForGeneration : [SemanticInstructionForGeneration],
+                        ?!ioVariableMap : LocalVarManager) {
   //--- Check self is not inkoved before full initialization
     if self.mReceiverExpression is SelfInExpressionAST then
       ioVariableMap.checkSelfObjectIsFullyInitialized (self.mMethodName.location)
@@ -114,23 +114,23 @@ final class MethodCallInstructionAST : SemanticInstructionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class MethodCallInstructionForGeneration : SemanticInstructionForGeneration {
-  private let Location mInstructionLocation
-  private let UnifiedTypeMapEntry mReceiverType
-  private let SemanticExpressionForGeneration mReceiverExpression
-  private let String mMethodName
-  private let MethodKind mKind
-  private let [ActualParameterForGeneration] mActualParameterList
-  private let Bool mHasCompilerArgument
-  private let UnifiedTypeMapEntry mMethodBaseType
+  private let mInstructionLocation : Location
+  private let mReceiverType : UnifiedTypeMapEntry
+  private let mReceiverExpression : SemanticExpressionForGeneration
+  private let mMethodName : String
+  private let mKind : MethodKind
+  private let mActualParameterList : [ActualParameterForGeneration]
+  private let mHasCompilerArgument : Bool
+  private let mMethodBaseType : UnifiedTypeMapEntry
 }
 
 //································································································*
 
-override proc MethodCallInstructionForGeneration.generateInstruction (?!StringSet ioInclusionSet,
-                                     ?!U32 ioTemporaryVariableIndex,
-                                     ?!StringSet ioUnusedVariableCppNameSet,
-                                     let Bool _inGenerateSyntaxDirectedTranslationString,
-                                     ?!String ioGeneratedCode) {
+override proc MethodCallInstructionForGeneration.generateInstruction (?!ioInclusionSet : StringSet,
+                                     ?!ioTemporaryVariableIndex : U32,
+                                     ?!ioUnusedVariableCppNameSet : StringSet,
+                                     let _inGenerateSyntaxDirectedTranslationString : Bool,
+                                     ?!ioGeneratedCode : String) {
 //--- Receiver expression
   self.mReceiverExpression.generateExpression (!?ioGeneratedCode, !?ioInclusionSet, !?ioTemporaryVariableIndex, !?ioUnusedVariableCppNameSet, ?let String receiverCppName)
   !?ioUnusedVariableCppNameSet.removeKey (receiverCppName)

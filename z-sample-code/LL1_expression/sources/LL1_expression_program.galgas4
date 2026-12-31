@@ -5,6 +5,6 @@
 //  println (s)
 //}
 
-proc buildProject (?sourceFilePath: String _inSourceFile) {
+proc buildProject (?sourceFilePath: _inSourceFile : String) {
 }
 

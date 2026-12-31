@@ -2,19 +2,19 @@
 
 abstract class DeclarationAST {
 
-  abstract proc buildGraph (?!InheritanceGraph ioGraph)
+  abstract proc buildGraph (?!ioGraph : InheritanceGraph)
 
-  abstract proc generateCode (?!String ioCodeToGenerate)
+  abstract proc generateCode (?!ioCodeToGenerate : String)
 
 }
 
 final class ClassWithoutSuperClassAST : DeclarationAST {
-  public let LocatedString mClassName
+  public let mClassName : LocatedString
 }
 
 final class ClassWithSuperClassAST : DeclarationAST {
-  public let LocatedString mClassName
-  public let LocatedString mSuperClassName
+  public let mClassName : LocatedString
+  public let mSuperClassName : LocatedString
 }
 
 
@@ -23,23 +23,23 @@ graph InheritanceGraph : DeclarationAST {
 }
 
 override proc ClassWithoutSuperClassAST.buildGraph
-  (?!InheritanceGraph ioGraph ) {
+  (?!ioGraph : InheritanceGraph ) {
   !?ioGraph.addNode (self.mClassName, self)
 }
 
 override proc ClassWithSuperClassAST.buildGraph
-  (?!InheritanceGraph ioGraph ) {
+  (?!ioGraph : InheritanceGraph ) {
   !?ioGraph.addNode (self.mClassName, self)
   !?ioGraph.addEdge (!from: self.mClassName, !to: self.mSuperClassName)
 }
 
 override proc ClassWithoutSuperClassAST.generateCode
-  (?!String ioCodeToGenerate ) {
+  (?!ioCodeToGenerate : String ) {
   ioCodeToGenerate += "class " + self.mClassName + " { } ;\n"
 }
 
 override proc ClassWithSuperClassAST.generateCode
-  (?!String ioCodeToGenerate ) {
+  (?!ioCodeToGenerate : String ) {
   ioCodeToGenerate += "class " + self.mClassName + " : " + self.mSuperClassName + " { } ;\n"
 }
 

@@ -23,7 +23,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <declaration> (?!GalgasDeclarationAST ioDeclarations) {
+  rule <declaration> (?!ioDeclarations : GalgasDeclarationAST) {
     $graph$
     $@type$ (?let LocatedString graphTypeName) indexing (graphDefinition)
     $:$
@@ -78,21 +78,21 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 struct GraphInsertModifier {
-  let LocatedString mInsertModifierName
-  let LocatedString mInsertErrorMessage
+  let mInsertModifierName : LocatedString
+  let mInsertErrorMessage : LocatedString
 }
 
 //--------------------------------------------------------------------------------------------------
 
 final class GraphDeclarationAST : SemanticDeclarationAST {
-  private let LocatedString mGraphTypeName
-  private let LocatedString mAssociatedArrayTypeName
-  private let LocatedString mAssociatedElementTypeName
-  private let [GraphInsertModifier] mInsertModifierList
+  private let mGraphTypeName : LocatedString
+  private let mAssociatedArrayTypeName : LocatedString
+  private let mAssociatedElementTypeName : LocatedString
+  private let mInsertModifierList : [GraphInsertModifier]
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc declareType (?!UnifiedTypeMap ioTypeMap) {
+  override proc declareType (?!ioTypeMap : UnifiedTypeMap) {
     !?ioTypeMap.declareNewType (
       !typeName: self.mGraphTypeName,
       !isPredefined: self.isPredefined,
@@ -114,13 +114,13 @@ final class GraphDeclarationAST : SemanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterDeclarationInGraph (
-    ?!SemanticTypePrecedenceGraph ioSemanticTypePrecedenceGraph,
-    ?!EquatableExtensionMap _ioEquatableExtensionMap,
-    ?!ExtensionInitializerForBuildingContext _ioExtensionInitializerForBuildingContext,
-    ?!ExtensionMethodMapForBuildingContext _ioExtensionMethodMapForBuildingContext,
-    ?!ExtensionGetterMapForBuildingContext _ioExtensionGetterMapForBuildingContext,
-    ?!ExtensionSetterMapForBuildingContext _ioExtensionSetterMapForBuildingContext,
-    ?![SemanticDeclarationAST] _ioExtensionOverrideDefinitionList) {
+    ?!ioSemanticTypePrecedenceGraph : SemanticTypePrecedenceGraph,
+    ?!_ioEquatableExtensionMap : EquatableExtensionMap,
+    ?!_ioExtensionInitializerForBuildingContext : ExtensionInitializerForBuildingContext,
+    ?!_ioExtensionMethodMapForBuildingContext : ExtensionMethodMapForBuildingContext,
+    ?!_ioExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
+    ?!_ioExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
+    ?!_ioExtensionOverrideDefinitionList : [SemanticDeclarationAST]) {
     let key = LocatedString ("@" + self.mGraphTypeName, self.mGraphTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
     let arrayTypeKey = LocatedString ("@" + self.mAssociatedArrayTypeName, self.mAssociatedArrayTypeName.location)
@@ -132,13 +132,13 @@ final class GraphDeclarationAST : SemanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterDeclarationInSemanticContext (?!EquatableExtensionMap ioEquatableExtensionMap,
-                 let ExtensionInitializerForBuildingContext inExtensionInitializerMapForBuildingContext,
-                 let ExtensionMethodMapForBuildingContext inExtensionMethodMapForBuildingContext,
-                 let ExtensionGetterMapForBuildingContext inExtensionGetterMapForBuildingContext,
-                 let ExtensionSetterMapForBuildingContext inExtensionSetterMapForBuildingContext,
-                 ?!UnifiedTypeMap ioTypeMap,
-                 ?!SemanticContext ioSemanticContext) {
+  override proc enterDeclarationInSemanticContext (?!ioEquatableExtensionMap : EquatableExtensionMap,
+                 let inExtensionInitializerMapForBuildingContext : ExtensionInitializerForBuildingContext,
+                 let inExtensionMethodMapForBuildingContext : ExtensionMethodMapForBuildingContext,
+                 let inExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
+                 let inExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
+                 ?!ioTypeMap : UnifiedTypeMap,
+                 ?!ioSemanticContext : SemanticContext) {
   //--- string type Entry
     !?ioTypeMap.makeEntryFromString ("String", ?let UnifiedTypeMapEntry stringTypeEntry)
   //--- lstring type Entry
@@ -153,8 +153,8 @@ final class GraphDeclarationAST : SemanticDeclarationAST {
     !?ioTypeMap.makeEntryFromString (makeArrayTypeLName ("LocatedString".nowhere), ?let UnifiedTypeMapEntry lstringArrayTypeEntry)
   //---
     commonGetterMapForAllTypes (!?ioTypeMap, ?var GetterMap getterMap )
-    var SetterMap setterMap = @()
-    var InstanceMethodMap instanceMethodMap = @()
+    var setterMap : SetterMap = @()
+    var instanceMethodMap : InstanceMethodMap = @()
   //--- Methods 'topologicalSort', 'depthFirstTopologicalSort'
     var formalParameterList = [FormalParameterSignatureElement] ()
     formalParameterList ++= @(
@@ -419,8 +419,8 @@ final class GraphDeclarationAST : SemanticDeclarationAST {
       .isInherited
     )
   //--- Add initializer without argument
-    var InitializerMap initializerMap = @()
-    let [FunctionSignatureElement] constructorPropertyTypeList = @()
+    var initializerMap : InitializerMap = @()
+    let constructorPropertyTypeList : [FunctionSignatureElement] = @()
     !?initializerMap.insertKey (
       @(constructorPropertyTypeList.initializerSignature, self.mGraphTypeName),
       constructorPropertyTypeList,
@@ -485,13 +485,13 @@ final class GraphDeclarationAST : SemanticDeclarationAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc semanticAnalysis (?![LocatedString] ioUsefulnessRootEntities,
-                                  ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  let String _inProductDirectory,
-                                  let SemanticContext _inSemanticContext,
-                                  ?!UnifiedTypeMap ioTypeMap,
-                                  let PredefinedTypes _inPredefinedTypes,
-                                  ?![SemanticDeclarationForGeneration] ioSemanticDeclarationListForGeneration) {
+  override proc semanticAnalysis (?!ioUsefulnessRootEntities : [LocatedString],
+                                  ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                                  let _inProductDirectory : String,
+                                  let _inSemanticContext : SemanticContext,
+                                  ?!ioTypeMap : UnifiedTypeMap,
+                                  let _inPredefinedTypes : PredefinedTypes,
+                                  ?!ioSemanticDeclarationListForGeneration : [SemanticDeclarationForGeneration]) {
   //--- Useful entities graph
     let nameForUsefulness = typeNameForUsefulEntitiesGraph (self.mGraphTypeName)
     !?ioUsefulEntitiesGraph.addNode (nameForUsefulness, nameForUsefulness)
@@ -519,7 +519,7 @@ final class GraphDeclarationAST : SemanticDeclarationAST {
     let lstringArrayTypeEntry = ioTypeMap.typeMapEntryForLKey (makeArrayTypeLName ("LocatedString".nowhere))
     let stringArrayTypeEntry = ioTypeMap.typeMapEntryForLKey (makeArrayTypeLName ("String".nowhere))
   //--- Analyze insert methods
-    let StringSet reservedModifierNames = ["noteNode", "addArc"]
+    let reservedModifierNames : StringSet = ["noteNode", "addArc"]
     for insertSetter in self.mInsertModifierList do
       if reservedModifierNames.contains (insertSetter.mInsertModifierName.string) then
         error insertSetter.mInsertModifierName
@@ -548,16 +548,16 @@ final class GraphDeclarationAST : SemanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 final class GraphDeclarationForGeneration : SemanticTypeForGeneration {
-  private let UnifiedTypeMapEntry mAssociatedArrayTypeEntry
-  private let UnifiedTypeMapEntry mAssociatedElementTypeEntry
-  private let UnifiedTypeMapEntry mLStringArrayType
-  private let UnifiedTypeMapEntry mStringArrayType
-  private let [GraphInsertModifier] mInsertModifierList
+  private let mAssociatedArrayTypeEntry : UnifiedTypeMapEntry
+  private let mAssociatedElementTypeEntry : UnifiedTypeMapEntry
+  private let mLStringArrayType : UnifiedTypeMapEntry
+  private let mStringArrayType : UnifiedTypeMapEntry
+  private let mInsertModifierList : [GraphInsertModifier]
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendDeclaration1 (?!StringSet ioInclusionSet,
-                                    !String outHeader) {
+  override proc appendDeclaration1 (?!ioInclusionSet : StringSet,
+                                    !outHeader : String) {
     let selfTypeDefinition = self.mSelfTypeEntry.definition
     self.mAssociatedArrayTypeEntry.addHeaderFileName1 (!?ioInclusionSet)
     self.mLStringArrayType.addHeaderFileName1 (!?ioInclusionSet)
@@ -589,9 +589,9 @@ final class GraphDeclarationForGeneration : SemanticTypeForGeneration {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc appendSpecificImplementation (let UnifiedTypeMap _inTypeMap,
-                                              ?!StringSet ioInclusionSet,
-                                              !String outImplementation) {
+  override proc appendSpecificImplementation (let _inTypeMap : UnifiedTypeMap,
+                                              ?!ioInclusionSet : StringSet,
+                                              !outImplementation : String) {
     self.mSelfTypeEntry.addHeaderFileName (!?ioInclusionSet)
     self.mAssociatedArrayTypeEntry.addHeaderFileName (!?ioInclusionSet)
     self.mAssociatedElementTypeEntry.addHeaderFileName (!?ioInclusionSet)

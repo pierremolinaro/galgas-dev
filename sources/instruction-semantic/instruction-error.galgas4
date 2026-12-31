@@ -29,10 +29,10 @@ enum FixitElementAST {
 //--------------------------------------------------------------------------------------------------
 
 final class ErrorInstructionAST : SemanticInstructionAST {
-  private let SemanticExpressionAST mLocationExpression
-  private let SemanticExpressionAST mMessageExpression
-  private let [LocatedString] mBuiltVariableList
-  private let [FixitElementAST] mFixitListAST
+  private let mLocationExpression : SemanticExpressionAST
+  private let mMessageExpression : SemanticExpressionAST
+  private let mBuiltVariableList : [LocatedString]
+  private let mFixitListAST : [FixitElementAST]
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -43,8 +43,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <issue_fixit> (?!GalgasDeclarationAST ioDeclarations,
-                      ![FixitElementAST] outFixitListAST) {
+  rule <issue_fixit> (?!ioDeclarations : GalgasDeclarationAST,
+                      !outFixitListAST : [FixitElementAST]) {
     outFixitListAST = @()
     select
     or
@@ -83,8 +83,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction> (?!GalgasDeclarationAST ioDeclarations,
-                               !SemanticInstructionAST outInstruction) {
+  rule <semantic_instruction> (?!ioDeclarations : GalgasDeclarationAST,
+                               !outInstruction : SemanticInstructionAST) {
     $error$
     let instructionLocation = Location.here
     <expression> (!?ioDeclarations, ?let SemanticExpressionAST mReceiverExpression)
@@ -119,7 +119,7 @@ syntax extension galgas4Syntax {
 //! CONTEXT
 //--------------------------------------------------------------------------------------------------
 
-override proc ErrorInstructionAST.enterInstructionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
+override proc ErrorInstructionAST.enterInstructionInSemanticContext (?!ioTypeMap : UnifiedTypeMap) {
   self.mLocationExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   self.mMessageExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   self.mFixitListAST.enterFixItListInSemanticContext (!?ioTypeMap)
@@ -127,7 +127,7 @@ override proc ErrorInstructionAST.enterInstructionInSemanticContext (?!UnifiedTy
 
 //--------------------------------------------------------------------------------------------------
 
-proc [FixitElementAST].enterFixItListInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
+proc [FixitElementAST].enterFixItListInSemanticContext (?!ioTypeMap : UnifiedTypeMap) {
   for entry in self do
     switch entry
     case fixItRemove :
@@ -154,19 +154,19 @@ enum FixitElementForGeneration {
 
 //--------------------------------------------------------------------------------------------------
 
-proc analyzeErrorOrWarningInstruction (let LocatedString inUsefulnessCallerEntityName,
-  ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-  let AnalysisContext inAnalysisContext,
-  ?!UnifiedTypeMap ioTypeMap,
-  let SemanticExpressionAST inLocationExpression,
-  let SemanticExpressionAST inMessageExpression,
-  let [FixitElementAST] inFixitListAST,
-  let Location inErrorLocation,
-  let String inErrorOrWarningString,
-  ?!LocalVarManager ioVariableMap,
-  !SemanticExpressionForGeneration outLocationExpression,
-  !SemanticExpressionForGeneration outMessageExpression,
-  ![FixitElementForGeneration] outFixitListForGeneration) {
+proc analyzeErrorOrWarningInstruction (let inUsefulnessCallerEntityName : LocatedString,
+  ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+  let inAnalysisContext : AnalysisContext,
+  ?!ioTypeMap : UnifiedTypeMap,
+  let inLocationExpression : SemanticExpressionAST,
+  let inMessageExpression : SemanticExpressionAST,
+  let inFixitListAST : [FixitElementAST],
+  let inErrorLocation : Location,
+  let inErrorOrWarningString : String,
+  ?!ioVariableMap : LocalVarManager,
+  !outLocationExpression : SemanticExpressionForGeneration,
+  !outMessageExpression : SemanticExpressionForGeneration,
+  !outFixitListForGeneration : [FixitElementForGeneration]) {
 //--- Analyze location expression
   inLocationExpression.analyzeSemanticExpression
     (!usefulnessCallerEntityName: inUsefulnessCallerEntityName,
@@ -271,12 +271,12 @@ proc analyzeErrorOrWarningInstruction (let LocatedString inUsefulnessCallerEntit
 //·································································································
 
 override proc ErrorInstructionAST.analyzeSemanticInstruction (
-                        let LocatedString inUsefulnessCallerEntityName,
-                        ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                        let AnalysisContext inAnalysisContext,
-                        ?!UnifiedTypeMap ioTypeMap,
-                        ?![SemanticInstructionForGeneration] ioInstructionListForGeneration,
-                        ?!LocalVarManager ioVariableMap) {
+                        let inUsefulnessCallerEntityName : LocatedString,
+                        ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                        let inAnalysisContext : AnalysisContext,
+                        ?!ioTypeMap : UnifiedTypeMap,
+                        ?!ioInstructionListForGeneration : [SemanticInstructionForGeneration],
+                        ?!ioVariableMap : LocalVarManager) {
 //---
   analyzeErrorOrWarningInstruction (
     inUsefulnessCallerEntityName,
@@ -313,12 +313,12 @@ override proc ErrorInstructionAST.analyzeSemanticInstruction (
 //! GENERATION
 //--------------------------------------------------------------------------------------------------
 
-proc [FixitElementForGeneration].generateFixIt (?!StringSet ioInclusionSet,
-  ?!U32 ioTemporaryVariableIndex,
-  ?!StringSet ioUnusedVariableCppNameSet,
-  let Bool _inGenerateSyntaxDirectedTranslationString,
-  ?!String ioGeneratedCode,
-  !String outFixItArrayCppName) {
+proc [FixitElementForGeneration].generateFixIt (?!ioInclusionSet : StringSet,
+  ?!ioTemporaryVariableIndex : U32,
+  ?!ioUnusedVariableCppNameSet : StringSet,
+  let _inGenerateSyntaxDirectedTranslationString : Bool,
+  ?!ioGeneratedCode : String,
+  !outFixItArrayCppName : String) {
   outFixItArrayCppName = "fixItArray" + ioTemporaryVariableIndex
   ioTemporaryVariableIndex += 1
   ioGeneratedCode += "GenericArray <FixItDescription> " + outFixItArrayCppName + " ;\n"
@@ -360,20 +360,20 @@ proc [FixitElementForGeneration].generateFixIt (?!StringSet ioInclusionSet,
 //--------------------------------------------------------------------------------------------------
 
 final class ErrorInstructionForGeneration : SemanticInstructionForGeneration {
-  private let Location mInstructionLocation
-  private let SemanticExpressionForGeneration mReceiverExpression
-  private let SemanticExpressionForGeneration mErrorExpression
-  private let [String] mBuiltVariableCppNameList
-  private let [FixitElementForGeneration] mFixitListForGeneration
+  private let mInstructionLocation : Location
+  private let mReceiverExpression : SemanticExpressionForGeneration
+  private let mErrorExpression : SemanticExpressionForGeneration
+  private let mBuiltVariableCppNameList : [String]
+  private let mFixitListForGeneration : [FixitElementForGeneration]
 }
 
 //································································································*
 
-override proc ErrorInstructionForGeneration.generateInstruction (?!StringSet ioInclusionSet,
-  ?!U32 ioTemporaryVariableIndex,
-  ?!StringSet ioUnusedVariableCppNameSet,
-  let Bool inGenerateSyntaxDirectedTranslationString,
-  ?!String ioGeneratedCode) {
+override proc ErrorInstructionForGeneration.generateInstruction (?!ioInclusionSet : StringSet,
+  ?!ioTemporaryVariableIndex : U32,
+  ?!ioUnusedVariableCppNameSet : StringSet,
+  let inGenerateSyntaxDirectedTranslationString : Bool,
+  ?!ioGeneratedCode : String) {
 //--- Receiver expression
   self.mReceiverExpression.generateExpression
     (!?ioGeneratedCode,

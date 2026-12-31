@@ -26,21 +26,8 @@ syntax galgas4Syntax : galgasScanner4 {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <type_definition> (?!GalgasDeclarationAST ioDeclarations,
-                          !LocatedString outTypeName)
-
-  rule <simple_type_definition> (?!GalgasDeclarationAST _ioDeclarations,
-                                 !LocatedString outTypeName)
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  rule <actual_parameter_list_with_parenthesis> (?!GalgasDeclarationAST ioDeclarations,
-                                                 ![ActualParameterAST] outActualParameterList)
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  rule <primary> (?!GalgasDeclarationAST ioDeclarations,
-                 !SemanticExpressionAST outExpression ) {
+  rule <primary> (?!ioDeclarations : GalgasDeclarationAST,
+                 !outExpression : SemanticExpressionAST ) {
     $($
     <expression> (!?ioDeclarations, ?outExpression)
     $)$

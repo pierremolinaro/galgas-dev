@@ -9,7 +9,7 @@ func TestExtensionMethod.reader1() -> U32 {
   result = 2
 }
 
-proc TestExtensionMethod.method2 (!U32 result) {
+proc TestExtensionMethod.method2 (!result : U32) {
   result = self.reader1
 }
 

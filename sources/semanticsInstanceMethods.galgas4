@@ -22,9 +22,9 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //--------------------------------------------------------------------------------------------------
 
-proc enterInstanceMethodWithoutArgument (?!InstanceMethodMap ioInstanceMethodMap,
-  ?methodName:let String inInstanceMethodName,
-  let Bool inHasCompilerArgument) {
+proc enterInstanceMethodWithoutArgument (?!ioInstanceMethodMap : InstanceMethodMap,
+  ?methodName:let inInstanceMethodName : String,
+  let inHasCompilerArgument : Bool) {
   !?ioInstanceMethodMap.insertKey (
     inInstanceMethodName.nowhere,
     MethodKind.definedAsMember,
@@ -37,14 +37,14 @@ proc enterInstanceMethodWithoutArgument (?!InstanceMethodMap ioInstanceMethodMap
 
 //--------------------------------------------------------------------------------------------------
 
-proc enterInstanceMethodWithInputArgument (?!InstanceMethodMap ioInstanceMethodMap,
-                                           ?!UnifiedTypeMap ioUnifiedTypeMap,
-                                           ?inputArgTypeName:let String inInputArgumentTypeName,
-                                           ?inputArgName:let String inInputArgumentName,
-                                           ?methodName:let String inInstanceMethodName,
-                                           let Bool inHasCompilerArgument) {
+proc enterInstanceMethodWithInputArgument (?!ioInstanceMethodMap : InstanceMethodMap,
+                                           ?!ioUnifiedTypeMap : UnifiedTypeMap,
+                                           ?inputArgTypeName:let inInputArgumentTypeName : String,
+                                           ?inputArgName:let inInputArgumentName : String,
+                                           ?methodName:let inInstanceMethodName : String,
+                                           let inHasCompilerArgument : Bool) {
   !?ioUnifiedTypeMap.makeEntryFromString (inInputArgumentTypeName, ?let argumentTypeIndex)
-  var [FormalParameterSignatureElement] argList = @()
+  var argList : [FormalParameterSignatureElement] = @()
   argList ++= @("".nowhere, argumentTypeIndex, FormalArgumentPassingModeAST. argumentConstantIn, inInputArgumentName)
   !?ioInstanceMethodMap.insertKey (
     inInstanceMethodName.nowhere,

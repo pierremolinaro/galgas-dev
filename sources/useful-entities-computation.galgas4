@@ -29,8 +29,8 @@ graph UsefulEntitiesGraph : LocatedString {
 //--------------------------------------------------------------------------------------------------
 
 map UselessEntityLocationMap {
-  public let String mUnusedEntityName
-  public let Location mLocation
+  public let mUnusedEntityName : String
+  public let mLocation : Location
   #insertSetter insertKey #errorMessage "--- %K INTERNAL ERROR ---"
 }
 
@@ -45,9 +45,9 @@ func stringSetFrom (?lstringArray: [LocatedString] inArray) -> StringSet {
 
 //--------------------------------------------------------------------------------------------------
 
-proc checkUsefulEntities (let UsefulEntitiesGraph inUsefulEntitiesGraph,
-                          let [LocatedString] inRootEntities,
-                          let String _inProductDirectory) {
+proc checkUsefulEntities (let inUsefulEntitiesGraph : UsefulEntitiesGraph,
+                          let inRootEntities : [LocatedString],
+                          let _inProductDirectory : String) {
   if BuildOptionValue.checkEntityUsefulness, Application.errorCount == 0 then
   //--- Undefined nodes
     let undefinedNodeList = inUsefulEntitiesGraph.undefinedNodeKeyList
@@ -63,7 +63,7 @@ proc checkUsefulEntities (let UsefulEntitiesGraph inUsefulEntitiesGraph,
       let usefullEntitySet = stringSetFrom (!lstringArray: usefullEntityList)
       let allEntitySet = StringSet (!array: inUsefulEntitiesGraph.keyList)
       let unusedEntities = allEntitySet - usefullEntitySet
-      var UselessEntityLocationMap uselessEntityLocationMap = @()
+      var uselessEntityLocationMap : UselessEntityLocationMap = @()
       for key in unusedEntities do
         let loc = inUsefulEntitiesGraph.locationForKey (key)
         if loc == .nowhere then

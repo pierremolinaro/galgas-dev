@@ -33,15 +33,15 @@ filewrapper LibpmFileWrapper : "../libpm" {
 
 //--------------------------------------------------------------------------------------------------
 
-proc updateLIBPMatPath (let String inLIBPMPath ) {
+proc updateLIBPMatPath (let inLIBPMPath : String ) {
   let fw = LibpmFileWrapper.contents ()
 //--- Create directories
   for value in fw.allDirectoryPaths do
-    let String actualDirectory = inLIBPMPath + value
+    let actualDirectory : String = inLIBPMPath + value
     actualDirectory.makeDirectory ()
   end
 //--- Update text files
-  var StringSet allNeededFileSet = @()
+  var allNeededFileSet : StringSet = @()
   for value in fw.allTextFilePaths do
     let contents = fw.textFileContentsAtPath (value)
     let actualFilePath = inLIBPMPath + value
@@ -60,7 +60,7 @@ proc updateLIBPMatPath (let String inLIBPMPath ) {
     allNeededFileSet ++= value
   end
 //--- Remove useless files
-  var StringSet allActualFileSet = @()
+  var allActualFileSet : StringSet = @()
   for value in inLIBPMPath.regularFiles (true) do
     allActualFileSet ++= "/" + value
   end

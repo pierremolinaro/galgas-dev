@@ -21,8 +21,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction> (?!GalgasDeclarationAST ioDeclarations,
-                               !SemanticInstructionAST outInstruction) {
+  rule <semantic_instruction> (?!ioDeclarations : GalgasDeclarationAST,
+                               !outInstruction : SemanticInstructionAST) {
     $super$
     $.$
     $init$
@@ -43,11 +43,11 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class SuperInitInstructionAST : SemanticInstructionAST {
-  private let [ActualOutputArgumentAST] mActualParameterList
+  private let mActualParameterList : [ActualOutputArgumentAST]
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterInstructionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
+  override proc enterInstructionInSemanticContext (?!ioTypeMap : UnifiedTypeMap) {
     for expression in self.mActualParameterList do
       expression.mExpression.enterExpressionInSemanticContext (!?ioTypeMap)
     end
@@ -56,12 +56,12 @@ final class SuperInitInstructionAST : SemanticInstructionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticInstruction  (
-                        let LocatedString inUsefulnessCallerEntityName,
-                        ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                        let AnalysisContext inAnalysisContext,
-                        ?!UnifiedTypeMap ioTypeMap,
-                        ?![SemanticInstructionForGeneration] ioInstructionListForGeneration,
-                        ?!LocalVarManager ioVariableMap) {
+                        let inUsefulnessCallerEntityName : LocatedString,
+                        ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                        let inAnalysisContext : AnalysisContext,
+                        ?!ioTypeMap : UnifiedTypeMap,
+                        ?!ioInstructionListForGeneration : [SemanticInstructionForGeneration],
+                        ?!ioVariableMap : LocalVarManager) {
   //--- Check the call occurs in an class initializer
    if let selfAvailable = inAnalysisContext.selfAvailability as? available,
         selfAvailable.selfMutability == .initializer,
@@ -104,7 +104,7 @@ final class SuperInitInstructionAST : SemanticInstructionAST {
             !?expression
           )
           if formalArg.mFormalSelector.string != actualArg.mActualSelector.string then
-            let String s = "!" + if formalArg.mFormalSelector.string != ""
+            let s : String = "!" + if formalArg.mFormalSelector.string != ""
               then formalArg.mFormalSelector.string + ":"
               else ""
             end
@@ -138,19 +138,19 @@ final class SuperInitInstructionAST : SemanticInstructionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class SuperInitInstructionForGeneration : SemanticInstructionForGeneration {
-  private let Location mInstructionLocation
-  private let String mSuperInitializerSignature
-  private let [SemanticExpressionForGeneration] mActualParameterList
-  private let String mSuperTypeName
+  private let mInstructionLocation : Location
+  private let mSuperInitializerSignature : String
+  private let mActualParameterList : [SemanticExpressionForGeneration]
+  private let mSuperTypeName : String
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateInstruction (?!StringSet ioInclusionSet,
-                                       ?!U32 ioTemporaryVariableIndex,
-                                       ?!StringSet ioUnusedVariableCppNameSet,
-                                       let Bool _inGenerateSyntaxDirectedTranslationString,
-                                       ?!String ioGeneratedCode) {
-    var [String] getterArgumentCppNameList = @()
+  override proc generateInstruction (?!ioInclusionSet : StringSet,
+                                       ?!ioTemporaryVariableIndex : U32,
+                                       ?!ioUnusedVariableCppNameSet : StringSet,
+                                       let _inGenerateSyntaxDirectedTranslationString : Bool,
+                                       ?!ioGeneratedCode : String) {
+    var getterArgumentCppNameList : [String] = @()
     for expression in self.mActualParameterList do
       expression.generateExpression
         (!?ioGeneratedCode,

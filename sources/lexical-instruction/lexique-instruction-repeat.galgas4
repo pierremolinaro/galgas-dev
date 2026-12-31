@@ -24,15 +24,15 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_instruction> (?![LexicalInstructionAST] ioInstructionList) {
+  rule <lexical_instruction> (?!ioInstructionList : [LexicalInstructionAST]) {
     $repeat$
     let location = Location.here
-    var [LexicalInstructionAST] repeatedInstructionList = @()
+    var repeatedInstructionList : [LexicalInstructionAST] = @()
     repeat
     while
       <lexical_instruction> (!?repeatedInstructionList)
     end
-    var [LexicalWhileBranchAST] lexicalWhileBranchList = @()
+    var lexicalWhileBranchList : [LexicalWhileBranchAST] = @()
     repeat
       <repeat_while_branch> (!?lexicalWhileBranchList)
     while
@@ -47,11 +47,11 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <repeat_while_branch> (?![LexicalWhileBranchAST] ioLexicalWhileBranchList) {
+  rule <repeat_while_branch> (?!ioLexicalWhileBranchList : [LexicalWhileBranchAST]) {
     $while$
     <lexical_expression> (?let LexicalExpressionAST whileExpression)
     $:$
-    var [LexicalInstructionAST] whileInstructionList = @()
+    var whileInstructionList : [LexicalInstructionAST] = @()
     repeat
     while
       <lexical_instruction> (!?whileInstructionList)
@@ -68,14 +68,14 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class LexicalRepeatInstructionAST : LexicalInstructionAST {
-  private let [LexicalInstructionAST] mRepeatedInstructionList
-  private let [LexicalWhileBranchAST] mLexicalWhileBranchList
-  private let Location mLocation
+  private let mRepeatedInstructionList : [LexicalInstructionAST]
+  private let mLexicalWhileBranchList : [LexicalWhileBranchAST]
+  private let mLocation : Location
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalInstruction (?!LexiqueAnalysisContext ioLexiqueAnalysisContext,
-                                         ?!LexicalTagMap ioTagMap)  {
+  override proc checkLexicalInstruction (?!ioLexiqueAnalysisContext : LexiqueAnalysisContext,
+                                         ?!ioTagMap : LexicalTagMap)  {
     for lexicalWhileBranch in self.mLexicalWhileBranchList do
       lexicalWhileBranch.mWhileExpression.checkLexicalExpression (!?ioLexiqueAnalysisContext)
       var tagMap = LexicalTagMap (!overridenMap: ioTagMap)

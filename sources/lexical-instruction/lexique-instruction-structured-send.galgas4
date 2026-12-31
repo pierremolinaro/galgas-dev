@@ -24,8 +24,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <lexical_send_instruction> (!LexicalInstructionAST outInstruction) {
-    var [LexicalSendSearchAST] lexicalSendSearchList = @()
+  rule <lexical_send_instruction> (!outInstruction : LexicalInstructionAST) {
+    var lexicalSendSearchList : [LexicalSendSearchAST] = @()
     $#searchString$
     repeat
       $identifier$ (?let LocatedString attributeName)
@@ -36,7 +36,7 @@ syntax extension galgas4Syntax {
     while
       $#searchString$
     end
-    let LexicalSendDefaultActionAST lexicalSendDefaultAction
+    let lexicalSendDefaultAction : LexicalSendDefaultActionAST
     select
       $\$terminal\$$ (?let LocatedString defaultSentTerminal)
       lexicalSendDefaultAction = LexicalSendTerminalByDefaultAST (defaultSentTerminal)
@@ -60,13 +60,13 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class LexicalStructuredSendInstructionAST : LexicalInstructionAST {
-  private let [LexicalSendSearchAST] mLexicalSendSearchList
-  private let LexicalSendDefaultActionAST mLexicalSendDefaultAction
+  private let mLexicalSendSearchList : [LexicalSendSearchAST]
+  private let mLexicalSendDefaultAction : LexicalSendDefaultActionAST
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc checkLexicalInstruction (?!LexiqueAnalysisContext ioLexiqueAnalysisContext,
-                                         ?!LexicalTagMap _ioTagMap) {
+  override proc checkLexicalInstruction (?!ioLexiqueAnalysisContext : LexiqueAnalysisContext,
+                                         ?!_ioTagMap : LexicalTagMap) {
     for lexicalSendSearch in self.mLexicalSendSearchList do
       !?ioLexiqueAnalysisContext.mLexicalTokenListMap.setMShouldBeGeneratedForKey (true, lexicalSendSearch.mSearchListName.string)
       ioLexiqueAnalysisContext.mLexicalAttributeMap.searchKey (lexicalSendSearch.mAttributeName, ?*)

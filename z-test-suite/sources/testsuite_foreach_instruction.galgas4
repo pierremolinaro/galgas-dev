@@ -30,7 +30,7 @@ proc testsuite_foreach_instruction() {
     println ("  after")
   end
   println ("--- begin of foreach instruction test 3")
-  var U32 n = 0
+  var n : U32 = 0
   for s in strList
   while n < 2
   before
@@ -71,7 +71,7 @@ proc testsuite_foreach_instruction() {
     println ("  do '" + s + "' (idx: " + idx.string + ")")
   end
   println ("--- begin of foreach instruction test 7")
-  var StringSet set = []
+  var set : StringSet = []
   !?set.insert ("A")
   !?set.insert ("B")
   !?set.insert ("C")

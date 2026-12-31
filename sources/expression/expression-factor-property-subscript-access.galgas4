@@ -23,8 +23,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <factor> (?!GalgasDeclarationAST ioDeclarations,
-                !SemanticExpressionAST outExpression ) {
+  rule <factor> (?!ioDeclarations : GalgasDeclarationAST,
+                !outExpression : SemanticExpressionAST ) {
     <primary> (!?ioDeclarations, ?outExpression)
     repeat
     while
@@ -59,7 +59,7 @@ syntax extension galgas4Syntax {
           outExpression,
           getterName,
           expressionList,
-          startLocation.union (endLocation)
+          startLocation.unioning (endLocation)
         )
       end
     end
@@ -74,25 +74,25 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class StructPropertyAccessExpressionAST : SemanticExpressionAST {
-  private let Location operatorLocation
-  private let SemanticExpressionAST mExpression
-  private let LocatedString propertyName
+  private let operatorLocation : Location
+  private let mExpression : SemanticExpressionAST
+  private let propertyName : LocatedString
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterExpressionInSemanticContext (?!UnifiedTypeMap _ioTypeMap ) {
+  override proc enterExpressionInSemanticContext (?!_ioTypeMap : UnifiedTypeMap ) {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticExpression
-                      (?usefulnessCallerEntityName: let LocatedString inUsefulnessCallerEntityName,
-                      ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                      ?inferenceType: let UnifiedTypeMapEntry _inType,
-                      let AnalysisContext inAnalysisContext,
-                      ?!UnifiedTypeMap ioTypeMap,
-                      ?!LocalVarManager ioVariableMap,
-                      !SemanticExpressionForGeneration outExpressionGeneration ) {
+                      (?usefulnessCallerEntityName: let inUsefulnessCallerEntityName : LocatedString,
+                      ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                      ?inferenceType: let _inType : UnifiedTypeMapEntry,
+                      let inAnalysisContext : AnalysisContext,
+                      ?!ioTypeMap : UnifiedTypeMap,
+                      ?!ioVariableMap : LocalVarManager,
+                      !outExpressionGeneration : SemanticExpressionForGeneration ) {
   //--- Expression analysis
     self.mExpression.analyzeSemanticExpression
       (!usefulnessCallerEntityName: inUsefulnessCallerEntityName,
@@ -104,7 +104,7 @@ final class StructPropertyAccessExpressionAST : SemanticExpressionAST {
       ?let SemanticExpressionForGeneration exprGeneration
     )
   //--- Check field access availability
-    let UnifiedTypeMapEntry expressionType = exprGeneration.mResultType
+    let expressionType : UnifiedTypeMapEntry = exprGeneration.mResultType
     let propertyMap = expressionType.definition.propertyMap
     if let prop = propertyMap [self.propertyName] then
       if exprGeneration is SelfInExpressionForGeneration then
@@ -163,16 +163,16 @@ final class StructPropertyAccessExpressionAST : SemanticExpressionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class PropertyAccessExpressionForGeneration : SemanticExpressionForGeneration {
-  private let SemanticExpressionForGeneration expression
-  private let String structFieldName
+  private let expression : SemanticExpressionForGeneration
+  private let structFieldName : String
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateExpression (?!String ioGeneratedCode,
-                                      ?!StringSet ioInclusionSet,
-                                      ?!U32 ioTemporaryVariableIndex,
-                                      ?!StringSet ioUnusedVariableCppNameSet,
-                                      !String outCppExpression ) {
+  override proc generateExpression (?!ioGeneratedCode : String,
+                                      ?!ioInclusionSet : StringSet,
+                                      ?!ioTemporaryVariableIndex : U32,
+                                      ?!ioUnusedVariableCppNameSet : StringSet,
+                                      !outCppExpression : String ) {
     self.mResultType.addHeaderFileName (!?ioInclusionSet)
   //--- Operand
     self.expression.generateExpression
@@ -196,13 +196,13 @@ final class PropertyAccessExpressionForGeneration : SemanticExpressionForGenerat
 //--------------------------------------------------------------------------------------------------
 
 final class SubcriptReadAccessExpressionAST : SemanticExpressionAST {
-  private let SemanticExpressionAST mExpression
-  private let [ActualOutputArgumentAST] actualArgumentList
-  private let Location endOfArgsLocation
+  private let mExpression : SemanticExpressionAST
+  private let actualArgumentList : [ActualOutputArgumentAST]
+  private let endOfArgsLocation : Location
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc enterExpressionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
+  override proc enterExpressionInSemanticContext (?!ioTypeMap : UnifiedTypeMap) {
     for expression in self.actualArgumentList do
       expression.mExpression.enterExpressionInSemanticContext (!?ioTypeMap)
     end
@@ -211,13 +211,13 @@ final class SubcriptReadAccessExpressionAST : SemanticExpressionAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc analyzeSemanticExpression
-                                  (?usefulnessCallerEntityName: let LocatedString inUsefulnessCallerEntityName,
-                                  ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                  ?inferenceType: let UnifiedTypeMapEntry _inType,
-                                  let AnalysisContext inAnalysisContext,
-                                  ?!UnifiedTypeMap ioTypeMap,
-                                  ?!LocalVarManager ioVariableMap,
-                                  !SemanticExpressionForGeneration outExpression ) {
+                                  (?usefulnessCallerEntityName: let inUsefulnessCallerEntityName : LocatedString,
+                                  ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                                  ?inferenceType: let _inType : UnifiedTypeMapEntry,
+                                  let inAnalysisContext : AnalysisContext,
+                                  ?!ioTypeMap : UnifiedTypeMap,
+                                  ?!ioVariableMap : LocalVarManager,
+                                  !outExpression : SemanticExpressionForGeneration ) {
   //--- Receiver analysis
     self.mExpression.analyzeSemanticExpression
       (!usefulnessCallerEntityName: inUsefulnessCallerEntityName,
@@ -228,7 +228,7 @@ final class SubcriptReadAccessExpressionAST : SemanticExpressionAST {
       !?ioVariableMap,
       ?let SemanticExpressionForGeneration expression
     )
-    let UnifiedTypeMapEntry expressionType = expression.mResultType
+    let expressionType : UnifiedTypeMapEntry = expression.mResultType
   //--- subcript invocation signature
     let invocationSignature = self.actualArgumentList.subcriptSignature
   //--- Check subcript availability
@@ -253,7 +253,7 @@ final class SubcriptReadAccessExpressionAST : SemanticExpressionAST {
           !?expression
         )
         if formalArg.mFormalSelector.string != actualArg.mActualSelector.string then
-          let String s = "!" + if formalArg.mFormalSelector.string != ""
+          let s : String = "!" + if formalArg.mFormalSelector.string != ""
             then formalArg.mFormalSelector.string + ":"
             else ""
           end
@@ -282,17 +282,17 @@ final class SubcriptReadAccessExpressionAST : SemanticExpressionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class SubcriptReadAccessExpressionForGeneration : SemanticExpressionForGeneration {
-  private let SemanticExpressionForGeneration expression
-  private let String subcriptInvocationName
-  private let [SemanticExpressionForGeneration] actualExpressionList
+  private let expression : SemanticExpressionForGeneration
+  private let subcriptInvocationName : String
+  private let actualExpressionList : [SemanticExpressionForGeneration]
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateExpression (?!String ioGeneratedCode,
-                                      ?!StringSet ioInclusionSet,
-                                      ?!U32 ioTemporaryVariableIndex,
-                                      ?!StringSet ioUnusedVariableCppNameSet,
-                                      !String outCppExpression ) {
+  override proc generateExpression (?!ioGeneratedCode : String,
+                                      ?!ioInclusionSet : StringSet,
+                                      ?!ioTemporaryVariableIndex : U32,
+                                      ?!ioUnusedVariableCppNameSet : StringSet,
+                                      !outCppExpression : String ) {
     self.mResultType.addHeaderFileName (!?ioInclusionSet)
   //--- Operand
     self.expression.generateExpression
@@ -303,7 +303,7 @@ final class SubcriptReadAccessExpressionForGeneration : SemanticExpressionForGen
       ?let String operand
     )
   //--- subcript arments
-    var [String] subcriptArgumentList = @()
+    var subcriptArgumentList : [String] = @()
     for actualArg in self.actualExpressionList do
       actualArg.generateExpression (
         !?ioGeneratedCode,

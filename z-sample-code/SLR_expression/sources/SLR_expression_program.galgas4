@@ -4,5 +4,5 @@
 //  grammar SLR_expression_grammar () in inSourceFile
 //}
 
-proc buildProject (?sourceFilePath: String _inSourceFile) {
+proc buildProject (?sourceFilePath: _inSourceFile : String) {
 }

@@ -236,16 +236,16 @@ GGS_AccessControl extensionGetter_accessControl (const GGS_AccessControlAST & in
     break ;
   case GGS_AccessControlAST::Enumeration::enum_fileprivateAccess:
     {
-      GGS_Location extractedValue_4422_declarationLocation_0 ;
-      temp_0.getAssociatedValuesFor_fileprivateAccess (extractedValue_4422_declarationLocation_0) ;
-      result = GGS_AccessControl::class_func_fileprivateAccess (extractedValue_4422_declarationLocation_0  COMMA_SOURCE_FILE ("accessControl.galgas4", 122)) ;
+      GGS_Location extractedValue_4426_declarationLocation_0 ;
+      temp_0.getAssociatedValuesFor_fileprivateAccess (extractedValue_4426_declarationLocation_0) ;
+      result = GGS_AccessControl::class_func_fileprivateAccess (extractedValue_4426_declarationLocation_0  COMMA_SOURCE_FILE ("accessControl.galgas4", 122)) ;
     }
     break ;
   case GGS_AccessControlAST::Enumeration::enum_fileprivateSetAccess:
     {
-      GGS_Location extractedValue_4554_declarationLocation_0 ;
-      temp_0.getAssociatedValuesFor_fileprivateSetAccess (extractedValue_4554_declarationLocation_0) ;
-      result = GGS_AccessControl::class_func_fileprivateSetAccess (extractedValue_4554_declarationLocation_0  COMMA_SOURCE_FILE ("accessControl.galgas4", 124)) ;
+      GGS_Location extractedValue_4558_declarationLocation_0 ;
+      temp_0.getAssociatedValuesFor_fileprivateSetAccess (extractedValue_4558_declarationLocation_0) ;
+      result = GGS_AccessControl::class_func_fileprivateSetAccess (extractedValue_4558_declarationLocation_0  COMMA_SOURCE_FILE ("accessControl.galgas4", 124)) ;
     }
     break ;
   }
@@ -272,8 +272,8 @@ void extensionMethod_checkSetAccess (const GGS_AccessControl inObject,
     break ;
   case GGS_AccessControl::Enumeration::enum_protectedAccess:
     {
-      GGS_UnifiedTypeMapEntry extractedValue_5563_declaringType_0 ;
-      temp_0.getAssociatedValuesFor_protectedAccess (extractedValue_5563_declaringType_0) ;
+      GGS_UnifiedTypeMapEntry extractedValue_5571_declaringType_0 ;
+      temp_0.getAssociatedValuesFor_protectedAccess (extractedValue_5571_declaringType_0) ;
       switch (constinArgument_inOptionalCurrentType.enumValue ()) {
       case GGS_SelfAvailability::Enumeration::invalid:
         break ;
@@ -285,30 +285,30 @@ void extensionMethod_checkSetAccess (const GGS_AccessControl inObject,
         break ;
       case GGS_SelfAvailability::Enumeration::enum_available:
         {
-          GGS_UnifiedTypeMapEntry extractedValue_5742_t_0 ;
-          GGS_SelfMutability extractedValue_5745__1 ;
-          constinArgument_inOptionalCurrentType.getAssociatedValuesFor_available (extractedValue_5742_t_0, extractedValue_5745__1) ;
-          GGS_UnifiedTypeMapEntry var_currentType_5762 = extractedValue_5742_t_0 ;
-          GGS_Bool var_ok_5790 = GGS_Bool (ComparisonKind::equal, extensionGetter_typeName (extractedValue_5563_declaringType_0, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 155)).objectCompare (extensionGetter_typeName (var_currentType_5762, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 155)))) ;
-          bool loop_5850 = true ;
-          while (loop_5850) {
+          GGS_UnifiedTypeMapEntry extractedValue_5750_t_0 ;
+          GGS_SelfMutability extractedValue_5753__1 ;
+          constinArgument_inOptionalCurrentType.getAssociatedValuesFor_available (extractedValue_5750_t_0, extractedValue_5753__1) ;
+          GGS_UnifiedTypeMapEntry var_currentType_5770 = extractedValue_5750_t_0 ;
+          GGS_Bool var_ok_5798 = GGS_Bool (ComparisonKind::equal, extensionGetter_typeName (extractedValue_5571_declaringType_0, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 155)).objectCompare (extensionGetter_typeName (var_currentType_5770, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 155)))) ;
+          bool loop_5858 = true ;
+          while (loop_5858) {
             GalgasBool test_2 = GalgasBool::boolTrue ;
             if (GalgasBool::boolTrue == test_2) {
-              GGS_Bool test_3 = var_ok_5790.operator_not (SOURCE_FILE ("accessControl.galgas4", 156)) ;
+              GGS_Bool test_3 = var_ok_5798.operator_not (SOURCE_FILE ("accessControl.galgas4", 156)) ;
               if (GalgasBool::boolTrue == test_3.boolEnum ()) {
-                test_3 = GGS_Bool (ComparisonKind::notEqual, extensionGetter_definition (var_currentType_5762, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 156)).readProperty_superType ().objectCompare (GGS_UnifiedTypeMapEntry::class_func_null (SOURCE_FILE ("accessControl.galgas4", 156)))) ;
+                test_3 = GGS_Bool (ComparisonKind::notEqual, extensionGetter_definition (var_currentType_5770, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 156)).readProperty_superType ().objectCompare (GGS_UnifiedTypeMapEntry::class_func_null (SOURCE_FILE ("accessControl.galgas4", 156)))) ;
               }
               test_2 = test_3.boolEnum () ;
-              loop_5850 = test_2 == GalgasBool::boolTrue ;
-              if (loop_5850) {
-                var_currentType_5762 = extensionGetter_definition (var_currentType_5762, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 157)).readProperty_superType () ;
-                var_ok_5790 = GGS_Bool (ComparisonKind::equal, extensionGetter_typeName (extractedValue_5563_declaringType_0, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 158)).objectCompare (extensionGetter_typeName (var_currentType_5762, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 158)))) ;
+              loop_5858 = test_2 == GalgasBool::boolTrue ;
+              if (loop_5858) {
+                var_currentType_5770 = extensionGetter_definition (var_currentType_5770, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 157)).readProperty_superType () ;
+                var_ok_5798 = GGS_Bool (ComparisonKind::equal, extensionGetter_typeName (extractedValue_5571_declaringType_0, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 158)).objectCompare (extensionGetter_typeName (var_currentType_5770, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 158)))) ;
               }
             }
           }
           GalgasBool test_4 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_4) {
-            test_4 = var_ok_5790.operator_not (SOURCE_FILE ("accessControl.galgas4", 160)).boolEnum () ;
+            test_4 = var_ok_5798.operator_not (SOURCE_FILE ("accessControl.galgas4", 160)).boolEnum () ;
             if (GalgasBool::boolTrue == test_4) {
               GenericArray <FixItDescription> fixItArray5 ;
               inCompiler->emitSemanticError (constinArgument_inErrorLocation, GGS_String ("inaccessible property (due to 'protected' qualifier)"), fixItArray5  COMMA_SOURCE_FILE ("accessControl.galgas4", 161)) ;
@@ -321,8 +321,8 @@ void extensionMethod_checkSetAccess (const GGS_AccessControl inObject,
     break ;
   case GGS_AccessControl::Enumeration::enum_protectedSetAccess:
     {
-      GGS_UnifiedTypeMapEntry extractedValue_6214_declaringType_0 ;
-      temp_0.getAssociatedValuesFor_protectedSetAccess (extractedValue_6214_declaringType_0) ;
+      GGS_UnifiedTypeMapEntry extractedValue_6222_declaringType_0 ;
+      temp_0.getAssociatedValuesFor_protectedSetAccess (extractedValue_6222_declaringType_0) ;
       switch (constinArgument_inOptionalCurrentType.enumValue ()) {
       case GGS_SelfAvailability::Enumeration::invalid:
         break ;
@@ -334,30 +334,30 @@ void extensionMethod_checkSetAccess (const GGS_AccessControl inObject,
         break ;
       case GGS_SelfAvailability::Enumeration::enum_available:
         {
-          GGS_UnifiedTypeMapEntry extractedValue_6401_t_0 ;
-          GGS_SelfMutability extractedValue_6404__1 ;
-          constinArgument_inOptionalCurrentType.getAssociatedValuesFor_available (extractedValue_6401_t_0, extractedValue_6404__1) ;
-          GGS_UnifiedTypeMapEntry var_currentType_6421 = extractedValue_6401_t_0 ;
-          GGS_Bool var_ok_6449 = GGS_Bool (ComparisonKind::equal, extensionGetter_typeName (extractedValue_6214_declaringType_0, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 170)).objectCompare (extensionGetter_typeName (var_currentType_6421, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 170)))) ;
-          bool loop_6509 = true ;
-          while (loop_6509) {
+          GGS_UnifiedTypeMapEntry extractedValue_6409_t_0 ;
+          GGS_SelfMutability extractedValue_6412__1 ;
+          constinArgument_inOptionalCurrentType.getAssociatedValuesFor_available (extractedValue_6409_t_0, extractedValue_6412__1) ;
+          GGS_UnifiedTypeMapEntry var_currentType_6429 = extractedValue_6409_t_0 ;
+          GGS_Bool var_ok_6457 = GGS_Bool (ComparisonKind::equal, extensionGetter_typeName (extractedValue_6222_declaringType_0, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 170)).objectCompare (extensionGetter_typeName (var_currentType_6429, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 170)))) ;
+          bool loop_6517 = true ;
+          while (loop_6517) {
             GalgasBool test_7 = GalgasBool::boolTrue ;
             if (GalgasBool::boolTrue == test_7) {
-              GGS_Bool test_8 = var_ok_6449.operator_not (SOURCE_FILE ("accessControl.galgas4", 171)) ;
+              GGS_Bool test_8 = var_ok_6457.operator_not (SOURCE_FILE ("accessControl.galgas4", 171)) ;
               if (GalgasBool::boolTrue == test_8.boolEnum ()) {
-                test_8 = GGS_Bool (ComparisonKind::notEqual, extensionGetter_definition (var_currentType_6421, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 171)).readProperty_superType ().objectCompare (GGS_UnifiedTypeMapEntry::class_func_null (SOURCE_FILE ("accessControl.galgas4", 171)))) ;
+                test_8 = GGS_Bool (ComparisonKind::notEqual, extensionGetter_definition (var_currentType_6429, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 171)).readProperty_superType ().objectCompare (GGS_UnifiedTypeMapEntry::class_func_null (SOURCE_FILE ("accessControl.galgas4", 171)))) ;
               }
               test_7 = test_8.boolEnum () ;
-              loop_6509 = test_7 == GalgasBool::boolTrue ;
-              if (loop_6509) {
-                var_currentType_6421 = extensionGetter_definition (var_currentType_6421, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 172)).readProperty_superType () ;
-                var_ok_6449 = GGS_Bool (ComparisonKind::equal, extensionGetter_typeName (extractedValue_6214_declaringType_0, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 173)).objectCompare (extensionGetter_typeName (var_currentType_6421, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 173)))) ;
+              loop_6517 = test_7 == GalgasBool::boolTrue ;
+              if (loop_6517) {
+                var_currentType_6429 = extensionGetter_definition (var_currentType_6429, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 172)).readProperty_superType () ;
+                var_ok_6457 = GGS_Bool (ComparisonKind::equal, extensionGetter_typeName (extractedValue_6222_declaringType_0, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 173)).objectCompare (extensionGetter_typeName (var_currentType_6429, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 173)))) ;
               }
             }
           }
           GalgasBool test_9 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_9) {
-            test_9 = var_ok_6449.operator_not (SOURCE_FILE ("accessControl.galgas4", 175)).boolEnum () ;
+            test_9 = var_ok_6457.operator_not (SOURCE_FILE ("accessControl.galgas4", 175)).boolEnum () ;
             if (GalgasBool::boolTrue == test_9) {
               GenericArray <FixItDescription> fixItArray10 ;
               inCompiler->emitSemanticWarning (constinArgument_inErrorLocation, GGS_String ("inaccessible property (due to 'protected(set)' qualifier)"), fixItArray10  COMMA_SOURCE_FILE ("accessControl.galgas4", 176)) ;
@@ -370,8 +370,8 @@ void extensionMethod_checkSetAccess (const GGS_AccessControl inObject,
     break ;
   case GGS_AccessControl::Enumeration::enum_privateAccess:
     {
-      GGS_UnifiedTypeMapEntry extractedValue_6875_declaringType_0 ;
-      temp_0.getAssociatedValuesFor_privateAccess (extractedValue_6875_declaringType_0) ;
+      GGS_UnifiedTypeMapEntry extractedValue_6883_declaringType_0 ;
+      temp_0.getAssociatedValuesFor_privateAccess (extractedValue_6883_declaringType_0) ;
       switch (constinArgument_inOptionalCurrentType.enumValue ()) {
       case GGS_SelfAvailability::Enumeration::invalid:
         break ;
@@ -383,12 +383,12 @@ void extensionMethod_checkSetAccess (const GGS_AccessControl inObject,
         break ;
       case GGS_SelfAvailability::Enumeration::enum_available:
         {
-          GGS_UnifiedTypeMapEntry extractedValue_7052_currentType_0 ;
-          GGS_SelfMutability extractedValue_7065__1 ;
-          constinArgument_inOptionalCurrentType.getAssociatedValuesFor_available (extractedValue_7052_currentType_0, extractedValue_7065__1) ;
+          GGS_UnifiedTypeMapEntry extractedValue_7060_currentType_0 ;
+          GGS_SelfMutability extractedValue_7073__1 ;
+          constinArgument_inOptionalCurrentType.getAssociatedValuesFor_available (extractedValue_7060_currentType_0, extractedValue_7073__1) ;
           GalgasBool test_12 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_12) {
-            test_12 = GGS_Bool (ComparisonKind::notEqual, extensionGetter_typeName (extractedValue_6875_declaringType_0, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 184)).objectCompare (extensionGetter_typeName (extractedValue_7052_currentType_0, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 184)))).boolEnum () ;
+            test_12 = GGS_Bool (ComparisonKind::notEqual, extensionGetter_typeName (extractedValue_6883_declaringType_0, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 184)).objectCompare (extensionGetter_typeName (extractedValue_7060_currentType_0, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 184)))).boolEnum () ;
             if (GalgasBool::boolTrue == test_12) {
               GenericArray <FixItDescription> fixItArray13 ;
               inCompiler->emitSemanticError (constinArgument_inErrorLocation, GGS_String ("inaccessible property (due to 'private' qualifier)"), fixItArray13  COMMA_SOURCE_FILE ("accessControl.galgas4", 185)) ;
@@ -401,8 +401,8 @@ void extensionMethod_checkSetAccess (const GGS_AccessControl inObject,
     break ;
   case GGS_AccessControl::Enumeration::enum_privateSetAccess:
     {
-      GGS_UnifiedTypeMapEntry extractedValue_7269_declaringType_0 ;
-      temp_0.getAssociatedValuesFor_privateSetAccess (extractedValue_7269_declaringType_0) ;
+      GGS_UnifiedTypeMapEntry extractedValue_7277_declaringType_0 ;
+      temp_0.getAssociatedValuesFor_privateSetAccess (extractedValue_7277_declaringType_0) ;
       switch (constinArgument_inOptionalCurrentType.enumValue ()) {
       case GGS_SelfAvailability::Enumeration::invalid:
         break ;
@@ -414,12 +414,12 @@ void extensionMethod_checkSetAccess (const GGS_AccessControl inObject,
         break ;
       case GGS_SelfAvailability::Enumeration::enum_available:
         {
-          GGS_UnifiedTypeMapEntry extractedValue_7454_currentType_0 ;
-          GGS_SelfMutability extractedValue_7467__1 ;
-          constinArgument_inOptionalCurrentType.getAssociatedValuesFor_available (extractedValue_7454_currentType_0, extractedValue_7467__1) ;
+          GGS_UnifiedTypeMapEntry extractedValue_7462_currentType_0 ;
+          GGS_SelfMutability extractedValue_7475__1 ;
+          constinArgument_inOptionalCurrentType.getAssociatedValuesFor_available (extractedValue_7462_currentType_0, extractedValue_7475__1) ;
           GalgasBool test_15 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_15) {
-            test_15 = GGS_Bool (ComparisonKind::notEqual, extensionGetter_typeName (extractedValue_7269_declaringType_0, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 193)).objectCompare (extensionGetter_typeName (extractedValue_7454_currentType_0, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 193)))).boolEnum () ;
+            test_15 = GGS_Bool (ComparisonKind::notEqual, extensionGetter_typeName (extractedValue_7277_declaringType_0, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 193)).objectCompare (extensionGetter_typeName (extractedValue_7462_currentType_0, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 193)))).boolEnum () ;
             if (GalgasBool::boolTrue == test_15) {
               GenericArray <FixItDescription> fixItArray16 ;
               inCompiler->emitSemanticError (constinArgument_inErrorLocation, GGS_String ("inaccessible property (due to 'private(set)' qualifier)"), fixItArray16  COMMA_SOURCE_FILE ("accessControl.galgas4", 194)) ;
@@ -432,11 +432,11 @@ void extensionMethod_checkSetAccess (const GGS_AccessControl inObject,
     break ;
   case GGS_AccessControl::Enumeration::enum_fileprivateAccess:
     {
-      GGS_Location extractedValue_7677_declaringLocation_0 ;
-      temp_0.getAssociatedValuesFor_fileprivateAccess (extractedValue_7677_declaringLocation_0) ;
+      GGS_Location extractedValue_7685_declaringLocation_0 ;
+      temp_0.getAssociatedValuesFor_fileprivateAccess (extractedValue_7685_declaringLocation_0) ;
       GalgasBool test_17 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_17) {
-        test_17 = GGS_Bool (ComparisonKind::notEqual, extensionGetter_sourceFile (extractedValue_7677_declaringLocation_0, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 198)).objectCompare (extensionGetter_sourceFile (constinArgument_inErrorLocation, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 198)))).boolEnum () ;
+        test_17 = GGS_Bool (ComparisonKind::notEqual, extensionGetter_sourceFile (extractedValue_7685_declaringLocation_0, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 198)).objectCompare (extensionGetter_sourceFile (constinArgument_inErrorLocation, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 198)))).boolEnum () ;
         if (GalgasBool::boolTrue == test_17) {
           GenericArray <FixItDescription> fixItArray18 ;
           inCompiler->emitSemanticError (constinArgument_inErrorLocation, GGS_String ("inaccessible property (due to 'fileprivate' qualifier)"), fixItArray18  COMMA_SOURCE_FILE ("accessControl.galgas4", 199)) ;
@@ -446,11 +446,11 @@ void extensionMethod_checkSetAccess (const GGS_AccessControl inObject,
     break ;
   case GGS_AccessControl::Enumeration::enum_fileprivateSetAccess:
     {
-      GGS_Location extractedValue_7901_declaringLocation_0 ;
-      temp_0.getAssociatedValuesFor_fileprivateSetAccess (extractedValue_7901_declaringLocation_0) ;
+      GGS_Location extractedValue_7909_declaringLocation_0 ;
+      temp_0.getAssociatedValuesFor_fileprivateSetAccess (extractedValue_7909_declaringLocation_0) ;
       GalgasBool test_19 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_19) {
-        test_19 = GGS_Bool (ComparisonKind::notEqual, extensionGetter_sourceFile (extractedValue_7901_declaringLocation_0, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 202)).objectCompare (extensionGetter_sourceFile (constinArgument_inErrorLocation, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 202)))).boolEnum () ;
+        test_19 = GGS_Bool (ComparisonKind::notEqual, extensionGetter_sourceFile (extractedValue_7909_declaringLocation_0, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 202)).objectCompare (extensionGetter_sourceFile (constinArgument_inErrorLocation, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 202)))).boolEnum () ;
         if (GalgasBool::boolTrue == test_19) {
           GenericArray <FixItDescription> fixItArray20 ;
           inCompiler->emitSemanticError (constinArgument_inErrorLocation, GGS_String ("inaccessible property (due to 'fileprivate(set)' qualifier)"), fixItArray20  COMMA_SOURCE_FILE ("accessControl.galgas4", 203)) ;
@@ -483,8 +483,8 @@ void extensionMethod_checkGetAccess (const GGS_AccessControl inObject,
     break ;
   case GGS_AccessControl::Enumeration::enum_protectedAccess:
     {
-      GGS_UnifiedTypeMapEntry extractedValue_8468_declaringType_0 ;
-      temp_0.getAssociatedValuesFor_protectedAccess (extractedValue_8468_declaringType_0) ;
+      GGS_UnifiedTypeMapEntry extractedValue_8480_declaringType_0 ;
+      temp_0.getAssociatedValuesFor_protectedAccess (extractedValue_8480_declaringType_0) ;
       switch (constinArgument_inOptionalCurrentType.enumValue ()) {
       case GGS_SelfAvailability::Enumeration::invalid:
         break ;
@@ -496,30 +496,30 @@ void extensionMethod_checkGetAccess (const GGS_AccessControl inObject,
         break ;
       case GGS_SelfAvailability::Enumeration::enum_available:
         {
-          GGS_UnifiedTypeMapEntry extractedValue_8645_t_0 ;
-          GGS_SelfMutability extractedValue_8648__1 ;
-          constinArgument_inOptionalCurrentType.getAssociatedValuesFor_available (extractedValue_8645_t_0, extractedValue_8648__1) ;
-          GGS_UnifiedTypeMapEntry var_currentType_8665 = extractedValue_8645_t_0 ;
-          GGS_Bool var_ok_8693 = GGS_Bool (ComparisonKind::equal, extensionGetter_typeName (extractedValue_8468_declaringType_0, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 222)).objectCompare (extensionGetter_typeName (var_currentType_8665, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 222)))) ;
-          bool loop_8753 = true ;
-          while (loop_8753) {
+          GGS_UnifiedTypeMapEntry extractedValue_8657_t_0 ;
+          GGS_SelfMutability extractedValue_8660__1 ;
+          constinArgument_inOptionalCurrentType.getAssociatedValuesFor_available (extractedValue_8657_t_0, extractedValue_8660__1) ;
+          GGS_UnifiedTypeMapEntry var_currentType_8677 = extractedValue_8657_t_0 ;
+          GGS_Bool var_ok_8705 = GGS_Bool (ComparisonKind::equal, extensionGetter_typeName (extractedValue_8480_declaringType_0, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 222)).objectCompare (extensionGetter_typeName (var_currentType_8677, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 222)))) ;
+          bool loop_8765 = true ;
+          while (loop_8765) {
             GalgasBool test_2 = GalgasBool::boolTrue ;
             if (GalgasBool::boolTrue == test_2) {
-              GGS_Bool test_3 = var_ok_8693.operator_not (SOURCE_FILE ("accessControl.galgas4", 223)) ;
+              GGS_Bool test_3 = var_ok_8705.operator_not (SOURCE_FILE ("accessControl.galgas4", 223)) ;
               if (GalgasBool::boolTrue == test_3.boolEnum ()) {
-                test_3 = GGS_Bool (ComparisonKind::notEqual, extensionGetter_definition (var_currentType_8665, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 223)).readProperty_superType ().objectCompare (GGS_UnifiedTypeMapEntry::class_func_null (SOURCE_FILE ("accessControl.galgas4", 223)))) ;
+                test_3 = GGS_Bool (ComparisonKind::notEqual, extensionGetter_definition (var_currentType_8677, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 223)).readProperty_superType ().objectCompare (GGS_UnifiedTypeMapEntry::class_func_null (SOURCE_FILE ("accessControl.galgas4", 223)))) ;
               }
               test_2 = test_3.boolEnum () ;
-              loop_8753 = test_2 == GalgasBool::boolTrue ;
-              if (loop_8753) {
-                var_currentType_8665 = extensionGetter_definition (var_currentType_8665, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 224)).readProperty_superType () ;
-                var_ok_8693 = GGS_Bool (ComparisonKind::equal, extensionGetter_typeName (extractedValue_8468_declaringType_0, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 225)).objectCompare (extensionGetter_typeName (var_currentType_8665, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 225)))) ;
+              loop_8765 = test_2 == GalgasBool::boolTrue ;
+              if (loop_8765) {
+                var_currentType_8677 = extensionGetter_definition (var_currentType_8677, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 224)).readProperty_superType () ;
+                var_ok_8705 = GGS_Bool (ComparisonKind::equal, extensionGetter_typeName (extractedValue_8480_declaringType_0, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 225)).objectCompare (extensionGetter_typeName (var_currentType_8677, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 225)))) ;
               }
             }
           }
           GalgasBool test_4 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_4) {
-            test_4 = var_ok_8693.operator_not (SOURCE_FILE ("accessControl.galgas4", 227)).boolEnum () ;
+            test_4 = var_ok_8705.operator_not (SOURCE_FILE ("accessControl.galgas4", 227)).boolEnum () ;
             if (GalgasBool::boolTrue == test_4) {
               GenericArray <FixItDescription> fixItArray5 ;
               inCompiler->emitSemanticError (constinArgument_inErrorLocation, GGS_String ("inaccessible property (due to 'protected' qualifier)"), fixItArray5  COMMA_SOURCE_FILE ("accessControl.galgas4", 228)) ;
@@ -532,8 +532,8 @@ void extensionMethod_checkGetAccess (const GGS_AccessControl inObject,
     break ;
   case GGS_AccessControl::Enumeration::enum_privateAccess:
     {
-      GGS_UnifiedTypeMapEntry extractedValue_9112_declaringType_0 ;
-      temp_0.getAssociatedValuesFor_privateAccess (extractedValue_9112_declaringType_0) ;
+      GGS_UnifiedTypeMapEntry extractedValue_9124_declaringType_0 ;
+      temp_0.getAssociatedValuesFor_privateAccess (extractedValue_9124_declaringType_0) ;
       switch (constinArgument_inOptionalCurrentType.enumValue ()) {
       case GGS_SelfAvailability::Enumeration::invalid:
         break ;
@@ -545,12 +545,12 @@ void extensionMethod_checkGetAccess (const GGS_AccessControl inObject,
         break ;
       case GGS_SelfAvailability::Enumeration::enum_available:
         {
-          GGS_UnifiedTypeMapEntry extractedValue_9289_currentType_0 ;
-          GGS_SelfMutability extractedValue_9302__1 ;
-          constinArgument_inOptionalCurrentType.getAssociatedValuesFor_available (extractedValue_9289_currentType_0, extractedValue_9302__1) ;
+          GGS_UnifiedTypeMapEntry extractedValue_9301_currentType_0 ;
+          GGS_SelfMutability extractedValue_9314__1 ;
+          constinArgument_inOptionalCurrentType.getAssociatedValuesFor_available (extractedValue_9301_currentType_0, extractedValue_9314__1) ;
           GalgasBool test_7 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_7) {
-            test_7 = GGS_Bool (ComparisonKind::notEqual, extensionGetter_typeName (extractedValue_9112_declaringType_0, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 236)).objectCompare (extensionGetter_typeName (extractedValue_9289_currentType_0, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 236)))).boolEnum () ;
+            test_7 = GGS_Bool (ComparisonKind::notEqual, extensionGetter_typeName (extractedValue_9124_declaringType_0, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 236)).objectCompare (extensionGetter_typeName (extractedValue_9301_currentType_0, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 236)))).boolEnum () ;
             if (GalgasBool::boolTrue == test_7) {
               GenericArray <FixItDescription> fixItArray8 ;
               inCompiler->emitSemanticError (constinArgument_inErrorLocation, GGS_String ("inaccessible property (due to 'private' qualifier)"), fixItArray8  COMMA_SOURCE_FILE ("accessControl.galgas4", 237)) ;
@@ -563,11 +563,11 @@ void extensionMethod_checkGetAccess (const GGS_AccessControl inObject,
     break ;
   case GGS_AccessControl::Enumeration::enum_fileprivateAccess:
     {
-      GGS_Location extractedValue_9507_declaringLocation_0 ;
-      temp_0.getAssociatedValuesFor_fileprivateAccess (extractedValue_9507_declaringLocation_0) ;
+      GGS_Location extractedValue_9519_declaringLocation_0 ;
+      temp_0.getAssociatedValuesFor_fileprivateAccess (extractedValue_9519_declaringLocation_0) ;
       GalgasBool test_9 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_9) {
-        test_9 = GGS_Bool (ComparisonKind::notEqual, extensionGetter_sourceFile (extractedValue_9507_declaringLocation_0, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 241)).objectCompare (extensionGetter_sourceFile (constinArgument_inErrorLocation, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 241)))).boolEnum () ;
+        test_9 = GGS_Bool (ComparisonKind::notEqual, extensionGetter_sourceFile (extractedValue_9519_declaringLocation_0, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 241)).objectCompare (extensionGetter_sourceFile (constinArgument_inErrorLocation, inCompiler COMMA_SOURCE_FILE ("accessControl.galgas4", 241)))).boolEnum () ;
         if (GalgasBool::boolTrue == test_9) {
           GenericArray <FixItDescription> fixItArray10 ;
           inCompiler->emitSemanticError (constinArgument_inErrorLocation, GGS_String ("inaccessible property (due to 'fileprivate' qualifier)"), fixItArray10  COMMA_SOURCE_FILE ("accessControl.galgas4", 242)) ;
@@ -2857,39 +2857,39 @@ void extensionMethod_buildPropertyInitializationCode (const GGS__5B_PropertyInCo
   outArgument_outUnusedVariableCppNameSet.drop () ; // Release 'out' argument
   outArgument_outInitializationCode.drop () ; // Release 'out' argument
   outArgument_outInitializationCode = GGS_String::makeEmptyString () ;
-  GGS_StringSet var_inclusionSet_4489 = GGS_StringSet::init (HERE) ;
-  GGS_U_33__32_ var_temporaryVariableIndex_4527 = GGS_U_33__32_ (uint32_t (0U)) ;
-  GGS_StringSet temp_0 = GGS_StringSet::init (SOURCE_FILE ("declaration-property.galgas4", 114)) ;
-  temp_0.plusPlusAssignOperation (function_gCompilerCppName (inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("declaration-property.galgas4", 114)) ;
+  GGS_StringSet var_inclusionSet_4398 = GGS_StringSet::init (HERE) ;
+  GGS_U_33__32_ var_temporaryVariableIndex_4432 = GGS_U_33__32_ (uint32_t (0U)) ;
+  GGS_StringSet temp_0 = GGS_StringSet::init (SOURCE_FILE ("declaration-property.galgas4", 109)) ;
+  temp_0.plusPlusAssignOperation (function_gCompilerCppName (inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("declaration-property.galgas4", 109)) ;
   outArgument_outUnusedVariableCppNameSet = temp_0 ;
   const GGS__5B_PropertyInCollectionAST_5D_ temp_1 = inObject ;
-  UpEnumerator__5B_PropertyInCollectionAST_5D_ enumerator_4633 (temp_1) ;
-  while (enumerator_4633.hasCurrentObject ()) {
-    switch (enumerator_4633.current (HERE).readProperty_initialization ().enumValue ()) {
+  UpEnumerator__5B_PropertyInCollectionAST_5D_ enumerator_4544 (temp_1) ;
+  while (enumerator_4544.hasCurrentObject ()) {
+    switch (enumerator_4544.current (HERE).readProperty_initialization ().enumValue ()) {
     case GGS_PropertyInCollectionInitializationAST::Enumeration::invalid:
       break ;
     case GGS_PropertyInCollectionInitializationAST::Enumeration::enum_none:
       break ;
     case GGS_PropertyInCollectionInitializationAST::Enumeration::enum_some:
       {
-        GGS_SemanticExpressionAST extractedValue_4706_expressionAST_0 ;
-        enumerator_4633.current (HERE).readProperty_initialization ().getAssociatedValuesFor_some (extractedValue_4706_expressionAST_0) ;
-        GGS_LocalVarManager var_variableMap_4733 = GGS_LocalVarManager::init_21_ (constinArgument_inSemanticContext.readProperty_mGlobalConstantMap (), inCompiler COMMA_HERE) ;
-        GGS_AnalysisContext var_analysisContext_4828 = GGS_AnalysisContext::init_21__21__21_selfObjectCppName_21_selfAvailability_21_selfObjectCppPrefixForAccessingProperty (constinArgument_inSemanticContext, constinArgument_inPredefinedTypes, GGS_String::makeEmptyString (), GGS_SelfAvailability::class_func_none (SOURCE_FILE ("declaration-property.galgas4", 124)), GGS_String::makeEmptyString (), inCompiler COMMA_HERE) ;
-        GGS_UnifiedTypeMapEntry var_propertyType_5040 = extensionGetter_typeMapEntryForLKey (ioArgument_ioTypeMap, enumerator_4633.current (HERE).readProperty_typeName (), inCompiler COMMA_SOURCE_FILE ("declaration-property.galgas4", 127)) ;
-        GGS_SemanticExpressionForGeneration var_expression_5400 ;
-        callExtensionMethod_analyzeSemanticExpression ((cPtr_SemanticExpressionAST *) extractedValue_4706_expressionAST_0.ptr (), constinArgument_inTypeNameForUsefulness, ioArgument_ioUsefulEntitiesGraph, var_propertyType_5040, var_analysisContext_4828, ioArgument_ioTypeMap, var_variableMap_4733, var_expression_5400, inCompiler COMMA_SOURCE_FILE ("declaration-property.galgas4", 128)) ;
+        GGS_SemanticExpressionAST extractedValue_4617_expressionAST_0 ;
+        enumerator_4544.current (HERE).readProperty_initialization ().getAssociatedValuesFor_some (extractedValue_4617_expressionAST_0) ;
+        GGS_LocalVarManager var_variableMap_4644 = GGS_LocalVarManager::init_21_ (constinArgument_inSemanticContext.readProperty_mGlobalConstantMap (), inCompiler COMMA_HERE) ;
+        GGS_AnalysisContext var_analysisContext_4723 = GGS_AnalysisContext::init_21__21__21_selfObjectCppName_21_selfAvailability_21_selfObjectCppPrefixForAccessingProperty (constinArgument_inSemanticContext, constinArgument_inPredefinedTypes, GGS_String::makeEmptyString (), GGS_SelfAvailability::class_func_none (SOURCE_FILE ("declaration-property.galgas4", 119)), GGS_String::makeEmptyString (), inCompiler COMMA_HERE) ;
+        GGS_UnifiedTypeMapEntry var_propertyType_4953 = extensionGetter_typeMapEntryForLKey (ioArgument_ioTypeMap, enumerator_4544.current (HERE).readProperty_typeName (), inCompiler COMMA_SOURCE_FILE ("declaration-property.galgas4", 122)) ;
+        GGS_SemanticExpressionForGeneration var_expression_5313 ;
+        callExtensionMethod_analyzeSemanticExpression ((cPtr_SemanticExpressionAST *) extractedValue_4617_expressionAST_0.ptr (), constinArgument_inTypeNameForUsefulness, ioArgument_ioUsefulEntitiesGraph, var_propertyType_4953, var_analysisContext_4723, ioArgument_ioTypeMap, var_variableMap_4644, var_expression_5313, inCompiler COMMA_SOURCE_FILE ("declaration-property.galgas4", 123)) ;
         {
-        routine_checkAssignmentTypeWithImplicitGetterCall_3F_targetType_3F_sourceType_3F__26_ (var_propertyType_5040, var_expression_5400.readProperty_mResultType (), enumerator_4633.current (HERE).readProperty_name ().readProperty_location (), var_expression_5400, inCompiler  COMMA_SOURCE_FILE ("declaration-property.galgas4", 138)) ;
+        routine_checkAssignmentTypeWithImplicitGetterCall_3F_targetType_3F_sourceType_3F__26_ (var_propertyType_4953, var_expression_5313.readProperty_mResultType (), enumerator_4544.current (HERE).readProperty_name ().readProperty_location (), var_expression_5313, inCompiler  COMMA_SOURCE_FILE ("declaration-property.galgas4", 133)) ;
         }
-        GGS_String var_sourceVar_5836 ;
-        callExtensionMethod_generateExpression ((cPtr_SemanticExpressionForGeneration *) var_expression_5400.ptr (), outArgument_outInitializationCode, var_inclusionSet_4489, var_temporaryVariableIndex_4527, outArgument_outUnusedVariableCppNameSet, var_sourceVar_5836, inCompiler COMMA_SOURCE_FILE ("declaration-property.galgas4", 144)) ;
-        outArgument_outInitializationCode.plusAssignOperation(GGS_String ("  mProperty_").add_operation (enumerator_4633.current (HERE).readProperty_name ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-property.galgas4", 151)), inCompiler COMMA_SOURCE_FILE ("declaration-property.galgas4", 151)), inCompiler  COMMA_SOURCE_FILE ("declaration-property.galgas4", 151)) ;
-        outArgument_outInitializationCode.plusAssignOperation(GGS_String (" = ").add_operation (var_sourceVar_5836, inCompiler COMMA_SOURCE_FILE ("declaration-property.galgas4", 152)).add_operation (GGS_String (" ;\n"), inCompiler COMMA_SOURCE_FILE ("declaration-property.galgas4", 152)), inCompiler  COMMA_SOURCE_FILE ("declaration-property.galgas4", 152)) ;
+        GGS_String var_sourceVar_5749 ;
+        callExtensionMethod_generateExpression ((cPtr_SemanticExpressionForGeneration *) var_expression_5313.ptr (), outArgument_outInitializationCode, var_inclusionSet_4398, var_temporaryVariableIndex_4432, outArgument_outUnusedVariableCppNameSet, var_sourceVar_5749, inCompiler COMMA_SOURCE_FILE ("declaration-property.galgas4", 139)) ;
+        outArgument_outInitializationCode.plusAssignOperation(GGS_String ("  mProperty_").add_operation (enumerator_4544.current (HERE).readProperty_name ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("declaration-property.galgas4", 146)), inCompiler COMMA_SOURCE_FILE ("declaration-property.galgas4", 146)), inCompiler  COMMA_SOURCE_FILE ("declaration-property.galgas4", 146)) ;
+        outArgument_outInitializationCode.plusAssignOperation(GGS_String (" = ").add_operation (var_sourceVar_5749, inCompiler COMMA_SOURCE_FILE ("declaration-property.galgas4", 147)).add_operation (GGS_String (" ;\n"), inCompiler COMMA_SOURCE_FILE ("declaration-property.galgas4", 147)), inCompiler  COMMA_SOURCE_FILE ("declaration-property.galgas4", 147)) ;
       }
       break ;
     }
-    enumerator_4633.gotoNextObject () ;
+    enumerator_4544.gotoNextObject () ;
   }
 }
 
@@ -14314,10 +14314,10 @@ GGS_String extensionGetter_initializerSignature (const GGS__5B_TypeNameFormalPar
   GGS_String result ; // Returned variable
   result = GGS_String ("init") ;
   const GGS__5B_TypeNameFormalParameterName_5D_ temp_0 = inObject ;
-  UpEnumerator__5B_TypeNameFormalParameterName_5D_ enumerator_7587 (temp_0) ;
-  while (enumerator_7587.hasCurrentObject ()) {
-    result.plusAssignOperation(GGS_String ("!").add_operation (enumerator_7587.current (HERE).readProperty_mFormalSelector ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-type-extern.galgas4", 196)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-extern.galgas4", 196)) ;
-    enumerator_7587.gotoNextObject () ;
+  UpEnumerator__5B_TypeNameFormalParameterName_5D_ enumerator_7627 (temp_0) ;
+  while (enumerator_7627.hasCurrentObject ()) {
+    result.plusAssignOperation(GGS_String ("!").add_operation (enumerator_7627.current (HERE).readProperty_mFormalSelector ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-type-extern.galgas4", 196)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-extern.galgas4", 196)) ;
+    enumerator_7627.gotoNextObject () ;
   }
 //---
   return result ;

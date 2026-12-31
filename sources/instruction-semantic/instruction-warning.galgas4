@@ -20,9 +20,9 @@
 //--------------------------------------------------------------------------------------------------
 
 final class WarningInstructionAST : SemanticInstructionAST {
-  public let SemanticExpressionAST mLocationExpression
-  public let SemanticExpressionAST mMessageExpression
-  public let [FixitElementAST] mFixitListAST
+  public let mLocationExpression : SemanticExpressionAST
+  public let mMessageExpression : SemanticExpressionAST
+  public let mFixitListAST : [FixitElementAST]
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -33,8 +33,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <semantic_instruction> (?!GalgasDeclarationAST ioDeclarations,
-                               !SemanticInstructionAST outInstruction) {
+  rule <semantic_instruction> (?!ioDeclarations : GalgasDeclarationAST,
+                               !outInstruction : SemanticInstructionAST) {
     $warning$
     let instructionLocation = Location.here
     <expression> (!?ioDeclarations, ?let SemanticExpressionAST mReceiverExpression)
@@ -57,7 +57,7 @@ syntax extension galgas4Syntax {
 //! CONTEXT
 //--------------------------------------------------------------------------------------------------
 
-override proc WarningInstructionAST.enterInstructionInSemanticContext (?!UnifiedTypeMap ioTypeMap) {
+override proc WarningInstructionAST.enterInstructionInSemanticContext (?!ioTypeMap : UnifiedTypeMap) {
   self.mLocationExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   self.mMessageExpression.enterExpressionInSemanticContext (!?ioTypeMap)
   self.mFixitListAST.enterFixItListInSemanticContext (!?ioTypeMap)
@@ -68,12 +68,12 @@ override proc WarningInstructionAST.enterInstructionInSemanticContext (?!Unified
 //--------------------------------------------------------------------------------------------------
 
 override proc WarningInstructionAST.analyzeSemanticInstruction (
-                        let LocatedString inUsefulnessCallerEntityName,
-                        ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                        let AnalysisContext inAnalysisContext,
-                        ?!UnifiedTypeMap ioTypeMap,
-                        ?![SemanticInstructionForGeneration] ioInstructionListForGeneration,
-                        ?!LocalVarManager ioVariableMap) {
+                        let inUsefulnessCallerEntityName : LocatedString,
+                        ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                        let inAnalysisContext : AnalysisContext,
+                        ?!ioTypeMap : UnifiedTypeMap,
+                        ?!ioInstructionListForGeneration : [SemanticInstructionForGeneration],
+                        ?!ioVariableMap : LocalVarManager) {
 //---
   analyzeErrorOrWarningInstruction (
     inUsefulnessCallerEntityName,
@@ -104,19 +104,19 @@ override proc WarningInstructionAST.analyzeSemanticInstruction (
 //--------------------------------------------------------------------------------------------------
 
 final class WarningInstructionForGeneration : SemanticInstructionForGeneration {
-  public let Location mInstructionLocation
-  public let SemanticExpressionForGeneration mReceiverExpression
-  public let SemanticExpressionForGeneration mWarningExpression
-  public let [FixitElementForGeneration] mFixitListForGeneration
+  public let mInstructionLocation : Location
+  public let mReceiverExpression : SemanticExpressionForGeneration
+  public let mWarningExpression : SemanticExpressionForGeneration
+  public let mFixitListForGeneration : [FixitElementForGeneration]
 }
 
 //·································································································
 
-override proc WarningInstructionForGeneration.generateInstruction (?!StringSet ioInclusionSet,
-                                     ?!U32 ioTemporaryVariableIndex,
-                                     ?!StringSet ioUnusedVariableCppNameSet,
-                                     let Bool inGenerateSyntaxDirectedTranslationString,
-                                     ?!String ioGeneratedCode) {
+override proc WarningInstructionForGeneration.generateInstruction (?!ioInclusionSet : StringSet,
+                                     ?!ioTemporaryVariableIndex : U32,
+                                     ?!ioUnusedVariableCppNameSet : StringSet,
+                                     let inGenerateSyntaxDirectedTranslationString : Bool,
+                                     ?!ioGeneratedCode : String) {
 //--- Receiver expression
   self.mReceiverExpression.generateExpression (!?ioGeneratedCode, !?ioInclusionSet, !?ioTemporaryVariableIndex, !?ioUnusedVariableCppNameSet, ?let receiverCppVarName)
 //--- Receiver expression

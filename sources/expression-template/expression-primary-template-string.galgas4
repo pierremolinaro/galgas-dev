@@ -26,8 +26,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <primary> (?!GalgasDeclarationAST ioDeclarations,
-                  !SemanticExpressionAST outExpression) {
+  rule <primary> (?!ioDeclarations : GalgasDeclarationAST,
+                  !outExpression : SemanticExpressionAST) {
     $"""string#($ (?let openingString)
     <template_string_instruction> (!?ioDeclarations, ?let firstInstruction)
     <template_string_instruction_list> (!?ioDeclarations, ?let followingInstructionList)
@@ -58,13 +58,13 @@ final class TemplateStringExpressionAST : SemanticExpressionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let LocatedString inUsefulnessCallerEntityName,
-                                           ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                           ?inferenceType: let UnifiedTypeMapEntry _inType,
-                                           let AnalysisContext inAnalysisContext,
-                                           ?!UnifiedTypeMap ioTypeMap,
-                                           ?!LocalVarManager ioVariableMap,
-                                           !SemanticExpressionForGeneration outExpression) {
+  override proc analyzeSemanticExpression (?usefulnessCallerEntityName: let inUsefulnessCallerEntityName : LocatedString,
+                                           ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                                           ?inferenceType: let _inType : UnifiedTypeMapEntry,
+                                           let inAnalysisContext : AnalysisContext,
+                                           ?!ioTypeMap : UnifiedTypeMap,
+                                           ?!ioVariableMap : LocalVarManager,
+                                           !outExpression : SemanticExpressionForGeneration) {
    let lines = self.mOpeningString.string.componentsSeparatedByString ('\n')
    if lines.count < 2 then
      error self.mOpeningString : "a template opening string should contain almost 2 lines" spoil outExpression
@@ -100,17 +100,17 @@ final class TemplateStringExpressionAST : SemanticExpressionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class TemplateStringExpressionForGeneration : SemanticExpressionForGeneration {
-  private let String mOpeningString
-  private let [TemplateStringInstructionForGeneration] mInstructionList
-  private let String mClosingString
+  private let mOpeningString : String
+  private let mInstructionList : [TemplateStringInstructionForGeneration]
+  private let mClosingString : String
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc generateExpression (?!String ioGeneratedCode,
-                                    ?!StringSet ioInclusionSet,
-                                    ?!U32 ioTemporaryVariableIndex,
-                                    ?!StringSet ioUnusedVariableCppNameSet,
-                                    !String outCppExpression) {
+  override proc generateExpression (?!ioGeneratedCode : String,
+                                    ?!ioInclusionSet : StringSet,
+                                    ?!ioTemporaryVariableIndex : U32,
+                                    ?!ioUnusedVariableCppNameSet : StringSet,
+                                    !outCppExpression : String) {
     !?ioUnusedVariableCppNameSet.removeKey (gCompilerCppName)
     let varName = "str" + ioTemporaryVariableIndex.string
     let columnVarName = "column" + ioTemporaryVariableIndex.string

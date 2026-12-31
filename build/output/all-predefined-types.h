@@ -2182,9 +2182,9 @@ class GGS_Location {
   public: class GGS_String getter_startLocationString (Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_Location getter_union (const class GGS_Location & constinOperand0,
-                                           Compiler * inCompiler
-                                           COMMA_LOCATION_ARGS) const ;
+  public: class GGS_Location getter_unioning (const class GGS_Location & constinOperand0,
+                                              Compiler * inCompiler
+                                              COMMA_LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts

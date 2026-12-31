@@ -21,10 +21,10 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-proc generateMakefileMinGWOnMacOSXTarget (let String inProjectDirectory,
-                                          ?buildDirName: let String inBuildDirectoryName,
-                                          let String inProjectName) {
-  let String dir = inProjectDirectory + "/makefile-win32-on-macosx"
+proc generateMakefileMinGWOnMacOSXTarget (let inProjectDirectory : String,
+                                          ?buildDirName: let inBuildDirectoryName : String,
+                                          let inProjectName : String) {
+  let dir : String = inProjectDirectory + "/makefile-win32-on-macosx"
   dir.makeDirectory ()
   let s1 = build_win32_on_mac (inProjectName, inBuildDirectoryName)
   s1.writeToExecutableFileWhenDifferentContents (dir + "/build.py", ?*)

@@ -23,7 +23,7 @@ func makeEmbeddedTypeLName (?outer: let LocatedString inOuterTypeName,
                             ?inner: let LocatedString inInnerTypeName) -> LocatedString {
   result = @(
     makeEmbeddedTypeName (!outer: inOuterTypeName, !inner: inInnerTypeName.string),
-    inOuterTypeName.location.union (inInnerTypeName)
+    inOuterTypeName.location.unioning (inInnerTypeName)
   )
 }
 
@@ -85,8 +85,8 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <type_definition> (?!GalgasDeclarationAST ioDeclarations,
-                          !LocatedString outTypeName) {
+  rule <type_definition> (?!ioDeclarations : GalgasDeclarationAST,
+                          !outTypeName : LocatedString) {
     <simple_type_definition> (!?ioDeclarations, ?outTypeName)
     repeat
     while
@@ -117,16 +117,17 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <simple_type_definition> (?!GalgasDeclarationAST _ioDeclarations,
-                                !LocatedString outTypeName) {
+  rule <simple_type_definition> (?!_ioDeclarations : GalgasDeclarationAST,
+                                !outTypeName : LocatedString) {
     $@type$ (?outTypeName)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <simple_type_definition> (?!GalgasDeclarationAST ioDeclarations,
-                                 !LocatedString outTypeName) {
+  rule <simple_type_definition> (?!ioDeclarations : GalgasDeclarationAST,
+                                 !outTypeName : LocatedString) {
     $[$
+    let start = Location.here
     <type_definition> (!?ioDeclarations, ?outTypeName)
     select
       let elementTypeName = outTypeName
@@ -157,21 +158,22 @@ syntax extension galgas4Syntax {
       end
     end
     $]$
+    outTypeName.location = start.unioning (.here)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <simple_type_definition> (?!GalgasDeclarationAST ioDeclarations,
-                                !LocatedString outTypeName) {
-    $($
-    repeat
-      <type_definition> (!?ioDeclarations, ?outTypeName)
-    while
-      $,$
-    end
-    error .here : "Not handled yet"
-    $)$
-  }
+//  rule <simple_type_definition> (?!ioDeclarations : GalgasDeclarationAST,
+//                                !outTypeName : LocatedString) {
+//    $($
+//    repeat
+//      <type_definition> (!?ioDeclarations, ?outTypeName)
+//    while
+//      $,$
+//    end
+//    error .here : "Not handled yet"
+//    $)$
+//  }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

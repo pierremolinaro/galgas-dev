@@ -24,7 +24,7 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <acces_control> (!AccessControlAST outAccessControl) {
+  rule <acces_control> (!outAccessControl : AccessControlAST) {
     select
       outAccessControl = .publicAccess
     or
@@ -89,7 +89,7 @@ enum AccessControlAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  proc checkCompatibilityWithLet (let Location inLocation) {
+  proc checkCompatibilityWithLet (let inLocation : Location) {
     switch self
     case publicAccess :
     case protectedAccess :
@@ -142,8 +142,8 @@ enum AccessControl {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  proc checkSetAccess (let SelfAvailability inOptionalCurrentType,
-                       let Location inErrorLocation) {
+  proc checkSetAccess (let inOptionalCurrentType : SelfAvailability,
+                       let inErrorLocation : Location) {
     switch self
     case publicAccess :
     case protectedAccess (declaringType) :
@@ -207,8 +207,8 @@ enum AccessControl {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  proc checkGetAccess (let SelfAvailability inOptionalCurrentType,
-                       let Location inErrorLocation) {
+  proc checkGetAccess (let inOptionalCurrentType : SelfAvailability,
+                       let inErrorLocation : Location) {
     switch self
     case publicAccess :
     case protectedSetAccess (*) :

@@ -21,12 +21,12 @@ syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <syntax_instruction> (?!GalgasDeclarationAST ioDeclarations,
-                            !SyntaxInstructionAST outInstruction ) {
+  rule <syntax_instruction> (?!ioDeclarations : GalgasDeclarationAST,
+                            !outInstruction : SyntaxInstructionAST ) {
     $<non_terminal>$ (?let LocatedString mNonterminalName) indexing (ruleReference)
     <actual_parameter_list_with_parenthesis> (!?ioDeclarations, ?let [ActualParameterAST] mActualParameterList)
   //--- Get syntax directed translation result string
-    let AbstractGrammarInstructionSyntaxDirectedTranslationResult grammarInstructionSyntaxDirectedTranslationResult
+    let grammarInstructionSyntaxDirectedTranslationResult : AbstractGrammarInstructionSyntaxDirectedTranslationResult
     select
       grammarInstructionSyntaxDirectedTranslationResult = GrammarInstructionSyntaxDirectedTranslationResultNone ()
     or
@@ -50,17 +50,17 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 final class NonterminalCallInstruction : SyntaxInstructionAST {
-  private let LocatedString mNonterminalName
-  private let [ActualParameterAST] mActualParameterList
-  private let AbstractGrammarInstructionSyntaxDirectedTranslationResult mGrammarInstructionSyntaxDirectedTranslationResult
+  private let mNonterminalName : LocatedString
+  private let mActualParameterList : [ActualParameterAST]
+  private let mGrammarInstructionSyntaxDirectedTranslationResult : AbstractGrammarInstructionSyntaxDirectedTranslationResult
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc transformInstructionForGrammarAnalysis
-                    (?!usedTerminalMap:TerminalSymbolsMapForGrammarAnalysis _ioActuallyUsedTerminalSymbolMap,
-                    ?nonTerminalSymbolMap:let NonTerminalSymbolMapForGrammarAnalysis inNonTerminalSymbolMap,
-                    ?!addedTerminalIndex:U32 _ioAddedNonTerminalIndex,
-                    ?![AbstractSyntaxInstructionForGrammarAnalysis] ioSyntaxInstructionList ) {
+                    (?!usedTerminalMap:_ioActuallyUsedTerminalSymbolMap : TerminalSymbolsMapForGrammarAnalysis,
+                    ?nonTerminalSymbolMap:let inNonTerminalSymbolMap : NonTerminalSymbolMapForGrammarAnalysis,
+                    ?!addedTerminalIndex:_ioAddedNonTerminalIndex : U32,
+                    ?!ioSyntaxInstructionList : [AbstractSyntaxInstructionForGrammarAnalysis] ) {
     inNonTerminalSymbolMap.searchKey (self.mNonterminalName, ?let nonTerminalSymbolIndex, ?*)
     ioSyntaxInstructionList ++= NonTerminalInstructionForGrammarAnalysis (
       self.mInstructionLocation,
@@ -71,21 +71,21 @@ final class NonterminalCallInstruction : SyntaxInstructionAST {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  override proc analyzeSyntaxInstruction (let LocatedString inUsefulnessCallerEntityName,
-                                           ?!UsefulEntitiesGraph ioUsefulEntitiesGraph,
-                                           let AnalysisContext inAnalysisContext,
-                                           ?!UnifiedTypeMap ioTypeMap,
-                                            let Bool inHasTranslateFeature,
-                                            let TerminalMap _inTerminalMap,
-                                            let String _inLexiqueName,
-                                            let NonterminalMap inNonterminalMap,
-                                            let String _inComponentName,
-                                            let StringSet _inIndexNameSet,
-                                            ?![SemanticInstructionForGeneration] ioInstructionListForGeneration,
-                                            ?!LocalVarManager ioVariableMap,
-                                            ?!U32 _ioSelectMethodCount ) {
+  override proc analyzeSyntaxInstruction (let inUsefulnessCallerEntityName : LocatedString,
+                                           ?!ioUsefulEntitiesGraph : UsefulEntitiesGraph,
+                                           let inAnalysisContext : AnalysisContext,
+                                           ?!ioTypeMap : UnifiedTypeMap,
+                                            let inHasTranslateFeature : Bool,
+                                            let _inTerminalMap : TerminalMap,
+                                            let _inLexiqueName : String,
+                                            let inNonterminalMap : NonterminalMap,
+                                            let _inComponentName : String,
+                                            let _inIndexNameSet : StringSet,
+                                            ?!ioInstructionListForGeneration : [SemanticInstructionForGeneration],
+                                            ?!ioVariableMap : LocalVarManager,
+                                            ?!_ioSelectMethodCount : U32 ) {
     inNonterminalMap.searchKey (self.mNonterminalName, ?let NonterminalLabelMap labelMap)
-    let [FormalParameterSignatureElement] signature
+    let signature : [FormalParameterSignatureElement]
     labelMap.searchKey ("".nowhere, ?*, ?signature, ?*)
   //--- call arguments
     self.mActualParameterList.analyzeRoutineArguments
@@ -126,10 +126,10 @@ final class NonterminalCallInstruction : SyntaxInstructionAST {
 //--------------------------------------------------------------------------------------------------
 
 final class NonterminalInstructionForGeneration : SyntaxInstructionForGeneration {
-  private let String mNonterminalName
-  private let String mLabelName
-  private let [ActualParameterForGeneration] mActualParameterList
-  private let AbstractGrammarInstructionSyntaxDirectedTranslationResult mGrammarInstructionSyntaxDirectedTranslationResult
+  private let mNonterminalName : String
+  private let mLabelName : String
+  private let mActualParameterList : [ActualParameterForGeneration]
+  private let mGrammarInstructionSyntaxDirectedTranslationResult : AbstractGrammarInstructionSyntaxDirectedTranslationResult
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -137,8 +137,8 @@ final class NonterminalInstructionForGeneration : SyntaxInstructionForGeneration
 //--------------------------------------------------------------------------------------------------
 
 override proc NonterminalInstructionForGeneration.appendSyntaxSignature
-  (let String inPosfix,
-  ?![SemanticInstructionForGeneration] ioInstructionListForGeneration
+  (let inPosfix : String,
+  ?!ioInstructionListForGeneration : [SemanticInstructionForGeneration]
 ) {
   ioInstructionListForGeneration ++= NonterminalInstructionForGeneration (
     self.mInstructionLocation,
@@ -180,11 +180,11 @@ override func NonterminalInstructionForGeneration.compareInstructionSyntaxSignat
 //! CODE GENERATION
 //--------------------------------------------------------------------------------------------------
 
-override proc NonterminalInstructionForGeneration.generateInstruction (?!StringSet ioInclusionSet,
-                            ?!U32 ioTemporaryVariableIndex,
-                            ?!StringSet ioUnusedVariableCppNameSet,
-                            let Bool inGenerateSyntaxDirectedTranslationString,
-                            ?!String ioGeneratedCode) {
+override proc NonterminalInstructionForGeneration.generateInstruction (?!ioInclusionSet : StringSet,
+                            ?!ioTemporaryVariableIndex : U32,
+                            ?!ioUnusedVariableCppNameSet : StringSet,
+                            let inGenerateSyntaxDirectedTranslationString : Bool,
+                            ?!ioGeneratedCode : String) {
 //--- Parameters
   var parameterCppNameList = [String] ()
   var jokerParametersToReleaseList = [String] ()

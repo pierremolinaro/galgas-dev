@@ -25,8 +25,8 @@
 //--------------------------------------------------------------------------------------------------
 
 struct LocalVarManager {
-  private var CurrentVarManager mCurrentManager = @()
-  private var [OverrideKind] mOverridenManagers = @()
+  private var mCurrentManager : CurrentVarManager = @()
+  private var mOverridenManagers : [OverrideKind] = @()
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -43,10 +43,10 @@ struct LocalVarManager {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  mutating proc insertDeclaredLocalVariable (let LocatedString inVarName,
-                                             let UnifiedTypeMapEntry inType,
-                                             let String inCppName,
-                                             let String inNameForCheckingFormalParameterUsing) {
+  mutating proc insertDeclaredLocalVariable (let inVarName : LocatedString,
+                                             let inType : UnifiedTypeMapEntry,
+                                             let inCppName : String,
+                                             let inNameForCheckingFormalParameterUsing : String) {
     !?self.mCurrentManager.insertKey (
       inVarName,
       inType,
@@ -60,11 +60,11 @@ struct LocalVarManager {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 
-  mutating proc insertInitializedLocalVariable (let LocatedString inVarName,
-                                                ?warnsIfNotMutated: let Bool inWarnsIfNotMutated,
-                                                let UnifiedTypeMapEntry inType,
-                                                let String inCppName,
-                                                let String inNameForCheckingFormalParameterUsing) {
+  mutating proc insertInitializedLocalVariable (let inVarName : LocatedString,
+                                                ?warnsIfNotMutated: let inWarnsIfNotMutated : Bool,
+                                                let inType : UnifiedTypeMapEntry,
+                                                let inCppName : String,
+                                                let inNameForCheckingFormalParameterUsing : String) {
     !?self.mCurrentManager.insertKey (
       inVarName,
       inType,
@@ -79,10 +79,10 @@ struct LocalVarManager {
   //! LOCAL CONSTANT
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  mutating proc insertUsedLocalConstant (let LocatedString inVarName,
-                                         let UnifiedTypeMapEntry inType,
-                                         ?cppName: String inCppName,
-                                         ?nameForCheckingVarUsing: let String inNameForCheckingFormalParameterUsing) {
+  mutating proc insertUsedLocalConstant (let inVarName : LocatedString,
+                                         let inType : UnifiedTypeMapEntry,
+                                         ?cppName: inCppName : String,
+                                         ?nameForCheckingVarUsing: let inNameForCheckingFormalParameterUsing : String) {
     !?self.mCurrentManager.insertKey (
       inVarName,
       inType,
@@ -95,10 +95,10 @@ struct LocalVarManager {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  mutating proc insertInitializedLocalConstant (let LocatedString inVarName,
-                                                let UnifiedTypeMapEntry inType,
-                                                let String inCppName,
-                                                let String inNameForCheckingFormalParameterUsing) {
+  mutating proc insertInitializedLocalConstant (let inVarName : LocatedString,
+                                                let inType : UnifiedTypeMapEntry,
+                                                let inCppName : String,
+                                                let inNameForCheckingFormalParameterUsing : String) {
     !?self.mCurrentManager.insertKey (
       inVarName,
       inType,
@@ -112,10 +112,10 @@ struct LocalVarManager {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 
-  mutating proc insertDeclaredLocalConstant (let LocatedString inVarName,
-                                             let UnifiedTypeMapEntry inType,
-                                             let String inCppName,
-                                             let String inNameForCheckingFormalParameterUsing) {
+  mutating proc insertDeclaredLocalConstant (let inVarName : LocatedString,
+                                             let inType : UnifiedTypeMapEntry,
+                                             let inCppName : String,
+                                             let inNameForCheckingFormalParameterUsing : String) {
     !?self.mCurrentManager.insertKey (
       inVarName,
       inType,
@@ -130,10 +130,10 @@ struct LocalVarManager {
   //! INPUT FORMAL ARGUMENT
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  mutating proc insertInputFormalArgumentDeclaredAsUnused (let LocatedString inVarName,
-                                                           let UnifiedTypeMapEntry inType,
-                                                           let String inCppName,
-                                                           let String inNameForCheckingFormalParameterUsing) {
+  mutating proc insertInputFormalArgumentDeclaredAsUnused (let inVarName : LocatedString,
+                                                           let inType : UnifiedTypeMapEntry,
+                                                           let inCppName : String,
+                                                           let inNameForCheckingFormalParameterUsing : String) {
     !?self.mCurrentManager.insertKey (
       inVarName,
       inType,
@@ -147,10 +147,10 @@ struct LocalVarManager {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 
-  mutating proc insertInputFormalArgument (let LocatedString inVarName,
-                                           let UnifiedTypeMapEntry inType,
-                                           let String inCppName,
-                                           let String inNameForCheckingFormalParameterUsing) {
+  mutating proc insertInputFormalArgument (let inVarName : LocatedString,
+                                           let inType : UnifiedTypeMapEntry,
+                                           let inCppName : String,
+                                           let inNameForCheckingFormalParameterUsing : String) {
     !?self.mCurrentManager.insertKey (
       inVarName,
       inType,
@@ -163,10 +163,10 @@ struct LocalVarManager {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  mutating proc insertConstantInputFormalArgumentDeclaredAsUnused (let LocatedString inVarName,
-                                                                   let UnifiedTypeMapEntry inType,
-                                                                   let String inCppName,
-                                                                   String inNameForCheckingFormalParameterUsing) {
+  mutating proc insertConstantInputFormalArgumentDeclaredAsUnused (let inVarName : LocatedString,
+                                                                   let inType : UnifiedTypeMapEntry,
+                                                                   let inCppName : String,
+                                                                   inNameForCheckingFormalParameterUsing : String) {
     !?self.mCurrentManager.insertKey
       (inVarName,
       inType,
@@ -180,10 +180,10 @@ struct LocalVarManager {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 
-  mutating proc insertConstantInputFormalArgument (let LocatedString inVarName,
-                                                   let UnifiedTypeMapEntry inType,
-                                                   let String inCppName,
-                                                   let String inNameForCheckingFormalParameterUsing) {
+  mutating proc insertConstantInputFormalArgument (let inVarName : LocatedString,
+                                                   let inType : UnifiedTypeMapEntry,
+                                                   let inCppName : String,
+                                                   let inNameForCheckingFormalParameterUsing : String) {
     !?self.mCurrentManager.insertKey (
       inVarName,
       inType,
@@ -198,10 +198,10 @@ struct LocalVarManager {
   //! OUTPUT FORMAL ARGUMENT
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  mutating proc insertOutputFormalArgument (let LocatedString inVarName,
-                                            let UnifiedTypeMapEntry inType,
-                                            let String inCppName,
-                                            let String inNameForCheckingFormalParameterUsing) {
+  mutating proc insertOutputFormalArgument (let inVarName : LocatedString,
+                                            let inType : UnifiedTypeMapEntry,
+                                            let inCppName : String,
+                                            let inNameForCheckingFormalParameterUsing : String) {
     !?self.mCurrentManager.insertKey (
       inVarName,
       inType,
@@ -216,10 +216,10 @@ struct LocalVarManager {
   //! INPUT OUTPUT FORMAL ARGUMENT
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  mutating proc insertInputOutputFormalArgumentDeclaredAsUnused (let LocatedString inVarName,
-                                                                 let UnifiedTypeMapEntry inType,
-                                                                 let String inCppName,
-                                                                 let String inNameForCheckingFormalParameterUsing) {
+  mutating proc insertInputOutputFormalArgumentDeclaredAsUnused (let inVarName : LocatedString,
+                                                                 let inType : UnifiedTypeMapEntry,
+                                                                 let inCppName : String,
+                                                                 let inNameForCheckingFormalParameterUsing : String) {
     !?self.mCurrentManager.insertKey (
       inVarName,
       inType,
@@ -233,10 +233,10 @@ struct LocalVarManager {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 
-  mutating proc insertInputOutputFormalArgument (let LocatedString inVarName,
-                                                 let UnifiedTypeMapEntry inType,
-                                                 let String inCppName,
-                                                 let String inNameForCheckingFormalParameterUsing) {
+  mutating proc insertInputOutputFormalArgument (let inVarName : LocatedString,
+                                                 let inType : UnifiedTypeMapEntry,
+                                                 let inCppName : String,
+                                                 let inNameForCheckingFormalParameterUsing : String) {
     !?self.mCurrentManager.insertKey( 
       inVarName,
       inType,
@@ -252,10 +252,10 @@ struct LocalVarManager {
   //! PROPERTY
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  mutating proc insertNonMutableProperty (let LocatedString inVarName,
-                                          let UnifiedTypeMapEntry inType,
-                                          let String inCppName,
-                                          let String inNameForCheckingFormalParameterUsing) {
+  mutating proc insertNonMutableProperty (let inVarName : LocatedString,
+                                          let inType : UnifiedTypeMapEntry,
+                                          let inCppName : String,
+                                          let inNameForCheckingFormalParameterUsing : String) {
     !?self.mCurrentManager.insertKey (
       inVarName,
       inType,
@@ -270,10 +270,10 @@ struct LocalVarManager {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 
-  mutating proc insertMutableProperty (let LocatedString inVarName,
-                                       let UnifiedTypeMapEntry inType,
-                                       let String inCppName,
-                                       let String inNameForCheckingFormalParameterUsing) {
+  mutating proc insertMutableProperty (let inVarName : LocatedString,
+                                       let inType : UnifiedTypeMapEntry,
+                                       let inCppName : String,
+                                       let inNameForCheckingFormalParameterUsing : String) {
     !?self.mCurrentManager.insertKey (
       inVarName,
       inType,
@@ -289,12 +289,12 @@ struct LocalVarManager {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 
-  mutating proc insertInitializerSelfProperty (let String inPropertyName,
-                                               let Location inErrorLocation,
-                                               let UnifiedTypeMapEntry inType,
-                                               let String inCppName,
-                                               let String inNameForCheckingFormalParameterUsing,
-                                               ?initialized: let Bool inInitialized) {
+  mutating proc insertInitializerSelfProperty (let inPropertyName : String,
+                                               let inErrorLocation : Location,
+                                               let inType : UnifiedTypeMapEntry,
+                                               let inCppName : String,
+                                               let inNameForCheckingFormalParameterUsing : String,
+                                               ?initialized: let inInitialized : Bool) {
     let varName = LocatedString ("self." + inPropertyName, inErrorLocation)
     !?self.mCurrentManager.insertKey (
       varName,
@@ -323,7 +323,7 @@ struct LocalVarManager {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  mutating proc closeOverride (let Location _inEndOfBranchLocation) {
+  mutating proc closeOverride (let _inEndOfBranchLocation : Location) {
     if self.mOverridenManagers.count > 0 then
       !?self.mOverridenManagers.removeLast (?let savedManager)
       switch savedManager
@@ -343,7 +343,7 @@ struct LocalVarManager {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  mutating proc closeBranch (let Location inEndOfBranchLocation) {
+  mutating proc closeBranch (let inEndOfBranchLocation : Location) {
     !?self.mCurrentManager.closeScope (inEndOfBranchLocation)
   //---
     if self.mOverridenManagers.count > 0 then
@@ -393,11 +393,11 @@ enum LocalVarValuation #equatable {
 //--------------------------------------------------------------------------------------------------
 
 map ScopeLocalVarMap {
-  private var UnifiedTypeMapEntry mType
-  private var String mCppName
-  private var String mNameForCheckingFormalParameterUsing
-  private var LocalVariableAttributes mAttributes
-  private var LocalVarValuation mState
+  private var mType : UnifiedTypeMapEntry
+  private var mCppName : String
+  private var mNameForCheckingFormalParameterUsing : String
+  private var mAttributes : LocalVariableAttributes
+  private var mState : LocalVarValuation
   #insertSetter insertKey #errorMessage "the '%K' local variable is already declared"
   #searchMethod searchKey #errorMessage "there is no '%K' local variable"
   #removeSetter removeKey #errorMessage "there is no '%K' local variable"
@@ -414,21 +414,21 @@ enum OverrideKind {
 //--------------------------------------------------------------------------------------------------
 
 struct CurrentVarManager {
-  private var ScopeLocalVarMap mLocalVarMap = @()
-  private var [ScopeLocalVarMap] mSubMaps = @()
+  private var mLocalVarMap : ScopeLocalVarMap = @()
+  private var mSubMaps : [ScopeLocalVarMap] = @()
 }
 
 //--------------------------------------------------------------------------------------------------
 //! checkSelfObjectIsFullyInitialized
 //--------------------------------------------------------------------------------------------------
 
-proc LocalVarManager.checkSelfObjectIsFullyInitialized (let Location inErrorLocation) {
+proc LocalVarManager.checkSelfObjectIsFullyInitialized (let inErrorLocation : Location) {
   self.mCurrentManager.checkSelfObjectIsFullyInitialized (inErrorLocation)
 }
 
 //--------------------------------------------------------------------------------------------------
 
-proc CurrentVarManager.checkSelfObjectIsFullyInitialized (let Location inErrorLocation) {
+proc CurrentVarManager.checkSelfObjectIsFullyInitialized (let inErrorLocation : Location) {
   var fullyInitialized = true
   for entry in self.mLocalVarMap while fullyInitialized do
     let keyComponents = entry.lkey.string.componentsSeparatedByString (".")
@@ -445,10 +445,10 @@ proc CurrentVarManager.checkSelfObjectIsFullyInitialized (let Location inErrorLo
 //! NEUTRAL ACCESS
 //--------------------------------------------------------------------------------------------------
 
-mutating proc LocalVarManager.neutralAccess (let LocatedString inVarName,
-                                      !UnifiedTypeMapEntry outType,
-                                      !String outCppName,
-                                      !String outNameForCheckingFormalParameterUsing) {
+mutating proc LocalVarManager.neutralAccess (let inVarName : LocatedString,
+                                      !outType : UnifiedTypeMapEntry,
+                                      !outCppName : String,
+                                      !outNameForCheckingFormalParameterUsing : String) {
   !?self.mCurrentManager.neutralAccess (
     inVarName,
     ?outType,
@@ -459,10 +459,10 @@ mutating proc LocalVarManager.neutralAccess (let LocatedString inVarName,
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc CurrentVarManager.neutralAccess (let LocatedString inVarName,
-                                        !UnifiedTypeMapEntry outType,
-                                        !String outCppName,
-                                        !String outNameForCheckingFormalParameterUsing) {
+mutating proc CurrentVarManager.neutralAccess (let inVarName : LocatedString,
+                                        !outType : UnifiedTypeMapEntry,
+                                        !outCppName : String,
+                                        !outNameForCheckingFormalParameterUsing : String) {
   if let varDescriptor = self.mLocalVarMap [inVarName] then
     outType = varDescriptor.mType
     outCppName = varDescriptor.mCppName
@@ -480,11 +480,11 @@ mutating proc CurrentVarManager.neutralAccess (let LocatedString inVarName,
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc [ScopeLocalVarMap].neutralAccess (let LocatedString inVarName,
-                                             let U32 inIndex,
-                                             !UnifiedTypeMapEntry outType,
-                                             !String outCppName,
-                                             !String outNameForCheckingFormalParameterUsing) {
+mutating proc [ScopeLocalVarMap].neutralAccess (let inVarName : LocatedString,
+                                             let inIndex : U32,
+                                             !outType : UnifiedTypeMapEntry,
+                                             !outCppName : String,
+                                             !outNameForCheckingFormalParameterUsing : String) {
   if inIndex >= self.count then
     error inVarName : "'" + inVarName + "' variable is not declared"
     spoil outType, outCppName, outNameForCheckingFormalParameterUsing
@@ -504,13 +504,13 @@ mutating proc [ScopeLocalVarMap].neutralAccess (let LocatedString inVarName,
 //! DROP ACCESS
 //--------------------------------------------------------------------------------------------------
 
-mutating proc LocalVarManager.searchForDropAccess (let LocatedString inVarName) {
+mutating proc LocalVarManager.searchForDropAccess (let inVarName : LocatedString) {
   !?self.mCurrentManager.searchForDropAccess (inVarName)
 }
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc CurrentVarManager.searchForDropAccess (let LocatedString inVarName) {
+mutating proc CurrentVarManager.searchForDropAccess (let inVarName : LocatedString) {
   if let varDescriptor = self.mLocalVarMap [inVarName] then
     varDescriptor.mState.checkFinalState (inVarName, varDescriptor.mAttributes)
     !?self.mLocalVarMap.removeKey (inVarName, ?5*)
@@ -531,10 +531,10 @@ mutating proc CurrentVarManager.searchForDropAccess (let LocatedString inVarName
 //! WRITE ACCESS
 //--------------------------------------------------------------------------------------------------
 
-mutating proc LocalVarManager.searchForWriteAccess (let LocatedString inVarName,
-                                             !UnifiedTypeMapEntry outType,
-                                             !String outCppName,
-                                             !String outNameForCheckingFormalParameterUsing) {
+mutating proc LocalVarManager.searchForWriteAccess (let inVarName : LocatedString,
+                                             !outType : UnifiedTypeMapEntry,
+                                             !outCppName : String,
+                                             !outNameForCheckingFormalParameterUsing : String) {
   !?self.mCurrentManager.searchForWriteAccess
     (inVarName,
     ?outType,
@@ -545,10 +545,10 @@ mutating proc LocalVarManager.searchForWriteAccess (let LocatedString inVarName,
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc CurrentVarManager.searchForWriteAccess (let LocatedString inVarName,
-                                               !UnifiedTypeMapEntry outType,
-                                               !String outCppName,
-                                               !String outNameForCheckingFormalParameterUsing) {
+mutating proc CurrentVarManager.searchForWriteAccess (let inVarName : LocatedString,
+                                               !outType : UnifiedTypeMapEntry,
+                                               !outCppName : String,
+                                               !outNameForCheckingFormalParameterUsing : String) {
   if let varDescriptor = self.mLocalVarMap [inVarName] then
     var newValuation = varDescriptor.mState
     !?newValuation.writeTransition (inVarName, !inOverridenMap: false, varDescriptor.mAttributes)
@@ -565,11 +565,11 @@ mutating proc CurrentVarManager.searchForWriteAccess (let LocatedString inVarNam
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc [ScopeLocalVarMap].writeAccessInSubMap (let LocatedString inVarName,
-                                                   let U32 inIndex,
-                                                   !UnifiedTypeMapEntry outType,
-                                                   !String outCppName,
-                                                   !String outNameForCheckingFormalParameterUsing) {
+mutating proc [ScopeLocalVarMap].writeAccessInSubMap (let inVarName : LocatedString,
+                                                   let inIndex : U32,
+                                                   !outType : UnifiedTypeMapEntry,
+                                                   !outCppName : String,
+                                                   !outNameForCheckingFormalParameterUsing : String) {
   if inIndex >= self.count then
     error inVarName : "'" + inVarName.string + "' variable is not declared"
     spoil outType, outCppName, outNameForCheckingFormalParameterUsing
@@ -593,9 +593,9 @@ mutating proc [ScopeLocalVarMap].writeAccessInSubMap (let LocatedString inVarNam
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc LocalVarValuation.writeTransition (let LocatedString inVarName,
-                                          ?inOverridenMap: let Bool inOverridenMap,
-                                          let LocalVariableAttributes inAttributes) {
+mutating proc LocalVarValuation.writeTransition (let inVarName : LocatedString,
+                                          ?inOverridenMap: let inOverridenMap : Bool,
+                                          let inAttributes : LocalVariableAttributes) {
   switch self
   case invalid : //--- Error state, for disabled further error messages
   case declared (*) : // The variable has no value
@@ -628,19 +628,19 @@ mutating proc LocalVarValuation.writeTransition (let LocatedString inVarName,
 //! READ ACCESS
 //--------------------------------------------------------------------------------------------------
 
-mutating proc LocalVarManager.searchForReadAccess (let LocatedString inVarName,
-                                            !UnifiedTypeMapEntry outType,
-                                            !String outCppName,
-                                            !String outNameForCheckingFormalParameterUsing) {
+mutating proc LocalVarManager.searchForReadAccess (let inVarName : LocatedString,
+                                            !outType : UnifiedTypeMapEntry,
+                                            !outCppName : String,
+                                            !outNameForCheckingFormalParameterUsing : String) {
   !?self.mCurrentManager.searchForReadAccess (inVarName, ?outType, ?outCppName, ?outNameForCheckingFormalParameterUsing)
 }
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc CurrentVarManager.searchForReadAccess (let LocatedString inVarName,
-                                              !UnifiedTypeMapEntry outType,
-                                              !String outCppName,
-                                              !String outNameForCheckingFormalParameterUsing) {
+mutating proc CurrentVarManager.searchForReadAccess (let inVarName : LocatedString,
+                                              !outType : UnifiedTypeMapEntry,
+                                              !outCppName : String,
+                                              !outNameForCheckingFormalParameterUsing : String) {
   if let varDescriptor = self.mLocalVarMap [inVarName] then
     var newValuation = varDescriptor.mState
     !?newValuation.readTransition (inVarName, varDescriptor.mAttributes)
@@ -657,11 +657,11 @@ mutating proc CurrentVarManager.searchForReadAccess (let LocatedString inVarName
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc [ScopeLocalVarMap].readAccess (let LocatedString inVarName,
-                                          let U32 inIndex,
-                                          !UnifiedTypeMapEntry outType,
-                                          !String outCppName,
-                                          !String outNameForCheckingFormalParameterUsing) {
+mutating proc [ScopeLocalVarMap].readAccess (let inVarName : LocatedString,
+                                          let inIndex : U32,
+                                          !outType : UnifiedTypeMapEntry,
+                                          !outCppName : String,
+                                          !outNameForCheckingFormalParameterUsing : String) {
   if inIndex >= self.count then
     error inVarName : "'" + inVarName + "' variable is not declared"
     spoil outType, outCppName, outNameForCheckingFormalParameterUsing
@@ -685,8 +685,8 @@ mutating proc [ScopeLocalVarMap].readAccess (let LocatedString inVarName,
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc LocalVarValuation.readTransition (let LocatedString inVarName,
-                                         let LocalVariableAttributes inAttributes) {
+mutating proc LocalVarValuation.readTransition (let inVarName : LocatedString,
+                                         let inAttributes : LocalVariableAttributes) {
   switch self
   case invalid :
   case declared (*) : // The variable has no value
@@ -712,19 +712,19 @@ mutating proc LocalVarValuation.readTransition (let LocatedString inVarName,
 //! READ WRITE ACCESS
 //--------------------------------------------------------------------------------------------------
 
-mutating proc LocalVarManager.searchForReadWriteAccess (let LocatedString inVarName,
-                                                 !UnifiedTypeMapEntry outType,
-                                                 !String outCppName,
-                                                 !String outNameForCheckingFormalParameterUsing) {
+mutating proc LocalVarManager.searchForReadWriteAccess (let inVarName : LocatedString,
+                                                 !outType : UnifiedTypeMapEntry,
+                                                 !outCppName : String,
+                                                 !outNameForCheckingFormalParameterUsing : String) {
   !?self.mCurrentManager.searchForReadWriteAccess (inVarName, ?outType, ?outCppName, ?outNameForCheckingFormalParameterUsing)
 }
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc CurrentVarManager.searchForReadWriteAccess (let LocatedString inVarName,
-                                                   !UnifiedTypeMapEntry outType,
-                                                   !String outCppName,
-                                                   !String outNameForCheckingFormalParameterUsing) {
+mutating proc CurrentVarManager.searchForReadWriteAccess (let inVarName : LocatedString,
+                                                   !outType : UnifiedTypeMapEntry,
+                                                   !outCppName : String,
+                                                   !outNameForCheckingFormalParameterUsing : String) {
   if let varDescriptor = self.mLocalVarMap [inVarName] then
 //  if let [self.mLocalVarMap searchKey
 //           !inVarName
@@ -748,11 +748,11 @@ mutating proc CurrentVarManager.searchForReadWriteAccess (let LocatedString inVa
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc [ScopeLocalVarMap].readWriteAccess (let LocatedString inVarName,
-                                               let U32 inIndex,
-                                               !UnifiedTypeMapEntry outType,
-                                               !String outCppName,
-                                               !String outNameForCheckingFormalParameterUsing) {
+mutating proc [ScopeLocalVarMap].readWriteAccess (let inVarName : LocatedString,
+                                               let inIndex : U32,
+                                               !outType : UnifiedTypeMapEntry,
+                                               !outCppName : String,
+                                               !outNameForCheckingFormalParameterUsing : String) {
   if inIndex >= self.count then
     error inVarName : "'" + inVarName + "' variable is not declared"
     spoil outType, outCppName, outNameForCheckingFormalParameterUsing
@@ -776,9 +776,9 @@ mutating proc [ScopeLocalVarMap].readWriteAccess (let LocatedString inVarName,
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc LocalVarValuation.readWriteTransition (let LocatedString inVarName,
-                                              ?inOverridenMap: let Bool inOverridenMap,
-                                              let LocalVariableAttributes inAttributes) {
+mutating proc LocalVarValuation.readWriteTransition (let inVarName : LocatedString,
+                                              ?inOverridenMap: let inOverridenMap : Bool,
+                                              let inAttributes : LocalVariableAttributes) {
   !?self.readTransition (inVarName, inAttributes)
   !?self.writeTransition (inVarName, !inOverridenMap: inOverridenMap, inAttributes)
 }
@@ -794,7 +794,7 @@ mutating proc CurrentVarManager.openScope () {
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc CurrentVarManager.closeScope (let Location inErrorLocation) {
+mutating proc CurrentVarManager.closeScope (let inErrorLocation : Location) {
   self.mLocalVarMap.checkFinalStates (inErrorLocation)
   if self.mSubMaps.count == 0 then
     error inErrorLocation : "EMPTY SUBMAPS"
@@ -808,12 +808,12 @@ mutating proc CurrentVarManager.closeScope (let Location inErrorLocation) {
 //! INSERT KEY
 //--------------------------------------------------------------------------------------------------
 
-mutating proc CurrentVarManager.insertKey (let LocatedString inVarName,
-                                    let UnifiedTypeMapEntry inType,
-                                    let String inCppName,
-                                    let String inNameForCheckingFormalParameterUsing,
-                                    let LocalVariableAttributes inAttributes,
-                                    let LocalVarValuation inState) {
+mutating proc CurrentVarManager.insertKey (let inVarName : LocatedString,
+                                    let inType : UnifiedTypeMapEntry,
+                                    let inCppName : String,
+                                    let inNameForCheckingFormalParameterUsing : String,
+                                    let inAttributes : LocalVariableAttributes,
+                                    let inState : LocalVarValuation) {
   !?self.mLocalVarMap.insertKey
     (inVarName,
     inType,
@@ -828,7 +828,7 @@ mutating proc CurrentVarManager.insertKey (let LocatedString inVarName,
 //! CHECK FINAL STATE
 //--------------------------------------------------------------------------------------------------
 
-proc LocalVarValuation.checkFinalState (let LocatedString inVarName ,let LocalVariableAttributes inAttributes) {
+proc LocalVarValuation.checkFinalState (let inVarName : LocatedString ,let inAttributes : LocalVariableAttributes) {
   switch self
   case invalid :
   case declared (usedInOtherBlock) : // The variable has no value
@@ -856,7 +856,7 @@ proc LocalVarValuation.checkFinalState (let LocatedString inVarName ,let LocalVa
 
 //--------------------------------------------------------------------------------------------------
 
-proc ScopeLocalVarMap.checkFinalStates (let Location _inErrorLocation) {
+proc ScopeLocalVarMap.checkFinalStates (let _inErrorLocation : Location) {
   for entry in self do
     entry.mState.checkFinalState (entry.lkey, entry.mAttributes)
   end
@@ -864,13 +864,13 @@ proc ScopeLocalVarMap.checkFinalStates (let Location _inErrorLocation) {
 
 //--------------------------------------------------------------------------------------------------
 
-proc LocalVarManager.checkAutomatonStates (let Location inErrorLocation) {
+proc LocalVarManager.checkAutomatonStates (let inErrorLocation : Location) {
   self.mCurrentManager.checkAutomatonStates (inErrorLocation)
 }
 
 //--------------------------------------------------------------------------------------------------
 
-proc CurrentVarManager.checkAutomatonStates (let Location inErrorLocation) {
+proc CurrentVarManager.checkAutomatonStates (let inErrorLocation : Location) {
   self.mLocalVarMap.checkFinalStates (inErrorLocation)
 }
 
@@ -878,9 +878,9 @@ proc CurrentVarManager.checkAutomatonStates (let Location inErrorLocation) {
 //! COMBINE MANAGERS
 //--------------------------------------------------------------------------------------------------
 
-proc LocalVarValuation.combineValuationWith (let LocalVarValuation inOther,
-                                               !LocalVarValuation outResult,
-                                               ?!String _ioErrorMessage) {
+proc LocalVarValuation.combineValuationWith (let inOther : LocalVarValuation,
+                                               !outResult : LocalVarValuation,
+                                               ?!_ioErrorMessage : String) {
   switch self
   case invalid :
     outResult = self
@@ -927,8 +927,8 @@ proc LocalVarValuation.combineValuationWith (let LocalVarValuation inOther,
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc ScopeLocalVarMap.combineMapWith (?otherMap: let ScopeLocalVarMap inOtherMap,
-                                        ?!String ioErrorMessage) {
+mutating proc ScopeLocalVarMap.combineMapWith (?otherMap: let inOtherMap : ScopeLocalVarMap,
+                                        ?!ioErrorMessage : String) {
   for entry in self do // (varName * cppName * * valuation) in self do
     if let otherVar = inOtherMap [entry.lkey] then
       if entry.mCppName != otherVar.mCppName then
@@ -953,8 +953,8 @@ mutating proc ScopeLocalVarMap.combineMapWith (?otherMap: let ScopeLocalVarMap i
 
 //--------------------------------------------------------------------------------------------------
 
-mutating proc CurrentVarManager.combineManagerWith (?otherManager: let CurrentVarManager inOtherManager,
-                                             ?errorLocation: let Location inErrorLocation) {
+mutating proc CurrentVarManager.combineManagerWith (?otherManager: let inOtherManager : CurrentVarManager,
+                                             ?errorLocation: let inErrorLocation : Location) {
   var s = ""
   !?self.mLocalVarMap.combineMapWith (
     !otherMap: inOtherManager.mLocalVarMap,
@@ -963,7 +963,7 @@ mutating proc CurrentVarManager.combineManagerWith (?otherManager: let CurrentVa
   if self.mSubMaps.count != inOtherManager.mSubMaps.count then
     s += "Scope deepth error, " + self.mSubMaps.count + " != " + inOtherManager.mSubMaps.count
   else
-    var [ScopeLocalVarMap] newSubMapList = @()
+    var newSubMapList : [ScopeLocalVarMap] = @()
     for aMap in self.mSubMaps, otherSubMap in inOtherManager.mSubMaps do
       var mutableSubMap = aMap
       !?mutableSubMap.combineMapWith (

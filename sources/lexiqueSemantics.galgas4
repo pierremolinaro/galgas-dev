@@ -19,18 +19,18 @@
 //--------------------------------------------------------------------------------------------------
 
 struct TerminalAST {
-  public let LocatedString mTerminalName
-  public let [LexicalSentValue] mSentAttributeList
-  public let String mSyntaxErrorMessage
-  public let Bool atomicSelection #initArgLabel // True if atomic selection in source editor
-  public let U32 mStyleIndex // 0 if default style
+  public let mTerminalName : LocatedString
+  public let mSentAttributeList : [LexicalSentValue]
+  public let mSyntaxErrorMessage : String
+  public let atomicSelection : Bool #initArgLabel // True if atomic selection in source editor
+  public let mStyleIndex : U32 // 0 if default style
 }
 
 //--------------------------------------------------------------------------------------------------
 
 map LexicalExplicitTokenListMap {
-  public let LocatedString mTerminal
-  public let Bool atomicSelection #initArgLabel // True if atomic selection in source editor
+  public let mTerminal : LocatedString
+  public let atomicSelection : Bool #initArgLabel // True if atomic selection in source editor
   #insertSetter insertKey #errorMessage "the '%K' terminal has been already declared in the list"
   #searchMethod searchKey #errorMessage "the '%K' terminal is not declared"
 }
@@ -38,9 +38,9 @@ map LexicalExplicitTokenListMap {
 //--------------------------------------------------------------------------------------------------
 
 struct SortedToken {
-  let U32 mLength
-  let String mName
-  let String mTerminalName
+  let mLength : U32
+  let mName : String
+  let mTerminalName : String
 }
 
 sortedarray SortedTokenArray : SortedToken {
@@ -50,9 +50,9 @@ sortedarray SortedTokenArray : SortedToken {
 //--------------------------------------------------------------------------------------------------
 
 map LexicalExplicitTokenListMapMap {
-  public let LexicalExplicitTokenListMap mExplicitTokenListMap
-  public let SortedTokenArray mTokenSortedList
-  public let Bool mShouldBeGenerated
+  public let mExplicitTokenListMap : LexicalExplicitTokenListMap
+  public let mTokenSortedList : SortedTokenArray
+  public let mShouldBeGenerated : Bool
   #insertSetter insertKey #errorMessage "the '%K' token list has been already declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' token list is not declared"
 }
@@ -60,8 +60,8 @@ map LexicalExplicitTokenListMapMap {
 //--------------------------------------------------------------------------------------------------
 
 map LexicalMessageMap {
-  public let LocatedString mLexicalMessage
-  public let Bool mMessageIsUsed
+  public let mLexicalMessage : LocatedString
+  public let mMessageIsUsed : Bool
   #insertSetter insertKey #errorMessage "the '%K' message has been already declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' message is not declared"
   #searchSubscript searchKey #errorMessage "the '%K' message is not declared"
@@ -71,23 +71,23 @@ map LexicalMessageMap {
 //--------------------------------------------------------------------------------------------------
 
 struct LexicalRoutineFormalArgumentAST {
-  public let LexicalArgumentModeAST mLexicalFormalArgumentMode
-  public let LexicalTypeEnum mLexicalFormalArgumentType
-  public let String mArgumentNameForComment
+  public let mLexicalFormalArgumentMode : LexicalArgumentModeAST
+  public let mLexicalFormalArgumentType : LexicalTypeEnum
+  public let mArgumentNameForComment : String
  }
 
 //--------------------------------------------------------------------------------------------------
 
 struct LexicalFunctionFormalArgumentAST {
-  public let LexicalTypeEnum mLexicalType
-  public let String mArgumentNameForComment
+  public let mLexicalType : LexicalTypeEnum
+  public let mArgumentNameForComment : String
 }
 
 //--------------------------------------------------------------------------------------------------
 
 map LexicalFunctionMap {
-  public let [LexicalFunctionFormalArgumentAST] mLexicalTypeList
-  public let LexicalTypeEnum mReturnedLexicalType
+  public let mLexicalTypeList : [LexicalFunctionFormalArgumentAST]
+  public let mReturnedLexicalType : LexicalTypeEnum
 
   #insertSetter insertKey #errorMessage "the '%K' lexical function has been already declared"
   #searchMethod searchKey #errorMessage "the '%K' lexical function is not declared"
@@ -104,16 +104,16 @@ map LexicalTagMap #overridable {
 //--------------------------------------------------------------------------------------------------
 
 struct LexiqueAnalysisContext {
-  public let String mLexiqueName
-  public var LexicalRoutineMap mLexicalRoutineMap
-  public let LexicalFunctionMap mLexicalFunctionMap
-  public var LexicalMessageMap mLexicalMessageMap
-  public var TerminalMap mTerminalMap
-  public var [TerminalAST] mTerminalList
-  public var LexicalAttributeMap mLexicalAttributeMap
-  public var LexicalExplicitTokenListMapMap mLexicalTokenListMap
-  public var StringSet mUnicodeStringToGenerate
-  public let StringSet mUnicodeTestFunctions
+  public let mLexiqueName : String
+  public var mLexicalRoutineMap : LexicalRoutineMap
+  public let mLexicalFunctionMap : LexicalFunctionMap
+  public var mLexicalMessageMap : LexicalMessageMap
+  public var mTerminalMap : TerminalMap
+  public var mTerminalList : [TerminalAST]
+  public var mLexicalAttributeMap : LexicalAttributeMap
+  public var mLexicalTokenListMap : LexicalExplicitTokenListMapMap
+  public var mUnicodeStringToGenerate : StringSet
+  public let mUnicodeTestFunctions : StringSet
 }
 
 //--------------------------------------------------------------------------------------------------
