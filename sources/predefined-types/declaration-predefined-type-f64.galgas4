@@ -53,14 +53,14 @@ final class F64TypeDeclarationAST : SemanticDeclarationAST {
     ?!_ioExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
     ?!_ioExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
     ?!_ioExtensionOverrideDefinitionList : [SemanticDeclarationAST]) {
-    let key = LocatedString ("@" + f64_type_name.string, .nowhere)
+    let key = f64_type_name
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func keyRepresentation () ->String {
-    result = "@" + f64_type_name
+    result = f64_type_name
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

@@ -547,14 +547,14 @@ lexique galgasScanner4 {
   //!   TYPE NAME
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  case $@type$ !tokenString style typeNameStyle #errorMessage "a type name (@...)"
+  case $TypeName$ !tokenString style typeNameStyle #errorMessage "a type name (name beginning with an upper case letter)"
 
   rule isUpperCaseUnicodeLetter {
     repeat
       enterCharacterIntoString (!?tokenString !*)
     while isUnicodeLetter | '_' | '0'->'9' :
     end
-    send $@type$
+    send $TypeName$
   }
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

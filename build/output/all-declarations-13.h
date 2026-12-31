@@ -770,3 +770,15 @@ void routine_convertBigInt_26__26__3F_fromType (class GGS_Bool & ioArgument0,
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) ;
 
+//--------------------------------------------------------------------------------------------------
+//   Routine checkDiadicOperator?operatorIsHandled??&&
+//--------------------------------------------------------------------------------------------------
+
+void routine_checkDiadicOperator_3F_operatorIsHandled_3F__3F__26__26_ (const class GGS_Bool constinArgument0,
+                                                                       const class GGS_String constinArgument1,
+                                                                       const class GGS_Location constinArgument2,
+                                                                       class GGS_SemanticExpressionForGeneration & ioArgument3,
+                                                                       class GGS_SemanticExpressionForGeneration & ioArgument4,
+                                                                       Compiler * inCompiler
+                                                                       COMMA_LOCATION_ARGS) ;
+

@@ -102,7 +102,7 @@ final class ExtensionGetterAST : SemanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func keyRepresentation () -> String {
-    result = "extension func @" + self.mTypeName + " " + self.mExtensionGetterName
+    result = "extension func " + self.mTypeName + " " + self.mExtensionGetterName
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -115,9 +115,9 @@ final class ExtensionGetterAST : SemanticDeclarationAST {
         ?!ioExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
         ?!_ioExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
         ?!_ioExtensionOverrideDefinitionList : [SemanticDeclarationAST]) {
-    let key = LocatedString ("extension func @" + self.mTypeName + " " + self.mExtensionGetterName, self.mExtensionGetterName.location)
+    let key = LocatedString ("extension func " + self.mTypeName + " " + self.mExtensionGetterName, self.mExtensionGetterName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
-    !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: .("@" + self.mTypeName, self.mTypeName.location))
+    !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: self.mTypeName)
   //---
     if not ioExtensionGetterMapForBuildingContext.contains (self.mTypeName.string) then
       !?ioExtensionGetterMapForBuildingContext.insertKey
@@ -367,7 +367,7 @@ private func extensionGetterAsFunctionDeclaration (String type_name,
                                                    String return_type_identifier) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
-//  Extension func @#(!type_name)#.#(!getter_name)# (as function)
+//  Extension func #(!type_name)#.#(!getter_name)# (as function)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_#(!return_type_identifier)# extensionGetter_#(!getter_name.identifierRepresentation)# (#(?^)#const class GGS_#(!type_name.identifierRepresentation)# & inObject#(
@@ -394,7 +394,7 @@ private func extensionGetterDeclaration (String class_name,
                                          UnifiedTypeMapEntry return_type) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
-//   Extension func @#(!class_name)#.#(!getter_name)#
+//   Extension func #(!class_name)#.#(!getter_name)#
 //--------------------------------------------------------------------------------------------------
 
 class GGS_#(!return_type.identifierRepresentation)# callExtensionGetter_#(!getter_name.identifierRepresentation)# (#(?^)#const cPtr_#(!class_name.identifierRepresentation)# * inObject#(
@@ -421,7 +421,7 @@ private func extensionGetterImplementation (String class_name,
                                             UnifiedTypeMapEntry return_type) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
-//   Extension func @#(!class_name)#.#(!getter_name)#
+//   Extension func #(!class_name)#.#(!getter_name)#
 //--------------------------------------------------------------------------------------------------
 
 #(!getter_implementation)#
@@ -460,7 +460,7 @@ private func extensionGetterAsFunctionImplementation (String type_name,
                                                       String function_implementation) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
-//  Extension Getter @#(!type_name)#.#(!getter_name)#
+//  Extension Getter #(!type_name)#.#(!getter_name)#
 //--------------------------------------------------------------------------------------------------
 
 #(!function_implementation)#

@@ -76,7 +76,7 @@ syntax extension galgas4Syntax {
 }
 
 //--------------------------------------------------------------------------------------------------
-//! @terminalCheckInstructionAST
+//! TerminalCheckInstructionAST
 //--------------------------------------------------------------------------------------------------
 
 final class TerminalCheckInstructionAST : SyntaxInstructionAST {
@@ -186,7 +186,7 @@ final class TerminalCheckInstructionAST : SyntaxInstructionAST {
 }
 
 //--------------------------------------------------------------------------------------------------
-//! @terminalCheckInstructionForGeneration
+//! TerminalCheckInstructionForGeneration
 //--------------------------------------------------------------------------------------------------
 
 final class TerminalInstructionForGrammarAnalysis : AbstractSyntaxInstructionForGrammarAnalysis {
@@ -234,7 +234,7 @@ struct TerminalCheckAssignement {
 }
 
 //--------------------------------------------------------------------------------------------------
-//! @terminalCheckInstructionForGeneration
+//! TerminalCheckInstructionForGeneration
 //--------------------------------------------------------------------------------------------------
 
 final class TerminalCheckInstructionForGeneration : SyntaxInstructionForGeneration {

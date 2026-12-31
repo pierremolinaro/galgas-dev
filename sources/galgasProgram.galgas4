@@ -98,7 +98,7 @@ private proc parseAndAnalyzeProject (let inProjectSourceFilePath : LocatedString
 //  if option [mode.value] == "" then
     compileProject (inProjectSourceFilePath, inSourceToAnalyze, projectSettings)
   //--- C++ compilation
-//    if 0 == @Application.errorCount then
+//    if 0 == Application.errorCount then
 //      let cppCompilationTarget = option galgas_cli_options [cppCompile.value]
 //      if cppCompilationTarget != "" then
 //        println ("*** Perform C++ compilation")
@@ -128,7 +128,7 @@ private proc compileProject (let inProjectSourceFilePath : LocatedString,
   declarationAST.mDeclarationList ++= BuildOptionInvocationStringDeclarationAST (
     !isPredefined: true,
     !buildOptionStringName: "BuildOptionInvocationString".nowhere,
-    !buildOptionValueName: "BuildOptionValue"
+    !buildOptionValueName: "BuildOptionValue".nowhere
   )
 //--- Parse predefined type definitions
   let predefinedTypeDefinitions = """
@@ -383,7 +383,7 @@ private proc projectGeneration (let inTypeMap : UnifiedTypeMap,
 //--------------------------------------------------------------------------------------------------
 
 func linkForType (?let String inTypeName ) -> String {
-  result = "<a class=\"header_link\" href=\"#" + inTypeName + "\">@" + inTypeName + "</a>"
+  result = "<a class=\"header_link\" href=\"#" + inTypeName + "\">" + inTypeName + "</a>"
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -460,7 +460,7 @@ end
 </p>
 <table class="result">
 #(for (type_lkey, element) in unified_type_map.mMapEx do)#
-<tr><td colspan="2" class="result_title"><a name="#(!type_lkey.string)#">@#(!type_lkey.string)#</a></td></tr>
+<tr><td colspan="2" class="result_title"><a name="#(!type_lkey.string)#">#(!type_lkey.string)#</a></td></tr>
 <tr class="result_line">
   <td>Kind</td>
   <td>
@@ -663,7 +663,7 @@ end
 if element.definition.classMethodMap.count > 0 then
   )#<tr class="result_line"><td>Type procs</td><td>#(
   for (lkey, mParameterList, _) in element.definition.classMethodMap do
-    )#<b>proc</b> @#(!lkey.string)# #(!lkey.string
+    )#<b>proc</b> #(!lkey.string)# #(!lkey.string
     for parameter in mParameterList do
       )#<br>&nbsp;&nbsp;&nbsp;&nbsp;#(
       switch parameter.mFormalArgumentPassingMode

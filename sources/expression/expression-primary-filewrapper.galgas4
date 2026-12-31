@@ -26,7 +26,7 @@ syntax extension galgas4Syntax {
   rule <primary> (?!_ioDeclarations : GalgasDeclarationAST,
                  !outExpression : SemanticExpressionAST ) {
     $filewrapper$
-    $@type$ (?let filewrapperName) indexing (filewrapperReference)
+    $TypeName$ (?let filewrapperName) indexing (filewrapperReference)
     $[$
     $literal-string$ (?let filePath : LocatedString)
     $]$

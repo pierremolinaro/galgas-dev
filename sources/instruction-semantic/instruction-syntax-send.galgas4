@@ -84,7 +84,7 @@ final class SyntaxSendInstructionAST : SyntaxInstructionAST {
     )
   //--- Check expression type
     if expression.mResultType != inAnalysisContext.predefinedTypes.mStringType  then
-      error self.mInstructionLocation: "'send' expresion should be an @String expression"
+      error self.mInstructionLocation: "'send' expresion should be an String expression"
     end
   //---
     ioInstructionListForGeneration ++= SyntaxSendInstructionForGeneration (
@@ -98,7 +98,7 @@ final class SyntaxSendInstructionAST : SyntaxInstructionAST {
 }
 
 //--------------------------------------------------------------------------------------------------
-//! @syntaxSendInstructionForGeneration
+//! syntaxSendInstructionForGeneration
 //--------------------------------------------------------------------------------------------------
 
 final class SyntaxSendInstructionForGeneration : SyntaxInstructionForGeneration {

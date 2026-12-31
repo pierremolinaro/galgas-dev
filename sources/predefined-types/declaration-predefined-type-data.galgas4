@@ -53,14 +53,14 @@ final class DataTypeDeclarationAST : SemanticDeclarationAST {
     ?!_ioExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
     ?!_ioExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
     ?!_ioExtensionOverrideDefinitionList : [SemanticDeclarationAST]) {
-    let key = LocatedString ("@" + data_type_name.string, .nowhere)
+    let key = data_type_name
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func keyRepresentation () ->String {
-    result = "@" + data_type_name
+    result = data_type_name
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -289,7 +289,7 @@ final class DataTypeDeclarationAST : SemanticDeclarationAST {
 private func dataCppDeclarationString () -> String {
     result = """
 //--------------------------------------------------------------------------------------------------
-//   Phase 1: @Data enumerator
+//   Phase 1: Data enumerator
 //--------------------------------------------------------------------------------------------------
 
 class UpEnumerator_Data final {
@@ -334,7 +334,7 @@ class DownEnumerator_Data final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   @Data type
+//   Data type
 //--------------------------------------------------------------------------------------------------
 
 class GGS_Data final {

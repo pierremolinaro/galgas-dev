@@ -53,8 +53,8 @@ proc checkMethodSignatures (let inTestedSignature : [FormalParameterForGeneratio
         error tested.mFormalSelector : "the selector should be '" + s + "'" fixit #replaceBy s
       end
       if tested.mFormalArgumentType.definition.typeName.string != ref.mFormalArgumentType.definition.typeName.string then
-        error tested.mFormalArgumentName : "the '" + tested.mFormalArgumentName + "' formal parameter has the '@"
-        + tested.mFormalArgumentType.definition.typeName.string + "' type, but overriden proc declares with the '@"
+        error tested.mFormalArgumentName : "the '" + tested.mFormalArgumentName + "' formal parameter has the '"
+        + tested.mFormalArgumentType.definition.typeName.string + "' type, but overriden proc declares with the '"
         + ref.mFormalArgumentType.definition.typeName.string + "' type"
         error inReferenceLocation:"overriden proc is declared here"
       end
@@ -73,8 +73,8 @@ proc checkGetterSignatures (let inTestedSignature : [FormalInputParameterForGene
                             let inInheritedReturnType : UnifiedTypeMapEntry,
                             let inReferenceLocation : Location) {
   if inReturnType.definition.typeName.string != inInheritedReturnType.definition.typeName.string then
-    error inErrorLocation : "the return type is '@"
-    + inReturnType.definition.typeName.string + "', but overriden func names '@"
+    error inErrorLocation : "the return type is '"
+    + inReturnType.definition.typeName.string + "', but overriden func names '"
     + inInheritedReturnType.definition.typeName.string + "' as return type"
     error inReferenceLocation:"overriden func is declared here"
   end
@@ -89,8 +89,8 @@ proc checkGetterSignatures (let inTestedSignature : [FormalInputParameterForGene
         error tested.mFormalSelector : "the selector should be '" + s + "'" fixit #replaceBy s
       end
       if tested.mFormalArgumentType.definition.typeName.string != ref.mFormalArgumentType.definition.typeName.string then
-        error tested.mFormalArgumentName : "the '" + tested.mFormalArgumentName + "' formal parameter has the '@"
-        + tested.mFormalArgumentType.definition.typeName.string + "' type, but overriden func declares with the '@"
+        error tested.mFormalArgumentName : "the '" + tested.mFormalArgumentName + "' formal parameter has the '"
+        + tested.mFormalArgumentType.definition.typeName.string + "' type, but overriden func declares with the '"
         + ref.mFormalArgumentType.definition.typeName.string + "' type"
         error inReferenceLocation:"overriden func is declared here"
       end
@@ -585,8 +585,8 @@ override proc InputParameterVariable.analyzeInputParameter
   end
   if expectedType != type then
     error self.mActualParameterName
-    : "the '" + self.mActualParameterName + "' parameter has the '@" + type.identifierRepresentation
-    + ", bit an '@" + expectedType.identifierRepresentation + "' parameter is required here"
+    : "the '" + self.mActualParameterName + "' parameter has the '" + type.identifierRepresentation
+    + ", bit an '" + expectedType.identifierRepresentation + "' parameter is required here"
   end
   ioTerminalCheckAssignementList ++= .(
     "", // Do not declare variable
@@ -620,8 +620,8 @@ override proc InputParameterDeclaredVariable.analyzeInputParameter
     let type = ioTypeMap.typeMapEntryForLKey (self.mActualParameterTypeName)
     if expectedType != type then
       error self.mActualParameterName
-      : "the '" + self.mActualParameterName + "' formal argument has the '@" + type.definition.typeName.string
-      + ", bit an '@" + expectedType.definition.typeName.string + "' parameter is required here"
+      : "the '" + self.mActualParameterName + "' formal argument has the '" + type.definition.typeName.string
+      + ", bit an '" + expectedType.definition.typeName.string + "' parameter is required here"
     end
   end
 //--- Create local variable
@@ -664,8 +664,8 @@ override proc InputParameterDeclaredConstant.analyzeInputParameter (let inAnalys
     let type = ioTypeMap.typeMapEntryForLKey (self.mActualParameterTypeName)
     if expectedType != type then
       error self.mActualParameterName
-      : "the '" + self.mActualParameterName + "' formal argument has the '@" + type.definition.typeName.string
-      + ", bit an '@" + expectedType.definition.typeName.string + "' parameter is required here"
+      : "the '" + self.mActualParameterName + "' formal argument has the '" + type.definition.typeName.string
+      + ", bit an '" + expectedType.definition.typeName.string + "' parameter is required here"
     end
   end
 //--- Create local constant
@@ -713,8 +713,8 @@ override proc GrammarInstructionSyntaxDirectedTranslationResultInVar.analyzeSDT
   let expectedType = inAnalysisContext.predefinedTypes.mStringType
   if expectedType != type then
     error self.mActualParameterName
-    : "the '" + self.mActualParameterName + "' parameter has the '@" + type.identifierRepresentation
-    + ", bit an '@" + expectedType.identifierRepresentation + "' parameter is required here"
+    : "the '" + self.mActualParameterName + "' parameter has the '" + type.identifierRepresentation
+    + ", bit an '" + expectedType.identifierRepresentation + "' parameter is required here"
   end
 }
 
@@ -740,8 +740,8 @@ override proc GrammarInstructionSyntaxDirectedTranslationResultInDeclaredVar.ana
   let expectedType = inAnalysisContext.predefinedTypes.mStringType
   if expectedType != type then
     error self.mActualParameterName
-    : "the '" + self.mActualParameterName + "' parameter has the '@" + type.identifierRepresentation
-    + ", bit an '@" + expectedType.identifierRepresentation + "' parameter is required here"
+    : "the '" + self.mActualParameterName + "' parameter has the '" + type.identifierRepresentation
+    + ", bit an '" + expectedType.identifierRepresentation + "' parameter is required here"
   end
 }
 
@@ -761,8 +761,8 @@ override proc GrammarInstructionSyntaxDirectedTranslationResultInDeclaredConst.a
   let expectedType = inAnalysisContext.predefinedTypes.mStringType
   if expectedType != type then
     error self.mActualParameterName
-    : "the '" + self.mActualParameterName + "' parameter has the '@" + type.identifierRepresentation
-    + ", bit an '@" + expectedType.identifierRepresentation + "' parameter is required here"
+    : "the '" + self.mActualParameterName + "' parameter has the '" + type.identifierRepresentation
+    + ", bit an '" + expectedType.identifierRepresentation + "' parameter is required here"
   end
 }
 

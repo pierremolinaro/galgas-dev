@@ -3,7 +3,7 @@
 
 //--- END OF USER ZONE 1
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @RepeatInstructionForGrammarAnalysis class
+// Phase 2: pointer class for RepeatInstructionForGrammarAnalysis class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_RepeatInstructionForGrammarAnalysis : public cPtr_AbstractSyntaxInstructionForGrammarAnalysis {
@@ -68,7 +68,7 @@ class cPtr_RepeatInstructionForGrammarAnalysis : public cPtr_AbstractSyntaxInstr
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@RepeatInstructionForGrammarAnalysis" ; }
+  public: virtual const char * internalDescription (void) const override { return "RepeatInstructionForGrammarAnalysis" ; }
 
 
 

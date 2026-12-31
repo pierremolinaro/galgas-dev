@@ -96,7 +96,7 @@ syntax extension galgas4Syntax {
 }
 
 //--------------------------------------------------------------------------------------------------
-//! @selfDivEqualExpressionInstructionAST
+//! selfDivEqualExpressionInstructionAST
 //--------------------------------------------------------------------------------------------------
 
 final class SelfDivEqualExpressionInstructionAST : SemanticInstructionAST {
@@ -125,7 +125,7 @@ final class SelfDivEqualExpressionInstructionAST : SemanticInstructionAST {
     //--- Check target variable type support '/= exp' operator
       if selfAvailable.type.definition.features.contains (.divAssignOperatorWithExpression) then
         error self.mInstructionLocation
-        :"the target object has the '@" + selfAvailable.type.definition.typeName.string
+        :"the target object has the '" + selfAvailable.type.definition.typeName.string
         + "' type, but this type does not support the '/=' operator"
         
       end
@@ -166,7 +166,7 @@ final class SelfDivEqualExpressionInstructionAST : SemanticInstructionAST {
 }
 
 //--------------------------------------------------------------------------------------------------
-//! @selfPlusEqualExpressionInstructionAST
+//! SelfPlusEqualExpressionInstructionAST
 //--------------------------------------------------------------------------------------------------
 
 final class SelfPlusEqualExpressionInstructionAST : SemanticInstructionAST {
@@ -194,7 +194,7 @@ final class SelfPlusEqualExpressionInstructionAST : SemanticInstructionAST {
     //--- Check target variable type support '+= exp' operator
       if not selfAvailable.type.definition.features.contains (.plusAssignOperatorWithExpression) then
         error self.mInstructionLocation
-        : "the target object has the '@" + selfAvailable.type.definition.typeName.string
+        : "the target object has the '" + selfAvailable.type.definition.typeName.string
         + "' type, but this type does not support the '+=' operator"
         
       end
@@ -235,83 +235,8 @@ final class SelfPlusEqualExpressionInstructionAST : SemanticInstructionAST {
 }
 
 //--------------------------------------------------------------------------------------------------
-//! @selfPlusPlusEqualExpressionInstructionAST
+//! SelfPlusPlusEqualExpressionInstructionAST
 //--------------------------------------------------------------------------------------------------
-
-  //--- Check target variable, or self.property
-//    var @unifiedTypeMapEntry targetType
-//    let @String targetVariableCppName
-//    let @String nameForCheckingFormalParameterUsing
-//    if self.mPrefixedBySelf then
-//      if let selfAvailable = inAnalysisContext.selfAvailability as? available then
-//        let propertyMap = selfAvailable.type.definition.propertyMap
-//        propertyMap.searchKey (self.mReceiverName, ?*, ?let isConstant, ?targetType)
-//        nameForCheckingFormalParameterUsing = inAnalysisContext.selfObjectCppName
-//        targetVariableCppName = inAnalysisContext.selfObjectCppPrefixForAccessingProperty
-//          + "mProperty_"+ self.mReceiverName.string.identifierRepresentation
-//        if isConstant then
-//          error self.mReceiverName : "a constant property cannot be modified"
-//        end
-//        if not selfAvailable.selfMutability.propertiesAreMutable then
-//          error self.mReceiverName : "the property cannot be mutated in this context"
-//        end
-//      else
-//        error self.mInstructionLocation : "'self' not available in this context"
-//        spoil targetType, targetVariableCppName, nameForCheckingFormalParameterUsing
-//      end
-//    else
-//      !?ioVariableMap.searchForReadWriteAccess (
-//        self.mReceiverName,
-//        ?targetType,
-//        ?targetVariableCppName,
-//        ?nameForCheckingFormalParameterUsing
-//      )
-//    end
-//  //--- Check target variable
-//    for entry in self.mStructAttributeList do
-//      let propertyMap = targetType.definition.propertyMap
-//      propertyMap.searchKey (entry, ?let accessControl, ?let isConstant, ?targetType)
-//      accessControl.checkSetAccess (inAnalysisContext.selfAvailability, entry)
-//      if isConstant then
-//        error entry : "a constant property cannot be modified"
-//      end
-//    end
-//  //--- Check target variable type support '++=' operator
-//    if not targetType.definition.supportArrayLiteral then
-//      error self.mInstructionLocation
-//      :"the target object has the '@" + targetType.definition.typeName.string
-//      + "' type, but this type does not support the '++=' operator"
-//      
-//    end
-//    let rightExpressionType = targetType.definition.typeForEnumeratedElement
-//  //--- Analyze source expression
-//    self.mExpression.analyzeSemanticExpression
-//      (!usefulnessCallerEntityName: inUsefulnessCallerEntityName,
-//      !?ioUsefulEntitiesGraph,
-//      !inferenceType: rightExpressionType,
-//      inAnalysisContext,
-//      !?ioTypeMap,
-//      !?ioVariableMap,
-//      ?@semanticExpressionForGeneration expression
-//    )
-//  //--- Check assignment type compatibility
-//    checkAssignmentTypeWithImplicitGetterCall (
-//      rightExpressionType,
-//      expression.mResultType,
-//      self.mInstructionLocation,
-//      !?expression
-//    )
-//  //--- Generate instruction
-//    ioInstructionListForGeneration ++= @plusPlusAssignInstructionForGeneration (
-//      self.mInstructionLocation,
-//      targetType,
-//      targetVariableCppName,
-//      nameForCheckingFormalParameterUsing,
-//      self.mStructAttributeList,
-//      expression
-//    )
-//  }
-
 
 final class SelfPlusPlusEqualExpressionInstructionAST : SemanticInstructionAST {
   private let mExpression : SemanticExpressionAST
@@ -338,7 +263,7 @@ final class SelfPlusPlusEqualExpressionInstructionAST : SemanticInstructionAST {
     //--- Check target variable type support '++= exp' operator
       if not selfAvailable.type.definition.supportArrayLiteral then
         error self.mInstructionLocation
-        : "the target object has the '@" + selfAvailable.type.definition.typeName.string
+        : "the target object has the '" + selfAvailable.type.definition.typeName.string
         + "' type, but this type does not support the '++=' operator"
         
       end
@@ -379,7 +304,7 @@ final class SelfPlusPlusEqualExpressionInstructionAST : SemanticInstructionAST {
 }
 
 //--------------------------------------------------------------------------------------------------
-//! @selfMinusEqualExpressionInstructionAST
+//! SelfMinusEqualExpressionInstructionAST
 //--------------------------------------------------------------------------------------------------
 
 final class SelfMinusEqualExpressionInstructionAST : SemanticInstructionAST {
@@ -408,7 +333,7 @@ final class SelfMinusEqualExpressionInstructionAST : SemanticInstructionAST {
     //--- Check target variable type support '-= exp' operator
       if not selfAvailable.type.definition.features.contains (.minusAssignOperatorWithExpression) then
         error self.mInstructionLocation
-        : "the target object has the '@" + selfAvailable.type.definition.typeName.string
+        : "the target object has the '" + selfAvailable.type.definition.typeName.string
         + "' type, but this type does not support the '-=' operator"
         
       end
@@ -449,7 +374,7 @@ final class SelfMinusEqualExpressionInstructionAST : SemanticInstructionAST {
 }
 
 //--------------------------------------------------------------------------------------------------
-//! @selfMulEqualExpressionInstructionAST
+//! SelfMulEqualExpressionInstructionAST
 //--------------------------------------------------------------------------------------------------
 
 final class SelfMulEqualExpressionInstructionAST : SemanticInstructionAST {
@@ -478,7 +403,7 @@ final class SelfMulEqualExpressionInstructionAST : SemanticInstructionAST {
     //--- Check target variable type support '*= exp' operator
       if selfAvailable.type.definition.features.contains (.mulAssignOperatorWithExpression) then
         error self.mInstructionLocation
-        : "the target object has the '@" + selfAvailable.type.definition.typeName.string
+        : "the target object has the '" + selfAvailable.type.definition.typeName.string
         + "' type, but this type does not support the '*=' operator"
         
       end

@@ -86,7 +86,7 @@ final class TemplateStringIfInstructionAST : TemplateStringAbstractInstructionAS
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-  // l'expression a peut être de la forme let varA = exp as @T ; idem pour b
+  // l'expression a peut être de la forme let varA = exp as T ; idem pour b
   //
   // L'instruction : IF a, b THEN X ELSE Y END est analysée par :
   //

@@ -154,8 +154,8 @@ map TerminalMap {
 
 map LexicalTypeMap {
   public let mLexicalType : LexicalTypeEnum
-  #insertSetter insertKey #errorMessage "the '@%K' lexical type is already declared in %L"
-  #searchMethod searchKey #errorMessage "there is no '@%K' lexical type"
+  #insertSetter insertKey #errorMessage "the '%K' lexical type is already declared in %L"
+  #searchMethod searchKey #errorMessage "there is no '%K' lexical type"
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -193,9 +193,9 @@ proc buildLexicalPropertyMap (let inLexicalTypeMap : LexicalTypeMap,
       !?ioLexicalAttributeMap.insertKey (lexicalAttribute.mName, lexicalType)
     else
       var m : String = ""
-      m += "the @" + lexicalAttribute.mTypeName + " type is not a valid lexical property type; are allowed:"
+      m += "the " + lexicalAttribute.mTypeName + " type is not a valid lexical property type; are allowed:"
       for entry in inLexicalTypeMap do
-        m += " @" + entry.lkey
+        m += " " + entry.lkey
       between
         m += ","
       end

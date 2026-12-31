@@ -75,7 +75,7 @@ GGS_String GGS_LexicalRoutineFormalArgumentAST::getter_description (UNUSED_LOCAT
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@LexicalRoutineFormalArgumentAST" ;
+    s = "LexicalRoutineFormalArgumentAST" ;
   }
   return GGS_String (s) ;
 }
@@ -212,7 +212,7 @@ GGS_String GGS_LexiqueAnalysisContext::getter_description (UNUSED_LOCATION_ARGS)
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@LexiqueAnalysisContext" ;
+    s = "LexiqueAnalysisContext" ;
   }
   return GGS_String (s) ;
 }
@@ -423,13 +423,13 @@ GGS_String GGS_XcodeProjectDescriptor::getter_description (UNUSED_LOCATION_ARGS)
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@XcodeProjectDescriptor" ;
+    s = "XcodeProjectDescriptor" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @XcodeProjectDescriptor.addTIFF_file
+//   Extension proc XcodeProjectDescriptor.addTIFF_file
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addTIFF_5F_file (GGS_XcodeProjectDescriptor & ioObject,
@@ -446,7 +446,7 @@ void extensionSetter_addTIFF_5F_file (GGS_XcodeProjectDescriptor & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @XcodeProjectDescriptor.addInfoPlistFile
+//   Extension proc XcodeProjectDescriptor.addInfoPlistFile
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addInfoPlistFile (GGS_XcodeProjectDescriptor & ioObject,
@@ -463,7 +463,7 @@ void extensionSetter_addInfoPlistFile (GGS_XcodeProjectDescriptor & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @XcodeProjectDescriptor.addXIBFile
+//   Extension proc XcodeProjectDescriptor.addXIBFile
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addXIBFile (GGS_XcodeProjectDescriptor & ioObject,
@@ -480,7 +480,7 @@ void extensionSetter_addXIBFile (GGS_XcodeProjectDescriptor & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @XcodeProjectDescriptor.addFrameworkFile
+//   Extension proc XcodeProjectDescriptor.addFrameworkFile
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addFrameworkFile (GGS_XcodeProjectDescriptor & ioObject,
@@ -497,7 +497,7 @@ void extensionSetter_addFrameworkFile (GGS_XcodeProjectDescriptor & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @XcodeProjectDescriptor.addSwiftFile
+//   Extension proc XcodeProjectDescriptor.addSwiftFile
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addSwiftFile (GGS_XcodeProjectDescriptor & ioObject,
@@ -514,7 +514,7 @@ void extensionSetter_addSwiftFile (GGS_XcodeProjectDescriptor & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @XcodeProjectDescriptor.addCppFile
+//   Extension proc XcodeProjectDescriptor.addCppFile
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addCppFile (GGS_XcodeProjectDescriptor & ioObject,
@@ -531,7 +531,7 @@ void extensionSetter_addCppFile (GGS_XcodeProjectDescriptor & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @XcodeProjectDescriptor.addCFile
+//   Extension proc XcodeProjectDescriptor.addCFile
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addCFile (GGS_XcodeProjectDescriptor & ioObject,
@@ -548,7 +548,7 @@ void extensionSetter_addCFile (GGS_XcodeProjectDescriptor & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @XcodeProjectDescriptor.addHeaderFile
+//   Extension proc XcodeProjectDescriptor.addHeaderFile
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addHeaderFile (GGS_XcodeProjectDescriptor & ioObject,
@@ -565,7 +565,7 @@ void extensionSetter_addHeaderFile (GGS_XcodeProjectDescriptor & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @XcodeProjectDescriptor.addBuildFile
+//   Extension proc XcodeProjectDescriptor.addBuildFile
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addBuildFile (GGS_XcodeProjectDescriptor & ioObject,
@@ -583,7 +583,7 @@ void extensionSetter_addBuildFile (GGS_XcodeProjectDescriptor & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @XcodeProjectDescriptor.addToolTarget
+//   Extension proc XcodeProjectDescriptor.addToolTarget
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addToolTarget (GGS_XcodeProjectDescriptor & ioObject,
@@ -625,7 +625,7 @@ void extensionSetter_addToolTarget (GGS_XcodeProjectDescriptor & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @XcodeProjectDescriptor.addAppTarget
+//   Extension proc XcodeProjectDescriptor.addAppTarget
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addAppTarget (GGS_XcodeProjectDescriptor & ioObject,
@@ -693,7 +693,7 @@ void extensionSetter_addAppTarget (GGS_XcodeProjectDescriptor & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @XcodeProjectDescriptor.addGroup
+//   Extension proc XcodeProjectDescriptor.addGroup
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addGroup (GGS_XcodeProjectDescriptor & ioObject,
@@ -742,7 +742,7 @@ void extensionSetter_addGroup (GGS_XcodeProjectDescriptor & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @XcodeProjectDescriptor.addGroupWithFiles
+//   Extension proc XcodeProjectDescriptor.addGroupWithFiles
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addGroupWithFiles (GGS_XcodeProjectDescriptor & ioObject,
@@ -955,7 +955,7 @@ void extensionSetter_addGroupWithFiles (GGS_XcodeProjectDescriptor & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @XcodeProjectDescriptor.placeGroupAsMainGroup
+//   Extension proc XcodeProjectDescriptor.placeGroupAsMainGroup
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_placeGroupAsMainGroup (GGS_XcodeProjectDescriptor & ioObject,
@@ -967,7 +967,7 @@ void extensionSetter_placeGroupAsMainGroup (GGS_XcodeProjectDescriptor & ioObjec
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @XcodeProjectDescriptor.addSettingsToDefaultConfiguration
+//   Extension proc XcodeProjectDescriptor.addSettingsToDefaultConfiguration
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_addSettingsToDefaultConfiguration (GGS_XcodeProjectDescriptor & ioObject,
@@ -979,7 +979,7 @@ void extensionSetter_addSettingsToDefaultConfiguration (GGS_XcodeProjectDescript
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @XcodeProjectDescriptor.getReferenceKey
+//   Extension proc XcodeProjectDescriptor.getReferenceKey
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_getReferenceKey (GGS_XcodeProjectDescriptor & ioObject,
@@ -1004,7 +1004,7 @@ void extensionSetter_getReferenceKey (GGS_XcodeProjectDescriptor & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @XcodeProjectDescriptor.generateAtPath
+//   Extension proc XcodeProjectDescriptor.generateAtPath
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_generateAtPath (const GGS_XcodeProjectDescriptor inObject,
@@ -1056,7 +1056,7 @@ void extensionMethod_generateAtPath (const GGS_XcodeProjectDescriptor inObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @LexicalRoutineAST.checkLexicalRule
+//   Extension proc LexicalRoutineAST.checkLexicalRule
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_checkLexicalRule (const GGS_LexicalRoutineAST inObject,
@@ -1080,7 +1080,7 @@ void extensionMethod_checkLexicalRule (const GGS_LexicalRoutineAST inObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//  Extension Getter @LexicalRoutineAST.generateSwiftCocoaCode
+//  Extension Getter LexicalRoutineAST.generateSwiftCocoaCode
 //--------------------------------------------------------------------------------------------------
 
 GGS_String extensionGetter_generateSwiftCocoaCode (const GGS_LexicalRoutineAST & inObject,
@@ -1117,7 +1117,7 @@ GGS_String extensionGetter_generateSwiftCocoaCode (const GGS_LexicalRoutineAST &
 
 
 //--------------------------------------------------------------------------------------------------
-//  Extension Getter @LexicalRoutineAST.generateLexicalRuleCode
+//  Extension Getter LexicalRoutineAST.generateLexicalRuleCode
 //--------------------------------------------------------------------------------------------------
 
 GGS_String extensionGetter_generateLexicalRuleCode (const GGS_LexicalRoutineAST & inObject,
@@ -1154,7 +1154,7 @@ GGS_String extensionGetter_generateLexicalRuleCode (const GGS_LexicalRoutineAST 
 
 
 //--------------------------------------------------------------------------------------------------
-//  Extension Getter @LexicalRoutineAST.lexicalRuleUsesLoopLocalVar
+//  Extension Getter LexicalRoutineAST.lexicalRuleUsesLoopLocalVar
 //--------------------------------------------------------------------------------------------------
 
 GGS_Bool extensionGetter_lexicalRuleUsesLoopLocalVar (const GGS_LexicalRoutineAST & inObject,
@@ -1280,7 +1280,7 @@ GGS_String GGS_PropertyInCollectionAST::getter_description (UNUSED_LOCATION_ARGS
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@PropertyInCollectionAST" ;
+    s = "PropertyInCollectionAST" ;
   }
   return GGS_String (s) ;
 }
@@ -1353,13 +1353,13 @@ GGS_String GGS_SyntaxRuleAST::getter_description (UNUSED_LOCATION_ARGS) const {
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@SyntaxRuleAST" ;
+    s = "SyntaxRuleAST" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Abstract extension func @"LexicalSendDefaultActionAST.generateDefaultSendCode
+//  Abstract extension func "LexicalSendDefaultActionAST.generateDefaultSendCode
 //--------------------------------------------------------------------------------------------------
 
 GGS_String callExtensionGetter_generateDefaultSendCode (const cPtr_LexicalSendDefaultActionAST * inObject,
@@ -1374,7 +1374,7 @@ GGS_String callExtensionGetter_generateDefaultSendCode (const cPtr_LexicalSendDe
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Extension Getter @SelfMutability.propertiesAreMutable
+//  Extension Getter SelfMutability.propertiesAreMutable
 //--------------------------------------------------------------------------------------------------
 
 GGS_Bool extensionGetter_propertiesAreMutable (const GGS_SelfMutability & inObject,
@@ -1405,7 +1405,7 @@ GGS_Bool extensionGetter_propertiesAreMutable (const GGS_SelfMutability & inObje
 
 
 //--------------------------------------------------------------------------------------------------
-//  Abstract extension proc @LexicalExpressionAST.checkLexicalExpression
+//  Abstract extension proc LexicalExpressionAST.checkLexicalExpression
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_checkLexicalExpression (cPtr_LexicalExpressionAST * inObject,
@@ -1488,13 +1488,13 @@ GGS_String GGS_TemplateStringForInstructionEnumeratedObjectAST::getter_descripti
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@TemplateStringForInstructionEnumeratedObjectAST" ;
+    s = "TemplateStringForInstructionEnumeratedObjectAST" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Abstract extension proc @AbstractTemplateStringEnumeratedCollectionAST.enterInSemanticContext
+//  Abstract extension proc AbstractTemplateStringEnumeratedCollectionAST.enterInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_enterInSemanticContext (cPtr_AbstractTemplateStringEnumeratedCollectionAST * inObject,
@@ -1568,7 +1568,7 @@ GGS_String GGS_RoutineMap::getter_description (UNUSED_LOCATION_ARGS) const {
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@RoutineMap" ;
+    s = "RoutineMap" ;
   }
   return GGS_String (s) ;
 }
@@ -1639,13 +1639,13 @@ GGS_String GGS_CurrentVarManager::getter_description (UNUSED_LOCATION_ARGS) cons
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@CurrentVarManager" ;
+    s = "CurrentVarManager" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @CurrentVarManager.checkSelfObjectIsFullyInitialized
+//   Extension proc CurrentVarManager.checkSelfObjectIsFullyInitialized
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_checkSelfObjectIsFullyInitialized (const GGS_CurrentVarManager inObject,
@@ -1688,7 +1688,7 @@ void extensionMethod_checkSelfObjectIsFullyInitialized (const GGS_CurrentVarMana
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @CurrentVarManager.neutralAccess
+//   Extension proc CurrentVarManager.neutralAccess
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_neutralAccess (GGS_CurrentVarManager & ioObject,
@@ -1723,7 +1723,7 @@ void extensionSetter_neutralAccess (GGS_CurrentVarManager & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @CurrentVarManager.searchForDropAccess
+//   Extension proc CurrentVarManager.searchForDropAccess
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_searchForDropAccess (GGS_CurrentVarManager & ioObject,
@@ -1780,7 +1780,7 @@ void extensionSetter_searchForDropAccess (GGS_CurrentVarManager & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @CurrentVarManager.searchForWriteAccess
+//   Extension proc CurrentVarManager.searchForWriteAccess
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_searchForWriteAccess (GGS_CurrentVarManager & ioObject,
@@ -1828,7 +1828,7 @@ void extensionSetter_searchForWriteAccess (GGS_CurrentVarManager & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @CurrentVarManager.searchForReadAccess
+//   Extension proc CurrentVarManager.searchForReadAccess
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_searchForReadAccess (GGS_CurrentVarManager & ioObject,
@@ -1876,7 +1876,7 @@ void extensionSetter_searchForReadAccess (GGS_CurrentVarManager & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @CurrentVarManager.searchForReadWriteAccess
+//   Extension proc CurrentVarManager.searchForReadWriteAccess
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_searchForReadWriteAccess (GGS_CurrentVarManager & ioObject,
@@ -1924,7 +1924,7 @@ void extensionSetter_searchForReadWriteAccess (GGS_CurrentVarManager & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @CurrentVarManager.openScope
+//   Extension proc CurrentVarManager.openScope
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_openScope (GGS_CurrentVarManager & ioObject,
@@ -1939,7 +1939,7 @@ void extensionSetter_openScope (GGS_CurrentVarManager & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @CurrentVarManager.closeScope
+//   Extension proc CurrentVarManager.closeScope
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_closeScope (GGS_CurrentVarManager & ioObject,
@@ -1971,7 +1971,7 @@ void extensionSetter_closeScope (GGS_CurrentVarManager & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @CurrentVarManager.insertKey
+//   Extension proc CurrentVarManager.insertKey
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertKey (GGS_CurrentVarManager & ioObject,
@@ -1990,7 +1990,7 @@ void extensionSetter_insertKey (GGS_CurrentVarManager & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @CurrentVarManager.checkAutomatonStates
+//   Extension proc CurrentVarManager.checkAutomatonStates
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_checkAutomatonStates (const GGS_CurrentVarManager inObject,
@@ -2003,7 +2003,7 @@ void extensionMethod_checkAutomatonStates (const GGS_CurrentVarManager inObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @CurrentVarManager.combineManagerWith
+//   Extension proc CurrentVarManager.combineManagerWith
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_combineManagerWith (GGS_CurrentVarManager & ioObject,
@@ -2117,13 +2117,13 @@ GGS_String GGS_UnifiedTypeMap::getter_description (UNUSED_LOCATION_ARGS) const {
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@UnifiedTypeMap" ;
+    s = "UnifiedTypeMap" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Extension Getter @UnifiedTypeMap.unsolvedEntryList
+//  Extension Getter UnifiedTypeMap.unsolvedEntryList
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_LocatedString_5D_ extensionGetter_unsolvedEntryList (const GGS_UnifiedTypeMap & inObject,
@@ -2132,16 +2132,16 @@ GGS__5B_LocatedString_5D_ extensionGetter_unsolvedEntryList (const GGS_UnifiedTy
   GGS__5B_LocatedString_5D_ result ; // Returned variable
   result = GGS__5B_LocatedString_5D_::init (HERE) ;
   const GGS_UnifiedTypeMap temp_0 = inObject ;
-  UpEnumerator_InternalTypeMapEx enumerator_3350 (temp_0.readProperty_mMapEx ()) ;
-  while (enumerator_3350.hasCurrentObject ()) {
+  UpEnumerator_InternalTypeMapEx enumerator_3349 (temp_0.readProperty_mMapEx ()) ;
+  while (enumerator_3349.hasCurrentObject ()) {
     GalgasBool test_1 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_1) {
-      test_1 = enumerator_3350.current_mElement (HERE).readProperty_mDefinition ().is (GGS_TypeDefinition::Enumeration::enum_unsolved).boolEnum () ;
+      test_1 = enumerator_3349.current_mElement (HERE).readProperty_mDefinition ().is (GGS_TypeDefinition::Enumeration::enum_unsolved).boolEnum () ;
       if (GalgasBool::boolTrue == test_1) {
-        result.plusPlusAssignOperation (enumerator_3350.current_lkey (HERE)  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 66)) ;
+        result.plusPlusAssignOperation (enumerator_3349.current_lkey (HERE)  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 66)) ;
       }
     }
-    enumerator_3350.gotoNextObject () ;
+    enumerator_3349.gotoNextObject () ;
   }
 //---
   return result ;
@@ -2150,7 +2150,7 @@ GGS__5B_LocatedString_5D_ extensionGetter_unsolvedEntryList (const GGS_UnifiedTy
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @UnifiedTypeMap.makeEntry
+//   Extension proc UnifiedTypeMap.makeEntry
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_makeEntry (GGS_UnifiedTypeMap & ioObject,
@@ -2170,27 +2170,27 @@ void extensionSetter_makeEntry (GGS_UnifiedTypeMap & ioObject,
     GalgasBool test_1 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_1) {
       const GGS_UnifiedTypeMap temp_2 = ioObject ;
-      const GGS_InternalTypeMapEx_5F_element var_node_3732 = temp_2.readProperty_mMapEx ().readSubscript__3F_ (constinArgument_inLKey.readProperty_string (), inCompiler COMMA_HERE).unwrappedValue () ;
+      const GGS_InternalTypeMapEx_5F_element var_node_3731 = temp_2.readProperty_mMapEx ().readSubscript__3F_ (constinArgument_inLKey.readProperty_string (), inCompiler COMMA_HERE).unwrappedValue () ;
       if (!temp_2.readProperty_mMapEx ().readSubscript__3F_ (constinArgument_inLKey.readProperty_string (), inCompiler COMMA_HERE).isValuated ()) {
         test_1 = GalgasBool::boolFalse ;
       }
       if (GalgasBool::boolTrue == test_1) {
-        outArgument_outEntry = GGS_UnifiedTypeMapEntry::class_func_element (var_node_3732.readProperty_mElement ()  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 77)) ;
+        outArgument_outEntry = GGS_UnifiedTypeMapEntry::class_func_element (var_node_3731.readProperty_mElement ()  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 77)) ;
       }
     }
     if (GalgasBool::boolFalse == test_1) {
-      GGS_UnifiedTypeMapElementClass var_newElement_3840 = GGS_UnifiedTypeMapElementClass::init_21_ (GGS_TypeDefinition::class_func_unsolved (SOURCE_FILE ("unified-type-map.galgas4", 79)), inCompiler COMMA_HERE) ;
+      GGS_UnifiedTypeMapElementClass var_newElement_3839 = GGS_UnifiedTypeMapElementClass::init_21_ (GGS_TypeDefinition::class_func_unsolved (SOURCE_FILE ("unified-type-map.galgas4", 79)), inCompiler COMMA_HERE) ;
       {
-      ioObject.mProperty_mMapEx.setter_internalInsertKey (constinArgument_inLKey, var_newElement_3840, inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 80)) ;
+      ioObject.mProperty_mMapEx.setter_internalInsertKey (constinArgument_inLKey, var_newElement_3839, inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 80)) ;
       }
-      outArgument_outEntry = GGS_UnifiedTypeMapEntry::class_func_element (var_newElement_3840  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 81)) ;
+      outArgument_outEntry = GGS_UnifiedTypeMapEntry::class_func_element (var_newElement_3839  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 81)) ;
     }
   }
 }
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @UnifiedTypeMap.makeEntryFromString
+//   Extension proc UnifiedTypeMap.makeEntryFromString
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_makeEntryFromString (GGS_UnifiedTypeMap & ioObject,
@@ -2210,27 +2210,27 @@ void extensionSetter_makeEntryFromString (GGS_UnifiedTypeMap & ioObject,
     GalgasBool test_1 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_1) {
       const GGS_UnifiedTypeMap temp_2 = ioObject ;
-      const GGS_InternalTypeMapEx_5F_element var_node_4271 = temp_2.readProperty_mMapEx ().readSubscript__3F_ (constinArgument_inKey, inCompiler COMMA_HERE).unwrappedValue () ;
+      const GGS_InternalTypeMapEx_5F_element var_node_4270 = temp_2.readProperty_mMapEx ().readSubscript__3F_ (constinArgument_inKey, inCompiler COMMA_HERE).unwrappedValue () ;
       if (!temp_2.readProperty_mMapEx ().readSubscript__3F_ (constinArgument_inKey, inCompiler COMMA_HERE).isValuated ()) {
         test_1 = GalgasBool::boolFalse ;
       }
       if (GalgasBool::boolTrue == test_1) {
-        outArgument_outEntry = GGS_UnifiedTypeMapEntry::class_func_element (var_node_4271.readProperty_mElement ()  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 91)) ;
+        outArgument_outEntry = GGS_UnifiedTypeMapEntry::class_func_element (var_node_4270.readProperty_mElement ()  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 91)) ;
       }
     }
     if (GalgasBool::boolFalse == test_1) {
-      GGS_UnifiedTypeMapElementClass var_newElement_4378 = GGS_UnifiedTypeMapElementClass::init_21_ (GGS_TypeDefinition::class_func_unsolved (SOURCE_FILE ("unified-type-map.galgas4", 93)), inCompiler COMMA_HERE) ;
+      GGS_UnifiedTypeMapElementClass var_newElement_4377 = GGS_UnifiedTypeMapElementClass::init_21_ (GGS_TypeDefinition::class_func_unsolved (SOURCE_FILE ("unified-type-map.galgas4", 93)), inCompiler COMMA_HERE) ;
       {
-      ioObject.mProperty_mMapEx.setter_internalInsertKey (GGS_LocatedString::init_21__21_ (constinArgument_inKey, GGS_Location::class_func_nowhere (SOURCE_FILE ("unified-type-map.galgas4", 94)), inCompiler COMMA_HERE), var_newElement_4378, inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 94)) ;
+      ioObject.mProperty_mMapEx.setter_internalInsertKey (GGS_LocatedString::init_21__21_ (constinArgument_inKey, GGS_Location::class_func_nowhere (SOURCE_FILE ("unified-type-map.galgas4", 94)), inCompiler COMMA_HERE), var_newElement_4377, inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 94)) ;
       }
-      outArgument_outEntry = GGS_UnifiedTypeMapEntry::class_func_element (var_newElement_4378  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 95)) ;
+      outArgument_outEntry = GGS_UnifiedTypeMapEntry::class_func_element (var_newElement_4377  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 95)) ;
     }
   }
 }
 
 
 //--------------------------------------------------------------------------------------------------
-//  Extension Getter @UnifiedTypeMap.typeMapEntryForLKey
+//  Extension Getter UnifiedTypeMap.typeMapEntryForLKey
 //--------------------------------------------------------------------------------------------------
 
 GGS_UnifiedTypeMapEntry extensionGetter_typeMapEntryForLKey (const GGS_UnifiedTypeMap & inObject,
@@ -2249,12 +2249,12 @@ GGS_UnifiedTypeMapEntry extensionGetter_typeMapEntryForLKey (const GGS_UnifiedTy
     GalgasBool test_1 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_1) {
       const GGS_UnifiedTypeMap temp_2 = inObject ;
-      const GGS_InternalTypeMapEx_5F_element var_node_4815 = temp_2.readProperty_mMapEx ().readSubscript__3F_ (constinArgument_inLKey.readProperty_string (), inCompiler COMMA_HERE).unwrappedValue () ;
+      const GGS_InternalTypeMapEx_5F_element var_node_4814 = temp_2.readProperty_mMapEx ().readSubscript__3F_ (constinArgument_inLKey.readProperty_string (), inCompiler COMMA_HERE).unwrappedValue () ;
       if (!temp_2.readProperty_mMapEx ().readSubscript__3F_ (constinArgument_inLKey.readProperty_string (), inCompiler COMMA_HERE).isValuated ()) {
         test_1 = GalgasBool::boolFalse ;
       }
       if (GalgasBool::boolTrue == test_1) {
-        result = GGS_UnifiedTypeMapEntry::class_func_element (var_node_4815.readProperty_mElement ()  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 105)) ;
+        result = GGS_UnifiedTypeMapEntry::class_func_element (var_node_4814.readProperty_mElement ()  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 105)) ;
       }
     }
     if (GalgasBool::boolFalse == test_1) {
@@ -2262,7 +2262,7 @@ GGS_UnifiedTypeMapEntry extensionGetter_typeMapEntryForLKey (const GGS_UnifiedTy
       inCompiler->emitSemanticError (constinArgument_inLKey.readProperty_location (), GGS_String ("type is undefined"), fixItArray3  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 107)) ;
       result.drop () ; // Release error dropped variable
       GenericArray <FixItDescription> fixItArray4 ;
-      inCompiler->emitSemanticError (constinArgument_inLKey.readProperty_location (), GGS_String ("there is no '@").add_operation (constinArgument_inLKey.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 108)).add_operation (GGS_String ("' type"), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 108)), fixItArray4  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 108)) ;
+      inCompiler->emitSemanticError (constinArgument_inLKey.readProperty_location (), GGS_String ("there is no '").add_operation (constinArgument_inLKey.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 108)).add_operation (GGS_String ("' type"), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 108)), fixItArray4  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 108)) ;
       result.drop () ; // Release error dropped variable
     }
   }
@@ -2273,7 +2273,7 @@ GGS_UnifiedTypeMapEntry extensionGetter_typeMapEntryForLKey (const GGS_UnifiedTy
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @UnifiedTypeMap.insertType
+//   Extension proc UnifiedTypeMap.insertType
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertType (GGS_UnifiedTypeMap & ioObject,
@@ -2284,42 +2284,42 @@ void extensionSetter_insertType (GGS_UnifiedTypeMap & ioObject,
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
     const GGS_UnifiedTypeMap temp_1 = ioObject ;
-    const GGS_InternalTypeMapEx_5F_element var_node_5269 = temp_1.readProperty_mMapEx ().readSubscript__3F_ (constinArgument_inTypeName.readProperty_string (), inCompiler COMMA_HERE).unwrappedValue () ;
+    const GGS_InternalTypeMapEx_5F_element var_node_5267 = temp_1.readProperty_mMapEx ().readSubscript__3F_ (constinArgument_inTypeName.readProperty_string (), inCompiler COMMA_HERE).unwrappedValue () ;
     if (!temp_1.readProperty_mMapEx ().readSubscript__3F_ (constinArgument_inTypeName.readProperty_string (), inCompiler COMMA_HERE).isValuated ()) {
       test_0 = GalgasBool::boolFalse ;
     }
     if (GalgasBool::boolTrue == test_0) {
-      switch (var_node_5269.readProperty_mElement ().readProperty_mDefinition ().enumValue ()) {
+      switch (var_node_5267.readProperty_mElement ().readProperty_mDefinition ().enumValue ()) {
       case GGS_TypeDefinition::Enumeration::invalid:
         break ;
       case GGS_TypeDefinition::Enumeration::enum_solved:
         {
-          GGS_UnifiedTypeDefinition extractedValue_5364__0 ;
-          var_node_5269.readProperty_mElement ().readProperty_mDefinition ().getAssociatedValuesFor_solved (extractedValue_5364__0) ;
+          GGS_UnifiedTypeDefinition extractedValue_5362__0 ;
+          var_node_5267.readProperty_mElement ().readProperty_mDefinition ().getAssociatedValuesFor_solved (extractedValue_5362__0) ;
           GenericArray <FixItDescription> fixItArray2 ;
           inCompiler->emitSemanticError (constinArgument_inTypeName.readProperty_location (), GGS_String ("type already defined"), fixItArray2  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 118)) ;
         }
         break ;
       case GGS_TypeDefinition::Enumeration::enum_unsolved:
         {
-          GGS_UnifiedTypeMapElementClass var_e_5453 = var_node_5269.readProperty_mElement () ;
-          var_e_5453.setProperty_mDefinition (GGS_TypeDefinition::class_func_solved (constinArgument_inTypeDefinition  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 121))) ;
+          GGS_UnifiedTypeMapElementClass var_e_5451 = var_node_5267.readProperty_mElement () ;
+          var_e_5451.setProperty_mDefinition (GGS_TypeDefinition::class_func_solved (constinArgument_inTypeDefinition  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 121))) ;
         }
         break ;
       }
     }
   }
   if (GalgasBool::boolFalse == test_0) {
-    GGS_UnifiedTypeMapElementClass var_newElement_5564 = GGS_UnifiedTypeMapElementClass::init_21_ (GGS_TypeDefinition::class_func_solved (constinArgument_inTypeDefinition  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 124)), inCompiler COMMA_HERE) ;
+    GGS_UnifiedTypeMapElementClass var_newElement_5562 = GGS_UnifiedTypeMapElementClass::init_21_ (GGS_TypeDefinition::class_func_solved (constinArgument_inTypeDefinition  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 124)), inCompiler COMMA_HERE) ;
     {
-    ioObject.mProperty_mMapEx.setter_internalInsertKey (constinArgument_inTypeName, var_newElement_5564, inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 125)) ;
+    ioObject.mProperty_mMapEx.setter_internalInsertKey (constinArgument_inTypeName, var_newElement_5562, inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 125)) ;
     }
   }
 }
 
 
 //--------------------------------------------------------------------------------------------------
-//  Extension Getter @UnifiedTypeMap.typeDefinition
+//  Extension Getter UnifiedTypeMap.typeDefinition
 //--------------------------------------------------------------------------------------------------
 
 GGS_UnifiedTypeDefinition extensionGetter_typeDefinition (const GGS_UnifiedTypeMap & inObject,
@@ -2330,19 +2330,19 @@ GGS_UnifiedTypeDefinition extensionGetter_typeDefinition (const GGS_UnifiedTypeM
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
     const GGS_UnifiedTypeMap temp_1 = inObject ;
-    const GGS_InternalTypeMapEx_5F_element var_node_5911 = temp_1.readProperty_mMapEx ().readSubscript__3F_ (constinArgument_inLKey.readProperty_string (), inCompiler COMMA_HERE).unwrappedValue () ;
+    const GGS_InternalTypeMapEx_5F_element var_node_5909 = temp_1.readProperty_mMapEx ().readSubscript__3F_ (constinArgument_inLKey.readProperty_string (), inCompiler COMMA_HERE).unwrappedValue () ;
     if (!temp_1.readProperty_mMapEx ().readSubscript__3F_ (constinArgument_inLKey.readProperty_string (), inCompiler COMMA_HERE).isValuated ()) {
       test_0 = GalgasBool::boolFalse ;
     }
     if (GalgasBool::boolTrue == test_0) {
-      switch (var_node_5911.readProperty_mElement ().readProperty_mDefinition ().enumValue ()) {
+      switch (var_node_5909.readProperty_mElement ().readProperty_mDefinition ().enumValue ()) {
       case GGS_TypeDefinition::Enumeration::invalid:
         break ;
       case GGS_TypeDefinition::Enumeration::enum_solved:
         {
-          GGS_UnifiedTypeDefinition extractedValue_6006_definition_0 ;
-          var_node_5911.readProperty_mElement ().readProperty_mDefinition ().getAssociatedValuesFor_solved (extractedValue_6006_definition_0) ;
-          result = extractedValue_6006_definition_0 ;
+          GGS_UnifiedTypeDefinition extractedValue_6004_definition_0 ;
+          var_node_5909.readProperty_mElement ().readProperty_mDefinition ().getAssociatedValuesFor_solved (extractedValue_6004_definition_0) ;
+          result = extractedValue_6004_definition_0 ;
         }
         break ;
       case GGS_TypeDefinition::Enumeration::enum_unsolved:
@@ -2357,7 +2357,7 @@ GGS_UnifiedTypeDefinition extensionGetter_typeDefinition (const GGS_UnifiedTypeM
   }
   if (GalgasBool::boolFalse == test_0) {
     GenericArray <FixItDescription> fixItArray3 ;
-    inCompiler->emitSemanticError (constinArgument_inLKey.readProperty_location (), GGS_String ("there is no '@").add_operation (constinArgument_inLKey.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 140)).add_operation (GGS_String ("' type"), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 140)), fixItArray3  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 140)) ;
+    inCompiler->emitSemanticError (constinArgument_inLKey.readProperty_location (), GGS_String ("there is no '").add_operation (constinArgument_inLKey.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 140)).add_operation (GGS_String ("' type"), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 140)), fixItArray3  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 140)) ;
     result.drop () ; // Release error dropped variable
   }
 //---
@@ -2367,7 +2367,7 @@ GGS_UnifiedTypeDefinition extensionGetter_typeDefinition (const GGS_UnifiedTypeM
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @UnifiedTypeMap.removeAll
+//   Extension proc UnifiedTypeMap.removeAll
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_removeAll (GGS_UnifiedTypeMap & ioObject,
@@ -2379,16 +2379,16 @@ void extensionSetter_removeAll (GGS_UnifiedTypeMap & ioObject,
   routine_println_3F_ (GGS_String ("Types : ").add_operation (temp_0.readProperty_mMapEx ().getter_count (SOURCE_FILE ("unified-type-map.galgas4", 147)).getter_string (SOURCE_FILE ("unified-type-map.galgas4", 147)), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 147)).add_operation (GGS_String (" -- "), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 147)).add_operation (temp_1.readProperty_mMap ().getter_count (SOURCE_FILE ("unified-type-map.galgas4", 147)).getter_string (SOURCE_FILE ("unified-type-map.galgas4", 147)), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 147)), inCompiler  COMMA_SOURCE_FILE ("unified-type-map.galgas4", 147)) ;
   }
   const GGS_UnifiedTypeMap temp_2 = ioObject ;
-  UpEnumerator_InternalTypeMapEx enumerator_6573 (temp_2.readProperty_mMapEx ()) ;
-  while (enumerator_6573.hasCurrentObject ()) {
-    callExtensionMethod_clear ((cPtr_UnifiedTypeMapElementClass *) enumerator_6573.current_mElement (HERE).ptr (), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 153)) ;
-    enumerator_6573.gotoNextObject () ;
+  UpEnumerator_InternalTypeMapEx enumerator_6570 (temp_2.readProperty_mMapEx ()) ;
+  while (enumerator_6570.hasCurrentObject ()) {
+    callExtensionMethod_clear ((cPtr_UnifiedTypeMapElementClass *) enumerator_6570.current_mElement (HERE).ptr (), inCompiler COMMA_SOURCE_FILE ("unified-type-map.galgas4", 153)) ;
+    enumerator_6570.gotoNextObject () ;
   }
 }
 
 
 //--------------------------------------------------------------------------------------------------
-// @UnifiedTypeMapElementClass reference class
+// UnifiedTypeMapElementClass reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_UnifiedTypeMapElementClass::objectCompare (const GGS_UnifiedTypeMapElementClass & inOperand) const {
@@ -2464,7 +2464,7 @@ void GGS_UnifiedTypeMapElementClass::setProperty_mDefinition (const GGS_TypeDefi
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @UnifiedTypeMapElementClass class
+//Pointer class for UnifiedTypeMapElementClass class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_UnifiedTypeMapElementClass::cPtr_UnifiedTypeMapElementClass (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -2491,7 +2491,7 @@ AbstractStrongPtrClass * cPtr_UnifiedTypeMapElementClass::duplicate (Compiler * 
 }
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @UnifiedTypeMapElementClass.clear
+//   Extension proc UnifiedTypeMapElementClass.clear
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_UnifiedTypeMapElementClass::method_clear (Compiler * /* inCompiler */
@@ -2511,7 +2511,7 @@ void callExtensionMethod_clear (cPtr_UnifiedTypeMapElementClass * inObject,
 }
 
 //--------------------------------------------------------------------------------------------------
-//   Extension func @UnifiedTypeMapElementClass.definition
+//   Extension func UnifiedTypeMapElementClass.definition
 //--------------------------------------------------------------------------------------------------
 
 GGS_UnifiedTypeDefinition cPtr_UnifiedTypeMapElementClass::getter_definition (Compiler * inCompiler
@@ -2530,9 +2530,9 @@ GGS_UnifiedTypeDefinition cPtr_UnifiedTypeMapElementClass::getter_definition (Co
     break ;
   case GGS_TypeDefinition::Enumeration::enum_solved:
     {
-      GGS_UnifiedTypeDefinition extractedValue_8308_definition_0 ;
-      temp_0.readProperty_mDefinition ().getAssociatedValuesFor_solved (extractedValue_8308_definition_0) ;
-      result = extractedValue_8308_definition_0 ;
+      GGS_UnifiedTypeDefinition extractedValue_8303_definition_0 ;
+      temp_0.readProperty_mDefinition ().getAssociatedValuesFor_solved (extractedValue_8303_definition_0) ;
+      result = extractedValue_8303_definition_0 ;
     }
     break ;
   }
@@ -2555,7 +2555,7 @@ GGS_UnifiedTypeDefinition callExtensionGetter_definition (const cPtr_UnifiedType
 }
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @RoutineMap.insertKey
+//   Extension proc RoutineMap.insertKey
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertKey (GGS_RoutineMap & ioObject,
@@ -2598,7 +2598,7 @@ void extensionSetter_insertKey (GGS_RoutineMap & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @RoutineMap.searchKey
+//   Extension proc RoutineMap.searchKey
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_searchKey (const GGS_RoutineMap inObject,
@@ -2703,7 +2703,7 @@ void extensionMethod_searchKey (const GGS_RoutineMap inObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @RoutineMap.searchForFormalParameters
+//   Extension proc RoutineMap.searchForFormalParameters
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_searchForFormalParameters (const GGS_RoutineMap inObject,
@@ -2816,7 +2816,7 @@ void extensionMethod_searchForFormalParameters (const GGS_RoutineMap inObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//  Extension Getter @RoutineMap.locationForKey
+//  Extension Getter RoutineMap.locationForKey
 //--------------------------------------------------------------------------------------------------
 
 GGS_Location extensionGetter_locationForKey (const GGS_RoutineMap & inObject,
@@ -2833,7 +2833,7 @@ GGS_Location extensionGetter_locationForKey (const GGS_RoutineMap & inObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @SyntaxExtensions.insertKey
+//   Extension proc SyntaxExtensions.insertKey
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertKey (GGS_SyntaxExtensions & ioObject,
@@ -2844,15 +2844,15 @@ void extensionSetter_insertKey (GGS_SyntaxExtensions & ioObject,
                                 Compiler * inCompiler
                                 COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_SyntaxExtensions temp_0 = ioObject ;
-  GGS__5B_Galgas_33_SyntaxExtensionAST_5D_ temp_1 = GGS__5B_Galgas_33_SyntaxExtensionAST_5D_::init (SOURCE_FILE ("semanticsTypesForAST.galgas4", 34)) ;
-  GGS__5B_Galgas_33_SyntaxExtensionAST_5D_ var_array_1838 = temp_0.readProperty_dictionary ().readSubscript__3F__3F_default (constinArgument_inKey, temp_1, inCompiler COMMA_HERE) ;
-  var_array_1838.plusPlusAssignOperation (GGS_Galgas_33_SyntaxExtensionAST::init_21__21__21_ (constinArgument_inSyntaxComponentName, constinArgument_inNonterminalDeclarationList, constinArgument_inRuleList, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("semanticsTypesForAST.galgas4", 35)) ;
-  ioObject.mProperty_dictionary.writeSubscript__3F_ (constinArgument_inKey, var_array_1838, inCompiler COMMA_HERE) ; 
+  GGS__5B_Galgas_33_SyntaxExtensionAST_5D_ temp_1 = GGS__5B_Galgas_33_SyntaxExtensionAST_5D_::init (SOURCE_FILE ("semanticsTypesForAST.galgas4", 32)) ;
+  GGS__5B_Galgas_33_SyntaxExtensionAST_5D_ var_array_1799 = temp_0.readProperty_dictionary ().readSubscript__3F__3F_default (constinArgument_inKey, temp_1, inCompiler COMMA_HERE) ;
+  var_array_1799.plusPlusAssignOperation (GGS_Galgas_33_SyntaxExtensionAST::init_21__21__21_ (constinArgument_inSyntaxComponentName, constinArgument_inNonterminalDeclarationList, constinArgument_inRuleList, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("semanticsTypesForAST.galgas4", 33)) ;
+  ioObject.mProperty_dictionary.writeSubscript__3F_ (constinArgument_inKey, var_array_1799, inCompiler COMMA_HERE) ; 
 }
 
 
 //--------------------------------------------------------------------------------------------------
-//  Abstract extension proc @AbstractInputParameter.analyzeInputParameter
+//  Abstract extension proc AbstractInputParameter.analyzeInputParameter
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_analyzeInputParameter (cPtr_AbstractInputParameter * inObject,
@@ -2873,7 +2873,7 @@ void callExtensionMethod_analyzeInputParameter (cPtr_AbstractInputParameter * in
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Abstract extension proc @SemanticInstructionAST.enterInstructionInSemanticContext
+//  Abstract extension proc SemanticInstructionAST.enterInstructionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_enterInstructionInSemanticContext (cPtr_SemanticInstructionAST * inObject,
@@ -2889,7 +2889,7 @@ void callExtensionMethod_enterInstructionInSemanticContext (cPtr_SemanticInstruc
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Abstract extension proc @SemanticInstructionAST.analyzeSemanticInstruction
+//  Abstract extension proc SemanticInstructionAST.analyzeSemanticInstruction
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_analyzeSemanticInstruction (cPtr_SemanticInstructionAST * inObject,
@@ -2910,7 +2910,7 @@ void callExtensionMethod_analyzeSemanticInstruction (cPtr_SemanticInstructionAST
 }
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @GalgasDeclarationAST.getOptionalTypeName
+//   Extension proc GalgasDeclarationAST.getOptionalTypeName
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_getOptionalTypeName (GGS_GalgasDeclarationAST & ioObject,
@@ -2920,21 +2920,21 @@ void extensionSetter_getOptionalTypeName (GGS_GalgasDeclarationAST & ioObject,
                                           Compiler * inCompiler
                                           COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outOptionalTypeName.drop () ; // Release 'out' argument
-  outArgument_outOptionalTypeName = function_makeOptionalTypeLName (constinArgument_inTypeName, inCompiler COMMA_SOURCE_FILE ("semanticsTypesForAST.galgas4", 368)) ;
+  outArgument_outOptionalTypeName = function_makeOptionalTypeLName (constinArgument_inTypeName, inCompiler COMMA_SOURCE_FILE ("semanticsTypesForAST.galgas4", 366)) ;
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
     const GGS_GalgasDeclarationAST temp_1 = ioObject ;
-    test_0 = temp_1.readProperty_implicitTypeDeclarationSet ().getter_contains (outArgument_outOptionalTypeName.readProperty_string () COMMA_SOURCE_FILE ("semanticsTypesForAST.galgas4", 369)).operator_not (SOURCE_FILE ("semanticsTypesForAST.galgas4", 369)).boolEnum () ;
+    test_0 = temp_1.readProperty_implicitTypeDeclarationSet ().getter_contains (outArgument_outOptionalTypeName.readProperty_string () COMMA_SOURCE_FILE ("semanticsTypesForAST.galgas4", 367)).operator_not (SOURCE_FILE ("semanticsTypesForAST.galgas4", 367)).boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
-      ioObject.mProperty_implicitTypeDeclarationSet.plusPlusAssignOperation (outArgument_outOptionalTypeName.readProperty_string ()  COMMA_SOURCE_FILE ("semanticsTypesForAST.galgas4", 370)) ;
-      ioObject.mProperty_mDeclarationList.plusPlusAssignOperation (GGS_OptionalTypeDeclarationAST::init_21_isPredefined_21_optionalTypeName_21_unwrappedTypeName_21_isUsefull (constinArgument_inPredefined, outArgument_outOptionalTypeName, constinArgument_inTypeName, GGS_Bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("semanticsTypesForAST.galgas4", 371)) ;
+      ioObject.mProperty_implicitTypeDeclarationSet.plusPlusAssignOperation (outArgument_outOptionalTypeName.readProperty_string ()  COMMA_SOURCE_FILE ("semanticsTypesForAST.galgas4", 368)) ;
+      ioObject.mProperty_mDeclarationList.plusPlusAssignOperation (GGS_OptionalTypeDeclarationAST::init_21_isPredefined_21_optionalTypeName_21_unwrappedTypeName_21_isUsefull (constinArgument_inPredefined, outArgument_outOptionalTypeName, constinArgument_inTypeName, GGS_Bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("semanticsTypesForAST.galgas4", 369)) ;
     }
   }
 }
 
 
 //--------------------------------------------------------------------------------------------------
-// @GrammarForGeneration reference class
+// GrammarForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_GrammarForGeneration::objectCompare (const GGS_GrammarForGeneration & inOperand) const {
@@ -3114,7 +3114,7 @@ GGS_String GGS_GrammarForGeneration::readProperty_mCppFileContents (void) const 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @GrammarForGeneration class
+//Pointer class for GrammarForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_GrammarForGeneration::cPtr_GrammarForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -3250,13 +3250,13 @@ GGS_String GGS_SortedNonTerminalSymbolForGrammarAnalysis::getter_description (UN
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@SortedNonTerminalSymbolForGrammarAnalysis" ;
+    s = "SortedNonTerminalSymbolForGrammarAnalysis" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@NonTerminalSymbolSortedArrayForGrammarAnalysis' array
+//Class for element of 'NonTerminalSymbolSortedArrayForGrammarAnalysis' array
 //--------------------------------------------------------------------------------------------------
 
 static int32_t compareForSorting_NonTerminalSymbolSortedArrayForGrammarAnalysis (const GGS_SortedNonTerminalSymbolForGrammarAnalysis & inLeft,
@@ -3574,7 +3574,7 @@ GGS_SortedNonTerminalSymbolForGrammarAnalysis GGS_NonTerminalSymbolSortedArrayFo
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @NonTerminalSymbolSortedArrayForGrammarAnalysis
+// Down Enumerator for NonTerminalSymbolSortedArrayForGrammarAnalysis
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator_NonTerminalSymbolSortedArrayForGrammarAnalysis::DownEnumerator_NonTerminalSymbolSortedArrayForGrammarAnalysis (const GGS_NonTerminalSymbolSortedArrayForGrammarAnalysis & inOperand) :
@@ -3589,7 +3589,7 @@ GGS_SortedNonTerminalSymbolForGrammarAnalysis DownEnumerator_NonTerminalSymbolSo
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @NonTerminalSymbolSortedArrayForGrammarAnalysis
+// Up Enumerator for NonTerminalSymbolSortedArrayForGrammarAnalysis
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator_NonTerminalSymbolSortedArrayForGrammarAnalysis::UpEnumerator_NonTerminalSymbolSortedArrayForGrammarAnalysis (const GGS_NonTerminalSymbolSortedArrayForGrammarAnalysis & inOperand) :
@@ -3604,7 +3604,7 @@ GGS_SortedNonTerminalSymbolForGrammarAnalysis UpEnumerator_NonTerminalSymbolSort
 }
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @AccessControlAST.checkCompatibilityWithLet
+//   Extension proc AccessControlAST.checkCompatibilityWithLet
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_checkCompatibilityWithLet (const GGS_AccessControlAST inObject,
@@ -3715,13 +3715,13 @@ GGS_String GGS_EnumConstant::getter_description (UNUSED_LOCATION_ARGS) const {
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@EnumConstant" ;
+    s = "EnumConstant" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @GenericExtensionMethodListMap.insertKey
+//   Extension proc GenericExtensionMethodListMap.insertKey
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertKey (GGS_GenericExtensionMethodListMap & ioObject,
@@ -3738,7 +3738,7 @@ void extensionSetter_insertKey (GGS_GenericExtensionMethodListMap & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @DescendantClassListMap.insertKey
+//   Extension proc DescendantClassListMap.insertKey
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_insertKey (GGS_DescendantClassListMap & ioObject,
@@ -3747,14 +3747,14 @@ void extensionSetter_insertKey (GGS_DescendantClassListMap & ioObject,
                                 Compiler * inCompiler
                                 COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_DescendantClassListMap temp_0 = ioObject ;
-  GGS__5B_UnifiedTypeMapEntry_5D_ var_aList_4273 = temp_0.readProperty_dictionary ().readSubscript__3F__3F_default (constinArgument_inKey, GGS__5B_UnifiedTypeMapEntry_5D_::init (HERE), inCompiler COMMA_HERE) ;
-  var_aList_4273.plusPlusAssignOperation (constinArgument_inType  COMMA_SOURCE_FILE ("projectGlobalCheckings.galgas4", 93)) ;
-  ioObject.mProperty_dictionary.writeSubscript__3F_ (constinArgument_inKey, var_aList_4273, inCompiler COMMA_HERE) ; 
+  GGS__5B_UnifiedTypeMapEntry_5D_ var_aList_4028 = temp_0.readProperty_dictionary ().readSubscript__3F__3F_default (constinArgument_inKey, GGS__5B_UnifiedTypeMapEntry_5D_::init (HERE), inCompiler COMMA_HERE) ;
+  var_aList_4028.plusPlusAssignOperation (constinArgument_inType  COMMA_SOURCE_FILE ("projectGlobalCheckings.galgas4", 86)) ;
+  ioObject.mProperty_dictionary.writeSubscript__3F_ (constinArgument_inKey, var_aList_4028, inCompiler COMMA_HERE) ; 
 }
 
 
 //--------------------------------------------------------------------------------------------------
-//  Abstract extension proc @ActualParameterForGeneration.generateActualParameter
+//  Abstract extension proc ActualParameterForGeneration.generateActualParameter
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_generateActualParameter (cPtr_ActualParameterForGeneration * inObject,
@@ -3777,7 +3777,7 @@ void callExtensionMethod_generateActualParameter (cPtr_ActualParameterForGenerat
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Abstract extension proc @ActualParameterForGeneration.generatePoisonedVariables
+//  Abstract extension proc ActualParameterForGeneration.generatePoisonedVariables
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_generatePoisonedVariables (cPtr_ActualParameterForGeneration * inObject,
@@ -3794,7 +3794,7 @@ void callExtensionMethod_generatePoisonedVariables (cPtr_ActualParameterForGener
 }
 
 //--------------------------------------------------------------------------------------------------
-// @OutputActualParameterForGeneration reference class
+// OutputActualParameterForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_OutputActualParameterForGeneration::objectCompare (const GGS_OutputActualParameterForGeneration & inOperand) const {
@@ -3863,7 +3863,7 @@ GGS_SemanticExpressionForGeneration GGS_OutputActualParameterForGeneration::read
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @OutputActualParameterForGeneration class
+//Pointer class for OutputActualParameterForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_OutputActualParameterForGeneration::cPtr_OutputActualParameterForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -3892,7 +3892,7 @@ AbstractStrongPtrClass * cPtr_OutputActualParameterForGeneration::duplicate (Com
 }
 
 //--------------------------------------------------------------------------------------------------
-// @OutputInputActualParameterForGeneration reference class
+// OutputInputActualParameterForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_OutputInputActualParameterForGeneration::objectCompare (const GGS_OutputInputActualParameterForGeneration & inOperand) const {
@@ -3991,7 +3991,7 @@ GGS__5B_UnifiedTypeMapEntry_5D_ GGS_OutputInputActualParameterForGeneration::rea
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @OutputInputActualParameterForGeneration class
+//Pointer class for OutputInputActualParameterForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_OutputInputActualParameterForGeneration::cPtr_OutputInputActualParameterForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -4028,7 +4028,7 @@ AbstractStrongPtrClass * cPtr_OutputInputActualParameterForGeneration::duplicate
 }
 
 //--------------------------------------------------------------------------------------------------
-// @InputActualParameterForGeneration reference class
+// InputActualParameterForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_InputActualParameterForGeneration::objectCompare (const GGS_InputActualParameterForGeneration & inOperand) const {
@@ -4112,7 +4112,7 @@ GGS__5B_StringString_5D_ GGS_InputActualParameterForGeneration::readProperty_mPo
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @InputActualParameterForGeneration class
+//Pointer class for InputActualParameterForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_InputActualParameterForGeneration::cPtr_InputActualParameterForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -4145,7 +4145,7 @@ AbstractStrongPtrClass * cPtr_InputActualParameterForGeneration::duplicate (Comp
 }
 
 //--------------------------------------------------------------------------------------------------
-// @InputJokerParameterForGeneration reference class
+// InputJokerParameterForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_InputJokerParameterForGeneration::objectCompare (const GGS_InputJokerParameterForGeneration & inOperand) const {
@@ -4229,7 +4229,7 @@ GGS__5B_StringString_5D_ GGS_InputJokerParameterForGeneration::readProperty_mPoi
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @InputJokerParameterForGeneration class
+//Pointer class for InputJokerParameterForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_InputJokerParameterForGeneration::cPtr_InputJokerParameterForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -4321,13 +4321,13 @@ GGS_String GGS_OverrideKind_5F_selectOverrideFirstBranch::getter_description (UN
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@OverrideKind_selectOverrideFirstBranch" ;
+    s = "OverrideKind_selectOverrideFirstBranch" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @OverrideKind_selectOverrideFirstBranch?
+//Optional OverrideKind_selectOverrideFirstBranch?
 //--------------------------------------------------------------------------------------------------
 
 GGS_OverrideKind_5F_selectOverrideFirstBranch_3F_::GGS_OverrideKind_5F_selectOverrideFirstBranch_3F_ (void) :
@@ -4466,13 +4466,13 @@ GGS_String GGS_OverrideKind_5F_selectOverrideNextBranches::getter_description (U
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@OverrideKind_selectOverrideNextBranches" ;
+    s = "OverrideKind_selectOverrideNextBranches" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @OverrideKind_selectOverrideNextBranches?
+//Optional OverrideKind_selectOverrideNextBranches?
 //--------------------------------------------------------------------------------------------------
 
 GGS_OverrideKind_5F_selectOverrideNextBranches_3F_::GGS_OverrideKind_5F_selectOverrideNextBranches_3F_ (void) :
@@ -4611,13 +4611,13 @@ GGS_String GGS_InternalTypeMapEx_5F_element::getter_description (UNUSED_LOCATION
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@InternalTypeMapEx_element" ;
+    s = "InternalTypeMapEx_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @InternalTypeMapEx_element?
+//Optional InternalTypeMapEx_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_InternalTypeMapEx_5F_element_3F_::GGS_InternalTypeMapEx_5F_element_3F_ (void) :
@@ -4756,13 +4756,13 @@ GGS_String GGS_InternalTypeMap_5F_element::getter_description (UNUSED_LOCATION_A
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@InternalTypeMap_element" ;
+    s = "InternalTypeMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @InternalTypeMap_element?
+//Optional InternalTypeMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_InternalTypeMap_5F_element_3F_::GGS_InternalTypeMap_5F_element_3F_ (void) :
@@ -4903,13 +4903,13 @@ GGS_String GGS_UnifiedTypeMapEntry_5F_element::getter_description (UNUSED_LOCATI
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@UnifiedTypeMapEntry_element" ;
+    s = "UnifiedTypeMapEntry_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @UnifiedTypeMapEntry_element?
+//Optional UnifiedTypeMapEntry_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_UnifiedTypeMapEntry_5F_element_3F_::GGS_UnifiedTypeMapEntry_5F_element_3F_ (void) :
@@ -4998,7 +4998,7 @@ GGS_String GGS_UnifiedTypeMapEntry_5F_element_3F_::getter_description (UNUSED_LO
 }
 
 //--------------------------------------------------------------------------------------------------
-// @SuperMethodCallInstructionAST reference class
+// SuperMethodCallInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_SuperMethodCallInstructionAST::objectCompare (const GGS_SuperMethodCallInstructionAST & inOperand) const {
@@ -5082,7 +5082,7 @@ GGS__5B_ActualParameterAST_5D_ GGS_SuperMethodCallInstructionAST::readProperty_m
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @SuperMethodCallInstructionAST class
+//Pointer class for SuperMethodCallInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_SuperMethodCallInstructionAST::cPtr_SuperMethodCallInstructionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -5115,7 +5115,7 @@ AbstractStrongPtrClass * cPtr_SuperMethodCallInstructionAST::duplicate (Compiler
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @Type?
+//Optional Type?
 //--------------------------------------------------------------------------------------------------
 
 GGS_Type_3F_::GGS_Type_3F_ (void) :
@@ -5595,7 +5595,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 // State S5 (index = 65)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (660)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken__23_usefull, BOTTOM_UP_SHIFT (34)
 , BOTTOM_UP_END
 // State S6 (index = 74)
@@ -5606,17 +5606,17 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_extension, BOTTOM_UP_SHIFT (39)
 , BOTTOM_UP_END
 // State S8 (index = 82)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (40)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (40)
 , BOTTOM_UP_END
 // State S9 (index = 85)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (42)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (42)
 , Lexique_galgasScanner_34_::kToken_proc, BOTTOM_UP_SHIFT (43)
 , Lexique_galgasScanner_34_::kToken_func, BOTTOM_UP_SHIFT (44)
 , BOTTOM_UP_END
 // State S10 (index = 92)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (648)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken__23_usefull, BOTTOM_UP_SHIFT (45)
 , BOTTOM_UP_END
 // State S11 (index = 101)
@@ -5638,25 +5638,25 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S15 (index = 123)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S16 (index = 128)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (57)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (57)
 , BOTTOM_UP_END
 // State S17 (index = 131)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (58)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (58)
 , BOTTOM_UP_END
 // State S18 (index = 134)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (59)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (59)
 , BOTTOM_UP_END
 // State S19 (index = 137)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (60)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (60)
 , BOTTOM_UP_END
 // State S20 (index = 140)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (61)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (61)
 , BOTTOM_UP_END
 // State S21 (index = 143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (62)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (62)
 , BOTTOM_UP_END
 // State S22 (index = 146)
 , Lexique_galgasScanner_34_::kToken_class, BOTTOM_UP_REDUCE (745)
@@ -5727,7 +5727,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_SHIFT (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (79)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (80)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (80)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (347)
 , Lexique_galgasScanner_34_::kToken_guard, BOTTOM_UP_REDUCE (347)
 , BOTTOM_UP_END
@@ -5739,7 +5739,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S32 (index = 274)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S33 (index = 279)
 , Lexique_galgasScanner_34_::kToken__28_, BOTTOM_UP_REDUCE (186)
@@ -5779,7 +5779,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (186)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (186)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (186)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (186)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (186)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (186)
 , Lexique_galgasScanner_34_::kToken__7B_, BOTTOM_UP_REDUCE (186)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (186)
@@ -5898,11 +5898,11 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S48 (index = 544)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S49 (index = 549)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S50 (index = 554)
 , Lexique_galgasScanner_34_::kToken_proc, BOTTOM_UP_SHIFT (107)
@@ -5910,14 +5910,14 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S51 (index = 559)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S52 (index = 564)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (662)
 , Lexique_galgasScanner_34_::kToken__23_usefull, BOTTOM_UP_SHIFT (110)
 , BOTTOM_UP_END
 // State S53 (index = 569)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (40)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (40)
 , BOTTOM_UP_END
 // State S54 (index = 572)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (650)
@@ -5925,7 +5925,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S55 (index = 577)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S56 (index = 582)
 , Lexique_galgasScanner_34_::kToken__3A_, BOTTOM_UP_SHIFT (116)
@@ -5963,7 +5963,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (130)
 , BOTTOM_UP_END
 // State S65 (index = 625)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (131)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (131)
 , BOTTOM_UP_END
 // State S66 (index = 628)
 , Lexique_galgasScanner_34_::kToken__2E_, BOTTOM_UP_SHIFT (132)
@@ -5990,7 +5990,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -6025,7 +6025,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -6055,7 +6055,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_let, BOTTOM_UP_SHIFT (178)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (179)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -6095,7 +6095,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_SHIFT (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (79)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (80)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (80)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (347)
 , Lexique_galgasScanner_34_::kToken_guard, BOTTOM_UP_REDUCE (347)
 , BOTTOM_UP_END
@@ -6113,7 +6113,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -6169,7 +6169,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (352)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (352)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (352)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (352)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (352)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (349)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_SHIFT (195)
 , Lexique_galgasScanner_34_::kToken_guard, BOTTOM_UP_REDUCE (349)
@@ -6198,7 +6198,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (10)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (10)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (10)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (10)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (10)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (10)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (10)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (10)
@@ -6225,7 +6225,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S85 (index = 1087)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S86 (index = 1092)
 , Lexique_galgasScanner_34_::kToken_case, BOTTOM_UP_SHIFT (202)
@@ -6277,7 +6277,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (712)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (712)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (712)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (712)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (712)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (712)
 , Lexique_galgasScanner_34_::kToken__7B_, BOTTOM_UP_REDUCE (712)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (712)
@@ -6329,7 +6329,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 // State S90 (index = 1278)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (670)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S91 (index = 1285)
 , Lexique_galgasScanner_34_::kToken__28_, BOTTOM_UP_SHIFT (225)
@@ -6376,7 +6376,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 // State S103 (index = 1333)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (652)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S104 (index = 1340)
 , Lexique_galgasScanner_34_::kToken__28_, BOTTOM_UP_SHIFT (246)
@@ -6389,11 +6389,11 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S107 (index = 1349)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S108 (index = 1354)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S109 (index = 1359)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (252)
@@ -6480,7 +6480,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S126 (index = 1474)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S127 (index = 1479)
 , Lexique_galgasScanner_34_::kToken__7B_, BOTTOM_UP_REDUCE (722)
@@ -6491,7 +6491,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__23_overridable, BOTTOM_UP_SHIFT (268)
 , BOTTOM_UP_END
 // State S129 (index = 1489)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (270)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (270)
 , BOTTOM_UP_END
 // State S130 (index = 1492)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (271)
@@ -6516,7 +6516,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (580)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (580)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (580)
@@ -6557,7 +6557,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -6615,7 +6615,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (120)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (120)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (120)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (120)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (120)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (120)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (120)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (120)
@@ -6727,7 +6727,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (138)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (138)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (138)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (138)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (138)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (138)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (138)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (138)
@@ -6810,7 +6810,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -6864,7 +6864,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (125)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (125)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (125)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (125)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (125)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (125)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (125)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (125)
@@ -6948,7 +6948,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (563)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -7002,7 +7002,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (581)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (581)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (581)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (581)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (581)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (581)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (581)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (581)
@@ -7115,7 +7115,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (124)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (124)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (124)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (124)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (124)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (124)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (124)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (124)
@@ -7198,7 +7198,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -7223,7 +7223,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -7286,7 +7286,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (123)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (123)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (123)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (123)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (123)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (123)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (123)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (123)
@@ -7369,7 +7369,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -7394,7 +7394,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -7412,7 +7412,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_nil, BOTTOM_UP_SHIFT (158)
 , BOTTOM_UP_END
 // State S152 (index = 3262)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (315)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (315)
 , BOTTOM_UP_END
 // State S153 (index = 3265)
 , Lexique_galgasScanner_34_::kToken__28_, BOTTOM_UP_REDUCE (576)
@@ -7423,7 +7423,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (576)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (576)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (576)
@@ -7478,7 +7478,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (139)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (139)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (139)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (139)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (139)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (139)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (139)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (139)
@@ -7590,7 +7590,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (140)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (140)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (140)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (140)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (140)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (140)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (140)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (140)
@@ -7673,7 +7673,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -7727,7 +7727,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (148)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (148)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (148)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (148)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (148)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (148)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (148)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (148)
@@ -7839,7 +7839,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (152)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (152)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (152)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (152)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (152)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (152)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (152)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (152)
@@ -7951,7 +7951,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (322)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (615)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (615)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (615)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (615)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (615)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (615)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (615)
@@ -8061,7 +8061,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (591)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (591)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (591)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (591)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (591)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (591)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (591)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (591)
@@ -8171,7 +8171,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (602)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (602)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (602)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (602)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (602)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (602)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (602)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (602)
@@ -8279,7 +8279,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (620)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (620)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (620)
@@ -8377,7 +8377,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (597)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (597)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (597)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (597)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (597)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (597)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (597)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (597)
@@ -8461,7 +8461,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (629)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (629)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (629)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (629)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (629)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (629)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (629)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (629)
@@ -8552,7 +8552,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (609)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (609)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (609)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (609)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (609)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (609)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (609)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (609)
@@ -8623,7 +8623,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -8648,7 +8648,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -8673,7 +8673,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -8698,7 +8698,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -8723,7 +8723,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -8748,7 +8748,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (580)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (580)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (580)
@@ -8855,7 +8855,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (291)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (291)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (291)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (291)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (291)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (291)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (291)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (291)
@@ -8887,7 +8887,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (351)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (351)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (351)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (351)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (351)
 , BOTTOM_UP_END
 // State S196 (index = 6086)
 , Lexique_galgasScanner_34_::kToken_else, BOTTOM_UP_REDUCE (348)
@@ -8916,7 +8916,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_SHIFT (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (79)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (80)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (80)
 , BOTTOM_UP_END
 // State S198 (index = 6138)
 , Lexique_galgasScanner_34_::kToken_grammar, BOTTOM_UP_REDUCE (114)
@@ -8956,7 +8956,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_let, BOTTOM_UP_SHIFT (178)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (179)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -8991,7 +8991,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_SHIFT (404)
 , BOTTOM_UP_END
 // State S203 (index = 6267)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (405)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (405)
 , BOTTOM_UP_END
 // State S204 (index = 6270)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (406)
@@ -9097,18 +9097,18 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S218 (index = 6432)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S219 (index = 6437)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_SHIFT (428)
 , BOTTOM_UP_END
 // State S220 (index = 6440)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S221 (index = 6445)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S222 (index = 6450)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (717)
@@ -9145,7 +9145,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (717)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (717)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (717)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (717)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (717)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (717)
 , Lexique_galgasScanner_34_::kToken__7B_, BOTTOM_UP_REDUCE (717)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (717)
@@ -9283,7 +9283,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_let, BOTTOM_UP_REDUCE (427)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (427)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (427)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (427)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (427)
 , Lexique_galgasScanner_34_::kToken__3F_, BOTTOM_UP_SHIFT (467)
 , Lexique_galgasScanner_34_::kToken__3F_selector_3A_, BOTTOM_UP_SHIFT (468)
 , BOTTOM_UP_END
@@ -9293,12 +9293,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 // State S248 (index = 6732)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (656)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S249 (index = 6739)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (634)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S250 (index = 6746)
 , Lexique_galgasScanner_34_::kToken__2E_, BOTTOM_UP_SHIFT (476)
@@ -9324,7 +9324,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 // State S257 (index = 6767)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (644)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S258 (index = 6774)
 , Lexique_galgasScanner_34_::kToken__7B_, BOTTOM_UP_REDUCE (666)
@@ -9402,7 +9402,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__23_translatable, BOTTOM_UP_SHIFT (509)
 , BOTTOM_UP_END
 // State S272 (index = 6882)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (511)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (511)
 , BOTTOM_UP_END
 // State S273 (index = 6885)
 , Lexique_galgasScanner_34_::kToken__7B_, BOTTOM_UP_REDUCE (749)
@@ -9435,7 +9435,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (579)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (579)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (579)
@@ -9463,7 +9463,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -9490,7 +9490,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_REDUCE (420)
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (520)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (420)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (420)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (420)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_REDUCE (420)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_REDUCE (420)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (420)
@@ -9519,7 +9519,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -9544,7 +9544,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -9569,7 +9569,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -9594,7 +9594,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -9619,7 +9619,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -9644,7 +9644,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -9669,7 +9669,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -9694,7 +9694,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -9735,7 +9735,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (236)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (236)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (236)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (236)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (236)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (236)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (236)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (236)
@@ -9769,7 +9769,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (12)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (12)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (12)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (12)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (12)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (12)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (12)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (12)
@@ -9787,7 +9787,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -9841,7 +9841,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (136)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (136)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (136)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (136)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (136)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (136)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (136)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (136)
@@ -9957,7 +9957,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (559)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (559)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (559)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (559)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (559)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (559)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (559)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (559)
@@ -10069,7 +10069,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (134)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (134)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (134)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (134)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (134)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (134)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (134)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (134)
@@ -10153,7 +10153,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (576)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (576)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (576)
@@ -10216,7 +10216,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (361)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (712)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (712)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (712)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (712)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (712)
 , Lexique_galgasScanner_34_::kToken__7B_, BOTTOM_UP_REDUCE (712)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (712)
@@ -10302,7 +10302,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (581)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (581)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (581)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (581)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (581)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (581)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (581)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (581)
@@ -10415,7 +10415,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (126)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (126)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (126)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (126)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (126)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (126)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (126)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (126)
@@ -10525,7 +10525,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (146)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (146)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (146)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (146)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (146)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (146)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (146)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (146)
@@ -10635,7 +10635,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (127)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (127)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (127)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (127)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (127)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (127)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (127)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (127)
@@ -10720,7 +10720,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_let, BOTTOM_UP_SHIFT (178)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (179)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -10743,7 +10743,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5F_, BOTTOM_UP_REDUCE (483)
 , Lexique_galgasScanner_34_::kToken__3E_, BOTTOM_UP_SHIFT (551)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (483)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (483)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (483)
 , BOTTOM_UP_END
 // State S307 (index = 9465)
 , Lexique_galgasScanner_34_::kToken__28_, BOTTOM_UP_SHIFT (137)
@@ -10753,7 +10753,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -10778,7 +10778,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -10803,7 +10803,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -10909,7 +10909,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (128)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (128)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (128)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (128)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (128)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (128)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (128)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (128)
@@ -11019,7 +11019,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (129)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (129)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (129)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (129)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (129)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (129)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (129)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (129)
@@ -11105,7 +11105,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (575)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (575)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (575)
@@ -11136,7 +11136,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -11188,7 +11188,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (141)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (141)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (141)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (141)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (141)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (141)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (141)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (141)
@@ -11274,7 +11274,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (580)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (580)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (580)
@@ -11327,7 +11327,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (145)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (145)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (145)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (145)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (145)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (145)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (145)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (145)
@@ -11410,7 +11410,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -11435,7 +11435,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -11460,7 +11460,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -11485,7 +11485,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -11510,7 +11510,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -11562,7 +11562,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (137)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (137)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (137)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (137)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (137)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (137)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (137)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (137)
@@ -11640,7 +11640,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -11665,7 +11665,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -11690,7 +11690,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -11715,7 +11715,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -11740,7 +11740,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -11765,7 +11765,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -11817,7 +11817,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (143)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (143)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (143)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (143)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (143)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (143)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (143)
@@ -11889,7 +11889,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -11914,7 +11914,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -11939,7 +11939,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -11964,7 +11964,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -11989,7 +11989,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -12014,7 +12014,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -12039,7 +12039,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -12064,7 +12064,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -12089,7 +12089,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -12140,7 +12140,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (147)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (147)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (147)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (147)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (147)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (147)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (147)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (147)
@@ -12202,7 +12202,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S348 (index = 12252)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (586)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (587)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (587)
 , BOTTOM_UP_END
 // State S349 (index = 12257)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (142)
@@ -12238,7 +12238,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (142)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (142)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (142)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (142)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (142)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (142)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (142)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (142)
@@ -12294,7 +12294,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -12319,7 +12319,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -12370,7 +12370,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (150)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (150)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (150)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (150)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (150)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (150)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (150)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (150)
@@ -12433,7 +12433,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -12458,7 +12458,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -12483,7 +12483,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -12508,7 +12508,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -12533,7 +12533,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -12584,7 +12584,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (144)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (144)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (144)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (144)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (144)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (144)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (144)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (144)
@@ -12643,7 +12643,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (576)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (576)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (576)
@@ -12664,7 +12664,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 // State S360 (index = 13138)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (597)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S361 (index = 13145)
 , Lexique_galgasScanner_34_::kToken__28_, BOTTOM_UP_SHIFT (137)
@@ -12675,7 +12675,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (567)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -12729,7 +12729,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (583)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (583)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (583)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (583)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (583)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (583)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (583)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (583)
@@ -12841,7 +12841,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (131)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (131)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (131)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (131)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (131)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (131)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (131)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (131)
@@ -12954,7 +12954,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (11)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (11)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (11)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (11)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (11)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (11)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (11)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (11)
@@ -12988,7 +12988,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (5)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (5)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (5)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (5)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (5)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (5)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (5)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (5)
@@ -13022,7 +13022,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (6)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (6)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (6)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (6)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (6)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (6)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (6)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (6)
@@ -13056,7 +13056,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (7)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (7)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (7)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (7)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (7)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (7)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (7)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (7)
@@ -13090,7 +13090,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (8)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (8)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (8)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (8)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (8)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (8)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (8)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (8)
@@ -13124,7 +13124,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (9)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (9)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (9)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (9)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (9)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (9)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (9)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (9)
@@ -13145,7 +13145,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -13170,7 +13170,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -13229,7 +13229,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (18)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (18)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (18)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (18)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (18)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (18)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (18)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (18)
@@ -13262,7 +13262,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_SHIFT (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (79)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (80)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (80)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (347)
 , Lexique_galgasScanner_34_::kToken_guard, BOTTOM_UP_REDUCE (347)
 , BOTTOM_UP_END
@@ -13276,7 +13276,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_let, BOTTOM_UP_SHIFT (178)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (179)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -13306,7 +13306,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -13333,7 +13333,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_let, BOTTOM_UP_SHIFT (178)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (179)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -13375,7 +13375,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S392 (index = 14466)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S393 (index = 14471)
 , Lexique_galgasScanner_34_::kToken__28_, BOTTOM_UP_SHIFT (137)
@@ -13385,7 +13385,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -13436,7 +13436,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (30)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (30)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (30)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (30)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (30)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (30)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (30)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (30)
@@ -13448,7 +13448,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S398 (index = 14594)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S399 (index = 14599)
 , Lexique_galgasScanner_34_::kToken__28_, BOTTOM_UP_SHIFT (137)
@@ -13458,7 +13458,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -13501,7 +13501,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (352)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (352)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (352)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (352)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (352)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (349)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_SHIFT (195)
 , Lexique_galgasScanner_34_::kToken_guard, BOTTOM_UP_REDUCE (349)
@@ -13517,7 +13517,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken__7B_, BOTTOM_UP_SHIFT (637)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
@@ -13687,7 +13687,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (187)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (187)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (187)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (187)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (187)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (187)
 , Lexique_galgasScanner_34_::kToken__7B_, BOTTOM_UP_REDUCE (187)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (187)
@@ -13769,7 +13769,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (712)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (712)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (712)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (712)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (712)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (712)
 , Lexique_galgasScanner_34_::kToken__7B_, BOTTOM_UP_REDUCE (712)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (712)
@@ -13854,7 +13854,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (718)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (718)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (718)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (718)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (718)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (718)
 , Lexique_galgasScanner_34_::kToken__7B_, BOTTOM_UP_REDUCE (718)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (718)
@@ -13933,7 +13933,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (185)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (185)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (185)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (185)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (185)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (185)
 , Lexique_galgasScanner_34_::kToken__7B_, BOTTOM_UP_REDUCE (185)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (185)
@@ -13980,7 +13980,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 // State S433 (index = 15551)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (670)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S434 (index = 15558)
 , Lexique_galgasScanner_34_::kToken__28_, BOTTOM_UP_SHIFT (225)
@@ -14037,7 +14037,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_SHIFT (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (79)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (80)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (80)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (347)
 , Lexique_galgasScanner_34_::kToken_guard, BOTTOM_UP_REDUCE (347)
 , BOTTOM_UP_END
@@ -14163,7 +14163,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 // State S465 (index = 15821)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (652)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S466 (index = 15828)
 , Lexique_galgasScanner_34_::kToken__28_, BOTTOM_UP_SHIFT (246)
@@ -14173,14 +14173,14 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_let, BOTTOM_UP_REDUCE (426)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (426)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (426)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (426)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (426)
 , BOTTOM_UP_END
 // State S468 (index = 15842)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (425)
 , Lexique_galgasScanner_34_::kToken_let, BOTTOM_UP_REDUCE (425)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (425)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (425)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (425)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (425)
 , BOTTOM_UP_END
 // State S469 (index = 15853)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_SHIFT (694)
@@ -14190,11 +14190,11 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_let, BOTTOM_UP_SHIFT (695)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (696)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (430)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (430)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (430)
 , BOTTOM_UP_END
 // State S471 (index = 15867)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S472 (index = 15872)
 , Lexique_galgasScanner_34_::kToken__2E_, BOTTOM_UP_SHIFT (699)
@@ -14211,12 +14211,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 // State S476 (index = 15884)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (640)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S477 (index = 15891)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (658)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S478 (index = 15898)
 , Lexique_galgasScanner_34_::kToken__28_, BOTTOM_UP_SHIFT (137)
@@ -14226,7 +14226,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken__7B_, BOTTOM_UP_SHIFT (707)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
@@ -14265,7 +14265,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 // State S485 (index = 15965)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (654)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S486 (index = 15972)
 , Lexique_galgasScanner_34_::kToken_proc, BOTTOM_UP_SHIFT (718)
@@ -14451,7 +14451,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (1)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (1)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (1)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (1)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (1)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (1)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (1)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (1)
@@ -14470,7 +14470,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (576)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (576)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (576)
@@ -14522,7 +14522,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_REDUCE (419)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_REDUCE (419)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (419)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (419)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (419)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_REDUCE (419)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_REDUCE (419)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (419)
@@ -14547,7 +14547,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_let, BOTTOM_UP_REDUCE (399)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (399)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (399)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (399)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (399)
 , BOTTOM_UP_END
 // State S523 (index = 16425)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (398)
@@ -14557,7 +14557,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_let, BOTTOM_UP_REDUCE (398)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (398)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (398)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (398)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (398)
 , BOTTOM_UP_END
 // State S524 (index = 16442)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (412)
@@ -14579,7 +14579,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_let, BOTTOM_UP_SHIFT (776)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (777)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S528 (index = 16474)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (780)
@@ -14594,7 +14594,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -14635,7 +14635,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (230)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (230)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (230)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (230)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (230)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (230)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (230)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (230)
@@ -14669,7 +14669,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (229)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (229)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (229)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (229)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (229)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (229)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (229)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (229)
@@ -14703,7 +14703,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (228)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (228)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (228)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (228)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (228)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (228)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (228)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (228)
@@ -14737,7 +14737,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (231)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (231)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (231)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (231)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (231)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (231)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (231)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (231)
@@ -14771,7 +14771,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (235)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (235)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (235)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (235)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (235)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (235)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (235)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (235)
@@ -14805,7 +14805,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (232)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (232)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (232)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (232)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (232)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (232)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (232)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (232)
@@ -14839,7 +14839,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (233)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (233)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (233)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (233)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (233)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (233)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (233)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (233)
@@ -14873,7 +14873,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (234)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (234)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (234)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (234)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (234)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (234)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (234)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (234)
@@ -14907,7 +14907,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (36)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (36)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (36)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (36)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (36)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (36)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (36)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (36)
@@ -14954,7 +14954,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (0)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (0)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (0)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (0)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (0)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (0)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (0)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (0)
@@ -15038,7 +15038,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (576)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (576)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (576)
@@ -15093,7 +15093,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (116)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (116)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (116)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (116)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (116)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (116)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (116)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (116)
@@ -15179,7 +15179,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -15204,7 +15204,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -15227,7 +15227,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 // State S546 (index = 17706)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (597)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S547 (index = 17713)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (118)
@@ -15266,7 +15266,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (118)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (118)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (118)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (118)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (118)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (118)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (118)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (118)
@@ -15378,7 +15378,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (582)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (582)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (582)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (582)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (582)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (582)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (582)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (582)
@@ -15464,14 +15464,14 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (484)
 , Lexique_galgasScanner_34_::kToken__5F_, BOTTOM_UP_REDUCE (484)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (484)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (484)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (484)
 , BOTTOM_UP_END
 // State S552 (index = 18172)
 , Lexique_galgasScanner_34_::kToken__28_, BOTTOM_UP_SHIFT (792)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (501)
 , Lexique_galgasScanner_34_::kToken__5F_, BOTTOM_UP_REDUCE (501)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S553 (index = 18183)
 , Lexique_galgasScanner_34_::kToken_end, BOTTOM_UP_REDUCE (505)
@@ -15587,7 +15587,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (133)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (133)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (133)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (133)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (133)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (133)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (133)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (133)
@@ -15704,7 +15704,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (618)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (618)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (618)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (618)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (618)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (618)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (618)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (618)
@@ -15817,7 +15817,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (591)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (591)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (591)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (591)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (591)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (591)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (591)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (591)
@@ -15927,7 +15927,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (591)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (591)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (591)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (591)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (591)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (591)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (591)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (591)
@@ -16037,7 +16037,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (591)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (591)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (591)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (591)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (591)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (591)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (591)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (591)
@@ -16147,7 +16147,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (591)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (591)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (591)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (591)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (591)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (591)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (591)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (591)
@@ -16257,7 +16257,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (591)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (591)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (591)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (591)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (591)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (591)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (591)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (591)
@@ -16367,7 +16367,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (602)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (602)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (602)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (602)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (602)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (602)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (602)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (602)
@@ -16472,7 +16472,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (602)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (602)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (602)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (602)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (602)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (602)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (602)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (602)
@@ -16577,7 +16577,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (602)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (602)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (602)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (602)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (602)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (602)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (602)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (602)
@@ -16682,7 +16682,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (602)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (602)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (602)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (602)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (602)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (602)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (602)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (602)
@@ -16787,7 +16787,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (602)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (602)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (602)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (602)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (602)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (602)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (602)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (602)
@@ -16892,7 +16892,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (602)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (602)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (602)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (602)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (602)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (602)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (602)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (602)
@@ -16988,7 +16988,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (222)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (222)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (222)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (222)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (222)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (222)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (222)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (222)
@@ -17033,7 +17033,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (620)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (620)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (620)
@@ -17132,7 +17132,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (620)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (620)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (620)
@@ -17231,7 +17231,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (620)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (620)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (620)
@@ -17330,7 +17330,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (620)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (620)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (620)
@@ -17429,7 +17429,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (620)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (620)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (620)
@@ -17528,7 +17528,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (620)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (620)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (620)
@@ -17627,7 +17627,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (620)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (620)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (620)
@@ -17726,7 +17726,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (620)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (620)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (620)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (620)
@@ -17791,7 +17791,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_, BOTTOM_UP_REDUCE (620)
 , BOTTOM_UP_END
 // State S585 (index = 22721)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (829)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (829)
 , BOTTOM_UP_END
 // State S586 (index = 22724)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (601)
@@ -17827,7 +17827,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (601)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (601)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (601)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (601)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (601)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (601)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (601)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (601)
@@ -17909,7 +17909,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (600)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (600)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (600)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (600)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (600)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (600)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (600)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (600)
@@ -17991,7 +17991,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (598)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (598)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (598)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (598)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (598)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (598)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (598)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (598)
@@ -18073,7 +18073,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (629)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (629)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (629)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (629)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (629)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (629)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (629)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (629)
@@ -18164,7 +18164,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (629)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (629)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (629)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (629)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (629)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (629)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (629)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (629)
@@ -18255,7 +18255,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (609)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (609)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (609)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (609)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (609)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (609)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (609)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (609)
@@ -18344,7 +18344,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (609)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (609)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (609)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (609)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (609)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (609)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (609)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (609)
@@ -18433,7 +18433,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (609)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (609)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (609)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (609)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (609)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (609)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (609)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (609)
@@ -18522,7 +18522,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (609)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (609)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (609)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (609)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (609)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (609)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (609)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (609)
@@ -18611,7 +18611,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (609)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (609)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (609)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (609)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (609)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (609)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (609)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (609)
@@ -18707,7 +18707,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (561)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (561)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (561)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (561)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (561)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (561)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (561)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (561)
@@ -18819,7 +18819,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (586)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (586)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (586)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (586)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (586)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (586)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (586)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (586)
@@ -18936,7 +18936,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (584)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (584)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (584)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (584)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (584)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (584)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (584)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (584)
@@ -19029,7 +19029,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (580)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (580)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (580)
@@ -19077,7 +19077,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (33)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (33)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (33)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (33)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (33)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (33)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (33)
@@ -19112,7 +19112,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (214)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (214)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (214)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (214)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (214)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (214)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (214)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (214)
@@ -19169,7 +19169,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S619 (index = 25373)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S620 (index = 25378)
 , Lexique_galgasScanner_34_::kToken_in, BOTTOM_UP_REDUCE (253)
@@ -19193,7 +19193,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -19243,7 +19243,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__3D_, BOTTOM_UP_SHIFT (875)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (289)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (289)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (289)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (289)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (289)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (289)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (289)
@@ -19277,7 +19277,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (28)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (28)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (28)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (28)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (28)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (28)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (28)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (28)
@@ -19314,7 +19314,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (285)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (285)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (285)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (285)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (285)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (285)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (285)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (285)
@@ -19348,7 +19348,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (27)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (27)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (27)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (27)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (27)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (27)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (27)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (27)
@@ -19383,7 +19383,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (291)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (291)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (291)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (291)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (291)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (291)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (291)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (291)
@@ -19418,7 +19418,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__3D_, BOTTOM_UP_SHIFT (879)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (293)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (293)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (293)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (293)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (293)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (293)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (293)
@@ -19452,7 +19452,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (31)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (31)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (31)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (31)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (31)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (31)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (31)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (31)
@@ -19486,7 +19486,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (35)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (35)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (35)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (35)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (35)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (35)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (35)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (35)
@@ -19531,7 +19531,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_SHIFT (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (79)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (80)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (80)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (347)
 , Lexique_galgasScanner_34_::kToken_guard, BOTTOM_UP_REDUCE (347)
 , BOTTOM_UP_END
@@ -19558,7 +19558,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_SHIFT (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (79)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (80)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (80)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (347)
 , Lexique_galgasScanner_34_::kToken_guard, BOTTOM_UP_REDUCE (347)
 , BOTTOM_UP_END
@@ -19745,7 +19745,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (713)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (713)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (713)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (713)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (713)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (713)
 , Lexique_galgasScanner_34_::kToken__7B_, BOTTOM_UP_REDUCE (713)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (713)
@@ -19792,7 +19792,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S658 (index = 26502)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S659 (index = 26507)
 , Lexique_galgasScanner_34_::kToken__3E_, BOTTOM_UP_SHIFT (911)
@@ -19979,7 +19979,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S691 (index = 26777)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S692 (index = 26782)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (653)
@@ -19994,17 +19994,17 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 // State S695 (index = 26793)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (429)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (429)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (429)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (429)
 , BOTTOM_UP_END
 // State S696 (index = 26800)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (428)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (428)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (428)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (428)
 , BOTTOM_UP_END
 // State S697 (index = 26807)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (938)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S698 (index = 26814)
 , Lexique_galgasScanner_34_::kToken__7B_, BOTTOM_UP_SHIFT (941)
@@ -20012,7 +20012,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 // State S699 (index = 26817)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (656)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S700 (index = 26824)
 , Lexique_galgasScanner_34_::kToken__28_, BOTTOM_UP_SHIFT (225)
@@ -20020,7 +20020,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 // State S701 (index = 26827)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (634)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S702 (index = 26834)
 , Lexique_galgasScanner_34_::kToken__28_, BOTTOM_UP_SHIFT (246)
@@ -20060,7 +20060,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_SHIFT (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (79)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (80)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (80)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (347)
 , Lexique_galgasScanner_34_::kToken_guard, BOTTOM_UP_REDUCE (347)
 , BOTTOM_UP_END
@@ -20143,18 +20143,18 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_SHIFT (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (79)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (80)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (80)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (347)
 , Lexique_galgasScanner_34_::kToken_guard, BOTTOM_UP_REDUCE (347)
 , BOTTOM_UP_END
 // State S711 (index = 27057)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S712 (index = 27062)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (644)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S713 (index = 27069)
 , Lexique_galgasScanner_34_::kToken__28_, BOTTOM_UP_SHIFT (225)
@@ -20632,7 +20632,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (580)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (580)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (580)
@@ -20662,7 +20662,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_REDUCE (420)
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (520)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (420)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (420)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (420)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_REDUCE (420)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_REDUCE (420)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (420)
@@ -20713,7 +20713,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (64)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (64)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (64)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (64)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (64)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (64)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (64)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (64)
@@ -20746,12 +20746,12 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 // State S776 (index = 28054)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (410)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S777 (index = 28061)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (408)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S778 (index = 28068)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (1012)
@@ -20777,7 +20777,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -20842,7 +20842,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (149)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (149)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (149)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (149)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (149)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (149)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (149)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (149)
@@ -20962,7 +20962,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (361)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (712)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (712)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (712)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (712)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (712)
 , Lexique_galgasScanner_34_::kToken__7B_, BOTTOM_UP_REDUCE (712)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (712)
@@ -21048,7 +21048,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (495)
 , Lexique_galgasScanner_34_::kToken__5F_, BOTTOM_UP_REDUCE (495)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S793 (index = 28617)
 , Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_SHIFT (1024)
@@ -21145,7 +21145,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (97)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (97)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (97)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (97)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (97)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (97)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (97)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (97)
@@ -21231,7 +21231,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (576)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (576)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (576)
@@ -21261,7 +21261,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (576)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (576)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (576)
@@ -21316,7 +21316,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (322)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (615)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (615)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (615)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (615)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (615)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (615)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (615)
@@ -21428,7 +21428,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (322)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (615)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (615)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (615)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (615)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (615)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (615)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (615)
@@ -21538,7 +21538,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (592)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (592)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (592)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (592)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (592)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (592)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (592)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (592)
@@ -21643,7 +21643,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (593)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (593)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (593)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (593)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (593)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (593)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (593)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (593)
@@ -21748,7 +21748,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (594)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (594)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (594)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (594)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (594)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (594)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (594)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (594)
@@ -21853,7 +21853,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (595)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (595)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (595)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (595)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (595)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (595)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (595)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (595)
@@ -21958,7 +21958,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (596)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (596)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (596)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (596)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (596)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (596)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (596)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (596)
@@ -22063,7 +22063,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (607)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (607)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (607)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (607)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (607)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (607)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (607)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (607)
@@ -22162,7 +22162,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (608)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (608)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (608)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (608)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (608)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (608)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (608)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (608)
@@ -22261,7 +22261,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (605)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (605)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (605)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (605)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (605)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (605)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (605)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (605)
@@ -22360,7 +22360,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (603)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (603)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (603)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (603)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (603)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (603)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (603)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (603)
@@ -22459,7 +22459,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (604)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (604)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (604)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (604)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (604)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (604)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (604)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (604)
@@ -22558,7 +22558,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (606)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (606)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (606)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (606)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (606)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (606)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (606)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (606)
@@ -22650,7 +22650,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (214)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (214)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (214)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (214)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (214)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (214)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (214)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (214)
@@ -22694,7 +22694,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (625)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (625)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (625)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (625)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (625)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (625)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (625)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (625)
@@ -22785,7 +22785,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (621)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (621)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (621)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (621)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (621)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (621)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (621)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (621)
@@ -22876,7 +22876,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (622)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (622)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (622)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (622)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (622)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (622)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (622)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (622)
@@ -22967,7 +22967,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (623)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (623)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (623)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (623)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (623)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (623)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (623)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (623)
@@ -23058,7 +23058,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (624)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (624)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (624)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (624)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (624)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (624)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (624)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (624)
@@ -23149,7 +23149,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (626)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (626)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (626)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (626)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (626)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (626)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (626)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (626)
@@ -23240,7 +23240,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (627)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (627)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (627)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (627)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (627)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (627)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (627)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (627)
@@ -23331,7 +23331,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (628)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (628)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (628)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (628)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (628)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (628)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (628)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (628)
@@ -23422,7 +23422,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (599)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (599)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (599)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (599)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (599)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (599)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (599)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (599)
@@ -23504,7 +23504,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (630)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (630)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (630)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (630)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (630)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (630)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (630)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (630)
@@ -23593,7 +23593,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (631)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (631)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (631)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (631)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (631)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (631)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (631)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (631)
@@ -23682,7 +23682,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (610)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (610)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (610)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (610)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (610)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (610)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (610)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (610)
@@ -23766,7 +23766,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (611)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (611)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (611)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (611)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (611)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (611)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (611)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (611)
@@ -23850,7 +23850,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (612)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (612)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (612)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (612)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (612)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (612)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (612)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (612)
@@ -23934,7 +23934,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (613)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (613)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (613)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (613)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (613)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (613)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (613)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (613)
@@ -24018,7 +24018,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (614)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (614)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (614)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (614)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (614)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (614)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (614)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (614)
@@ -24105,7 +24105,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (135)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (135)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (135)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (135)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (135)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (135)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (135)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (135)
@@ -24189,7 +24189,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (576)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (576)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_REDUCE (576)
@@ -24244,7 +24244,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (585)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (585)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (585)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (585)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (585)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (585)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (585)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (585)
@@ -24356,7 +24356,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (117)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (117)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (117)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (117)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (117)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (117)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (117)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (117)
@@ -24434,7 +24434,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 // State S841 (index = 35235)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (1041)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S842 (index = 35242)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (587)
@@ -24473,7 +24473,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (587)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (587)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (587)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (587)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (587)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (587)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (587)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (587)
@@ -24585,7 +24585,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (132)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (132)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (132)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (132)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (132)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (132)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (132)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (132)
@@ -24668,7 +24668,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -24725,7 +24725,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (119)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (119)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (119)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (119)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (119)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (119)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (119)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (119)
@@ -24824,7 +24824,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -24871,7 +24871,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (13)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (13)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (13)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (13)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (13)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (13)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (13)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (13)
@@ -24905,7 +24905,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (3)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (3)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (3)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (3)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (3)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (3)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (3)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (3)
@@ -24923,7 +24923,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -24948,7 +24948,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -24989,7 +24989,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (14)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (14)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (14)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (14)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (14)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (14)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (14)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (14)
@@ -25022,7 +25022,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_SHIFT (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (79)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (80)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (80)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (347)
 , Lexique_galgasScanner_34_::kToken_guard, BOTTOM_UP_REDUCE (347)
 , BOTTOM_UP_END
@@ -25036,7 +25036,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_let, BOTTOM_UP_SHIFT (178)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (179)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -25093,13 +25093,13 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_SHIFT (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (79)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (80)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (80)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (347)
 , Lexique_galgasScanner_34_::kToken_guard, BOTTOM_UP_REDUCE (347)
 , BOTTOM_UP_END
 // State S863 (index = 36501)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S864 (index = 36506)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (247)
@@ -25128,7 +25128,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -25185,7 +25185,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_SHIFT (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (79)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (80)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (80)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (347)
 , Lexique_galgasScanner_34_::kToken_guard, BOTTOM_UP_REDUCE (347)
 , BOTTOM_UP_END
@@ -25197,7 +25197,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -25238,7 +25238,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (29)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (29)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (29)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (29)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (29)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (29)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (29)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (29)
@@ -25276,7 +25276,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (292)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (292)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (292)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (292)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (292)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (292)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (292)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (292)
@@ -25294,7 +25294,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -25335,7 +25335,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (32)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (32)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (32)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (32)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (32)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (32)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (32)
@@ -25535,7 +25535,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (712)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (712)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (712)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (712)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (712)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (712)
 , Lexique_galgasScanner_34_::kToken__7B_, BOTTOM_UP_REDUCE (712)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (712)
@@ -25604,13 +25604,13 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_SHIFT (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (79)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (80)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (80)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (347)
 , Lexique_galgasScanner_34_::kToken_guard, BOTTOM_UP_REDUCE (347)
 , BOTTOM_UP_END
 // State S913 (index = 37373)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S914 (index = 37378)
 , Lexique_galgasScanner_34_::kToken_grammar, BOTTOM_UP_REDUCE (174)
@@ -25724,7 +25724,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 // State S927 (index = 37557)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (763)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken__3F_selector_3A_, BOTTOM_UP_SHIFT (1123)
 , BOTTOM_UP_END
 // State S928 (index = 37566)
@@ -25806,7 +25806,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S937 (index = 37693)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S938 (index = 37698)
 , Lexique_galgasScanner_34_::kToken__3A_, BOTTOM_UP_SHIFT (1131)
@@ -25841,7 +25841,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_SHIFT (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (79)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (80)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (80)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (347)
 , Lexique_galgasScanner_34_::kToken_guard, BOTTOM_UP_REDUCE (347)
 , BOTTOM_UP_END
@@ -25860,7 +25860,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 // State S946 (index = 37772)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (640)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S947 (index = 37779)
 , Lexique_galgasScanner_34_::kToken__28_, BOTTOM_UP_SHIFT (225)
@@ -25868,7 +25868,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 // State S948 (index = 37782)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (658)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S949 (index = 37789)
 , Lexique_galgasScanner_34_::kToken__28_, BOTTOM_UP_SHIFT (246)
@@ -25911,7 +25911,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_SHIFT (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (79)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (80)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (80)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (347)
 , Lexique_galgasScanner_34_::kToken_guard, BOTTOM_UP_REDUCE (347)
 , BOTTOM_UP_END
@@ -25921,7 +25921,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 // State S957 (index = 37861)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (654)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S958 (index = 37868)
 , Lexique_galgasScanner_34_::kToken__28_, BOTTOM_UP_SHIFT (246)
@@ -25935,7 +25935,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 // State S961 (index = 37877)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (642)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S962 (index = 37884)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (1154)
@@ -25963,7 +25963,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S970 (index = 37908)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S971 (index = 37913)
 , Lexique_galgasScanner_34_::kToken_case, BOTTOM_UP_SHIFT (500)
@@ -26160,7 +26160,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (34)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (34)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (34)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (34)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (34)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (34)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (34)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (34)
@@ -26178,7 +26178,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -26282,7 +26282,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (560)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (560)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (560)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (560)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (560)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (560)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (560)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (560)
@@ -26365,7 +26365,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -26388,7 +26388,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 // State S1019 (index = 38609)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (1041)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S1020 (index = 38616)
 , Lexique_galgasScanner_34_::kToken_else, BOTTOM_UP_SHIFT (1187)
@@ -26413,7 +26413,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5F_, BOTTOM_UP_REDUCE (483)
 , Lexique_galgasScanner_34_::kToken__3E_, BOTTOM_UP_SHIFT (551)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (483)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (483)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (483)
 , BOTTOM_UP_END
 // State S1025 (index = 38651)
 , Lexique_galgasScanner_34_::kToken_while, BOTTOM_UP_SHIFT (1196)
@@ -26495,7 +26495,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (130)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (130)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (130)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (130)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (130)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (130)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (130)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (130)
@@ -26578,7 +26578,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -26633,7 +26633,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (617)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (617)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (617)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (617)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (617)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (617)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (617)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (617)
@@ -26743,7 +26743,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (616)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (616)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (616)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (616)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (616)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (616)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (616)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (616)
@@ -26844,7 +26844,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (224)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (224)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (224)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (224)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (224)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (224)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (224)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (224)
@@ -26878,7 +26878,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (4)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (4)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (4)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (4)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (4)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (4)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (4)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (4)
@@ -26929,7 +26929,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (561)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (561)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (561)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (561)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (561)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (561)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (561)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (561)
@@ -27041,7 +27041,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (590)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (590)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (590)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (590)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (590)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (590)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (590)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (590)
@@ -27153,7 +27153,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (588)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (588)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (588)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (588)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (588)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (588)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (588)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (588)
@@ -27259,7 +27259,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (37)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (37)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (37)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (37)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (37)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (37)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (37)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (37)
@@ -27294,7 +27294,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (218)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (218)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (218)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (218)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (218)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (218)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (218)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (218)
@@ -27312,7 +27312,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -27337,7 +27337,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -27362,7 +27362,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -27404,7 +27404,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (216)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (216)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (216)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (216)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (216)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (216)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (216)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (216)
@@ -27439,7 +27439,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (239)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (239)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (239)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (239)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (239)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (239)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (239)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (239)
@@ -27461,7 +27461,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 // State S1056 (index = 40644)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (1218)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S1057 (index = 40651)
 , Lexique_galgasScanner_34_::kToken_end, BOTTOM_UP_SHIFT (1221)
@@ -27510,7 +27510,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_SHIFT (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (79)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (80)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (80)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (347)
 , Lexique_galgasScanner_34_::kToken_guard, BOTTOM_UP_REDUCE (347)
 , BOTTOM_UP_END
@@ -27561,7 +27561,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (290)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (290)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (290)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (290)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (290)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (290)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (290)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (290)
@@ -27601,7 +27601,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (294)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (294)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (294)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (294)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (294)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (294)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (294)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (294)
@@ -27634,7 +27634,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_SHIFT (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (79)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (80)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (80)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (347)
 , Lexique_galgasScanner_34_::kToken_guard, BOTTOM_UP_REDUCE (347)
 , BOTTOM_UP_END
@@ -27904,7 +27904,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (714)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (714)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (714)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (714)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (714)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (714)
 , Lexique_galgasScanner_34_::kToken__7B_, BOTTOM_UP_REDUCE (714)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (714)
@@ -28034,7 +28034,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_SHIFT (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (79)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (80)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (80)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (787)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_SHIFT (1262)
 , Lexique_galgasScanner_34_::kToken__3C_non_5F_terminal_3E_, BOTTOM_UP_SHIFT (1263)
@@ -28061,7 +28061,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S1123 (index = 41645)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S1124 (index = 41650)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (1273)
@@ -28083,7 +28083,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 // State S1128 (index = 41672)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (769)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken__3F_selector_3A_, BOTTOM_UP_SHIFT (1277)
 , BOTTOM_UP_END
 // State S1129 (index = 41681)
@@ -28094,7 +28094,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S1131 (index = 41687)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S1132 (index = 41692)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (432)
@@ -28105,7 +28105,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_let, BOTTOM_UP_REDUCE (427)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (427)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (427)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (427)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (427)
 , Lexique_galgasScanner_34_::kToken__3F_, BOTTOM_UP_SHIFT (467)
 , Lexique_galgasScanner_34_::kToken__3F_selector_3A_, BOTTOM_UP_SHIFT (468)
 , BOTTOM_UP_END
@@ -28138,13 +28138,13 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_SHIFT (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (79)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (80)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (80)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (347)
 , Lexique_galgasScanner_34_::kToken_guard, BOTTOM_UP_REDUCE (347)
 , BOTTOM_UP_END
 // State S1137 (index = 41769)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S1138 (index = 41774)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (641)
@@ -28262,7 +28262,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_SHIFT (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (79)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (80)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (80)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (347)
 , Lexique_galgasScanner_34_::kToken_guard, BOTTOM_UP_REDUCE (347)
 , BOTTOM_UP_END
@@ -28289,7 +28289,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_SHIFT (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (79)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (80)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (80)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (347)
 , Lexique_galgasScanner_34_::kToken_guard, BOTTOM_UP_REDUCE (347)
 , BOTTOM_UP_END
@@ -28319,7 +28319,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_SHIFT (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (79)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (80)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (80)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (347)
 , Lexique_galgasScanner_34_::kToken_guard, BOTTOM_UP_REDUCE (347)
 , BOTTOM_UP_END
@@ -28386,7 +28386,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S1161 (index = 42181)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S1162 (index = 42186)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (1302)
@@ -28556,7 +28556,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_let, BOTTOM_UP_SHIFT (178)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (179)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -28580,7 +28580,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (495)
 , Lexique_galgasScanner_34_::kToken__5F_, BOTTOM_UP_REDUCE (495)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S1191 (index = 42487)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_SHIFT (1324)
@@ -28602,7 +28602,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (501)
 , Lexique_galgasScanner_34_::kToken__5F_, BOTTOM_UP_REDUCE (501)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S1196 (index = 42516)
 , Lexique_galgasScanner_34_::kToken__28_, BOTTOM_UP_SHIFT (137)
@@ -28612,7 +28612,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -28641,7 +28641,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -28742,7 +28742,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (619)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (619)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (619)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (619)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (619)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (619)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (619)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (619)
@@ -28845,7 +28845,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (223)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (223)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (223)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (223)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (223)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (223)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (223)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (223)
@@ -28892,7 +28892,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (562)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (562)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (562)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (562)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (562)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (562)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (562)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (562)
@@ -29004,7 +29004,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (589)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (589)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (589)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (589)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (589)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (589)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (589)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (589)
@@ -29107,7 +29107,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (219)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (219)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (219)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (219)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (219)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (219)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (219)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (219)
@@ -29142,7 +29142,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (220)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (220)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (220)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (220)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (220)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (220)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (220)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (220)
@@ -29177,7 +29177,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (221)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (221)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (221)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (221)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (221)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (221)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (221)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (221)
@@ -29217,7 +29217,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (215)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (215)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (215)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (215)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (215)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (215)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (215)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (215)
@@ -29254,7 +29254,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (15)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (15)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (15)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (15)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (15)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (15)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (15)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (15)
@@ -29272,7 +29272,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -29331,7 +29331,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (19)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (19)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (19)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (19)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (19)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (19)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (19)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (19)
@@ -29352,7 +29352,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -29396,7 +29396,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (264)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (264)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (264)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (264)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (264)
 , Lexique_galgasScanner_34_::kToken_guard, BOTTOM_UP_REDUCE (264)
 , BOTTOM_UP_END
 // State S1227 (index = 44013)
@@ -29452,7 +29452,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (286)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (286)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (286)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (286)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (286)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (286)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (286)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (286)
@@ -29605,7 +29605,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -29642,7 +29642,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (359)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (359)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (359)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (359)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (359)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (359)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (359)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (359)
@@ -29673,7 +29673,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_SHIFT (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (79)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (80)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (80)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (787)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_SHIFT (1262)
 , Lexique_galgasScanner_34_::kToken__3C_non_5F_terminal_3E_, BOTTOM_UP_SHIFT (1263)
@@ -29699,7 +29699,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_SHIFT (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (79)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (80)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (80)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (787)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_SHIFT (1262)
 , Lexique_galgasScanner_34_::kToken__3C_non_5F_terminal_3E_, BOTTOM_UP_SHIFT (1263)
@@ -29725,7 +29725,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (791)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (791)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (791)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (791)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (791)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (791)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (791)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (791)
@@ -29752,7 +29752,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (792)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (792)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (792)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (792)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (792)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (792)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (792)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (792)
@@ -29788,7 +29788,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (794)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (794)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (794)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (794)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (794)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (789)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (794)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_SHIFT (1380)
@@ -29816,7 +29816,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S1275 (index = 44699)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken__3F_selector_3A_, BOTTOM_UP_SHIFT (1123)
 , BOTTOM_UP_END
 // State S1276 (index = 44706)
@@ -29824,7 +29824,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S1277 (index = 44709)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S1278 (index = 44714)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (1388)
@@ -29866,7 +29866,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_SHIFT (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (79)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (80)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (80)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (347)
 , Lexique_galgasScanner_34_::kToken_guard, BOTTOM_UP_REDUCE (347)
 , BOTTOM_UP_END
@@ -29879,7 +29879,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_let, BOTTOM_UP_SHIFT (695)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (696)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (430)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (430)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (430)
 , BOTTOM_UP_END
 // State S1285 (index = 44803)
 , Lexique_galgasScanner_34_::kToken_grammar, BOTTOM_UP_REDUCE (164)
@@ -29917,7 +29917,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S1288 (index = 44862)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S1289 (index = 44867)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_SHIFT (1397)
@@ -29952,7 +29952,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S1293 (index = 44917)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S1294 (index = 44922)
 , Lexique_galgasScanner_34_::kToken_super, BOTTOM_UP_SHIFT (66)
@@ -29977,18 +29977,18 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_SHIFT (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (79)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (80)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (80)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (347)
 , Lexique_galgasScanner_34_::kToken_guard, BOTTOM_UP_REDUCE (347)
 , BOTTOM_UP_END
 // State S1295 (index = 44973)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S1296 (index = 44978)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (642)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S1297 (index = 44985)
 , Lexique_galgasScanner_34_::kToken__28_, BOTTOM_UP_SHIFT (225)
@@ -29998,7 +29998,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S1299 (index = 44991)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S1300 (index = 44996)
 , Lexique_galgasScanner_34_::kToken_super, BOTTOM_UP_SHIFT (66)
@@ -30023,7 +30023,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_SHIFT (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (79)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (80)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (80)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (347)
 , Lexique_galgasScanner_34_::kToken_guard, BOTTOM_UP_REDUCE (347)
 , BOTTOM_UP_END
@@ -30246,7 +30246,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_REDUCE (151)
 , Lexique_galgasScanner_34_::kToken__5D_, BOTTOM_UP_REDUCE (151)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (151)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (151)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (151)
 , Lexique_galgasScanner_34_::kToken_lexique, BOTTOM_UP_REDUCE (151)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (151)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (151)
@@ -30417,7 +30417,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (224)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (224)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (224)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (224)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (224)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (224)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (224)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (224)
@@ -30452,7 +30452,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (216)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (216)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (216)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (216)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (216)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (216)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (216)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (216)
@@ -30489,7 +30489,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (240)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (240)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (240)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (240)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (240)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (240)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (240)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (240)
@@ -30524,7 +30524,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (241)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (241)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (241)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (241)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (241)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (241)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (241)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (241)
@@ -30566,7 +30566,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_SHIFT (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (79)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (80)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (80)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (347)
 , Lexique_galgasScanner_34_::kToken_guard, BOTTOM_UP_REDUCE (347)
 , BOTTOM_UP_END
@@ -30610,7 +30610,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (24)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (24)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (24)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (24)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (24)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (24)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (24)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (24)
@@ -30762,7 +30762,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (2)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (2)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (2)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (2)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (2)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (2)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (2)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (2)
@@ -30794,7 +30794,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (458)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (458)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (458)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (458)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (458)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (458)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_SHIFT (1475)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (458)
@@ -30823,7 +30823,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (62)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (62)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (62)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (62)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (62)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (62)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (62)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (62)
@@ -30852,7 +30852,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (454)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (454)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (454)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (454)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (454)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (454)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (454)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (454)
@@ -30888,7 +30888,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (793)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (793)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (793)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (793)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (793)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (793)
 , Lexique_galgasScanner_34_::kToken__3C_non_5F_terminal_3E_, BOTTOM_UP_REDUCE (793)
 , Lexique_galgasScanner_34_::kToken_select, BOTTOM_UP_REDUCE (793)
@@ -30916,7 +30916,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_SHIFT (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (79)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (80)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (80)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_SHIFT (1262)
 , Lexique_galgasScanner_34_::kToken__3C_non_5F_terminal_3E_, BOTTOM_UP_SHIFT (1263)
 , Lexique_galgasScanner_34_::kToken_select, BOTTOM_UP_SHIFT (1264)
@@ -30950,7 +30950,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S1390 (index = 46622)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken__3F_selector_3A_, BOTTOM_UP_SHIFT (1277)
 , BOTTOM_UP_END
 // State S1391 (index = 46629)
@@ -30962,7 +30962,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 // State S1393 (index = 46635)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (938)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S1394 (index = 46642)
 , Lexique_galgasScanner_34_::kToken_grammar, BOTTOM_UP_REDUCE (169)
@@ -31015,7 +31015,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_SHIFT (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (79)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (80)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (80)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (347)
 , Lexique_galgasScanner_34_::kToken_guard, BOTTOM_UP_REDUCE (347)
 , BOTTOM_UP_END
@@ -31161,7 +31161,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S1405 (index = 46999)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S1406 (index = 47004)
 , Lexique_galgasScanner_34_::kToken_case, BOTTOM_UP_REDUCE (171)
@@ -31235,7 +31235,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S1410 (index = 47132)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S1411 (index = 47137)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_SHIFT (1500)
@@ -31269,16 +31269,16 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S1415 (index = 47185)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S1416 (index = 47190)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S1417 (index = 47195)
 , Lexique_galgasScanner_34_::kToken_let, BOTTOM_UP_SHIFT (1504)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S1418 (index = 47202)
 , Lexique_galgasScanner_34_::kToken_let, BOTTOM_UP_SHIFT (1506)
@@ -31286,11 +31286,11 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S1419 (index = 47207)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S1420 (index = 47212)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S1421 (index = 47217)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (479)
@@ -31322,7 +31322,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -31408,7 +31408,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (225)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (225)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (225)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (225)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (225)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (225)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (225)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (225)
@@ -31442,7 +31442,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (217)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (217)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (217)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (217)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (217)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (217)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (217)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (217)
@@ -31457,7 +31457,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__5F_, BOTTOM_UP_SHIFT (1524)
 , Lexique_galgasScanner_34_::kToken_let, BOTTOM_UP_SHIFT (1525)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S1441 (index = 47491)
 , Lexique_galgasScanner_34_::kToken__28_, BOTTOM_UP_SHIFT (1337)
@@ -31486,7 +31486,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (16)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (16)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (16)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (16)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (16)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (16)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (16)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (16)
@@ -31506,7 +31506,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S1445 (index = 47569)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S1446 (index = 47574)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (280)
@@ -31542,7 +31542,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_SHIFT (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (79)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (80)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (80)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (347)
 , Lexique_galgasScanner_34_::kToken_guard, BOTTOM_UP_REDUCE (347)
 , BOTTOM_UP_END
@@ -31718,7 +31718,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (456)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (456)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (456)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (456)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (456)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (456)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (456)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (456)
@@ -31746,7 +31746,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (76)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (76)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (76)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (76)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (76)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (76)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (76)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (76)
@@ -31776,7 +31776,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (74)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (74)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (74)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (74)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (74)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (74)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (74)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (74)
@@ -31803,7 +31803,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_SHIFT (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (79)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (80)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (80)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (787)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_SHIFT (1262)
 , Lexique_galgasScanner_34_::kToken__3C_non_5F_terminal_3E_, BOTTOM_UP_SHIFT (1263)
@@ -31829,7 +31829,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_SHIFT (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (79)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (80)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (80)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (787)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_SHIFT (1262)
 , Lexique_galgasScanner_34_::kToken__3C_non_5F_terminal_3E_, BOTTOM_UP_SHIFT (1263)
@@ -31855,7 +31855,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (794)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (794)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (794)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (794)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (794)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (789)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (794)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_SHIFT (1380)
@@ -31877,7 +31877,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S1486 (index = 48188)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S1487 (index = 48193)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (771)
@@ -31941,7 +31941,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_SHIFT (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (79)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (80)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (80)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (347)
 , Lexique_galgasScanner_34_::kToken_guard, BOTTOM_UP_REDUCE (347)
 , BOTTOM_UP_END
@@ -31990,7 +31990,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_SHIFT (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (79)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (80)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (80)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (347)
 , Lexique_galgasScanner_34_::kToken_guard, BOTTOM_UP_REDUCE (347)
 , BOTTOM_UP_END
@@ -32068,7 +32068,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (141)
 , Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (142)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (143)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (144)
 , Lexique_galgasScanner_34_::kToken__27_char_27_, BOTTOM_UP_SHIFT (145)
 , Lexique_galgasScanner_34_::kToken__7E_, BOTTOM_UP_SHIFT (146)
@@ -32154,11 +32154,11 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S1506 (index = 48682)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S1507 (index = 48687)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S1508 (index = 48692)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (1587)
@@ -32268,7 +32268,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S1525 (index = 48853)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S1526 (index = 48858)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (1599)
@@ -32300,7 +32300,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (242)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (242)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (242)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (242)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (242)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (242)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (242)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (242)
@@ -32328,7 +32328,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (265)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (265)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (265)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (265)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (265)
 , Lexique_galgasScanner_34_::kToken_guard, BOTTOM_UP_REDUCE (265)
 , BOTTOM_UP_END
 // State S1530 (index = 48968)
@@ -32354,7 +32354,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_SHIFT (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (79)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (80)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (80)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (347)
 , Lexique_galgasScanner_34_::kToken_guard, BOTTOM_UP_REDUCE (347)
 , BOTTOM_UP_END
@@ -32447,7 +32447,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S1550 (index = 49136)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S1551 (index = 49141)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (450)
@@ -32530,7 +32530,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (75)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (75)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (75)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (75)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (75)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (75)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (75)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (75)
@@ -32557,7 +32557,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (455)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (455)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (455)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (455)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (455)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (455)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (455)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (455)
@@ -32702,7 +32702,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S1594 (index = 49514)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S1595 (index = 49519)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (515)
@@ -32746,7 +32746,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (61)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (61)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (61)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (61)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (61)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (61)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (61)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (61)
@@ -32783,7 +32783,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_SHIFT (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (79)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (80)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (80)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (347)
 , Lexique_galgasScanner_34_::kToken_guard, BOTTOM_UP_REDUCE (347)
 , BOTTOM_UP_END
@@ -32928,7 +32928,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (360)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (360)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (360)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (360)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (360)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (360)
 , Lexique_galgasScanner_34_::kToken_indexing, BOTTOM_UP_REDUCE (360)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (360)
@@ -32964,7 +32964,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_SHIFT (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (79)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (80)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (80)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (787)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_SHIFT (1262)
 , Lexique_galgasScanner_34_::kToken__3C_non_5F_terminal_3E_, BOTTOM_UP_SHIFT (1263)
@@ -32993,7 +32993,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_SHIFT (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_SHIFT (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_SHIFT (79)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (80)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (80)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (787)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_SHIFT (1262)
 , Lexique_galgasScanner_34_::kToken__3C_non_5F_terminal_3E_, BOTTOM_UP_SHIFT (1263)
@@ -33053,7 +33053,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S1639 (index = 50081)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S1640 (index = 50086)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (83)
@@ -33141,7 +33141,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (23)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (23)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (23)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (23)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (23)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (23)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (23)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (23)
@@ -33244,7 +33244,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S1666 (index = 50382)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S1667 (index = 50387)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (368)
@@ -33252,7 +33252,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S1668 (index = 50392)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S1669 (index = 50397)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (366)
@@ -33260,7 +33260,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S1670 (index = 50402)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S1671 (index = 50407)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (367)
@@ -33268,7 +33268,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , BOTTOM_UP_END
 // State S1672 (index = 50412)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
 // State S1673 (index = 50417)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (365)
@@ -33303,7 +33303,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (457)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (457)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (457)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (457)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (457)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (457)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (457)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (457)
@@ -33334,7 +33334,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (77)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (77)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (77)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (77)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (77)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (77)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (77)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (77)
@@ -33365,7 +33365,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (78)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (78)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (78)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (78)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (78)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (78)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (78)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (78)
@@ -33535,7 +33535,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (459)
 , Lexique_galgasScanner_34_::kToken_drop, BOTTOM_UP_REDUCE (459)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (459)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_REDUCE (459)
+, Lexique_galgasScanner_34_::kToken_TypeName, BOTTOM_UP_REDUCE (459)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (459)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (459)
 , Lexique_galgasScanner_34_::kToken__3B_, BOTTOM_UP_REDUCE (459)

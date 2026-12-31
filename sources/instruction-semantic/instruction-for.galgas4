@@ -39,12 +39,6 @@ syntax extension galgas4Syntax {
         <type_definition> (!?ioDeclarations, ?typeName)
       end
       ioElementList ++= .(typeName, isUnused, constantName)
-//    or
-//      <type_definition> (!?ioDeclarations, ?let typeName)
-//      $identifier$ (?let constantName : LocatedString)
-//      warning constantName.location.unioning (typeName.location) : "OLD STYLE"
-//      let isUnused = constantName.string.hasPrefix ("_")
-//      ioElementList ++= @(typeName, isUnused, constantName)
     end
   }
 
@@ -256,7 +250,7 @@ final class EnumeratedCollectionVarInExpAST : AbstractEnumeratedCollectionAST {
     outEnumeratorCppName = "enumerator_" + self.mEndOfEnumerationExpression.startLocationIndex
     let enumeratedElementType = outEnumerationExpression.mResultType.definition.typeForEnumeratedElement
     if enumeratedElementType == .null then
-      error self.mEndOfEnumerationExpression : "an '@" + outEnumerationExpression.mResultType.definition.typeName.string + "' object cannot be enumerated"
+      error self.mEndOfEnumerationExpression : "an '" + outEnumerationExpression.mResultType.definition.typeName.string + "' object cannot be enumerated"
     elsif self.mEnumerationVariable.string != "" then
       ioLocalConstantListForDoBranch ++= .(enumeratedElementType, self.mEnumerationVariable, false, outEnumeratorCppName + ".current (HERE)")
     end
@@ -264,7 +258,7 @@ final class EnumeratedCollectionVarInExpAST : AbstractEnumeratedCollectionAST {
     if self.mEnumerationOptionalTypeName.string != "" then
       let explicitType = ioTypeMap.typeMapEntryForLKey (self.mEnumerationOptionalTypeName)
       if enumeratedElementType.definition.typeName.string != explicitType.definition.typeName.string then
-        error self.mEnumerationOptionalTypeName: "the '@" + enumeratedElementType.definition.typeName.string + "' type is expected here"
+        error self.mEnumerationOptionalTypeName: "the '" + enumeratedElementType.definition.typeName.string + "' type is expected here"
       end
     end
   //---
@@ -310,7 +304,7 @@ final class EnumeratedCollectionCstListInExpAST : AbstractEnumeratedCollectionAS
     outEnumeratorCppName = "enumerator_" + self.mEndOfEnumerationExpression.startLocationIndex
     let enumerationDescriptorList = outEnumerationExpression.mResultType.definition.enumerationDescriptorList
     if enumerationDescriptorList.count == 0 then
-      error self.mEndOfEnumerationExpression : "an '@" + outEnumerationExpression.mResultType.definition.typeName.string + "' object cannot be enumerated"
+      error self.mEndOfEnumerationExpression : "an '" + outEnumerationExpression.mResultType.definition.typeName.string + "' object cannot be enumerated"
     else
   //--- Arguments
       if self.mElementList.count == 0 then
@@ -325,7 +319,7 @@ final class EnumeratedCollectionCstListInExpAST : AbstractEnumeratedCollectionAS
         end
       elsif self.mElementList.count != enumerationDescriptorList.count then
         error self.mEndOfEnumerationExpression
-        :"the '@" + outEnumerationExpression.mResultType.definition.typeName.string + "' type requires "
+        :"the '" + outEnumerationExpression.mResultType.definition.typeName.string + "' type requires "
         + enumerationDescriptorList.count.string + " argument"
         + if (enumerationDescriptorList.count > 1) then "s" else "" end
         + " for enumeration: this list provides "
@@ -344,7 +338,7 @@ final class EnumeratedCollectionCstListInExpAST : AbstractEnumeratedCollectionAS
             if element.mOptionalTypeName.string != "" then
               let foundType = ioTypeMap.typeMapEntryForLKey (element.mOptionalTypeName)
               if foundType != descriptor.mEnumeratedType then
-                error element.mOptionalTypeName : "incorrect '@" + foundType.definition.typeName.string + "' type: '@" + descriptor.mEnumeratedType.definition.typeName.string + "' type required here"
+                error element.mOptionalTypeName : "incorrect '" + foundType.definition.typeName.string + "' type: '" + descriptor.mEnumeratedType.definition.typeName.string + "' type required here"
               end
             end
             ioLocalConstantListForDoBranch ++= .(

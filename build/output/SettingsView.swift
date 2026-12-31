@@ -111,27 +111,27 @@ let gPopUpData_galgasScanner4 : [[UInt16]] = [
   ],
   [0, // Leading character count to strip
     galgasScanner4_1_map, 0,
-    galgasScanner4_1__40_type, 0
+    galgasScanner4_1_TypeName, 0
   ],
   [0, // Leading character count to strip
     galgasScanner4_1_optionset, 0,
-    galgasScanner4_1__40_type, 0
+    galgasScanner4_1_TypeName, 0
   ],
   [0, // Leading character count to strip
     galgasScanner4_1_enum, 0,
-    galgasScanner4_1__40_type, 0
+    galgasScanner4_1_TypeName, 0
   ],
   [0, // Leading character count to strip
     galgasScanner4_1_class, 0,
-    galgasScanner4_1__40_type, 0
+    galgasScanner4_1_TypeName, 0
   ],
   [0, // Leading character count to strip
     galgasScanner4_1_extern, 0,
-    galgasScanner4_1__40_type, 0
+    galgasScanner4_1_TypeName, 0
   ],
   [0, // Leading character count to strip
     galgasScanner4_1_struct, 0,
-    galgasScanner4_1__40_type, 0
+    galgasScanner4_1_TypeName, 0
   ],
   [0, // Leading character count to strip
     galgasScanner4_1_rule, 0,
@@ -158,18 +158,18 @@ let gPopUpData_galgasScanner4 : [[UInt16]] = [
   [0, // Leading character count to strip
     galgasScanner4_1_abstract, 0,
     galgasScanner4_1_proc, 0,
-    galgasScanner4_1__40_type, 0,
+    galgasScanner4_1_TypeName, 0,
     galgasScanner4_1_identifier, 0
   ],
   [0, // Leading character count to strip
     galgasScanner4_1_override, 0,
     galgasScanner4_1_proc, 0,
-    galgasScanner4_1__40_type, 0,
+    galgasScanner4_1_TypeName, 0,
     galgasScanner4_1_identifier, 0
   ],
   [0, // Leading character count to strip
     galgasScanner4_1_proc, 0,
-    galgasScanner4_1__40_type, 0,
+    galgasScanner4_1_TypeName, 0,
     galgasScanner4_1_identifier, 0
   ],
   [0, // Leading character count to strip
@@ -189,18 +189,18 @@ let gPopUpData_galgasScanner4 : [[UInt16]] = [
   [0, // Leading character count to strip
     galgasScanner4_1_abstract, 0,
     galgasScanner4_1_func, 0,
-    galgasScanner4_1__40_type, 0,
+    galgasScanner4_1_TypeName, 0,
     galgasScanner4_1_identifier, 0
   ],
   [0, // Leading character count to strip
     galgasScanner4_1_override, 0,
     galgasScanner4_1_func, 0,
-    galgasScanner4_1__40_type, 0,
+    galgasScanner4_1_TypeName, 0,
     galgasScanner4_1_identifier, 0
   ],
   [0, // Leading character count to strip
     galgasScanner4_1_func, 0,
-    galgasScanner4_1__40_type, 0,
+    galgasScanner4_1_TypeName, 0,
     galgasScanner4_1_identifier, 0
   ],
   [0, // Leading character count to strip
@@ -221,20 +221,20 @@ let gPopUpData_galgasScanner4 : [[UInt16]] = [
     galgasScanner4_1_abstract, 0,
     galgasScanner4_1_mutating, 0,
     galgasScanner4_1_proc, 0,
-    galgasScanner4_1__40_type, 0,
+    galgasScanner4_1_TypeName, 0,
     galgasScanner4_1_identifier, 0
   ],
   [0, // Leading character count to strip
     galgasScanner4_1_override, 0,
     galgasScanner4_1_mutating, 0,
     galgasScanner4_1_proc, 0,
-    galgasScanner4_1__40_type, 0,
+    galgasScanner4_1_TypeName, 0,
     galgasScanner4_1_identifier, 0
   ],
   [0, // Leading character count to strip
     galgasScanner4_1_mutating, 0,
     galgasScanner4_1_proc, 0,
-    galgasScanner4_1__40_type, 0,
+    galgasScanner4_1_TypeName, 0,
     galgasScanner4_1_identifier, 0
   ],
   [0, // Leading character count to strip

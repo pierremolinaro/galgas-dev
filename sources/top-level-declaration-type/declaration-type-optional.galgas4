@@ -40,7 +40,7 @@ final class OptionalTypeDeclarationAST : SemanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func keyRepresentation () -> String {
-    result = "optional @" + self.optionalTypeName
+    result = "optional " + self.optionalTypeName
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -53,9 +53,9 @@ final class OptionalTypeDeclarationAST : SemanticDeclarationAST {
     ?!_ioExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
     ?!_ioExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
     ?!_ioExtensionOverrideDefinitionList : [SemanticDeclarationAST]) {
-    let selfKey = LocatedString ("@" + self.optionalTypeName, self.optionalTypeName.location)
+    let selfKey = self.optionalTypeName
     !?ioSemanticTypePrecedenceGraph.addNode (selfKey, self)
-    let unwrappedKey = LocatedString ("@" + self.unwrappedTypeName, self.unwrappedTypeName.location)
+    let unwrappedKey = self.unwrappedTypeName
     !?ioSemanticTypePrecedenceGraph.addEdge (!from: selfKey, !to: unwrappedKey)
   }
 
@@ -304,7 +304,7 @@ private func optionalTypeSpecificImplementation (String type_name,
                                                  ?Bool generate_comparison) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
-//#(!"Optional @" + type_name)#
+//#(!"Optional " + type_name)#
 //--------------------------------------------------------------------------------------------------
 
 GGS_#(!type_identifier)#::GGS_#(!type_identifier)# (void) :

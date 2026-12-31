@@ -30,34 +30,6 @@ final class IfExpressionAST : SemanticExpressionAST {
 //! SYNTAX
 //--------------------------------------------------------------------------------------------------
 
-//syntax extension galgas3ExpressionSyntax {
-//
-//  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-//
-//  rule <primary_ggs3> (?!@galgasDeclarationAST ioDeclarations,
-//                      !@semanticExpressionAST outExpression ) {
-//    $if$
-//    <expression_ggs3> (!?ioDeclarations, ?let ifExpression)
-//    let operatorLocation = @Location.here
-//    $then$
-//    <expression_ggs3> (!?ioDeclarations, ?let thenExpression)
-//    $else$
-//    <expression_ggs3> (!?ioDeclarations, ?let elseExpression)
-//    $end$
-//    outExpression = @ifExpressionAST (
-//      !operatorLocation,
-//      ifExpression,
-//      thenExpression,
-//      elseExpression
-//    )
-//  }
-//
-//  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-//
-//}
-
-//--------------------------------------------------------------------------------------------------
-
 syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -79,27 +51,6 @@ syntax extension galgas4Syntax {
       elseExpression
     )
   }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-//  rule <primary> !@semanticExpressionAST outExpression {
-//    $if$
-//    <expression> ?let ifExpression
-//    let operatorLocation = @Location.here
-//    ${$
-//    <expression> ?let thenExpression
-//    $}$
-//    $else$
-//    ${$
-//    <expression> ?let elseExpression
-//    $}$
-//    outExpression = @ifExpressionAST {
-//      !operatorLocation
-//      !ifExpression
-//      !thenExpression
-//      !elseExpression
-//    }
-//  }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -161,11 +112,11 @@ override proc IfExpressionAST.analyzeSemanticExpression
 //--- Check 'if' expression is boolean
   if if_expression.mResultType.definition.typeName.string != "Bool" then
     error self.mOperatorLocation
-    :"the test expression type is '@" + if_expression.mResultType.definition.typeName.string + "', it should be 'Bool'"
+    :"the test expression type is '" + if_expression.mResultType.definition.typeName.string + "', it should be 'Bool'"
     spoil outExpression
   elsif then_expression.mResultType != else_expression.mResultType then
     error self.mOperatorLocation
-    :"operand expression types are '@" + then_expression.mResultType.definition.typeName.string + "' and '@" + else_expression.mResultType.definition.typeName.string + "': they should be the same"
+    :"operand expression types are '" + then_expression.mResultType.definition.typeName.string + "' and '" + else_expression.mResultType.definition.typeName.string + "': they should be the same"
     spoil outExpression
   else
   //--- Generate expression

@@ -205,7 +205,7 @@ final class SwitchInstructionAST : SemanticInstructionAST {
                   if descriptor.type.definition.typeName.string
                            != associatedValue.mExtractedValueTypeName.string then
                     error associatedValue.mExtractedValueTypeName
-                    : "the required type is '@" + descriptor.type.definition.typeName.string + "'"
+                    : "the required type is '" + descriptor.type.definition.typeName.string + "'"
                     
                   end
                 end
@@ -238,7 +238,7 @@ final class SwitchInstructionAST : SemanticInstructionAST {
             end
           else
             error constantName
-            :"'" + constantName + "' is not a constant of '@"
+            :"'" + constantName + "' is not a constant of '"
             + switchExpression.mResultType.definition.typeName.string + "' enumeration type"
             
           end
@@ -281,7 +281,7 @@ final class SwitchInstructionAST : SemanticInstructionAST {
       )
     else
       error self.mEndOfSwitchExpression
-      : "the switch expression type should be an instance of an enumeration type (the '@"
+      : "the switch expression type should be an instance of an enumeration type (the '"
       + switchExpression.mResultType.definition.typeName.string
       + "' type is not an enumeration type)"
       

@@ -25,7 +25,7 @@ syntax extension galgas4Syntax {
 
   rule <declaration> (?!ioDeclarations : GalgasDeclarationAST) {
     $enum$
-    $@type$ (?let enumTypeName) indexing (enumDefinition)
+    $TypeName$ (?let enumTypeName) indexing (enumDefinition)
     var comparison : StructComparison = .none
     repeat
     while
@@ -145,7 +145,7 @@ final class EnumDeclarationAST : SemanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func keyRepresentation () -> String {
-    result = "enum @" + self.enumTypeName
+    result = "enum " + self.enumTypeName
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -196,14 +196,14 @@ final class EnumDeclarationAST : SemanticDeclarationAST {
         ?!_ioExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
         ?!_ioExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
         ?!_ioExtensionOverrideDefinitionList : [SemanticDeclarationAST] ) {
-    let key = LocatedString ("@" + self.enumTypeName, self.enumTypeName.location)
+    let key = self.enumTypeName
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   //--- There is a circular reference if all constants names current type in associated values
     var circularReference = true
     for constant in self.mConstantList while circularReference do
       var namesCurrentType = false
       for associatedValue in constant.associatedValueTypeList while not namesCurrentType do
-        let propertyKey = LocatedString ("@" + associatedValue.typeName, associatedValue.typeName)
+        let propertyKey = associatedValue.typeName
         if propertyKey.string == key.string then
           namesCurrentType = true
         end
@@ -216,7 +216,7 @@ final class EnumDeclarationAST : SemanticDeclarationAST {
     if circularReference then
       for constant in self.mConstantList do
         for associatedValue in constant.associatedValueTypeList do
-          let propertyKey = LocatedString ("@" + associatedValue.typeName, associatedValue.typeName)
+          let propertyKey = associatedValue.typeName
           if propertyKey.string != key.string then
             !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: propertyKey)
           end
@@ -377,12 +377,12 @@ final class EnumDeclarationAST : SemanticDeclarationAST {
           if (not associatedType.features.contains (.comparable))
             & not associatedType.features.contains (.equatable)
             & not associatedType.features.contains (.referenceEquatable) then
-            error associatedValue.typeName : "the @" + associatedValue.typeName + " should be equatable"
+            error associatedValue.typeName : "the " + associatedValue.typeName + " should be equatable"
           end
         case comparable :
           let associatedType = associatedTypeEntry.definition
           if not associatedType.features.contains (.comparable) then
-            error associatedValue.typeName : "the @" + associatedValue.typeName + " should be comparable"
+            error associatedValue.typeName : "the " + associatedValue.typeName + " should be comparable"
           end
         end
       end
@@ -502,7 +502,7 @@ private func enumTypeHeader1NoAssociatedValues (?String type_identifier,
                                                 ?[EnumConstantForGeneration] constant_list) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
-//   enum @#(!type_identifier)# (no associated value)
+//   enum #(!type_identifier)# (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_#(!type_identifier)# final {
@@ -548,7 +548,7 @@ private func enumTypeSpecificImplementationNoAssociatedValues (String type_name,
                                              ?Bool generate_comparison) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
-//  Enum @#(!type_name)# (no associated value)
+//  Enum #(!type_name)# (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 GGS_#(!type_identifier)#::GGS_#(!type_identifier)# (void) :
@@ -625,7 +625,7 @@ private func enumTypeHeader1WithAssociatedValues (?String type_identifier,
                                                   ?[EnumConstantForGeneration] constant_list) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
-//   enum @#(!type_identifier)# (with associated values)
+//   enum #(!type_identifier)# (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_#(!type_identifier)# final {
@@ -687,7 +687,7 @@ private func enumTypeSpecificImplementationWithAssociatedValues (String type_nam
                                              ?Bool generate_comparison) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
-//  Enum @#(!type_name)#  (with associated values)
+//  Enum #(!type_name)#  (with associated values)
 #(
 for cst in constant_list do
   if cst.associatedValueTypeList.count > 0 then

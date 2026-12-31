@@ -180,10 +180,6 @@ final class FunctionImplementationForGeneration : FunctionPrototypeDeclarationFo
       !const: false,
       ?let String implementationCode
     )
-//    outImplementation = @semanticComponentGenerationTemplate.functionImplementation (
-//      self.mFunctionName,
-//      code
-//    )
     outImplementation = """
 //--------------------------------------------------------------------------------------------------
 //   Function #(!self.mFunctionName)#

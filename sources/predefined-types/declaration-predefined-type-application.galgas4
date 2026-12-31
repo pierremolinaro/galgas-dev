@@ -51,14 +51,14 @@ final class ApplicationTypeDeclarationAST : SemanticDeclarationAST {
     ?!_ioExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
     ?!_ioExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
     ?!_ioExtensionOverrideDefinitionList : [SemanticDeclarationAST]) {
-    let key = LocatedString ("@" + application_type_name.string, .nowhere)
+    let key = application_type_name
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func keyRepresentation () ->String {
-    result = "@" + application_type_name
+    result = application_type_name
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -255,7 +255,7 @@ final class ApplicationTypeDeclarationAST : SemanticDeclarationAST {
 private func applicationCppDeclarationString () -> String {
     result = """
 //--------------------------------------------------------------------------------------------------
-// @Application package
+// Application package
 //--------------------------------------------------------------------------------------------------
 
 class GGS_Application final {

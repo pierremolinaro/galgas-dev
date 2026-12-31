@@ -78,7 +78,7 @@ final class TildeExpressionAST : SemanticExpressionAST {
       )
     elsif not type.definition.features.contains (.prefixTildeOperator) then
       error self.mOperatorLocation
-      : "operand type is '@" + type.definition.typeName.string
+      : "operand type is '" + type.definition.typeName.string
       + "' and does not support the '~' operator"
       spoil outExpression
     else

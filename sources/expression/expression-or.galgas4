@@ -319,11 +319,11 @@ override proc ClosedSliceExpressionAST.analyzeSemanticExpression
 //--- Check operator availability
   let leftType : UnifiedTypeMapEntry = leftExpression.mResultType
   if leftType.definition.typeName.string != "U32" then
-    error leftExpression.mLocation : "the left expression or '...' operator should an @U32"
+    error leftExpression.mLocation : "the left expression or '...' operator should an U32"
   end
   let rightType : UnifiedTypeMapEntry = rightExpression.mResultType
   if rightType.definition.typeName.string != "U32" then
-    error rightExpression.mLocation : "the right expression or '...' operator should an @U32"
+    error rightExpression.mLocation : "the right expression or '...' operator should an U32"
   end
 //--- Generate expression
   outExpression = ClosedSliceExpressionForGeneration (

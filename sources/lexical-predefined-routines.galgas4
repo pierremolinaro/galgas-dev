@@ -545,7 +545,7 @@ proc printPredefinedLexicalActions () {
   for lexicalRoutine in lexicalRoutineMap do
     s += lexicalRoutine.lkey.string
     for formalArg in lexicalRoutine.mLexicalRoutineFormalArgumentList do
-      s += " " + formalArg.mLexicalFormalArgumentMode.lexicalFormalModeName + "@" + formalArg.mLexicalFormalArgumentType.lexicalTypeBaseName + " " + formalArg.mArgumentNameForComment
+      s += " " + formalArg.mLexicalFormalArgumentMode.lexicalFormalModeName + formalArg.mLexicalFormalArgumentType.lexicalTypeBaseName + " " + formalArg.mArgumentNameForComment
     end
     for value in lexicalRoutine.mErrorMessageList
     before s += " error"
@@ -561,9 +561,9 @@ proc printPredefinedLexicalActions () {
   for lexicalFunction in lexicalFunctionMap do
     s += lexicalFunction.lkey.string
     for lexicalType in lexicalFunction.mLexicalTypeList do
-      s += " ?@" + lexicalType.mLexicalType.lexicalTypeBaseName + " " + lexicalType.mArgumentNameForComment
+      s += " ?" + lexicalType.mLexicalType.lexicalTypeBaseName + " " + lexicalType.mArgumentNameForComment
     end
-    s += " -> @" + lexicalFunction.mReturnedLexicalType.lexicalTypeBaseName + " ;\n"
+    s += " -> " + lexicalFunction.mReturnedLexicalType.lexicalTypeBaseName + " ;\n"
     s += "\n"
   end
 //-------------------------------------- Display

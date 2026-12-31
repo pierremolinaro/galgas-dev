@@ -10,7 +10,7 @@
 
 
 //--------------------------------------------------------------------------------------------------
-//  Extension func @TypeKindEnum.string (as function)
+//  Extension func TypeKindEnum.string (as function)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_String extensionGetter_string (const class GGS_TypeKindEnum & inObject,
@@ -18,7 +18,7 @@ class GGS_String extensionGetter_string (const class GGS_TypeKindEnum & inObject
                                          COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Extension func @TypeFeatures.generateCppObjectComparison (as function)
+//  Extension func TypeFeatures.generateCppObjectComparison (as function)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_Bool extensionGetter_generateCppObjectComparison (const class GGS_TypeFeatures & inObject,
@@ -26,7 +26,7 @@ class GGS_Bool extensionGetter_generateCppObjectComparison (const class GGS_Type
                                                             COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @FunctionSignatureElement struct
+// Phase 1: FunctionSignatureElement struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_FunctionSignatureElement final {
@@ -465,7 +465,7 @@ class GGS__5B_FormalParameterAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @NonTerminalLabelAST struct
+// Phase 1: NonTerminalLabelAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_NonTerminalLabelAST final {
@@ -720,7 +720,7 @@ class GGS__5B_SignatureElementForGrammarAnalysis_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SignatureElementForGrammarAnalysis struct
+// Phase 1: SignatureElementForGrammarAnalysis struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SignatureElementForGrammarAnalysis final {
@@ -1310,7 +1310,7 @@ class GGS__5B_RuleLabelImplementationAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @RuleDeclarationAST struct
+// Phase 1: RuleDeclarationAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_RuleDeclarationAST final {
@@ -1565,7 +1565,7 @@ class GGS__5B_FormalParameterForGeneration_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @FormalParameterForGeneration struct
+// Phase 1: FormalParameterForGeneration struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_FormalParameterForGeneration final {
@@ -1669,7 +1669,7 @@ class GGS_FormalParameterForGeneration final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @NonterminalMap map
+// Phase 1: NonterminalMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -1831,7 +1831,7 @@ class GGS_NonterminalMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @NonterminalLabelMap map
+// Phase 1: NonterminalLabelMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -2013,7 +2013,7 @@ class GGS_NonterminalLabelMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @NonterminalMap_element struct
+// Phase 1: NonterminalMap_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_NonterminalMap_5F_element final {
@@ -2318,7 +2318,7 @@ class GGS__5B_FormalInputParameterForGeneration_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @FormalInputParameterForGeneration struct
+// Phase 1: FormalInputParameterForGeneration struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_FormalInputParameterForGeneration final {
@@ -2422,7 +2422,7 @@ class GGS_FormalInputParameterForGeneration final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SemanticDeclarationWithHeaderForGeneration reference class
+// Phase 1: SemanticDeclarationWithHeaderForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SemanticDeclarationWithHeaderForGeneration : public GGS_SemanticDeclarationForGeneration {
@@ -2466,7 +2466,7 @@ class GGS_SemanticDeclarationWithHeaderForGeneration : public GGS_SemanticDeclar
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @SemanticDeclarationWithHeaderForGeneration class
+// Phase 2: pointer class for SemanticDeclarationWithHeaderForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_SemanticDeclarationWithHeaderForGeneration : public cPtr_SemanticDeclarationForGeneration {
@@ -2512,7 +2512,7 @@ class cPtr_SemanticDeclarationWithHeaderForGeneration : public cPtr_SemanticDecl
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SemanticTypeForGeneration reference class
+// Phase 1: SemanticTypeForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SemanticTypeForGeneration : public GGS_SemanticDeclarationForGeneration {
@@ -2553,7 +2553,7 @@ class GGS_SemanticTypeForGeneration : public GGS_SemanticDeclarationForGeneratio
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @SemanticTypeForGeneration class
+// Phase 2: pointer class for SemanticTypeForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_SemanticTypeForGeneration : public cPtr_SemanticDeclarationForGeneration {
@@ -2769,7 +2769,7 @@ class GGS__5B_ActualInputParameterAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @AbstractInputParameter reference class
+// Phase 1: AbstractInputParameter reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_AbstractInputParameter : public AC_GALGAS_reference_class {
@@ -2806,7 +2806,7 @@ class GGS_AbstractInputParameter : public AC_GALGAS_reference_class {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ActualInputParameterAST struct
+// Phase 1: ActualInputParameterAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ActualInputParameterAST final {
@@ -2877,7 +2877,7 @@ class GGS_ActualInputParameterAST final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @FormalParameterAST struct
+// Phase 1: FormalParameterAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_FormalParameterAST final {
@@ -3154,7 +3154,7 @@ class GGS__5B_FormalInputParameterAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @FormalInputParameterAST struct
+// Phase 1: FormalInputParameterAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_FormalInputParameterAST final {
@@ -3604,7 +3604,7 @@ class GGS__5B_ProductionRuleForGrammarAnalysis_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SyntaxComponentForGrammarAnalysis struct
+// Phase 1: SyntaxComponentForGrammarAnalysis struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SyntaxComponentForGrammarAnalysis final {
@@ -3848,7 +3848,7 @@ class GGS__5B_Row_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @Row struct
+// Phase 1: Row struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_Row final {
@@ -3908,7 +3908,7 @@ class GGS_Row final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ProductionRuleForGrammarAnalysis struct
+// Phase 1: ProductionRuleForGrammarAnalysis struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ProductionRuleForGrammarAnalysis final {
@@ -4001,7 +4001,7 @@ class GGS_ProductionRuleForGrammarAnalysis final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @ProductionRuleForGrammarAnalysis.displayRuleVertically
+//   Extension proc ProductionRuleForGrammarAnalysis.displayRuleVertically
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_displayRuleVertically (const class GGS_ProductionRuleForGrammarAnalysis inObject,
@@ -4019,7 +4019,7 @@ class GGS_String function_escapeForTex (const class GGS_String & constinArgument
                                         COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension mutating proc @[Row].appendRow
+//   Extension mutating proc [Row].appendRow
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_appendRow (class GGS__5B_Row_5D_ & ioObject,
@@ -4031,7 +4031,7 @@ void extensionSetter_appendRow (class GGS__5B_Row_5D_ & ioObject,
                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension proc @AbstractSyntaxInstructionForGrammarAnalysis.tikzNodeForSyntaxInstruction
+//   Abstract extension proc AbstractSyntaxInstructionForGrammarAnalysis.tikzNodeForSyntaxInstruction
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_tikzNodeForSyntaxInstruction (class cPtr_AbstractSyntaxInstructionForGrammarAnalysis * inObject,
@@ -4047,7 +4047,7 @@ void callExtensionMethod_tikzNodeForSyntaxInstruction (class cPtr_AbstractSyntax
                                                        COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @[AbstractSyntaxInstructionForGrammarAnalysis].tikzNodeForSyntaxInstruction
+//   Extension proc [AbstractSyntaxInstructionForGrammarAnalysis].tikzNodeForSyntaxInstruction
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_tikzNodeForSyntaxInstruction (const class GGS__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_ inObject,
@@ -4063,7 +4063,7 @@ void extensionMethod_tikzNodeForSyntaxInstruction (const class GGS__5B_AbstractS
                                                    COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Extension func @[AbstractSyntaxInstructionForGrammarAnalysis].displayVertically (as function)
+//  Extension func [AbstractSyntaxInstructionForGrammarAnalysis].displayVertically (as function)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_Bool extensionGetter_displayVertically (const class GGS__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_ & inObject,
@@ -4071,7 +4071,7 @@ class GGS_Bool extensionGetter_displayVertically (const class GGS__5B_AbstractSy
                                                   COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension func @AbstractSyntaxInstructionForGrammarAnalysis.isLinear
+//   Abstract extension func AbstractSyntaxInstructionForGrammarAnalysis.isLinear
 //--------------------------------------------------------------------------------------------------
 
 class GGS_Bool callExtensionGetter_isLinear (const class cPtr_AbstractSyntaxInstructionForGrammarAnalysis * inObject,
@@ -4079,7 +4079,7 @@ class GGS_Bool callExtensionGetter_isLinear (const class cPtr_AbstractSyntaxInst
                                              COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @UselessEntityLocationMap map
+// Phase 1: UselessEntityLocationMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -4245,7 +4245,7 @@ class GGS_UselessEntityLocationMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @UselessEntityLocationMap_element struct
+// Phase 1: UselessEntityLocationMap_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_UselessEntityLocationMap_5F_element final {
@@ -4388,7 +4388,7 @@ class GGS_UselessEntityLocationMap_5F_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @HeaderCompositionMap map
+// Phase 1: HeaderCompositionMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -4560,7 +4560,7 @@ class GGS_HeaderCompositionMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @HeaderCompositionMap_element struct
+// Phase 1: HeaderCompositionMap_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_HeaderCompositionMap_5F_element final {
@@ -4703,7 +4703,7 @@ class GGS_HeaderCompositionMap_5F_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @HeaderRepartitionMap map
+// Phase 1: HeaderRepartitionMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -4865,7 +4865,7 @@ class GGS_HeaderRepartitionMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @HeaderRepartitionMap_element struct
+// Phase 1: HeaderRepartitionMap_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_HeaderRepartitionMap_5F_element final {
@@ -4997,7 +4997,7 @@ class GGS_HeaderRepartitionMap_5F_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalImplicitRuleAST reference class
+// Phase 1: LexicalImplicitRuleAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalImplicitRuleAST : public GGS_AbstractLexicalRuleAST {
@@ -5037,7 +5037,7 @@ class GGS_LexicalImplicitRuleAST : public GGS_AbstractLexicalRuleAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @LexicalImplicitRuleAST class
+// Phase 2: pointer class for LexicalImplicitRuleAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_LexicalImplicitRuleAST : public cPtr_AbstractLexicalRuleAST {
@@ -5081,7 +5081,7 @@ class cPtr_LexicalImplicitRuleAST : public cPtr_AbstractLexicalRuleAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@LexicalImplicitRuleAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "LexicalImplicitRuleAST" ; }
 
 
 
@@ -5089,7 +5089,7 @@ class cPtr_LexicalImplicitRuleAST : public cPtr_AbstractLexicalRuleAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalExplicitTokenListMap map
+// Phase 1: LexicalExplicitTokenListMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -5261,7 +5261,7 @@ class GGS_LexicalExplicitTokenListMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalExplicitTokenListMap_element struct
+// Phase 1: LexicalExplicitTokenListMap_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalExplicitTokenListMap_5F_element final {
@@ -5404,7 +5404,7 @@ class GGS_LexicalExplicitTokenListMap_5F_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SortedToken struct
+// Phase 1: SortedToken struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SortedToken final {
@@ -5645,7 +5645,7 @@ class GGS_SortedTokenArray final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalExplicitTokenListMapMap map
+// Phase 1: LexicalExplicitTokenListMapMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -5827,7 +5827,7 @@ class GGS_LexicalExplicitTokenListMapMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalExplicitTokenListMapMap_element struct
+// Phase 1: LexicalExplicitTokenListMapMap_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalExplicitTokenListMapMap_5F_element final {
@@ -5981,7 +5981,7 @@ class GGS_LexicalExplicitTokenListMapMap_5F_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalMessageMap map
+// Phase 1: LexicalMessageMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -6161,7 +6161,7 @@ class GGS_LexicalMessageMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalMessageMap_element struct
+// Phase 1: LexicalMessageMap_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalMessageMap_5F_element final {
@@ -6304,7 +6304,7 @@ class GGS_LexicalMessageMap_5F_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum @LexicalArgumentModeAST (no associated value)
+//   enum LexicalArgumentModeAST (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalArgumentModeAST final {
@@ -6366,7 +6366,7 @@ class GGS_LexicalArgumentModeAST final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalFunctionFormalArgumentAST struct
+// Phase 1: LexicalFunctionFormalArgumentAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalFunctionFormalArgumentAST final {
@@ -6610,7 +6610,7 @@ class GGS__5B_LexicalFunctionFormalArgumentAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalFunctionMap map
+// Phase 1: LexicalFunctionMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -6782,7 +6782,7 @@ class GGS_LexicalFunctionMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalFunctionMap_element struct
+// Phase 1: LexicalFunctionMap_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalFunctionMap_5F_element final {
@@ -6925,7 +6925,7 @@ class GGS_LexicalFunctionMap_5F_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalTagMap map
+// Phase 1: LexicalTagMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -7089,7 +7089,7 @@ class GGS_LexicalTagMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalTagMap_element struct
+// Phase 1: LexicalTagMap_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalTagMap_5F_element final {
@@ -7210,7 +7210,7 @@ class GGS_LexicalTagMap_5F_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalRoutineMap map
+// Phase 1: LexicalRoutineMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -7565,7 +7565,7 @@ class GGS__5B_LexicalRoutineFormalArgumentAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalRoutineMap_element struct
+// Phase 1: LexicalRoutineMap_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalRoutineMap_5F_element final {
@@ -7719,7 +7719,7 @@ class GGS_LexicalRoutineMap_5F_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TerminalMap map
+// Phase 1: TerminalMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -7881,7 +7881,7 @@ class GGS_TerminalMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TerminalMap_element struct
+// Phase 1: TerminalMap_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TerminalMap_5F_element final {
@@ -8013,7 +8013,7 @@ class GGS_TerminalMap_5F_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalAttributeMap map
+// Phase 1: LexicalAttributeMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -8175,7 +8175,7 @@ class GGS_LexicalAttributeMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalAttributeMap_element struct
+// Phase 1: LexicalAttributeMap_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalAttributeMap_5F_element final {
@@ -8307,7 +8307,7 @@ class GGS_LexicalAttributeMap_5F_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @XCodeGroup struct
+// Phase 1: XCodeGroup struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_XCodeGroup final {
@@ -8400,7 +8400,7 @@ class GGS_XCodeGroup final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @XCodeToolTarget struct
+// Phase 1: XCodeToolTarget struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_XCodeToolTarget final {
@@ -8570,7 +8570,7 @@ class GGS_XCodeToolTarget final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @XCodeAppTarget struct
+// Phase 1: XCodeAppTarget struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_XCodeAppTarget final {
@@ -8773,7 +8773,7 @@ class GGS_XCodeAppTarget final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @BuildFile struct
+// Phase 1: BuildFile struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_BuildFile final {
@@ -9547,7 +9547,7 @@ class GGS__5B_BuildFile_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @[ActualParameterAST].analyzeRoutineArguments
+//   Extension proc [ActualParameterAST].analyzeRoutineArguments
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_analyzeRoutineArguments (const class GGS__5B_ActualParameterAST_5D_ inObject,
@@ -9565,7 +9565,7 @@ void extensionMethod_analyzeRoutineArguments (const class GGS__5B_ActualParamete
                                               COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension proc @ActualParameterAST.checkAgainstFormalArgument
+//   Abstract extension proc ActualParameterAST.checkAgainstFormalArgument
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_checkAgainstFormalArgument (class cPtr_ActualParameterAST * inObject,
@@ -9584,7 +9584,7 @@ void callExtensionMethod_checkAgainstFormalArgument (class cPtr_ActualParameterA
                                                      COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension proc @ActualParameterAST.enterParameterInSemanticContext
+//   Abstract extension proc ActualParameterAST.enterParameterInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_enterParameterInSemanticContext (class cPtr_ActualParameterAST * inObject,
@@ -9593,7 +9593,7 @@ void callExtensionMethod_enterParameterInSemanticContext (class cPtr_ActualParam
                                                           COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension func @ActualParameterAST.isCompatibleWith
+//   Abstract extension func ActualParameterAST.isCompatibleWith
 //--------------------------------------------------------------------------------------------------
 
 class GGS_Bool callExtensionGetter_isCompatibleWith (const class cPtr_ActualParameterAST * inObject,
@@ -9603,7 +9603,7 @@ class GGS_Bool callExtensionGetter_isCompatibleWith (const class cPtr_ActualPara
                                                      COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension proc @ActualParameterAST.enterInActualOutputParameterList
+//   Abstract extension proc ActualParameterAST.enterInActualOutputParameterList
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_enterInActualOutputParameterList (class cPtr_ActualParameterAST * inObject,
@@ -9612,7 +9612,7 @@ void callExtensionMethod_enterInActualOutputParameterList (class cPtr_ActualPara
                                                            COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @OutputActualParameterAST reference class
+// Phase 1: OutputActualParameterAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_OutputActualParameterAST : public GGS_ActualParameterAST {
@@ -9658,7 +9658,7 @@ class GGS_OutputActualParameterAST : public GGS_ActualParameterAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @OutputActualParameterAST class
+// Phase 2: pointer class for OutputActualParameterAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_OutputActualParameterAST : public cPtr_ActualParameterAST {
@@ -9718,7 +9718,7 @@ class cPtr_OutputActualParameterAST : public cPtr_ActualParameterAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@OutputActualParameterAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "OutputActualParameterAST" ; }
 
 
 
@@ -9899,7 +9899,7 @@ class GGS__5B_UnifiedTypeMapEntry_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @OutputInputActualParameterAST reference class
+// Phase 1: OutputInputActualParameterAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_OutputInputActualParameterAST : public GGS_ActualParameterAST {
@@ -9945,7 +9945,7 @@ class GGS_OutputInputActualParameterAST : public GGS_ActualParameterAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @OutputInputActualParameterAST class
+// Phase 2: pointer class for OutputInputActualParameterAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_OutputInputActualParameterAST : public cPtr_ActualParameterAST {
@@ -10005,7 +10005,7 @@ class cPtr_OutputInputActualParameterAST : public cPtr_ActualParameterAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@OutputInputActualParameterAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "OutputInputActualParameterAST" ; }
 
 
 
@@ -10013,7 +10013,7 @@ class cPtr_OutputInputActualParameterAST : public cPtr_ActualParameterAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @OutputInputJokerParameterAST reference class
+// Phase 1: OutputInputJokerParameterAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_OutputInputJokerParameterAST : public GGS_ActualParameterAST {
@@ -10056,7 +10056,7 @@ class GGS_OutputInputJokerParameterAST : public GGS_ActualParameterAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @OutputInputJokerParameterAST class
+// Phase 2: pointer class for OutputInputJokerParameterAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_OutputInputJokerParameterAST : public cPtr_ActualParameterAST {
@@ -10113,7 +10113,7 @@ class cPtr_OutputInputJokerParameterAST : public cPtr_ActualParameterAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@OutputInputJokerParameterAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "OutputInputJokerParameterAST" ; }
 
 
 
@@ -10121,7 +10121,7 @@ class cPtr_OutputInputJokerParameterAST : public cPtr_ActualParameterAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @OutputInputSelfParameterAST reference class
+// Phase 1: OutputInputSelfParameterAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_OutputInputSelfParameterAST : public GGS_ActualParameterAST {
@@ -10161,7 +10161,7 @@ class GGS_OutputInputSelfParameterAST : public GGS_ActualParameterAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @OutputInputSelfParameterAST class
+// Phase 2: pointer class for OutputInputSelfParameterAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_OutputInputSelfParameterAST : public cPtr_ActualParameterAST {
@@ -10215,7 +10215,7 @@ class cPtr_OutputInputSelfParameterAST : public cPtr_ActualParameterAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@OutputInputSelfParameterAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "OutputInputSelfParameterAST" ; }
 
 
 
@@ -10223,7 +10223,7 @@ class cPtr_OutputInputSelfParameterAST : public cPtr_ActualParameterAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @InputActualExistingVariableParameterAST reference class
+// Phase 1: InputActualExistingVariableParameterAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_InputActualExistingVariableParameterAST : public GGS_ActualParameterAST {
@@ -10269,7 +10269,7 @@ class GGS_InputActualExistingVariableParameterAST : public GGS_ActualParameterAS
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @InputActualExistingVariableParameterAST class
+// Phase 2: pointer class for InputActualExistingVariableParameterAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_InputActualExistingVariableParameterAST : public cPtr_ActualParameterAST {
@@ -10329,7 +10329,7 @@ class cPtr_InputActualExistingVariableParameterAST : public cPtr_ActualParameter
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@InputActualExistingVariableParameterAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "InputActualExistingVariableParameterAST" ; }
 
 
 
@@ -10337,7 +10337,7 @@ class cPtr_InputActualExistingVariableParameterAST : public cPtr_ActualParameter
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @InputActualSelfPropertyParameterAST reference class
+// Phase 1: InputActualSelfPropertyParameterAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_InputActualSelfPropertyParameterAST : public GGS_ActualParameterAST {
@@ -10383,7 +10383,7 @@ class GGS_InputActualSelfPropertyParameterAST : public GGS_ActualParameterAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @InputActualSelfPropertyParameterAST class
+// Phase 2: pointer class for InputActualSelfPropertyParameterAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_InputActualSelfPropertyParameterAST : public cPtr_ActualParameterAST {
@@ -10443,7 +10443,7 @@ class cPtr_InputActualSelfPropertyParameterAST : public cPtr_ActualParameterAST 
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@InputActualSelfPropertyParameterAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "InputActualSelfPropertyParameterAST" ; }
 
 
 
@@ -10451,7 +10451,7 @@ class cPtr_InputActualSelfPropertyParameterAST : public cPtr_ActualParameterAST 
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @InputActualSelfParameterAST reference class
+// Phase 1: InputActualSelfParameterAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_InputActualSelfParameterAST : public GGS_ActualParameterAST {
@@ -10497,7 +10497,7 @@ class GGS_InputActualSelfParameterAST : public GGS_ActualParameterAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @InputActualSelfParameterAST class
+// Phase 2: pointer class for InputActualSelfParameterAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_InputActualSelfParameterAST : public cPtr_ActualParameterAST {
@@ -10557,7 +10557,7 @@ class cPtr_InputActualSelfParameterAST : public cPtr_ActualParameterAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@InputActualSelfParameterAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "InputActualSelfParameterAST" ; }
 
 
 
@@ -10565,7 +10565,7 @@ class cPtr_InputActualSelfParameterAST : public cPtr_ActualParameterAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @InputActualNewVariableParameterAST reference class
+// Phase 1: InputActualNewVariableParameterAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_InputActualNewVariableParameterAST : public GGS_ActualParameterAST {
@@ -10614,7 +10614,7 @@ class GGS_InputActualNewVariableParameterAST : public GGS_ActualParameterAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @InputActualNewVariableParameterAST class
+// Phase 2: pointer class for InputActualNewVariableParameterAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_InputActualNewVariableParameterAST : public cPtr_ActualParameterAST {
@@ -10677,7 +10677,7 @@ class cPtr_InputActualNewVariableParameterAST : public cPtr_ActualParameterAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@InputActualNewVariableParameterAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "InputActualNewVariableParameterAST" ; }
 
 
 
@@ -10685,7 +10685,7 @@ class cPtr_InputActualNewVariableParameterAST : public cPtr_ActualParameterAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @InputActualNewConstantParameterAST reference class
+// Phase 1: InputActualNewConstantParameterAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_InputActualNewConstantParameterAST : public GGS_ActualParameterAST {
@@ -10737,7 +10737,7 @@ class GGS_InputActualNewConstantParameterAST : public GGS_ActualParameterAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @InputActualNewConstantParameterAST class
+// Phase 2: pointer class for InputActualNewConstantParameterAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_InputActualNewConstantParameterAST : public cPtr_ActualParameterAST {
@@ -10803,7 +10803,7 @@ class cPtr_InputActualNewConstantParameterAST : public cPtr_ActualParameterAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@InputActualNewConstantParameterAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "InputActualNewConstantParameterAST" ; }
 
 
 
@@ -10811,7 +10811,7 @@ class cPtr_InputActualNewConstantParameterAST : public cPtr_ActualParameterAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @InputSingleJokerActualParameterAST reference class
+// Phase 1: InputSingleJokerActualParameterAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_InputSingleJokerActualParameterAST : public GGS_ActualParameterAST {
@@ -10854,7 +10854,7 @@ class GGS_InputSingleJokerActualParameterAST : public GGS_ActualParameterAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @InputSingleJokerActualParameterAST class
+// Phase 2: pointer class for InputSingleJokerActualParameterAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_InputSingleJokerActualParameterAST : public cPtr_ActualParameterAST {
@@ -10911,7 +10911,7 @@ class cPtr_InputSingleJokerActualParameterAST : public cPtr_ActualParameterAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@InputSingleJokerActualParameterAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "InputSingleJokerActualParameterAST" ; }
 
 
 
@@ -10919,7 +10919,7 @@ class cPtr_InputSingleJokerActualParameterAST : public cPtr_ActualParameterAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @InputJokerActualParameterAST reference class
+// Phase 1: InputJokerActualParameterAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_InputJokerActualParameterAST : public GGS_ActualParameterAST {
@@ -10962,7 +10962,7 @@ class GGS_InputJokerActualParameterAST : public GGS_ActualParameterAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @InputJokerActualParameterAST class
+// Phase 2: pointer class for InputJokerActualParameterAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_InputJokerActualParameterAST : public cPtr_ActualParameterAST {
@@ -11019,7 +11019,7 @@ class cPtr_InputJokerActualParameterAST : public cPtr_ActualParameterAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@InputJokerActualParameterAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "InputJokerActualParameterAST" ; }
 
 
 
@@ -11027,7 +11027,7 @@ class cPtr_InputJokerActualParameterAST : public cPtr_ActualParameterAST {
 
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension proc @AbstractLexicalRuleAST.checkLexicalRule
+//   Abstract extension proc AbstractLexicalRuleAST.checkLexicalRule
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_checkLexicalRule (class cPtr_AbstractLexicalRuleAST * inObject,
@@ -11036,7 +11036,7 @@ void callExtensionMethod_checkLexicalRule (class cPtr_AbstractLexicalRuleAST * i
                                            COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexiqueAnalysisContext struct
+// Phase 1: LexiqueAnalysisContext struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexiqueAnalysisContext final {
@@ -11195,7 +11195,7 @@ class GGS_LexiqueAnalysisContext final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension func @AbstractLexicalRuleAST.generateLexicalRuleCode
+//   Abstract extension func AbstractLexicalRuleAST.generateLexicalRuleCode
 //--------------------------------------------------------------------------------------------------
 
 class GGS_String callExtensionGetter_generateLexicalRuleCode (const class cPtr_AbstractLexicalRuleAST * inObject,
@@ -11205,7 +11205,7 @@ class GGS_String callExtensionGetter_generateLexicalRuleCode (const class cPtr_A
                                                               COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension func @AbstractLexicalRuleAST.lexicalRuleUsesLoopLocalVar
+//   Abstract extension func AbstractLexicalRuleAST.lexicalRuleUsesLoopLocalVar
 //--------------------------------------------------------------------------------------------------
 
 class GGS_Bool callExtensionGetter_lexicalRuleUsesLoopLocalVar (const class cPtr_AbstractLexicalRuleAST * inObject,
@@ -11213,7 +11213,7 @@ class GGS_Bool callExtensionGetter_lexicalRuleUsesLoopLocalVar (const class cPtr
                                                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension func @AbstractLexicalRuleAST.generateSwiftCocoaCode
+//   Abstract extension func AbstractLexicalRuleAST.generateSwiftCocoaCode
 //--------------------------------------------------------------------------------------------------
 
 class GGS_String callExtensionGetter_generateSwiftCocoaCode (const class cPtr_AbstractLexicalRuleAST * inObject,
@@ -11223,7 +11223,7 @@ class GGS_String callExtensionGetter_generateSwiftCocoaCode (const class cPtr_Ab
                                                              COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Extension func @[AbstractLexicalRuleAST].useLoopLocalVar (as function)
+//  Extension func [AbstractLexicalRuleAST].useLoopLocalVar (as function)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_Bool extensionGetter_useLoopLocalVar (const class GGS__5B_AbstractLexicalRuleAST_5D_ & inObject,
@@ -11231,7 +11231,7 @@ class GGS_Bool extensionGetter_useLoopLocalVar (const class GGS__5B_AbstractLexi
                                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @GuiSimpleAttributeAST struct
+// Phase 1: GuiSimpleAttributeAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_GuiSimpleAttributeAST final {
@@ -11302,7 +11302,7 @@ class GGS_GuiSimpleAttributeAST final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @GuiCompoundAttributeAST struct
+// Phase 1: GuiCompoundAttributeAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_GuiCompoundAttributeAST final {
@@ -11384,7 +11384,7 @@ class GGS_GuiCompoundAttributeAST final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TerminalLabelAST struct
+// Phase 1: TerminalLabelAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TerminalLabelAST final {

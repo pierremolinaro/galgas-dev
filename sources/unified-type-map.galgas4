@@ -22,7 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 //--------------------------------------------------------------------------------------------------
-//! @unifiedTypeMap
+//! UnifiedTypeMap
 //--------------------------------------------------------------------------------------------------
 
 struct UnifiedTypeMap {
@@ -105,7 +105,7 @@ struct UnifiedTypeMap {
       result = .element (!weakElement: node.mElement)
     else
       error inLKey : "type is undefined" spoil result
-      error inLKey : "there is no '@" + inLKey + "' type" spoil result
+      error inLKey : "there is no '" + inLKey + "' type" spoil result
     end
   }
 
@@ -137,7 +137,7 @@ struct UnifiedTypeMap {
         error inLKey : "unsolved type" spoil result
       end
     else
-      error inLKey : "there is no '@" + inLKey + "' type" spoil result
+      error inLKey : "there is no '" + inLKey + "' type" spoil result
     end
   }
 
@@ -173,7 +173,7 @@ map InternalTypeMap {
 }
 
 //--------------------------------------------------------------------------------------------------
-//! @typeDefinition
+//! TypeDefinition
 //--------------------------------------------------------------------------------------------------
 
 enum TypeDefinition {
@@ -182,7 +182,7 @@ enum TypeDefinition {
 }
 
 //--------------------------------------------------------------------------------------------------
-// @unifiedTypeMapElementClass
+// unifiedTypeMapElementClass
 //--------------------------------------------------------------------------------------------------
 
 final class UnifiedTypeMapElementClass {
@@ -210,7 +210,7 @@ final class UnifiedTypeMapElementClass {
 }
 
 //--------------------------------------------------------------------------------------------------
-//! @unifiedTypeMapEntry
+//! unifiedTypeMapEntry
 //--------------------------------------------------------------------------------------------------
 
 enum UnifiedTypeMapEntry #equatable {

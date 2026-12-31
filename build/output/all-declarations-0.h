@@ -182,7 +182,7 @@ class GGS__5B_ActualParameterAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ActualParameterAST reference class
+// Phase 1: ActualParameterAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ActualParameterAST : public AC_GALGAS_reference_class {
@@ -219,7 +219,7 @@ class GGS_ActualParameterAST : public AC_GALGAS_reference_class {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @ActualParameterAST class
+// Phase 2: pointer class for ActualParameterAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_ActualParameterAST : public AbstractStrongPtrClass {
@@ -443,7 +443,7 @@ class GGS__5B_SemanticInstructionForGeneration_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SemanticInstructionForGeneration reference class
+// Phase 1: SemanticInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SemanticInstructionForGeneration : public AC_GALGAS_reference_class {
@@ -480,7 +480,7 @@ class GGS_SemanticInstructionForGeneration : public AC_GALGAS_reference_class {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @SemanticInstructionForGeneration class
+// Phase 2: pointer class for SemanticInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_SemanticInstructionForGeneration : public AbstractStrongPtrClass {
@@ -694,7 +694,7 @@ class GGS__5B_ActualParameterForGeneration_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ActualParameterForGeneration reference class
+// Phase 1: ActualParameterForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ActualParameterForGeneration : public AC_GALGAS_reference_class {
@@ -734,7 +734,7 @@ class GGS_ActualParameterForGeneration : public AC_GALGAS_reference_class {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum @UnifiedTypeMapEntry (with associated values)
+//   enum UnifiedTypeMapEntry (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_UnifiedTypeMapEntry final {
@@ -804,7 +804,7 @@ class GGS_UnifiedTypeMapEntry final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @ActualParameterForGeneration class
+// Phase 2: pointer class for ActualParameterForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_ActualParameterForGeneration : public AbstractStrongPtrClass {
@@ -848,7 +848,7 @@ class cPtr_ActualParameterForGeneration : public AbstractStrongPtrClass {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @UnifiedTypeMapElementClass reference class
+// Phase 1: UnifiedTypeMapElementClass reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_UnifiedTypeMapElementClass : public AC_GALGAS_reference_class {
@@ -889,7 +889,7 @@ class GGS_UnifiedTypeMapElementClass : public AC_GALGAS_reference_class {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @UnifiedTypeMapEntry_element struct
+// Phase 1: UnifiedTypeMapEntry_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_UnifiedTypeMapEntry_5F_element final {
@@ -1187,7 +1187,7 @@ class GGS__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @AbstractSyntaxInstructionForGrammarAnalysis reference class
+// Phase 1: AbstractSyntaxInstructionForGrammarAnalysis reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_AbstractSyntaxInstructionForGrammarAnalysis : public AC_GALGAS_reference_class {
@@ -1229,7 +1229,7 @@ class GGS_AbstractSyntaxInstructionForGrammarAnalysis : public AC_GALGAS_referen
 #include "separateHeaderFor_AbstractSyntaxInstructionForGrammarAnalysis.h"
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SyntaxInstructionAST reference class
+// Phase 1: SyntaxInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SyntaxInstructionAST : public AC_GALGAS_reference_class {
@@ -1269,7 +1269,7 @@ class GGS_SyntaxInstructionAST : public AC_GALGAS_reference_class {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @SyntaxInstructionAST class
+// Phase 2: pointer class for SyntaxInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_SyntaxInstructionAST : public AbstractStrongPtrClass {
@@ -1321,7 +1321,7 @@ class cPtr_SyntaxInstructionAST : public AbstractStrongPtrClass {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SemanticExpressionAST reference class
+// Phase 1: SemanticExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SemanticExpressionAST : public AC_GALGAS_reference_class {
@@ -1358,7 +1358,7 @@ class GGS_SemanticExpressionAST : public AC_GALGAS_reference_class {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @SemanticExpressionAST class
+// Phase 2: pointer class for SemanticExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_SemanticExpressionAST : public AbstractStrongPtrClass {
@@ -1396,7 +1396,7 @@ class cPtr_SemanticExpressionAST : public AbstractStrongPtrClass {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SyntaxInstructionForGeneration reference class
+// Phase 1: SyntaxInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SyntaxInstructionForGeneration : public GGS_SemanticInstructionForGeneration {
@@ -1436,7 +1436,7 @@ class GGS_SyntaxInstructionForGeneration : public GGS_SemanticInstructionForGene
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @SyntaxInstructionForGeneration class
+// Phase 2: pointer class for SyntaxInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_SyntaxInstructionForGeneration : public cPtr_SemanticInstructionForGeneration {
@@ -1465,7 +1465,7 @@ class cPtr_SyntaxInstructionForGeneration : public cPtr_SemanticInstructionForGe
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SemanticExpressionForGeneration reference class
+// Phase 1: SemanticExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SemanticExpressionForGeneration : public AC_GALGAS_reference_class {
@@ -1508,7 +1508,7 @@ class GGS_SemanticExpressionForGeneration : public AC_GALGAS_reference_class {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @SemanticExpressionForGeneration class
+// Phase 2: pointer class for SemanticExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_SemanticExpressionForGeneration : public AbstractStrongPtrClass {
@@ -1551,7 +1551,7 @@ class cPtr_SemanticExpressionForGeneration : public AbstractStrongPtrClass {
 
 
 //--------------------------------------------------------------------------------------------------
-//   enum @FixitElementAST (with associated values)
+//   enum FixitElementAST (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_FixitElementAST final {
@@ -1639,7 +1639,7 @@ class GGS_FixitElementAST final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @FixitElementAST_fixItInsertAfter struct
+// Phase 1: FixitElementAST_fixItInsertAfter struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_FixitElementAST_5F_fixItInsertAfter final {
@@ -1771,7 +1771,7 @@ class GGS_FixitElementAST_5F_fixItInsertAfter_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @FixitElementAST_fixItInsertBefore struct
+// Phase 1: FixitElementAST_fixItInsertBefore struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_FixitElementAST_5F_fixItInsertBefore final {
@@ -1903,7 +1903,7 @@ class GGS_FixitElementAST_5F_fixItInsertBefore_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @FixitElementAST_fixItReplace struct
+// Phase 1: FixitElementAST_fixItReplace struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_FixitElementAST_5F_fixItReplace final {
@@ -2208,7 +2208,7 @@ class GGS__5B_FixitElementAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @[FixitElementAST].enterFixItListInSemanticContext
+//   Extension proc [FixitElementAST].enterFixItListInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_enterFixItListInSemanticContext (const class GGS__5B_FixitElementAST_5D_ inObject,
@@ -2217,7 +2217,7 @@ void extensionMethod_enterFixItListInSemanticContext (const class GGS__5B_FixitE
                                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension proc @SemanticExpressionAST.enterExpressionInSemanticContext
+//   Abstract extension proc SemanticExpressionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_enterExpressionInSemanticContext (class cPtr_SemanticExpressionAST * inObject,
@@ -2226,7 +2226,7 @@ void callExtensionMethod_enterExpressionInSemanticContext (class cPtr_SemanticEx
                                                            COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @InternalTypeMap map
+// Phase 1: InternalTypeMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -2383,7 +2383,7 @@ class GGS_InternalTypeMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @InternalTypeMapEx map
+// Phase 1: InternalTypeMapEx map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -2540,7 +2540,7 @@ class GGS_InternalTypeMapEx final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @UnifiedTypeMap struct
+// Phase 1: UnifiedTypeMap struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_UnifiedTypeMap final {
@@ -2609,7 +2609,7 @@ class GGS_UnifiedTypeMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum @FixitElementForGeneration (with associated values)
+//   enum FixitElementForGeneration (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_FixitElementForGeneration final {
@@ -2691,7 +2691,7 @@ class GGS_FixitElementForGeneration final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @FixitElementForGeneration_fixItInsertAfter struct
+// Phase 1: FixitElementForGeneration_fixItInsertAfter struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_FixitElementForGeneration_5F_fixItInsertAfter final {
@@ -2812,7 +2812,7 @@ class GGS_FixitElementForGeneration_5F_fixItInsertAfter_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @FixitElementForGeneration_fixItInsertBefore struct
+// Phase 1: FixitElementForGeneration_fixItInsertBefore struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_FixitElementForGeneration_5F_fixItInsertBefore final {
@@ -2933,7 +2933,7 @@ class GGS_FixitElementForGeneration_5F_fixItInsertBefore_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @FixitElementForGeneration_fixItReplace struct
+// Phase 1: FixitElementForGeneration_fixItReplace struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_FixitElementForGeneration_5F_fixItReplace final {
@@ -3227,7 +3227,7 @@ class GGS__5B_FixitElementForGeneration_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @[FixitElementForGeneration].generateFixIt
+//   Extension proc [FixitElementForGeneration].generateFixIt
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_generateFixIt (const class GGS__5B_FixitElementForGeneration_5D_ inObject,
@@ -3241,7 +3241,7 @@ void extensionMethod_generateFixIt (const class GGS__5B_FixitElementForGeneratio
                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension proc @SemanticExpressionForGeneration.generateExpression
+//   Abstract extension proc SemanticExpressionForGeneration.generateExpression
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_generateExpression (class cPtr_SemanticExpressionForGeneration * inObject,
@@ -3254,7 +3254,7 @@ void callExtensionMethod_generateExpression (class cPtr_SemanticExpressionForGen
                                              COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ErrorInstructionForGeneration reference class
+// Phase 1: ErrorInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ErrorInstructionForGeneration : public GGS_SemanticInstructionForGeneration {
@@ -3306,7 +3306,7 @@ class GGS_ErrorInstructionForGeneration : public GGS_SemanticInstructionForGener
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @ErrorInstructionForGeneration class
+// Phase 2: pointer class for ErrorInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_ErrorInstructionForGeneration : public cPtr_SemanticInstructionForGeneration {
@@ -3353,7 +3353,7 @@ class cPtr_ErrorInstructionForGeneration : public cPtr_SemanticInstructionForGen
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@ErrorInstructionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "ErrorInstructionForGeneration" ; }
 
 
 
@@ -3534,7 +3534,7 @@ class GGS__5B_FormalParameterSignatureElement_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum @FormalArgumentPassingModeAST (no associated value)
+//   enum FormalArgumentPassingModeAST (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_FormalArgumentPassingModeAST final {
@@ -3602,7 +3602,7 @@ class GGS_FormalArgumentPassingModeAST final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @FormalParameterSignatureElement struct
+// Phase 1: FormalParameterSignatureElement struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_FormalParameterSignatureElement final {
@@ -3695,7 +3695,7 @@ class GGS_FormalParameterSignatureElement final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ProcCallInstructionForGeneration reference class
+// Phase 1: ProcCallInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ProcCallInstructionForGeneration : public GGS_SemanticInstructionForGeneration {
@@ -3738,7 +3738,7 @@ class GGS_ProcCallInstructionForGeneration : public GGS_SemanticInstructionForGe
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @ProcCallInstructionForGeneration class
+// Phase 2: pointer class for ProcCallInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_ProcCallInstructionForGeneration : public cPtr_SemanticInstructionForGeneration {
@@ -3776,7 +3776,7 @@ class cPtr_ProcCallInstructionForGeneration : public cPtr_SemanticInstructionFor
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@ProcCallInstructionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "ProcCallInstructionForGeneration" ; }
 
 
 
@@ -3784,7 +3784,7 @@ class cPtr_ProcCallInstructionForGeneration : public cPtr_SemanticInstructionFor
 
 
 //--------------------------------------------------------------------------------------------------
-//   enum @OpAssignmentOperator (no associated value)
+//   enum OpAssignmentOperator (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_OpAssignmentOperator final {
@@ -3859,7 +3859,7 @@ class GGS_OpAssignmentOperator final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//  Extension func @OpAssignmentOperator.string (as function)
+//  Extension func OpAssignmentOperator.string (as function)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_String extensionGetter_string (const class GGS_OpAssignmentOperator & inObject,
@@ -3867,7 +3867,7 @@ class GGS_String extensionGetter_string (const class GGS_OpAssignmentOperator & 
                                          COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Extension func @OpAssignmentOperator.cppFunctionName (as function)
+//  Extension func OpAssignmentOperator.cppFunctionName (as function)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_String extensionGetter_cppFunctionName (const class GGS_OpAssignmentOperator & inObject,
@@ -3875,7 +3875,7 @@ class GGS_String extensionGetter_cppFunctionName (const class GGS_OpAssignmentOp
                                                   COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @OpAssignInstructionForGeneration reference class
+// Phase 1: OpAssignInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_OpAssignInstructionForGeneration : public GGS_SemanticInstructionForGeneration {
@@ -3933,7 +3933,7 @@ class GGS_OpAssignInstructionForGeneration : public GGS_SemanticInstructionForGe
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @OpAssignInstructionForGeneration class
+// Phase 2: pointer class for OpAssignInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_OpAssignInstructionForGeneration : public cPtr_SemanticInstructionForGeneration {
@@ -3986,7 +3986,7 @@ class cPtr_OpAssignInstructionForGeneration : public cPtr_SemanticInstructionFor
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@OpAssignInstructionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "OpAssignInstructionForGeneration" ; }
 
 
 
@@ -3994,7 +3994,7 @@ class cPtr_OpAssignInstructionForGeneration : public cPtr_SemanticInstructionFor
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @PlusPlusAssignInstructionForGeneration reference class
+// Phase 1: PlusPlusAssignInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_PlusPlusAssignInstructionForGeneration : public GGS_SemanticInstructionForGeneration {
@@ -4049,7 +4049,7 @@ class GGS_PlusPlusAssignInstructionForGeneration : public GGS_SemanticInstructio
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @PlusPlusAssignInstructionForGeneration class
+// Phase 2: pointer class for PlusPlusAssignInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_PlusPlusAssignInstructionForGeneration : public cPtr_SemanticInstructionForGeneration {
@@ -4099,7 +4099,7 @@ class cPtr_PlusPlusAssignInstructionForGeneration : public cPtr_SemanticInstruct
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@PlusPlusAssignInstructionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "PlusPlusAssignInstructionForGeneration" ; }
 
 
 
@@ -4107,7 +4107,7 @@ class cPtr_PlusPlusAssignInstructionForGeneration : public cPtr_SemanticInstruct
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @WarningInstructionForGeneration reference class
+// Phase 1: WarningInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_WarningInstructionForGeneration : public GGS_SemanticInstructionForGeneration {
@@ -4156,7 +4156,7 @@ class GGS_WarningInstructionForGeneration : public GGS_SemanticInstructionForGen
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @WarningInstructionForGeneration class
+// Phase 2: pointer class for WarningInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_WarningInstructionForGeneration : public cPtr_SemanticInstructionForGeneration {
@@ -4200,7 +4200,7 @@ class cPtr_WarningInstructionForGeneration : public cPtr_SemanticInstructionForG
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@WarningInstructionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "WarningInstructionForGeneration" ; }
 
 
 
@@ -4208,7 +4208,7 @@ class cPtr_WarningInstructionForGeneration : public cPtr_SemanticInstructionForG
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @AbstractGrammarInstructionSyntaxDirectedTranslationResult reference class
+// Phase 1: AbstractGrammarInstructionSyntaxDirectedTranslationResult reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_AbstractGrammarInstructionSyntaxDirectedTranslationResult : public AC_GALGAS_reference_class {
@@ -4245,7 +4245,7 @@ class GGS_AbstractGrammarInstructionSyntaxDirectedTranslationResult : public AC_
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @AbstractGrammarInstructionSyntaxDirectedTranslationResult class
+// Phase 2: pointer class for AbstractGrammarInstructionSyntaxDirectedTranslationResult class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_AbstractGrammarInstructionSyntaxDirectedTranslationResult : public AbstractStrongPtrClass {
@@ -4292,7 +4292,7 @@ class cPtr_AbstractGrammarInstructionSyntaxDirectedTranslationResult : public Ab
 
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension proc @AbstractGrammarInstructionSyntaxDirectedTranslationResult.analyzeSDT
+//   Abstract extension proc AbstractGrammarInstructionSyntaxDirectedTranslationResult.analyzeSDT
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_analyzeSDT (class cPtr_AbstractGrammarInstructionSyntaxDirectedTranslationResult * inObject,
@@ -4304,7 +4304,7 @@ void callExtensionMethod_analyzeSDT (class cPtr_AbstractGrammarInstructionSyntax
                                      COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum @SelfAvailability (with associated values)
+//   enum SelfAvailability (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SelfAvailability final {
@@ -4376,7 +4376,7 @@ class GGS_SelfAvailability final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @PredefinedTypes struct
+// Phase 1: PredefinedTypes struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_PredefinedTypes final {
@@ -4667,7 +4667,7 @@ class GGS_PredefinedTypes final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @FilewrapperMap map
+// Phase 1: FilewrapperMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -4869,7 +4869,7 @@ class GGS_FilewrapperMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @FunctionMap map
+// Phase 1: FunctionMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -5051,7 +5051,7 @@ class GGS_FunctionMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @GlobalConstantMap map
+// Phase 1: GlobalConstantMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -5217,7 +5217,7 @@ class GGS_GlobalConstantMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @GrammarMap map
+// Phase 1: GrammarMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -5399,7 +5399,7 @@ class GGS_GrammarMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexiqueComponentMapForSemanticAnalysis map
+// Phase 1: LexiqueComponentMapForSemanticAnalysis map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -5601,7 +5601,7 @@ class GGS_LexiqueComponentMapForSemanticAnalysis final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SyntaxComponentMap map
+// Phase 1: SyntaxComponentMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -6139,7 +6139,7 @@ class GGS__5B_ProjectBuildSource_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalStyleMap map
+// Phase 1: LexicalStyleMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -6311,7 +6311,7 @@ class GGS_LexicalStyleMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: optionset @ProjectTargets
+// Phase 1: optionset ProjectTargets
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ProjectTargets final {
@@ -6417,7 +6417,7 @@ class GGS_ProjectTargets final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ProjectSettings struct
+// Phase 1: ProjectSettings struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ProjectSettings final {
@@ -6609,7 +6609,7 @@ class GGS_ProjectSettings final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @InternalRoutineMap map
+// Phase 1: InternalRoutineMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -6775,7 +6775,7 @@ class GGS_InternalRoutineMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @RoutineMap struct
+// Phase 1: RoutineMap struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_RoutineMap final {
@@ -6834,7 +6834,7 @@ class GGS_RoutineMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SemanticContext struct
+// Phase 1: SemanticContext struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SemanticContext final {
@@ -6964,7 +6964,7 @@ class GGS_SemanticContext final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @AnalysisContext struct
+// Phase 1: AnalysisContext struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_AnalysisContext final {
@@ -7414,7 +7414,7 @@ class GGS__5B_ScopeLocalVarMap_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ScopeLocalVarMap map
+// Phase 1: ScopeLocalVarMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -7625,7 +7625,7 @@ class GGS_ScopeLocalVarMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @CurrentVarManager struct
+// Phase 1: CurrentVarManager struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_CurrentVarManager final {
@@ -7694,7 +7694,7 @@ class GGS_CurrentVarManager final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LocalVarManager struct
+// Phase 1: LocalVarManager struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LocalVarManager final {
@@ -7764,7 +7764,7 @@ class GGS_LocalVarManager final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension proc @AbstractGrammarInstructionSyntaxDirectedTranslationResult.analyzeGrammarInstructionSDT
+//   Abstract extension proc AbstractGrammarInstructionSyntaxDirectedTranslationResult.analyzeGrammarInstructionSDT
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_analyzeGrammarInstructionSDT (class cPtr_AbstractGrammarInstructionSyntaxDirectedTranslationResult * inObject,
@@ -7778,7 +7778,7 @@ void callExtensionMethod_analyzeGrammarInstructionSDT (class cPtr_AbstractGramma
                                                        COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @GrammarInstructionSyntaxDirectedTranslationResultNone reference class
+// Phase 1: GrammarInstructionSyntaxDirectedTranslationResultNone reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_GrammarInstructionSyntaxDirectedTranslationResultNone : public GGS_AbstractGrammarInstructionSyntaxDirectedTranslationResult {
@@ -7815,7 +7815,7 @@ class GGS_GrammarInstructionSyntaxDirectedTranslationResultNone : public GGS_Abs
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @GrammarInstructionSyntaxDirectedTranslationResultNone class
+// Phase 2: pointer class for GrammarInstructionSyntaxDirectedTranslationResultNone class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_GrammarInstructionSyntaxDirectedTranslationResultNone : public cPtr_AbstractGrammarInstructionSyntaxDirectedTranslationResult {
@@ -7860,7 +7860,7 @@ class cPtr_GrammarInstructionSyntaxDirectedTranslationResultNone : public cPtr_A
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@GrammarInstructionSyntaxDirectedTranslationResultNone" ; }
+  public: virtual const char * internalDescription (void) const override { return "GrammarInstructionSyntaxDirectedTranslationResultNone" ; }
 
 
 
@@ -7868,7 +7868,7 @@ class cPtr_GrammarInstructionSyntaxDirectedTranslationResultNone : public cPtr_A
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @GrammarInstructionSyntaxDirectedTranslationDropResult reference class
+// Phase 1: GrammarInstructionSyntaxDirectedTranslationDropResult reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_GrammarInstructionSyntaxDirectedTranslationDropResult : public GGS_AbstractGrammarInstructionSyntaxDirectedTranslationResult {
@@ -7908,7 +7908,7 @@ class GGS_GrammarInstructionSyntaxDirectedTranslationDropResult : public GGS_Abs
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @GrammarInstructionSyntaxDirectedTranslationDropResult class
+// Phase 2: pointer class for GrammarInstructionSyntaxDirectedTranslationDropResult class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_GrammarInstructionSyntaxDirectedTranslationDropResult : public cPtr_AbstractGrammarInstructionSyntaxDirectedTranslationResult {
@@ -7958,7 +7958,7 @@ class cPtr_GrammarInstructionSyntaxDirectedTranslationDropResult : public cPtr_A
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@GrammarInstructionSyntaxDirectedTranslationDropResult" ; }
+  public: virtual const char * internalDescription (void) const override { return "GrammarInstructionSyntaxDirectedTranslationDropResult" ; }
 
 
 
@@ -7966,7 +7966,7 @@ class cPtr_GrammarInstructionSyntaxDirectedTranslationDropResult : public cPtr_A
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @GrammarInstructionSyntaxDirectedTranslationResultInVar reference class
+// Phase 1: GrammarInstructionSyntaxDirectedTranslationResultInVar reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_GrammarInstructionSyntaxDirectedTranslationResultInVar : public GGS_AbstractGrammarInstructionSyntaxDirectedTranslationResult {
@@ -8006,7 +8006,7 @@ class GGS_GrammarInstructionSyntaxDirectedTranslationResultInVar : public GGS_Ab
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @GrammarInstructionSyntaxDirectedTranslationResultInVar class
+// Phase 2: pointer class for GrammarInstructionSyntaxDirectedTranslationResultInVar class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_GrammarInstructionSyntaxDirectedTranslationResultInVar : public cPtr_AbstractGrammarInstructionSyntaxDirectedTranslationResult {
@@ -8056,7 +8056,7 @@ class cPtr_GrammarInstructionSyntaxDirectedTranslationResultInVar : public cPtr_
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@GrammarInstructionSyntaxDirectedTranslationResultInVar" ; }
+  public: virtual const char * internalDescription (void) const override { return "GrammarInstructionSyntaxDirectedTranslationResultInVar" ; }
 
 
 
@@ -8064,7 +8064,7 @@ class cPtr_GrammarInstructionSyntaxDirectedTranslationResultInVar : public cPtr_
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @GrammarInstructionSyntaxDirectedTranslationResultInDeclaredVar reference class
+// Phase 1: GrammarInstructionSyntaxDirectedTranslationResultInDeclaredVar reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_GrammarInstructionSyntaxDirectedTranslationResultInDeclaredVar : public GGS_AbstractGrammarInstructionSyntaxDirectedTranslationResult {
@@ -8107,7 +8107,7 @@ class GGS_GrammarInstructionSyntaxDirectedTranslationResultInDeclaredVar : publi
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @GrammarInstructionSyntaxDirectedTranslationResultInDeclaredVar class
+// Phase 2: pointer class for GrammarInstructionSyntaxDirectedTranslationResultInDeclaredVar class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_GrammarInstructionSyntaxDirectedTranslationResultInDeclaredVar : public cPtr_AbstractGrammarInstructionSyntaxDirectedTranslationResult {
@@ -8160,7 +8160,7 @@ class cPtr_GrammarInstructionSyntaxDirectedTranslationResultInDeclaredVar : publ
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@GrammarInstructionSyntaxDirectedTranslationResultInDeclaredVar" ; }
+  public: virtual const char * internalDescription (void) const override { return "GrammarInstructionSyntaxDirectedTranslationResultInDeclaredVar" ; }
 
 
 
@@ -8168,7 +8168,7 @@ class cPtr_GrammarInstructionSyntaxDirectedTranslationResultInDeclaredVar : publ
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @GrammarInstructionSyntaxDirectedTranslationResultInDeclaredConst reference class
+// Phase 1: GrammarInstructionSyntaxDirectedTranslationResultInDeclaredConst reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_GrammarInstructionSyntaxDirectedTranslationResultInDeclaredConst : public GGS_AbstractGrammarInstructionSyntaxDirectedTranslationResult {
@@ -8211,7 +8211,7 @@ class GGS_GrammarInstructionSyntaxDirectedTranslationResultInDeclaredConst : pub
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @GrammarInstructionSyntaxDirectedTranslationResultInDeclaredConst class
+// Phase 2: pointer class for GrammarInstructionSyntaxDirectedTranslationResultInDeclaredConst class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_GrammarInstructionSyntaxDirectedTranslationResultInDeclaredConst : public cPtr_AbstractGrammarInstructionSyntaxDirectedTranslationResult {
@@ -8264,7 +8264,7 @@ class cPtr_GrammarInstructionSyntaxDirectedTranslationResultInDeclaredConst : pu
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@GrammarInstructionSyntaxDirectedTranslationResultInDeclaredConst" ; }
+  public: virtual const char * internalDescription (void) const override { return "GrammarInstructionSyntaxDirectedTranslationResultInDeclaredConst" ; }
 
 
 
@@ -8272,7 +8272,7 @@ class cPtr_GrammarInstructionSyntaxDirectedTranslationResultInDeclaredConst : pu
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @GrammarInstructionWithSourceFileForGeneration reference class
+// Phase 1: GrammarInstructionWithSourceFileForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_GrammarInstructionWithSourceFileForGeneration : public GGS_SemanticInstructionForGeneration {
@@ -8333,7 +8333,7 @@ class GGS_GrammarInstructionWithSourceFileForGeneration : public GGS_SemanticIns
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @GrammarInstructionWithSourceFileForGeneration class
+// Phase 2: pointer class for GrammarInstructionWithSourceFileForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_GrammarInstructionWithSourceFileForGeneration : public cPtr_SemanticInstructionForGeneration {
@@ -8389,7 +8389,7 @@ class cPtr_GrammarInstructionWithSourceFileForGeneration : public cPtr_SemanticI
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@GrammarInstructionWithSourceFileForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "GrammarInstructionWithSourceFileForGeneration" ; }
 
 
 
@@ -8397,7 +8397,7 @@ class cPtr_GrammarInstructionWithSourceFileForGeneration : public cPtr_SemanticI
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @GrammarInstructionWithSourceExpressionForGeneration reference class
+// Phase 1: GrammarInstructionWithSourceExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_GrammarInstructionWithSourceExpressionForGeneration : public GGS_SemanticInstructionForGeneration {
@@ -8461,7 +8461,7 @@ class GGS_GrammarInstructionWithSourceExpressionForGeneration : public GGS_Seman
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @GrammarInstructionWithSourceExpressionForGeneration class
+// Phase 2: pointer class for GrammarInstructionWithSourceExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_GrammarInstructionWithSourceExpressionForGeneration : public cPtr_SemanticInstructionForGeneration {
@@ -8520,7 +8520,7 @@ class cPtr_GrammarInstructionWithSourceExpressionForGeneration : public cPtr_Sem
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@GrammarInstructionWithSourceExpressionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "GrammarInstructionWithSourceExpressionForGeneration" ; }
 
 
 
@@ -8528,7 +8528,7 @@ class cPtr_GrammarInstructionWithSourceExpressionForGeneration : public cPtr_Sem
 
 
 //--------------------------------------------------------------------------------------------------
-//   enum @MethodKind (no associated value)
+//   enum MethodKind (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_MethodKind final {
@@ -8763,7 +8763,7 @@ class GGS__5B_SemanticInstructionAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SemanticInstructionAST reference class
+// Phase 1: SemanticInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SemanticInstructionAST : public GGS_SyntaxInstructionAST {
@@ -8801,7 +8801,7 @@ class GGS_SemanticInstructionAST : public GGS_SyntaxInstructionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @SemanticInstructionAST class
+// Phase 2: pointer class for SemanticInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_SemanticInstructionAST : public cPtr_SyntaxInstructionAST {
@@ -9038,7 +9038,7 @@ class GGS__5B_CommaSeparatedExpressionElement_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum @CommaSeparatedExpressionElement (with associated values)
+//   enum CommaSeparatedExpressionElement (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_CommaSeparatedExpressionElement final {
@@ -9135,7 +9135,7 @@ class GGS_CommaSeparatedExpressionElement final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @CommaSeparatedExpressionElement_letVarExpClassCast struct
+// Phase 1: CommaSeparatedExpressionElement_letVarExpClassCast struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_CommaSeparatedExpressionElement_5F_letVarExpClassCast final {
@@ -9300,7 +9300,7 @@ class GGS_CommaSeparatedExpressionElement_5F_letVarExpClassCast_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @CommaSeparatedExpressionElement_letVarExpEnumCast struct
+// Phase 1: CommaSeparatedExpressionElement_letVarExpEnumCast struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_CommaSeparatedExpressionElement_5F_letVarExpEnumCast final {
@@ -9465,7 +9465,7 @@ class GGS_CommaSeparatedExpressionElement_5F_letVarExpEnumCast_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @CommaSeparatedExpressionElement_regularExpression struct
+// Phase 1: CommaSeparatedExpressionElement_regularExpression struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_CommaSeparatedExpressionElement_5F_regularExpression final {
@@ -9770,7 +9770,7 @@ class GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum @CommaSeparatedExpressionElementForGeneration (with associated values)
+//   enum CommaSeparatedExpressionElementForGeneration (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_CommaSeparatedExpressionElementForGeneration final {
@@ -9880,7 +9880,7 @@ class GGS_CommaSeparatedExpressionElementForGeneration final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @CommaSeparatedExpressionElementForGeneration_letVarExpClassCast struct
+// Phase 1: CommaSeparatedExpressionElementForGeneration_letVarExpClassCast struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpClassCast final {
@@ -10034,7 +10034,7 @@ class GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpClassCast_3F_
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @CommaSeparatedExpressionElementForGeneration_letVarExpEnumCast struct
+// Phase 1: CommaSeparatedExpressionElementForGeneration_letVarExpEnumCast struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpEnumCast final {
@@ -10221,7 +10221,7 @@ class GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpEnumCast_3F_ 
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @CommaSeparatedExpressionElementForGeneration_optionalExp struct
+// Phase 1: CommaSeparatedExpressionElementForGeneration_optionalExp struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_CommaSeparatedExpressionElementForGeneration_5F_optionalExp final {
@@ -10375,7 +10375,7 @@ class GGS_CommaSeparatedExpressionElementForGeneration_5F_optionalExp_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @CommaSeparatedExpressionElementForGeneration_regular struct
+// Phase 1: CommaSeparatedExpressionElementForGeneration_regular struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_CommaSeparatedExpressionElementForGeneration_5F_regular final {
@@ -10496,7 +10496,7 @@ class GGS_CommaSeparatedExpressionElementForGeneration_5F_regular_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @IfInstructionForGeneration reference class
+// Phase 1: IfInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_IfInstructionForGeneration : public GGS_SemanticInstructionForGeneration {
@@ -10545,7 +10545,7 @@ class GGS_IfInstructionForGeneration : public GGS_SemanticInstructionForGenerati
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @IfInstructionForGeneration class
+// Phase 2: pointer class for IfInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_IfInstructionForGeneration : public cPtr_SemanticInstructionForGeneration {
@@ -10589,7 +10589,7 @@ class cPtr_IfInstructionForGeneration : public cPtr_SemanticInstructionForGenera
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@IfInstructionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "IfInstructionForGeneration" ; }
 
 
 
@@ -10597,7 +10597,7 @@ class cPtr_IfInstructionForGeneration : public cPtr_SemanticInstructionForGenera
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LoopInstructionWithoutVariantForGeneration reference class
+// Phase 1: LoopInstructionWithoutVariantForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LoopInstructionWithoutVariantForGeneration : public GGS_SemanticInstructionForGeneration {
@@ -10646,7 +10646,7 @@ class GGS_LoopInstructionWithoutVariantForGeneration : public GGS_SemanticInstru
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @LoopInstructionWithoutVariantForGeneration class
+// Phase 2: pointer class for LoopInstructionWithoutVariantForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_LoopInstructionWithoutVariantForGeneration : public cPtr_SemanticInstructionForGeneration {
@@ -10690,7 +10690,7 @@ class cPtr_LoopInstructionWithoutVariantForGeneration : public cPtr_SemanticInst
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@LoopInstructionWithoutVariantForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "LoopInstructionWithoutVariantForGeneration" ; }
 
 
 
@@ -10871,7 +10871,7 @@ class GGS__5B_ForInstructionEnumeratedObjectElementAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ForInstructionEnumeratedObjectElementAST struct
+// Phase 1: ForInstructionEnumeratedObjectElementAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ForInstructionEnumeratedObjectElementAST final {
@@ -11126,7 +11126,7 @@ class GGS__5B_ForInstructionEnumeratedObjectAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @AbstractEnumeratedCollectionAST reference class
+// Phase 1: AbstractEnumeratedCollectionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_AbstractEnumeratedCollectionAST : public AC_GALGAS_reference_class {
@@ -11163,7 +11163,7 @@ class GGS_AbstractEnumeratedCollectionAST : public AC_GALGAS_reference_class {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ForInstructionEnumeratedObjectAST struct
+// Phase 1: ForInstructionEnumeratedObjectAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ForInstructionEnumeratedObjectAST final {
@@ -11234,7 +11234,7 @@ class GGS_ForInstructionEnumeratedObjectAST final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @AbstractEnumeratedCollectionAST class
+// Phase 2: pointer class for AbstractEnumeratedCollectionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_AbstractEnumeratedCollectionAST : public AbstractStrongPtrClass {
@@ -11446,7 +11446,7 @@ class GGS__5B_LocalConstant_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LocalConstant struct
+// Phase 1: LocalConstant struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LocalConstant final {
@@ -11539,7 +11539,7 @@ class GGS_LocalConstant final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension proc @AbstractEnumeratedCollectionAST.analyzeEnumeration
+//   Abstract extension proc AbstractEnumeratedCollectionAST.analyzeEnumeration
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_analyzeEnumeration (class cPtr_AbstractEnumeratedCollectionAST * inObject,
@@ -11555,7 +11555,7 @@ void callExtensionMethod_analyzeEnumeration (class cPtr_AbstractEnumeratedCollec
                                              COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @UsefulEntitiesGraph graph
+// Phase 1: UsefulEntitiesGraph graph
 //--------------------------------------------------------------------------------------------------
 
 class GGS_UsefulEntitiesGraph final {
@@ -11746,7 +11746,7 @@ class GGS_UsefulEntitiesGraph final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @EnumeratedCollectionVarInExpAST reference class
+// Phase 1: EnumeratedCollectionVarInExpAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_EnumeratedCollectionVarInExpAST : public GGS_AbstractEnumeratedCollectionAST {
@@ -11795,7 +11795,7 @@ class GGS_EnumeratedCollectionVarInExpAST : public GGS_AbstractEnumeratedCollect
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @EnumeratedCollectionVarInExpAST class
+// Phase 2: pointer class for EnumeratedCollectionVarInExpAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_EnumeratedCollectionVarInExpAST : public cPtr_AbstractEnumeratedCollectionAST {
@@ -11846,7 +11846,7 @@ class cPtr_EnumeratedCollectionVarInExpAST : public cPtr_AbstractEnumeratedColle
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@EnumeratedCollectionVarInExpAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "EnumeratedCollectionVarInExpAST" ; }
 
 
 
@@ -11854,7 +11854,7 @@ class cPtr_EnumeratedCollectionVarInExpAST : public cPtr_AbstractEnumeratedColle
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @EnumeratedCollectionCstListInExpAST reference class
+// Phase 1: EnumeratedCollectionCstListInExpAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_EnumeratedCollectionCstListInExpAST : public GGS_AbstractEnumeratedCollectionAST {
@@ -11900,7 +11900,7 @@ class GGS_EnumeratedCollectionCstListInExpAST : public GGS_AbstractEnumeratedCol
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @EnumeratedCollectionCstListInExpAST class
+// Phase 2: pointer class for EnumeratedCollectionCstListInExpAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_EnumeratedCollectionCstListInExpAST : public cPtr_AbstractEnumeratedCollectionAST {
@@ -11948,7 +11948,7 @@ class cPtr_EnumeratedCollectionCstListInExpAST : public cPtr_AbstractEnumeratedC
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@EnumeratedCollectionCstListInExpAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "EnumeratedCollectionCstListInExpAST" ; }
 
 
 
@@ -12129,7 +12129,7 @@ class GGS__5B_ForInstructionEnumeratedObjectForGeneration_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ForInstructionEnumeratedObjectForGeneration struct
+// Phase 1: ForInstructionEnumeratedObjectForGeneration struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ForInstructionEnumeratedObjectForGeneration final {
@@ -12211,7 +12211,7 @@ class GGS_ForInstructionEnumeratedObjectForGeneration final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ForInstructionForGeneration reference class
+// Phase 1: ForInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ForInstructionForGeneration : public GGS_SemanticInstructionForGeneration {
@@ -12272,7 +12272,7 @@ class GGS_ForInstructionForGeneration : public GGS_SemanticInstructionForGenerat
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @ForInstructionForGeneration class
+// Phase 2: pointer class for ForInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_ForInstructionForGeneration : public cPtr_SemanticInstructionForGeneration {
@@ -12328,7 +12328,7 @@ class cPtr_ForInstructionForGeneration : public cPtr_SemanticInstructionForGener
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@ForInstructionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "ForInstructionForGeneration" ; }
 
 
 
@@ -12682,7 +12682,7 @@ class GGS__5B_SwitchExtractedValuesAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SwitchBranchAST struct
+// Phase 1: SwitchBranchAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SwitchBranchAST final {
@@ -12775,7 +12775,7 @@ class GGS_SwitchBranchAST final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SwitchExtractedValuesAST struct
+// Phase 1: SwitchExtractedValuesAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SwitchExtractedValuesAST final {
@@ -13203,7 +13203,7 @@ class GGS__5B_ExtractedAssociatedValueForGeneration_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SwitchBranchForGeneration struct
+// Phase 1: SwitchBranchForGeneration struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SwitchBranchForGeneration final {
@@ -13296,7 +13296,7 @@ class GGS_SwitchBranchForGeneration final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ExtractedAssociatedValueForGeneration struct
+// Phase 1: ExtractedAssociatedValueForGeneration struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ExtractedAssociatedValueForGeneration final {
@@ -13378,7 +13378,7 @@ class GGS_ExtractedAssociatedValueForGeneration final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SwitchInstructionForGeneration reference class
+// Phase 1: SwitchInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SwitchInstructionForGeneration : public GGS_SemanticInstructionForGeneration {
@@ -13424,7 +13424,7 @@ class GGS_SwitchInstructionForGeneration : public GGS_SemanticInstructionForGene
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @SwitchInstructionForGeneration class
+// Phase 2: pointer class for SwitchInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_SwitchInstructionForGeneration : public cPtr_SemanticInstructionForGeneration {
@@ -13465,7 +13465,7 @@ class cPtr_SwitchInstructionForGeneration : public cPtr_SemanticInstructionForGe
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@SwitchInstructionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "SwitchInstructionForGeneration" ; }
 
 
 
@@ -13473,7 +13473,7 @@ class cPtr_SwitchInstructionForGeneration : public cPtr_SemanticInstructionForGe
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SetterCallInstructionForGeneration reference class
+// Phase 1: SetterCallInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SetterCallInstructionForGeneration : public GGS_SemanticInstructionForGeneration {
@@ -13540,7 +13540,7 @@ class GGS_SetterCallInstructionForGeneration : public GGS_SemanticInstructionFor
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @SetterCallInstructionForGeneration class
+// Phase 2: pointer class for SetterCallInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_SetterCallInstructionForGeneration : public cPtr_SemanticInstructionForGeneration {
@@ -13602,7 +13602,7 @@ class cPtr_SetterCallInstructionForGeneration : public cPtr_SemanticInstructionF
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@SetterCallInstructionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "SetterCallInstructionForGeneration" ; }
 
 
 
@@ -13610,7 +13610,7 @@ class cPtr_SetterCallInstructionForGeneration : public cPtr_SemanticInstructionF
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SelfSetterCallInstructionForGeneration reference class
+// Phase 1: SelfSetterCallInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SelfSetterCallInstructionForGeneration : public GGS_SemanticInstructionForGeneration {
@@ -13665,7 +13665,7 @@ class GGS_SelfSetterCallInstructionForGeneration : public GGS_SemanticInstructio
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @SelfSetterCallInstructionForGeneration class
+// Phase 2: pointer class for SelfSetterCallInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_SelfSetterCallInstructionForGeneration : public cPtr_SemanticInstructionForGeneration {
@@ -13715,7 +13715,7 @@ class cPtr_SelfSetterCallInstructionForGeneration : public cPtr_SemanticInstruct
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@SelfSetterCallInstructionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "SelfSetterCallInstructionForGeneration" ; }
 
 
 
@@ -13723,7 +13723,7 @@ class cPtr_SelfSetterCallInstructionForGeneration : public cPtr_SemanticInstruct
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @UndefinedLocalConstantDeclarationForGeneration reference class
+// Phase 1: UndefinedLocalConstantDeclarationForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_UndefinedLocalConstantDeclarationForGeneration : public GGS_SemanticInstructionForGeneration {
@@ -13766,7 +13766,7 @@ class GGS_UndefinedLocalConstantDeclarationForGeneration : public GGS_SemanticIn
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @UndefinedLocalConstantDeclarationForGeneration class
+// Phase 2: pointer class for UndefinedLocalConstantDeclarationForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_UndefinedLocalConstantDeclarationForGeneration : public cPtr_SemanticInstructionForGeneration {
@@ -13804,7 +13804,7 @@ class cPtr_UndefinedLocalConstantDeclarationForGeneration : public cPtr_Semantic
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@UndefinedLocalConstantDeclarationForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "UndefinedLocalConstantDeclarationForGeneration" ; }
 
 
 
@@ -13812,7 +13812,7 @@ class cPtr_UndefinedLocalConstantDeclarationForGeneration : public cPtr_Semantic
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LocalVariableOrConstantDeclarationWithSourceExpressionForGeneration reference class
+// Phase 1: LocalVariableOrConstantDeclarationWithSourceExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LocalVariableOrConstantDeclarationWithSourceExpressionForGeneration : public GGS_SemanticInstructionForGeneration {
@@ -13861,7 +13861,7 @@ class GGS_LocalVariableOrConstantDeclarationWithSourceExpressionForGeneration : 
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @LocalVariableOrConstantDeclarationWithSourceExpressionForGeneration class
+// Phase 2: pointer class for LocalVariableOrConstantDeclarationWithSourceExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_LocalVariableOrConstantDeclarationWithSourceExpressionForGeneration : public cPtr_SemanticInstructionForGeneration {
@@ -13905,7 +13905,7 @@ class cPtr_LocalVariableOrConstantDeclarationWithSourceExpressionForGeneration :
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@LocalVariableOrConstantDeclarationWithSourceExpressionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "LocalVariableOrConstantDeclarationWithSourceExpressionForGeneration" ; }
 
 
 
@@ -13913,7 +13913,7 @@ class cPtr_LocalVariableOrConstantDeclarationWithSourceExpressionForGeneration :
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LocalVariableDeclarationForGeneration reference class
+// Phase 1: LocalVariableDeclarationForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LocalVariableDeclarationForGeneration : public GGS_SemanticInstructionForGeneration {
@@ -13956,7 +13956,7 @@ class GGS_LocalVariableDeclarationForGeneration : public GGS_SemanticInstruction
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @LocalVariableDeclarationForGeneration class
+// Phase 2: pointer class for LocalVariableDeclarationForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_LocalVariableDeclarationForGeneration : public cPtr_SemanticInstructionForGeneration {
@@ -13994,7 +13994,7 @@ class cPtr_LocalVariableDeclarationForGeneration : public cPtr_SemanticInstructi
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@LocalVariableDeclarationForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "LocalVariableDeclarationForGeneration" ; }
 
 
 
@@ -14002,7 +14002,7 @@ class cPtr_LocalVariableDeclarationForGeneration : public cPtr_SemanticInstructi
 
 
 //--------------------------------------------------------------------------------------------------
-//   enum @AssignmentSupplementAST (with associated values)
+//   enum AssignmentSupplementAST (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_AssignmentSupplementAST final {
@@ -14079,7 +14079,7 @@ class GGS_AssignmentSupplementAST final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @AssignmentSupplementAST_property struct
+// Phase 1: AssignmentSupplementAST_property struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_AssignmentSupplementAST_5F_property final {
@@ -14373,7 +14373,7 @@ class GGS__5B_ActualOutputArgumentAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @AssignmentSupplementAST_subcript struct
+// Phase 1: AssignmentSupplementAST_subcript struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_AssignmentSupplementAST_5F_subcript final {
@@ -14505,7 +14505,7 @@ class GGS_AssignmentSupplementAST_5F_subcript_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ActualOutputArgumentAST struct
+// Phase 1: ActualOutputArgumentAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ActualOutputArgumentAST final {
@@ -14760,7 +14760,7 @@ class GGS__5B_CollectionValueElementForGeneration_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @CollectionValueElementForGeneration struct
+// Phase 1: CollectionValueElementForGeneration struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_CollectionValueElementForGeneration final {
@@ -15004,7 +15004,7 @@ class GGS__5B_SemanticExpressionForGeneration_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SuperInitInstructionForGeneration reference class
+// Phase 1: SuperInitInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SuperInitInstructionForGeneration : public GGS_SemanticInstructionForGeneration {
@@ -15053,7 +15053,7 @@ class GGS_SuperInitInstructionForGeneration : public GGS_SemanticInstructionForG
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @SuperInitInstructionForGeneration class
+// Phase 2: pointer class for SuperInitInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_SuperInitInstructionForGeneration : public cPtr_SemanticInstructionForGeneration {
@@ -15097,7 +15097,7 @@ class cPtr_SuperInitInstructionForGeneration : public cPtr_SemanticInstructionFo
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@SuperInitInstructionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "SuperInitInstructionForGeneration" ; }
 
 
 
@@ -15105,7 +15105,7 @@ class cPtr_SuperInitInstructionForGeneration : public cPtr_SemanticInstructionFo
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TypeMethodCallInstructionForGeneration reference class
+// Phase 1: TypeMethodCallInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TypeMethodCallInstructionForGeneration : public GGS_SemanticInstructionForGeneration {
@@ -15154,7 +15154,7 @@ class GGS_TypeMethodCallInstructionForGeneration : public GGS_SemanticInstructio
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @TypeMethodCallInstructionForGeneration class
+// Phase 2: pointer class for TypeMethodCallInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_TypeMethodCallInstructionForGeneration : public cPtr_SemanticInstructionForGeneration {
@@ -15198,7 +15198,7 @@ class cPtr_TypeMethodCallInstructionForGeneration : public cPtr_SemanticInstruct
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@TypeMethodCallInstructionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "TypeMethodCallInstructionForGeneration" ; }
 
 
 
@@ -15206,7 +15206,7 @@ class cPtr_TypeMethodCallInstructionForGeneration : public cPtr_SemanticInstruct
 
 
 //--------------------------------------------------------------------------------------------------
-//   enum @AssignmentSupplementIR (with associated values)
+//   enum AssignmentSupplementIR (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_AssignmentSupplementIR final {
@@ -15283,7 +15283,7 @@ class GGS_AssignmentSupplementIR final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @AssignmentSupplementIR_property struct
+// Phase 1: AssignmentSupplementIR_property struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_AssignmentSupplementIR_5F_property final {
@@ -15404,7 +15404,7 @@ class GGS_AssignmentSupplementIR_5F_property_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @AssignmentSupplementIR_subcript struct
+// Phase 1: AssignmentSupplementIR_subcript struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_AssignmentSupplementIR_5F_subcript final {
@@ -15536,7 +15536,7 @@ class GGS_AssignmentSupplementIR_5F_subcript_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @AssignmentInstructionForGeneration reference class
+// Phase 1: AssignmentInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_AssignmentInstructionForGeneration : public GGS_SemanticInstructionForGeneration {
@@ -15594,7 +15594,7 @@ class GGS_AssignmentInstructionForGeneration : public GGS_SemanticInstructionFor
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @AssignmentInstructionForGeneration class
+// Phase 2: pointer class for AssignmentInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_AssignmentInstructionForGeneration : public cPtr_SemanticInstructionForGeneration {
@@ -15647,7 +15647,7 @@ class cPtr_AssignmentInstructionForGeneration : public cPtr_SemanticInstructionF
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@AssignmentInstructionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "AssignmentInstructionForGeneration" ; }
 
 
 
@@ -15828,7 +15828,7 @@ class GGS__5B_LexicalAttributeAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalAttributeAST struct
+// Phase 1: LexicalAttributeAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalAttributeAST final {

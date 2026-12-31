@@ -57,14 +57,14 @@ final class StringTypeDeclarationAST : SemanticDeclarationAST {
     ?!_ioExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
     ?!_ioExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
     ?!_ioExtensionOverrideDefinitionList : [SemanticDeclarationAST]) {
-    let key = LocatedString ("@" + string_type_name.string, .nowhere)
+    let key = string_type_name
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func keyRepresentation () ->String {
-    result = "@" + string_type_name
+    result = string_type_name
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

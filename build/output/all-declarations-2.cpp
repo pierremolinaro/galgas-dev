@@ -1,6 +1,6 @@
 #include "all-declarations-2.h"
 //--------------------------------------------------------------------------------------------------
-//  Extension Getter @TypeKindEnum.string
+//  Extension Getter TypeKindEnum.string
 //--------------------------------------------------------------------------------------------------
 
 GGS_String extensionGetter_string (const GGS_TypeKindEnum & inObject,
@@ -44,7 +44,7 @@ GGS_String extensionGetter_string (const GGS_TypeKindEnum & inObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//  Extension Getter @TypeFeatures.generateCppObjectComparison
+//  Extension Getter TypeFeatures.generateCppObjectComparison
 //--------------------------------------------------------------------------------------------------
 
 GGS_Bool extensionGetter_generateCppObjectComparison (const GGS_TypeFeatures & inObject,
@@ -60,7 +60,7 @@ GGS_Bool extensionGetter_generateCppObjectComparison (const GGS_TypeFeatures & i
 
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_FunctionSignatureElement_5D_' array
+//Class for element of '_5B_FunctionSignatureElement_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_FunctionSignatureElement_5D_::GGS__5B_FunctionSignatureElement_5D_ (void) :
@@ -437,7 +437,7 @@ void GGS__5B_FunctionSignatureElement_5D_::writeSubscript__3F_ (const GGS_U_33__
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_FunctionSignatureElement_5D_
+// Down Enumerator for _5B_FunctionSignatureElement_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_FunctionSignatureElement_5D_::DownEnumerator__5B_FunctionSignatureElement_5D_ (const GGS__5B_FunctionSignatureElement_5D_ & inOperand) :
@@ -452,7 +452,7 @@ GGS_FunctionSignatureElement DownEnumerator__5B_FunctionSignatureElement_5D_::cu
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_FunctionSignatureElement_5D_
+// Up Enumerator for _5B_FunctionSignatureElement_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_FunctionSignatureElement_5D_::UpEnumerator__5B_FunctionSignatureElement_5D_ (const GGS__5B_FunctionSignatureElement_5D_ & inOperand) :
@@ -550,13 +550,13 @@ GGS_String GGS_FunctionSignatureElement::getter_description (UNUSED_LOCATION_ARG
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@FunctionSignatureElement" ;
+    s = "FunctionSignatureElement" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_NonTerminalLabelAST_5D_' array
+//Class for element of '_5B_NonTerminalLabelAST_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_NonTerminalLabelAST_5D_::GGS__5B_NonTerminalLabelAST_5D_ (void) :
@@ -933,7 +933,7 @@ void GGS__5B_NonTerminalLabelAST_5D_::writeSubscript__3F_ (const GGS_U_33__32_ i
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_NonTerminalLabelAST_5D_
+// Down Enumerator for _5B_NonTerminalLabelAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_NonTerminalLabelAST_5D_::DownEnumerator__5B_NonTerminalLabelAST_5D_ (const GGS__5B_NonTerminalLabelAST_5D_ & inOperand) :
@@ -948,7 +948,7 @@ GGS_NonTerminalLabelAST DownEnumerator__5B_NonTerminalLabelAST_5D_::current (LOC
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_NonTerminalLabelAST_5D_
+// Up Enumerator for _5B_NonTerminalLabelAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_NonTerminalLabelAST_5D_::UpEnumerator__5B_NonTerminalLabelAST_5D_ (const GGS__5B_NonTerminalLabelAST_5D_ & inOperand) :
@@ -963,7 +963,7 @@ GGS_NonTerminalLabelAST UpEnumerator__5B_NonTerminalLabelAST_5D_::current (LOCAT
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_SignatureElementForGrammarAnalysis_5D_' array
+//Class for element of '_5B_SignatureElementForGrammarAnalysis_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_SignatureElementForGrammarAnalysis_5D_::GGS__5B_SignatureElementForGrammarAnalysis_5D_ (void) :
@@ -1340,7 +1340,7 @@ void GGS__5B_SignatureElementForGrammarAnalysis_5D_::writeSubscript__3F_ (const 
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_SignatureElementForGrammarAnalysis_5D_
+// Down Enumerator for _5B_SignatureElementForGrammarAnalysis_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_SignatureElementForGrammarAnalysis_5D_::DownEnumerator__5B_SignatureElementForGrammarAnalysis_5D_ (const GGS__5B_SignatureElementForGrammarAnalysis_5D_ & inOperand) :
@@ -1355,7 +1355,7 @@ GGS_SignatureElementForGrammarAnalysis DownEnumerator__5B_SignatureElementForGra
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_SignatureElementForGrammarAnalysis_5D_
+// Up Enumerator for _5B_SignatureElementForGrammarAnalysis_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_SignatureElementForGrammarAnalysis_5D_::UpEnumerator__5B_SignatureElementForGrammarAnalysis_5D_ (const GGS__5B_SignatureElementForGrammarAnalysis_5D_ & inOperand) :
@@ -1370,7 +1370,7 @@ GGS_SignatureElementForGrammarAnalysis UpEnumerator__5B_SignatureElementForGramm
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_SyntaxInstructionAST_5D_' array
+//Class for element of '_5B_SyntaxInstructionAST_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_SyntaxInstructionAST_5D_::GGS__5B_SyntaxInstructionAST_5D_ (void) :
@@ -1747,7 +1747,7 @@ void GGS__5B_SyntaxInstructionAST_5D_::writeSubscript__3F_ (const GGS_U_33__32_ 
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_SyntaxInstructionAST_5D_
+// Down Enumerator for _5B_SyntaxInstructionAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_SyntaxInstructionAST_5D_::DownEnumerator__5B_SyntaxInstructionAST_5D_ (const GGS__5B_SyntaxInstructionAST_5D_ & inOperand) :
@@ -1762,7 +1762,7 @@ GGS_SyntaxInstructionAST DownEnumerator__5B_SyntaxInstructionAST_5D_::current (L
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_SyntaxInstructionAST_5D_
+// Up Enumerator for _5B_SyntaxInstructionAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_SyntaxInstructionAST_5D_::UpEnumerator__5B_SyntaxInstructionAST_5D_ (const GGS__5B_SyntaxInstructionAST_5D_ & inOperand) :
@@ -1777,7 +1777,7 @@ GGS_SyntaxInstructionAST UpEnumerator__5B_SyntaxInstructionAST_5D_::current (LOC
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_RuleDeclarationAST_5D_' array
+//Class for element of '_5B_RuleDeclarationAST_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_RuleDeclarationAST_5D_::GGS__5B_RuleDeclarationAST_5D_ (void) :
@@ -2154,7 +2154,7 @@ void GGS__5B_RuleDeclarationAST_5D_::writeSubscript__3F_ (const GGS_U_33__32_ in
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_RuleDeclarationAST_5D_
+// Down Enumerator for _5B_RuleDeclarationAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_RuleDeclarationAST_5D_::DownEnumerator__5B_RuleDeclarationAST_5D_ (const GGS__5B_RuleDeclarationAST_5D_ & inOperand) :
@@ -2169,7 +2169,7 @@ GGS_RuleDeclarationAST DownEnumerator__5B_RuleDeclarationAST_5D_::current (LOCAT
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_RuleDeclarationAST_5D_
+// Up Enumerator for _5B_RuleDeclarationAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_RuleDeclarationAST_5D_::UpEnumerator__5B_RuleDeclarationAST_5D_ (const GGS__5B_RuleDeclarationAST_5D_ & inOperand) :
@@ -2184,7 +2184,7 @@ GGS_RuleDeclarationAST UpEnumerator__5B_RuleDeclarationAST_5D_::current (LOCATIO
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_FormalParameterForGeneration_5D_' array
+//Class for element of '_5B_FormalParameterForGeneration_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_FormalParameterForGeneration_5D_::GGS__5B_FormalParameterForGeneration_5D_ (void) :
@@ -2561,7 +2561,7 @@ void GGS__5B_FormalParameterForGeneration_5D_::writeSubscript__3F_ (const GGS_U_
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_FormalParameterForGeneration_5D_
+// Down Enumerator for _5B_FormalParameterForGeneration_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_FormalParameterForGeneration_5D_::DownEnumerator__5B_FormalParameterForGeneration_5D_ (const GGS__5B_FormalParameterForGeneration_5D_ & inOperand) :
@@ -2576,7 +2576,7 @@ GGS_FormalParameterForGeneration DownEnumerator__5B_FormalParameterForGeneration
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_FormalParameterForGeneration_5D_
+// Up Enumerator for _5B_FormalParameterForGeneration_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_FormalParameterForGeneration_5D_::UpEnumerator__5B_FormalParameterForGeneration_5D_ (const GGS__5B_FormalParameterForGeneration_5D_ & inOperand) :
@@ -2591,7 +2591,7 @@ GGS_FormalParameterForGeneration UpEnumerator__5B_FormalParameterForGeneration_5
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Map type @NonterminalMap
+//  Map type NonterminalMap
 //--------------------------------------------------------------------------------------------------
 
 #include "GenericMapRoot.h"
@@ -2874,7 +2874,7 @@ void GGS_NonterminalMap::setter_setMLabelMapForKey (GGS_NonterminalLabelMap inVa
   }
 }
 //--------------------------------------------------------------------------------------------------
-//  Down Enumerator for @NonterminalMap
+//  Down Enumerator for NonterminalMap
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator_NonterminalMap::DownEnumerator_NonterminalMap (const GGS_NonterminalMap & inMap) :
@@ -2902,7 +2902,7 @@ GGS_NonterminalLabelMap DownEnumerator_NonterminalMap::current_mLabelMap (LOCATI
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Up Enumerator for @NonterminalMap
+//  Up Enumerator for NonterminalMap
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator_NonterminalMap::UpEnumerator_NonterminalMap (const GGS_NonterminalMap & inMap) :
@@ -2931,7 +2931,7 @@ GGS_NonterminalLabelMap UpEnumerator_NonterminalMap::current_mLabelMap (LOCATION
 
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_FormalInputParameterForGeneration_5D_' array
+//Class for element of '_5B_FormalInputParameterForGeneration_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_FormalInputParameterForGeneration_5D_::GGS__5B_FormalInputParameterForGeneration_5D_ (void) :
@@ -3308,7 +3308,7 @@ void GGS__5B_FormalInputParameterForGeneration_5D_::writeSubscript__3F_ (const G
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_FormalInputParameterForGeneration_5D_
+// Down Enumerator for _5B_FormalInputParameterForGeneration_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_FormalInputParameterForGeneration_5D_::DownEnumerator__5B_FormalInputParameterForGeneration_5D_ (const GGS__5B_FormalInputParameterForGeneration_5D_ & inOperand) :
@@ -3323,7 +3323,7 @@ GGS_FormalInputParameterForGeneration DownEnumerator__5B_FormalInputParameterFor
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_FormalInputParameterForGeneration_5D_
+// Up Enumerator for _5B_FormalInputParameterForGeneration_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_FormalInputParameterForGeneration_5D_::UpEnumerator__5B_FormalInputParameterForGeneration_5D_ (const GGS__5B_FormalInputParameterForGeneration_5D_ & inOperand) :
@@ -3429,13 +3429,13 @@ GGS_String GGS_FormalInputParameterForGeneration::getter_description (UNUSED_LOC
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@FormalInputParameterForGeneration" ;
+    s = "FormalInputParameterForGeneration" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @SemanticDeclarationWithHeaderForGeneration reference class
+// SemanticDeclarationWithHeaderForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_SemanticDeclarationWithHeaderForGeneration::objectCompare (const GGS_SemanticDeclarationWithHeaderForGeneration & inOperand) const {
@@ -3502,7 +3502,7 @@ GGS_String GGS_SemanticDeclarationWithHeaderForGeneration::readProperty_implemen
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @SemanticDeclarationWithHeaderForGeneration class
+//Pointer class for SemanticDeclarationWithHeaderForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_SemanticDeclarationWithHeaderForGeneration::cPtr_SemanticDeclarationWithHeaderForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -3528,7 +3528,7 @@ mProperty_implementationCppFileName () {
 
 
 //--------------------------------------------------------------------------------------------------
-// @SemanticTypeForGeneration reference class
+// SemanticTypeForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_SemanticTypeForGeneration::objectCompare (const GGS_SemanticTypeForGeneration & inOperand) const {
@@ -3581,7 +3581,7 @@ GGS_UnifiedTypeMapEntry GGS_SemanticTypeForGeneration::readProperty_mSelfTypeEnt
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @SemanticTypeForGeneration class
+//Pointer class for SemanticTypeForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_SemanticTypeForGeneration::cPtr_SemanticTypeForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -3603,7 +3603,7 @@ mProperty_mSelfTypeEntry () {
 
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_ActualInputParameterAST_5D_' array
+//Class for element of '_5B_ActualInputParameterAST_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_ActualInputParameterAST_5D_::GGS__5B_ActualInputParameterAST_5D_ (void) :
@@ -3980,7 +3980,7 @@ void GGS__5B_ActualInputParameterAST_5D_::writeSubscript__3F_ (const GGS_U_33__3
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_ActualInputParameterAST_5D_
+// Down Enumerator for _5B_ActualInputParameterAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_ActualInputParameterAST_5D_::DownEnumerator__5B_ActualInputParameterAST_5D_ (const GGS__5B_ActualInputParameterAST_5D_ & inOperand) :
@@ -3995,7 +3995,7 @@ GGS_ActualInputParameterAST DownEnumerator__5B_ActualInputParameterAST_5D_::curr
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_ActualInputParameterAST_5D_
+// Up Enumerator for _5B_ActualInputParameterAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_ActualInputParameterAST_5D_::UpEnumerator__5B_ActualInputParameterAST_5D_ (const GGS__5B_ActualInputParameterAST_5D_ & inOperand) :
@@ -4010,7 +4010,7 @@ GGS_ActualInputParameterAST UpEnumerator__5B_ActualInputParameterAST_5D_::curren
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Enum @FormalArgumentPassingModeAST (no associated value)
+//  Enum FormalArgumentPassingModeAST (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 GGS_FormalArgumentPassingModeAST::GGS_FormalArgumentPassingModeAST (void) :
@@ -4095,7 +4095,7 @@ ComparisonResult GGS_FormalArgumentPassingModeAST::objectCompare (const GGS_Form
 
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_FormalParameterAST_5D_' array
+//Class for element of '_5B_FormalParameterAST_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_FormalParameterAST_5D_::GGS__5B_FormalParameterAST_5D_ (void) :
@@ -4472,7 +4472,7 @@ void GGS__5B_FormalParameterAST_5D_::writeSubscript__3F_ (const GGS_U_33__32_ in
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_FormalParameterAST_5D_
+// Down Enumerator for _5B_FormalParameterAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_FormalParameterAST_5D_::DownEnumerator__5B_FormalParameterAST_5D_ (const GGS__5B_FormalParameterAST_5D_ & inOperand) :
@@ -4487,7 +4487,7 @@ GGS_FormalParameterAST DownEnumerator__5B_FormalParameterAST_5D_::current (LOCAT
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_FormalParameterAST_5D_
+// Up Enumerator for _5B_FormalParameterAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_FormalParameterAST_5D_::UpEnumerator__5B_FormalParameterAST_5D_ (const GGS__5B_FormalParameterAST_5D_ & inOperand) :
@@ -4593,13 +4593,13 @@ GGS_String GGS_FormalParameterAST::getter_description (UNUSED_LOCATION_ARGS) con
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@FormalParameterAST" ;
+    s = "FormalParameterAST" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_FormalInputParameterAST_5D_' array
+//Class for element of '_5B_FormalInputParameterAST_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_FormalInputParameterAST_5D_::GGS__5B_FormalInputParameterAST_5D_ (void) :
@@ -4976,7 +4976,7 @@ void GGS__5B_FormalInputParameterAST_5D_::writeSubscript__3F_ (const GGS_U_33__3
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_FormalInputParameterAST_5D_
+// Down Enumerator for _5B_FormalInputParameterAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_FormalInputParameterAST_5D_::DownEnumerator__5B_FormalInputParameterAST_5D_ (const GGS__5B_FormalInputParameterAST_5D_ & inOperand) :
@@ -4991,7 +4991,7 @@ GGS_FormalInputParameterAST DownEnumerator__5B_FormalInputParameterAST_5D_::curr
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_FormalInputParameterAST_5D_
+// Up Enumerator for _5B_FormalInputParameterAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_FormalInputParameterAST_5D_::UpEnumerator__5B_FormalInputParameterAST_5D_ (const GGS__5B_FormalInputParameterAST_5D_ & inOperand) :
@@ -5097,13 +5097,13 @@ GGS_String GGS_FormalInputParameterAST::getter_description (UNUSED_LOCATION_ARGS
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@FormalInputParameterAST" ;
+    s = "FormalInputParameterAST" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_SyntaxComponentForGrammarAnalysis_5D_' array
+//Class for element of '_5B_SyntaxComponentForGrammarAnalysis_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_SyntaxComponentForGrammarAnalysis_5D_::GGS__5B_SyntaxComponentForGrammarAnalysis_5D_ (void) :
@@ -5480,7 +5480,7 @@ void GGS__5B_SyntaxComponentForGrammarAnalysis_5D_::writeSubscript__3F_ (const G
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_SyntaxComponentForGrammarAnalysis_5D_
+// Down Enumerator for _5B_SyntaxComponentForGrammarAnalysis_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_SyntaxComponentForGrammarAnalysis_5D_::DownEnumerator__5B_SyntaxComponentForGrammarAnalysis_5D_ (const GGS__5B_SyntaxComponentForGrammarAnalysis_5D_ & inOperand) :
@@ -5495,7 +5495,7 @@ GGS_SyntaxComponentForGrammarAnalysis DownEnumerator__5B_SyntaxComponentForGramm
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_SyntaxComponentForGrammarAnalysis_5D_
+// Up Enumerator for _5B_SyntaxComponentForGrammarAnalysis_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_SyntaxComponentForGrammarAnalysis_5D_::UpEnumerator__5B_SyntaxComponentForGrammarAnalysis_5D_ (const GGS__5B_SyntaxComponentForGrammarAnalysis_5D_ & inOperand) :
@@ -5510,7 +5510,7 @@ GGS_SyntaxComponentForGrammarAnalysis UpEnumerator__5B_SyntaxComponentForGrammar
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_Row_5D_' array
+//Class for element of '_5B_Row_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_Row_5D_::GGS__5B_Row_5D_ (void) :
@@ -5887,7 +5887,7 @@ void GGS__5B_Row_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_Row_5D_
+// Down Enumerator for _5B_Row_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_Row_5D_::DownEnumerator__5B_Row_5D_ (const GGS__5B_Row_5D_ & inOperand) :
@@ -5902,7 +5902,7 @@ GGS_Row DownEnumerator__5B_Row_5D_::current (LOCATION_ARGS) const {
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_Row_5D_
+// Up Enumerator for _5B_Row_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_Row_5D_::UpEnumerator__5B_Row_5D_ (const GGS__5B_Row_5D_ & inOperand) :
@@ -5976,7 +5976,7 @@ GGS_String GGS_Row::getter_description (UNUSED_LOCATION_ARGS) const {
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@Row" ;
+    s = "Row" ;
   }
   return GGS_String (s) ;
 }
@@ -6065,13 +6065,13 @@ GGS_String GGS_ProductionRuleForGrammarAnalysis::getter_description (UNUSED_LOCA
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ProductionRuleForGrammarAnalysis" ;
+    s = "ProductionRuleForGrammarAnalysis" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @ProductionRuleForGrammarAnalysis.displayRuleVertically
+//   Extension proc ProductionRuleForGrammarAnalysis.displayRuleVertically
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_displayRuleVertically (const GGS_ProductionRuleForGrammarAnalysis inObject,
@@ -6140,7 +6140,7 @@ void extensionMethod_displayRuleVertically (const GGS_ProductionRuleForGrammarAn
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @[AbstractSyntaxInstructionForGrammarAnalysis].tikzNodeForSyntaxInstruction
+//   Extension proc [AbstractSyntaxInstructionForGrammarAnalysis].tikzNodeForSyntaxInstruction
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_tikzNodeForSyntaxInstruction (const GGS__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_ inObject,
@@ -6181,7 +6181,7 @@ void extensionMethod_tikzNodeForSyntaxInstruction (const GGS__5B_AbstractSyntaxI
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @[Row].appendRow
+//   Extension proc [Row].appendRow
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_appendRow (GGS__5B_Row_5D_ & ioObject,
@@ -6225,7 +6225,7 @@ void extensionSetter_appendRow (GGS__5B_Row_5D_ & ioObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//  Extension Getter @[AbstractSyntaxInstructionForGrammarAnalysis].displayVertically
+//  Extension Getter [AbstractSyntaxInstructionForGrammarAnalysis].displayVertically
 //--------------------------------------------------------------------------------------------------
 
 GGS_Bool extensionGetter_displayVertically (const GGS__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_ & inObject,
@@ -6253,7 +6253,7 @@ GGS_Bool extensionGetter_displayVertically (const GGS__5B_AbstractSyntaxInstruct
 
 
 //--------------------------------------------------------------------------------------------------
-//  Abstract extension func @"AbstractSyntaxInstructionForGrammarAnalysis.isLinear
+//  Abstract extension func "AbstractSyntaxInstructionForGrammarAnalysis.isLinear
 //--------------------------------------------------------------------------------------------------
 
 GGS_Bool callExtensionGetter_isLinear (const cPtr_AbstractSyntaxInstructionForGrammarAnalysis * inObject,
@@ -6267,7 +6267,7 @@ GGS_Bool callExtensionGetter_isLinear (const cPtr_AbstractSyntaxInstructionForGr
 }
 
 //--------------------------------------------------------------------------------------------------
-//'@UsefulEntitiesGraph' graph
+//'UsefulEntitiesGraph' graph
 //--------------------------------------------------------------------------------------------------
 
 class GraphNode_UsefulEntitiesGraph final {
@@ -7790,7 +7790,7 @@ GGS__5B_LocatedString_5D_ GGS_UsefulEntitiesGraph::getter_accessibleNodesFrom (c
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Map type @UselessEntityLocationMap
+//  Map type UselessEntityLocationMap
 //--------------------------------------------------------------------------------------------------
 
 #include "GenericMapRoot.h"
@@ -8072,7 +8072,7 @@ void GGS_UselessEntityLocationMap::setter_setMLocationForKey (GGS_Location inVal
   }
 }
 //--------------------------------------------------------------------------------------------------
-//  Down Enumerator for @UselessEntityLocationMap
+//  Down Enumerator for UselessEntityLocationMap
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator_UselessEntityLocationMap::DownEnumerator_UselessEntityLocationMap (const GGS_UselessEntityLocationMap & inMap) :
@@ -8106,7 +8106,7 @@ GGS_Location DownEnumerator_UselessEntityLocationMap::current_mLocation (LOCATIO
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Up Enumerator for @UselessEntityLocationMap
+//  Up Enumerator for UselessEntityLocationMap
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator_UselessEntityLocationMap::UpEnumerator_UselessEntityLocationMap (const GGS_UselessEntityLocationMap & inMap) :
@@ -8141,7 +8141,7 @@ GGS_Location UpEnumerator_UselessEntityLocationMap::current_mLocation (LOCATION_
 
 
 //--------------------------------------------------------------------------------------------------
-//  Map type @HeaderCompositionMap
+//  Map type HeaderCompositionMap
 //--------------------------------------------------------------------------------------------------
 
 #include "GenericMapRoot.h"
@@ -8449,7 +8449,7 @@ void GGS_HeaderCompositionMap::setter_setMHeaderStringForKey (GGS_String inValue
   }
 }
 //--------------------------------------------------------------------------------------------------
-//  Down Enumerator for @HeaderCompositionMap
+//  Down Enumerator for HeaderCompositionMap
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator_HeaderCompositionMap::DownEnumerator_HeaderCompositionMap (const GGS_HeaderCompositionMap & inMap) :
@@ -8483,7 +8483,7 @@ GGS_String DownEnumerator_HeaderCompositionMap::current_mHeaderString (LOCATION_
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Up Enumerator for @HeaderCompositionMap
+//  Up Enumerator for HeaderCompositionMap
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator_HeaderCompositionMap::UpEnumerator_HeaderCompositionMap (const GGS_HeaderCompositionMap & inMap) :
@@ -8518,7 +8518,7 @@ GGS_String UpEnumerator_HeaderCompositionMap::current_mHeaderString (LOCATION_AR
 
 
 //--------------------------------------------------------------------------------------------------
-//  Map type @HeaderRepartitionMap
+//  Map type HeaderRepartitionMap
 //--------------------------------------------------------------------------------------------------
 
 #include "GenericMapRoot.h"
@@ -8801,7 +8801,7 @@ void GGS_HeaderRepartitionMap::setter_setMHeaderFileNameForKey (GGS_String inVal
   }
 }
 //--------------------------------------------------------------------------------------------------
-//  Down Enumerator for @HeaderRepartitionMap
+//  Down Enumerator for HeaderRepartitionMap
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator_HeaderRepartitionMap::DownEnumerator_HeaderRepartitionMap (const GGS_HeaderRepartitionMap & inMap) :
@@ -8829,7 +8829,7 @@ GGS_String DownEnumerator_HeaderRepartitionMap::current_mHeaderFileName (LOCATIO
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Up Enumerator for @HeaderRepartitionMap
+//  Up Enumerator for HeaderRepartitionMap
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator_HeaderRepartitionMap::UpEnumerator_HeaderRepartitionMap (const GGS_HeaderRepartitionMap & inMap) :
@@ -8858,7 +8858,7 @@ GGS_String UpEnumerator_HeaderRepartitionMap::current_mHeaderFileName (LOCATION_
 
 
 //--------------------------------------------------------------------------------------------------
-// @LexicalImplicitRuleAST reference class
+// LexicalImplicitRuleAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_LexicalImplicitRuleAST::objectCompare (const GGS_LexicalImplicitRuleAST & inOperand) const {
@@ -8924,7 +8924,7 @@ GGS_LocatedString GGS_LexicalImplicitRuleAST::readProperty_mListName (void) cons
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @LexicalImplicitRuleAST class
+//Pointer class for LexicalImplicitRuleAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_LexicalImplicitRuleAST::cPtr_LexicalImplicitRuleAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -8951,7 +8951,7 @@ AbstractStrongPtrClass * cPtr_LexicalImplicitRuleAST::duplicate (Compiler * inCo
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Map type @LexicalExplicitTokenListMap
+//  Map type LexicalExplicitTokenListMap
 //--------------------------------------------------------------------------------------------------
 
 #include "GenericMapRoot.h"
@@ -9259,7 +9259,7 @@ void GGS_LexicalExplicitTokenListMap::setter_setAtomicSelectionForKey (GGS_Bool 
   }
 }
 //--------------------------------------------------------------------------------------------------
-//  Down Enumerator for @LexicalExplicitTokenListMap
+//  Down Enumerator for LexicalExplicitTokenListMap
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator_LexicalExplicitTokenListMap::DownEnumerator_LexicalExplicitTokenListMap (const GGS_LexicalExplicitTokenListMap & inMap) :
@@ -9293,7 +9293,7 @@ GGS_Bool DownEnumerator_LexicalExplicitTokenListMap::current_atomicSelection (LO
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Up Enumerator for @LexicalExplicitTokenListMap
+//  Up Enumerator for LexicalExplicitTokenListMap
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator_LexicalExplicitTokenListMap::UpEnumerator_LexicalExplicitTokenListMap (const GGS_LexicalExplicitTokenListMap & inMap) :
@@ -9403,13 +9403,13 @@ GGS_String GGS_SortedToken::getter_description (UNUSED_LOCATION_ARGS) const {
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@SortedToken" ;
+    s = "SortedToken" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@SortedTokenArray' array
+//Class for element of 'SortedTokenArray' array
 //--------------------------------------------------------------------------------------------------
 
 static int32_t compareForSorting_SortedTokenArray (const GGS_SortedToken & inLeft,
@@ -9730,7 +9730,7 @@ GGS_SortedToken GGS_SortedTokenArray::readSubscript__3F_ (const GGS_U_33__32_ & 
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @SortedTokenArray
+// Down Enumerator for SortedTokenArray
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator_SortedTokenArray::DownEnumerator_SortedTokenArray (const GGS_SortedTokenArray & inOperand) :
@@ -9745,7 +9745,7 @@ GGS_SortedToken DownEnumerator_SortedTokenArray::current (LOCATION_ARGS) const {
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @SortedTokenArray
+// Up Enumerator for SortedTokenArray
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator_SortedTokenArray::UpEnumerator_SortedTokenArray (const GGS_SortedTokenArray & inOperand) :
@@ -9760,7 +9760,7 @@ GGS_SortedToken UpEnumerator_SortedTokenArray::current (LOCATION_ARGS) const {
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Map type @LexicalExplicitTokenListMapMap
+//  Map type LexicalExplicitTokenListMapMap
 //--------------------------------------------------------------------------------------------------
 
 #include "GenericMapRoot.h"
@@ -10093,7 +10093,7 @@ void GGS_LexicalExplicitTokenListMapMap::setter_setMShouldBeGeneratedForKey (GGS
   }
 }
 //--------------------------------------------------------------------------------------------------
-//  Down Enumerator for @LexicalExplicitTokenListMapMap
+//  Down Enumerator for LexicalExplicitTokenListMapMap
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator_LexicalExplicitTokenListMapMap::DownEnumerator_LexicalExplicitTokenListMapMap (const GGS_LexicalExplicitTokenListMapMap & inMap) :
@@ -10133,7 +10133,7 @@ GGS_Bool DownEnumerator_LexicalExplicitTokenListMapMap::current_mShouldBeGenerat
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Up Enumerator for @LexicalExplicitTokenListMapMap
+//  Up Enumerator for LexicalExplicitTokenListMapMap
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator_LexicalExplicitTokenListMapMap::UpEnumerator_LexicalExplicitTokenListMapMap (const GGS_LexicalExplicitTokenListMapMap & inMap) :
@@ -10174,7 +10174,7 @@ GGS_Bool UpEnumerator_LexicalExplicitTokenListMapMap::current_mShouldBeGenerated
 
 
 //--------------------------------------------------------------------------------------------------
-//  Map type @LexicalMessageMap
+//  Map type LexicalMessageMap
 //--------------------------------------------------------------------------------------------------
 
 #include "GenericMapRoot.h"
@@ -10527,7 +10527,7 @@ void GGS_LexicalMessageMap::setter_setMMessageIsUsedForKey (GGS_Bool inValue,
   }
 }
 //--------------------------------------------------------------------------------------------------
-//  Down Enumerator for @LexicalMessageMap
+//  Down Enumerator for LexicalMessageMap
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator_LexicalMessageMap::DownEnumerator_LexicalMessageMap (const GGS_LexicalMessageMap & inMap) :
@@ -10561,7 +10561,7 @@ GGS_Bool DownEnumerator_LexicalMessageMap::current_mMessageIsUsed (LOCATION_ARGS
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Up Enumerator for @LexicalMessageMap
+//  Up Enumerator for LexicalMessageMap
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator_LexicalMessageMap::UpEnumerator_LexicalMessageMap (const GGS_LexicalMessageMap & inMap) :
@@ -10596,7 +10596,7 @@ GGS_Bool UpEnumerator_LexicalMessageMap::current_mMessageIsUsed (LOCATION_ARGS) 
 
 
 //--------------------------------------------------------------------------------------------------
-//  Enum @LexicalArgumentModeAST (no associated value)
+//  Enum LexicalArgumentModeAST (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 GGS_LexicalArgumentModeAST::GGS_LexicalArgumentModeAST (void) :
@@ -10663,7 +10663,7 @@ ComparisonResult GGS_LexicalArgumentModeAST::objectCompare (const GGS_LexicalArg
 
 
 //--------------------------------------------------------------------------------------------------
-//  Enum @LexicalTypeEnum (no associated value)
+//  Enum LexicalTypeEnum (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 GGS_LexicalTypeEnum::GGS_LexicalTypeEnum (void) :
@@ -10851,13 +10851,13 @@ GGS_String GGS_LexicalFunctionFormalArgumentAST::getter_description (UNUSED_LOCA
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@LexicalFunctionFormalArgumentAST" ;
+    s = "LexicalFunctionFormalArgumentAST" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_LexicalFunctionFormalArgumentAST_5D_' array
+//Class for element of '_5B_LexicalFunctionFormalArgumentAST_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_LexicalFunctionFormalArgumentAST_5D_::GGS__5B_LexicalFunctionFormalArgumentAST_5D_ (void) :
@@ -11234,7 +11234,7 @@ void GGS__5B_LexicalFunctionFormalArgumentAST_5D_::writeSubscript__3F_ (const GG
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_LexicalFunctionFormalArgumentAST_5D_
+// Down Enumerator for _5B_LexicalFunctionFormalArgumentAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_LexicalFunctionFormalArgumentAST_5D_::DownEnumerator__5B_LexicalFunctionFormalArgumentAST_5D_ (const GGS__5B_LexicalFunctionFormalArgumentAST_5D_ & inOperand) :
@@ -11249,7 +11249,7 @@ GGS_LexicalFunctionFormalArgumentAST DownEnumerator__5B_LexicalFunctionFormalArg
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_LexicalFunctionFormalArgumentAST_5D_
+// Up Enumerator for _5B_LexicalFunctionFormalArgumentAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_LexicalFunctionFormalArgumentAST_5D_::UpEnumerator__5B_LexicalFunctionFormalArgumentAST_5D_ (const GGS__5B_LexicalFunctionFormalArgumentAST_5D_ & inOperand) :
@@ -11264,7 +11264,7 @@ GGS_LexicalFunctionFormalArgumentAST UpEnumerator__5B_LexicalFunctionFormalArgum
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Map type @LexicalFunctionMap
+//  Map type LexicalFunctionMap
 //--------------------------------------------------------------------------------------------------
 
 #include "GenericMapRoot.h"
@@ -11572,7 +11572,7 @@ void GGS_LexicalFunctionMap::setter_setMReturnedLexicalTypeForKey (GGS_LexicalTy
   }
 }
 //--------------------------------------------------------------------------------------------------
-//  Down Enumerator for @LexicalFunctionMap
+//  Down Enumerator for LexicalFunctionMap
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator_LexicalFunctionMap::DownEnumerator_LexicalFunctionMap (const GGS_LexicalFunctionMap & inMap) :
@@ -11606,7 +11606,7 @@ GGS_LexicalTypeEnum DownEnumerator_LexicalFunctionMap::current_mReturnedLexicalT
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Up Enumerator for @LexicalFunctionMap
+//  Up Enumerator for LexicalFunctionMap
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator_LexicalFunctionMap::UpEnumerator_LexicalFunctionMap (const GGS_LexicalFunctionMap & inMap) :
@@ -11641,7 +11641,7 @@ GGS_LexicalTypeEnum UpEnumerator_LexicalFunctionMap::current_mReturnedLexicalTyp
 
 
 //--------------------------------------------------------------------------------------------------
-//  Map type @LexicalTagMap
+//  Map type LexicalTagMap
 //--------------------------------------------------------------------------------------------------
 
 #include "GenericMapRoot.h"
@@ -11945,7 +11945,7 @@ void GGS_LexicalTagMap::method_searchKey (GGS_LocatedString inLKey,
   }
 }
 //--------------------------------------------------------------------------------------------------
-//  Down Enumerator for @LexicalTagMap
+//  Down Enumerator for LexicalTagMap
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator_LexicalTagMap::DownEnumerator_LexicalTagMap (const GGS_LexicalTagMap & inMap) :
@@ -11967,7 +11967,7 @@ GGS_LocatedString DownEnumerator_LexicalTagMap::current_lkey (LOCATION_ARGS) con
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Up Enumerator for @LexicalTagMap
+//  Up Enumerator for LexicalTagMap
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator_LexicalTagMap::UpEnumerator_LexicalTagMap (const GGS_LexicalTagMap & inMap) :
@@ -11990,7 +11990,7 @@ GGS_LocatedString UpEnumerator_LexicalTagMap::current_lkey (LOCATION_ARGS) const
 
 
 //--------------------------------------------------------------------------------------------------
-//  Map type @LexicalRoutineMap
+//  Map type LexicalRoutineMap
 //--------------------------------------------------------------------------------------------------
 
 #include "GenericMapRoot.h"
@@ -12323,7 +12323,7 @@ void GGS_LexicalRoutineMap::setter_setTokenArgumentForKey (GGS_Bool inValue,
   }
 }
 //--------------------------------------------------------------------------------------------------
-//  Down Enumerator for @LexicalRoutineMap
+//  Down Enumerator for LexicalRoutineMap
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator_LexicalRoutineMap::DownEnumerator_LexicalRoutineMap (const GGS_LexicalRoutineMap & inMap) :
@@ -12363,7 +12363,7 @@ GGS_Bool DownEnumerator_LexicalRoutineMap::current_tokenArgument (LOCATION_ARGS)
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Up Enumerator for @LexicalRoutineMap
+//  Up Enumerator for LexicalRoutineMap
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator_LexicalRoutineMap::UpEnumerator_LexicalRoutineMap (const GGS_LexicalRoutineMap & inMap) :
@@ -12404,7 +12404,7 @@ GGS_Bool UpEnumerator_LexicalRoutineMap::current_tokenArgument (LOCATION_ARGS) c
 
 
 //--------------------------------------------------------------------------------------------------
-//  Map type @TerminalMap
+//  Map type TerminalMap
 //--------------------------------------------------------------------------------------------------
 
 #include "GenericMapRoot.h"
@@ -12687,7 +12687,7 @@ void GGS_TerminalMap::setter_setMSentAttributeListForKey (GGS__5B_LexicalSentVal
   }
 }
 //--------------------------------------------------------------------------------------------------
-//  Down Enumerator for @TerminalMap
+//  Down Enumerator for TerminalMap
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator_TerminalMap::DownEnumerator_TerminalMap (const GGS_TerminalMap & inMap) :
@@ -12715,7 +12715,7 @@ GGS__5B_LexicalSentValue_5D_ DownEnumerator_TerminalMap::current_mSentAttributeL
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Up Enumerator for @TerminalMap
+//  Up Enumerator for TerminalMap
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator_TerminalMap::UpEnumerator_TerminalMap (const GGS_TerminalMap & inMap) :
@@ -12744,7 +12744,7 @@ GGS__5B_LexicalSentValue_5D_ UpEnumerator_TerminalMap::current_mSentAttributeLis
 
 
 //--------------------------------------------------------------------------------------------------
-//  Map type @LexicalAttributeMap
+//  Map type LexicalAttributeMap
 //--------------------------------------------------------------------------------------------------
 
 #include "GenericMapRoot.h"
@@ -13027,7 +13027,7 @@ void GGS_LexicalAttributeMap::setter_setMLexicalTypeForKey (GGS_LexicalTypeEnum 
   }
 }
 //--------------------------------------------------------------------------------------------------
-//  Down Enumerator for @LexicalAttributeMap
+//  Down Enumerator for LexicalAttributeMap
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator_LexicalAttributeMap::DownEnumerator_LexicalAttributeMap (const GGS_LexicalAttributeMap & inMap) :
@@ -13055,7 +13055,7 @@ GGS_LexicalTypeEnum DownEnumerator_LexicalAttributeMap::current_mLexicalType (LO
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Up Enumerator for @LexicalAttributeMap
+//  Up Enumerator for LexicalAttributeMap
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator_LexicalAttributeMap::UpEnumerator_LexicalAttributeMap (const GGS_LexicalAttributeMap & inMap) :
@@ -13167,7 +13167,7 @@ GGS_String GGS_XCodeGroup::getter_description (UNUSED_LOCATION_ARGS) const {
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@XCodeGroup" ;
+    s = "XCodeGroup" ;
   }
   return GGS_String (s) ;
 }
@@ -13312,7 +13312,7 @@ GGS_String GGS_XCodeToolTarget::getter_description (UNUSED_LOCATION_ARGS) const 
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@XCodeToolTarget" ;
+    s = "XCodeToolTarget" ;
   }
   return GGS_String (s) ;
 }
@@ -13481,7 +13481,7 @@ GGS_String GGS_XCodeAppTarget::getter_description (UNUSED_LOCATION_ARGS) const {
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@XCodeAppTarget" ;
+    s = "XCodeAppTarget" ;
   }
   return GGS_String (s) ;
 }
@@ -13562,13 +13562,13 @@ GGS_String GGS_BuildFile::getter_description (UNUSED_LOCATION_ARGS) const {
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@BuildFile" ;
+    s = "BuildFile" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_XCodeGroup_5D_' array
+//Class for element of '_5B_XCodeGroup_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_XCodeGroup_5D_::GGS__5B_XCodeGroup_5D_ (void) :
@@ -13945,7 +13945,7 @@ void GGS__5B_XCodeGroup_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_XCodeGroup_5D_
+// Down Enumerator for _5B_XCodeGroup_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_XCodeGroup_5D_::DownEnumerator__5B_XCodeGroup_5D_ (const GGS__5B_XCodeGroup_5D_ & inOperand) :
@@ -13960,7 +13960,7 @@ GGS_XCodeGroup DownEnumerator__5B_XCodeGroup_5D_::current (LOCATION_ARGS) const 
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_XCodeGroup_5D_
+// Up Enumerator for _5B_XCodeGroup_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_XCodeGroup_5D_::UpEnumerator__5B_XCodeGroup_5D_ (const GGS__5B_XCodeGroup_5D_ & inOperand) :
@@ -13975,7 +13975,7 @@ GGS_XCodeGroup UpEnumerator__5B_XCodeGroup_5D_::current (LOCATION_ARGS) const {
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_XCodeToolTarget_5D_' array
+//Class for element of '_5B_XCodeToolTarget_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_XCodeToolTarget_5D_::GGS__5B_XCodeToolTarget_5D_ (void) :
@@ -14352,7 +14352,7 @@ void GGS__5B_XCodeToolTarget_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inInd
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_XCodeToolTarget_5D_
+// Down Enumerator for _5B_XCodeToolTarget_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_XCodeToolTarget_5D_::DownEnumerator__5B_XCodeToolTarget_5D_ (const GGS__5B_XCodeToolTarget_5D_ & inOperand) :
@@ -14367,7 +14367,7 @@ GGS_XCodeToolTarget DownEnumerator__5B_XCodeToolTarget_5D_::current (LOCATION_AR
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_XCodeToolTarget_5D_
+// Up Enumerator for _5B_XCodeToolTarget_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_XCodeToolTarget_5D_::UpEnumerator__5B_XCodeToolTarget_5D_ (const GGS__5B_XCodeToolTarget_5D_ & inOperand) :
@@ -14382,7 +14382,7 @@ GGS_XCodeToolTarget UpEnumerator__5B_XCodeToolTarget_5D_::current (LOCATION_ARGS
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_XCodeAppTarget_5D_' array
+//Class for element of '_5B_XCodeAppTarget_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_XCodeAppTarget_5D_::GGS__5B_XCodeAppTarget_5D_ (void) :
@@ -14759,7 +14759,7 @@ void GGS__5B_XCodeAppTarget_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inInde
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_XCodeAppTarget_5D_
+// Down Enumerator for _5B_XCodeAppTarget_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_XCodeAppTarget_5D_::DownEnumerator__5B_XCodeAppTarget_5D_ (const GGS__5B_XCodeAppTarget_5D_ & inOperand) :
@@ -14774,7 +14774,7 @@ GGS_XCodeAppTarget DownEnumerator__5B_XCodeAppTarget_5D_::current (LOCATION_ARGS
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_XCodeAppTarget_5D_
+// Up Enumerator for _5B_XCodeAppTarget_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_XCodeAppTarget_5D_::UpEnumerator__5B_XCodeAppTarget_5D_ (const GGS__5B_XCodeAppTarget_5D_ & inOperand) :
@@ -14789,7 +14789,7 @@ GGS_XCodeAppTarget UpEnumerator__5B_XCodeAppTarget_5D_::current (LOCATION_ARGS) 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_BuildFile_5D_' array
+//Class for element of '_5B_BuildFile_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_BuildFile_5D_::GGS__5B_BuildFile_5D_ (void) :
@@ -15166,7 +15166,7 @@ void GGS__5B_BuildFile_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_BuildFile_5D_
+// Down Enumerator for _5B_BuildFile_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_BuildFile_5D_::DownEnumerator__5B_BuildFile_5D_ (const GGS__5B_BuildFile_5D_ & inOperand) :
@@ -15181,7 +15181,7 @@ GGS_BuildFile DownEnumerator__5B_BuildFile_5D_::current (LOCATION_ARGS) const {
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_BuildFile_5D_
+// Up Enumerator for _5B_BuildFile_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_BuildFile_5D_::UpEnumerator__5B_BuildFile_5D_ (const GGS__5B_BuildFile_5D_ & inOperand) :
@@ -15196,7 +15196,7 @@ GGS_BuildFile UpEnumerator__5B_BuildFile_5D_::current (LOCATION_ARGS) const {
 }
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @[ActualParameterAST].analyzeRoutineArguments
+//   Extension proc [ActualParameterAST].analyzeRoutineArguments
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_analyzeRoutineArguments (const GGS__5B_ActualParameterAST_5D_ inObject,
@@ -15255,7 +15255,7 @@ void extensionMethod_analyzeRoutineArguments (const GGS__5B_ActualParameterAST_5
 
 
 //--------------------------------------------------------------------------------------------------
-//  Abstract extension proc @ActualParameterAST.enterParameterInSemanticContext
+//  Abstract extension proc ActualParameterAST.enterParameterInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_enterParameterInSemanticContext (cPtr_ActualParameterAST * inObject,
@@ -15271,7 +15271,7 @@ void callExtensionMethod_enterParameterInSemanticContext (cPtr_ActualParameterAS
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Abstract extension func @"ActualParameterAST.isCompatibleWith
+//  Abstract extension func "ActualParameterAST.isCompatibleWith
 //--------------------------------------------------------------------------------------------------
 
 GGS_Bool callExtensionGetter_isCompatibleWith (const cPtr_ActualParameterAST * inObject,
@@ -15287,7 +15287,7 @@ GGS_Bool callExtensionGetter_isCompatibleWith (const cPtr_ActualParameterAST * i
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Abstract extension proc @ActualParameterAST.enterInActualOutputParameterList
+//  Abstract extension proc ActualParameterAST.enterInActualOutputParameterList
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_enterInActualOutputParameterList (cPtr_ActualParameterAST * inObject,
@@ -15303,7 +15303,7 @@ void callExtensionMethod_enterInActualOutputParameterList (cPtr_ActualParameterA
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Abstract extension proc @ActualParameterAST.checkAgainstFormalArgument
+//  Abstract extension proc ActualParameterAST.checkAgainstFormalArgument
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_checkAgainstFormalArgument (cPtr_ActualParameterAST * inObject,
@@ -15329,7 +15329,7 @@ void callExtensionMethod_checkAgainstFormalArgument (cPtr_ActualParameterAST * i
 }
 
 //--------------------------------------------------------------------------------------------------
-// @OutputActualParameterAST reference class
+// OutputActualParameterAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_OutputActualParameterAST::objectCompare (const GGS_OutputActualParameterAST & inOperand) const {
@@ -15425,7 +15425,7 @@ GGS_Location GGS_OutputActualParameterAST::readProperty_mEndOfExpressionLocation
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @OutputActualParameterAST class
+//Pointer class for OutputActualParameterAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_OutputActualParameterAST::cPtr_OutputActualParameterAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -15460,7 +15460,7 @@ AbstractStrongPtrClass * cPtr_OutputActualParameterAST::duplicate (Compiler * in
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_UnifiedTypeMapEntry_5D_' array
+//Class for element of '_5B_UnifiedTypeMapEntry_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_UnifiedTypeMapEntry_5D_::GGS__5B_UnifiedTypeMapEntry_5D_ (void) :
@@ -15837,7 +15837,7 @@ void GGS__5B_UnifiedTypeMapEntry_5D_::writeSubscript__3F_ (const GGS_U_33__32_ i
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_UnifiedTypeMapEntry_5D_
+// Down Enumerator for _5B_UnifiedTypeMapEntry_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_UnifiedTypeMapEntry_5D_::DownEnumerator__5B_UnifiedTypeMapEntry_5D_ (const GGS__5B_UnifiedTypeMapEntry_5D_ & inOperand) :
@@ -15852,7 +15852,7 @@ GGS_UnifiedTypeMapEntry DownEnumerator__5B_UnifiedTypeMapEntry_5D_::current (LOC
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_UnifiedTypeMapEntry_5D_
+// Up Enumerator for _5B_UnifiedTypeMapEntry_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_UnifiedTypeMapEntry_5D_::UpEnumerator__5B_UnifiedTypeMapEntry_5D_ (const GGS__5B_UnifiedTypeMapEntry_5D_ & inOperand) :
@@ -15867,7 +15867,7 @@ GGS_UnifiedTypeMapEntry UpEnumerator__5B_UnifiedTypeMapEntry_5D_::current (LOCAT
 }
 
 //--------------------------------------------------------------------------------------------------
-// @OutputInputActualParameterAST reference class
+// OutputInputActualParameterAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_OutputInputActualParameterAST::objectCompare (const GGS_OutputInputActualParameterAST & inOperand) const {
@@ -15963,7 +15963,7 @@ GGS__5B_LocatedString_5D_ GGS_OutputInputActualParameterAST::readProperty_mStruc
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @OutputInputActualParameterAST class
+//Pointer class for OutputInputActualParameterAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_OutputInputActualParameterAST::cPtr_OutputInputActualParameterAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -15998,7 +15998,7 @@ AbstractStrongPtrClass * cPtr_OutputInputActualParameterAST::duplicate (Compiler
 }
 
 //--------------------------------------------------------------------------------------------------
-// @OutputInputJokerParameterAST reference class
+// OutputInputJokerParameterAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_OutputInputJokerParameterAST::objectCompare (const GGS_OutputInputJokerParameterAST & inOperand) const {
@@ -16079,7 +16079,7 @@ GGS_SemanticExpressionAST GGS_OutputInputJokerParameterAST::readProperty_express
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @OutputInputJokerParameterAST class
+//Pointer class for OutputInputJokerParameterAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_OutputInputJokerParameterAST::cPtr_OutputInputJokerParameterAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -16110,7 +16110,7 @@ AbstractStrongPtrClass * cPtr_OutputInputJokerParameterAST::duplicate (Compiler 
 }
 
 //--------------------------------------------------------------------------------------------------
-// @OutputInputSelfParameterAST reference class
+// OutputInputSelfParameterAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_OutputInputSelfParameterAST::objectCompare (const GGS_OutputInputSelfParameterAST & inOperand) const {
@@ -16176,7 +16176,7 @@ GGS_LocatedString GGS_OutputInputSelfParameterAST::readProperty_mActualSelector 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @OutputInputSelfParameterAST class
+//Pointer class for OutputInputSelfParameterAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_OutputInputSelfParameterAST::cPtr_OutputInputSelfParameterAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -16203,7 +16203,7 @@ AbstractStrongPtrClass * cPtr_OutputInputSelfParameterAST::duplicate (Compiler *
 }
 
 //--------------------------------------------------------------------------------------------------
-// @InputActualExistingVariableParameterAST reference class
+// InputActualExistingVariableParameterAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_InputActualExistingVariableParameterAST::objectCompare (const GGS_InputActualExistingVariableParameterAST & inOperand) const {
@@ -16299,7 +16299,7 @@ GGS__5B_LocatedString_5D_ GGS_InputActualExistingVariableParameterAST::readPrope
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @InputActualExistingVariableParameterAST class
+//Pointer class for InputActualExistingVariableParameterAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_InputActualExistingVariableParameterAST::cPtr_InputActualExistingVariableParameterAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -16334,7 +16334,7 @@ AbstractStrongPtrClass * cPtr_InputActualExistingVariableParameterAST::duplicate
 }
 
 //--------------------------------------------------------------------------------------------------
-// @InputActualSelfPropertyParameterAST reference class
+// InputActualSelfPropertyParameterAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_InputActualSelfPropertyParameterAST::objectCompare (const GGS_InputActualSelfPropertyParameterAST & inOperand) const {
@@ -16430,7 +16430,7 @@ GGS__5B_LocatedString_5D_ GGS_InputActualSelfPropertyParameterAST::readProperty_
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @InputActualSelfPropertyParameterAST class
+//Pointer class for InputActualSelfPropertyParameterAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_InputActualSelfPropertyParameterAST::cPtr_InputActualSelfPropertyParameterAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -16465,7 +16465,7 @@ AbstractStrongPtrClass * cPtr_InputActualSelfPropertyParameterAST::duplicate (Co
 }
 
 //--------------------------------------------------------------------------------------------------
-// @InputActualSelfParameterAST reference class
+// InputActualSelfParameterAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_InputActualSelfParameterAST::objectCompare (const GGS_InputActualSelfParameterAST & inOperand) const {
@@ -16561,7 +16561,7 @@ GGS__5B_LocatedString_5D_ GGS_InputActualSelfParameterAST::readProperty_mPoisone
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @InputActualSelfParameterAST class
+//Pointer class for InputActualSelfParameterAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_InputActualSelfParameterAST::cPtr_InputActualSelfParameterAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -16596,7 +16596,7 @@ AbstractStrongPtrClass * cPtr_InputActualSelfParameterAST::duplicate (Compiler *
 }
 
 //--------------------------------------------------------------------------------------------------
-// @InputActualNewVariableParameterAST reference class
+// InputActualNewVariableParameterAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_InputActualNewVariableParameterAST::objectCompare (const GGS_InputActualNewVariableParameterAST & inOperand) const {
@@ -16707,7 +16707,7 @@ GGS__5B_LocatedString_5D_ GGS_InputActualNewVariableParameterAST::readProperty_m
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @InputActualNewVariableParameterAST class
+//Pointer class for InputActualNewVariableParameterAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_InputActualNewVariableParameterAST::cPtr_InputActualNewVariableParameterAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -16746,7 +16746,7 @@ AbstractStrongPtrClass * cPtr_InputActualNewVariableParameterAST::duplicate (Com
 }
 
 //--------------------------------------------------------------------------------------------------
-// @InputActualNewConstantParameterAST reference class
+// InputActualNewConstantParameterAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_InputActualNewConstantParameterAST::objectCompare (const GGS_InputActualNewConstantParameterAST & inOperand) const {
@@ -16872,7 +16872,7 @@ GGS__5B_LocatedString_5D_ GGS_InputActualNewConstantParameterAST::readProperty_m
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @InputActualNewConstantParameterAST class
+//Pointer class for InputActualNewConstantParameterAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_InputActualNewConstantParameterAST::cPtr_InputActualNewConstantParameterAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -16915,7 +16915,7 @@ AbstractStrongPtrClass * cPtr_InputActualNewConstantParameterAST::duplicate (Com
 }
 
 //--------------------------------------------------------------------------------------------------
-// @InputSingleJokerActualParameterAST reference class
+// InputSingleJokerActualParameterAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_InputSingleJokerActualParameterAST::objectCompare (const GGS_InputSingleJokerActualParameterAST & inOperand) const {
@@ -16996,7 +16996,7 @@ GGS__5B_LocatedString_5D_ GGS_InputSingleJokerActualParameterAST::readProperty_m
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @InputSingleJokerActualParameterAST class
+//Pointer class for InputSingleJokerActualParameterAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_InputSingleJokerActualParameterAST::cPtr_InputSingleJokerActualParameterAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -17027,7 +17027,7 @@ AbstractStrongPtrClass * cPtr_InputSingleJokerActualParameterAST::duplicate (Com
 }
 
 //--------------------------------------------------------------------------------------------------
-// @InputJokerActualParameterAST reference class
+// InputJokerActualParameterAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_InputJokerActualParameterAST::objectCompare (const GGS_InputJokerActualParameterAST & inOperand) const {
@@ -17108,7 +17108,7 @@ GGS_U_33__32_ GGS_InputJokerActualParameterAST::readProperty_mJokerIndex (void) 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @InputJokerActualParameterAST class
+//Pointer class for InputJokerActualParameterAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_InputJokerActualParameterAST::cPtr_InputJokerActualParameterAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -17139,7 +17139,7 @@ AbstractStrongPtrClass * cPtr_InputJokerActualParameterAST::duplicate (Compiler 
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Abstract extension proc @AbstractLexicalRuleAST.checkLexicalRule
+//  Abstract extension proc AbstractLexicalRuleAST.checkLexicalRule
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_checkLexicalRule (cPtr_AbstractLexicalRuleAST * inObject,
@@ -17155,7 +17155,7 @@ void callExtensionMethod_checkLexicalRule (cPtr_AbstractLexicalRuleAST * inObjec
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Abstract extension func @"AbstractLexicalRuleAST.generateLexicalRuleCode
+//  Abstract extension func "AbstractLexicalRuleAST.generateLexicalRuleCode
 //--------------------------------------------------------------------------------------------------
 
 GGS_String callExtensionGetter_generateLexicalRuleCode (const cPtr_AbstractLexicalRuleAST * inObject,
@@ -17171,7 +17171,7 @@ GGS_String callExtensionGetter_generateLexicalRuleCode (const cPtr_AbstractLexic
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Abstract extension func @"AbstractLexicalRuleAST.lexicalRuleUsesLoopLocalVar
+//  Abstract extension func "AbstractLexicalRuleAST.lexicalRuleUsesLoopLocalVar
 //--------------------------------------------------------------------------------------------------
 
 GGS_Bool callExtensionGetter_lexicalRuleUsesLoopLocalVar (const cPtr_AbstractLexicalRuleAST * inObject,
@@ -17185,7 +17185,7 @@ GGS_Bool callExtensionGetter_lexicalRuleUsesLoopLocalVar (const cPtr_AbstractLex
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Abstract extension func @"AbstractLexicalRuleAST.generateSwiftCocoaCode
+//  Abstract extension func "AbstractLexicalRuleAST.generateSwiftCocoaCode
 //--------------------------------------------------------------------------------------------------
 
 GGS_String callExtensionGetter_generateSwiftCocoaCode (const cPtr_AbstractLexicalRuleAST * inObject,
@@ -17201,7 +17201,7 @@ GGS_String callExtensionGetter_generateSwiftCocoaCode (const cPtr_AbstractLexica
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Extension Getter @[AbstractLexicalRuleAST].useLoopLocalVar
+//  Extension Getter [AbstractLexicalRuleAST].useLoopLocalVar
 //--------------------------------------------------------------------------------------------------
 
 GGS_Bool extensionGetter_useLoopLocalVar (const GGS__5B_AbstractLexicalRuleAST_5D_ & inObject,
@@ -17210,13 +17210,13 @@ GGS_Bool extensionGetter_useLoopLocalVar (const GGS__5B_AbstractLexicalRuleAST_5
   GGS_Bool result ; // Returned variable
   result = GGS_Bool (false) ;
   const GGS__5B_AbstractLexicalRuleAST_5D_ temp_0 = inObject ;
-  UpEnumerator__5B_AbstractLexicalRuleAST_5D_ enumerator_2118 (temp_0) ;
+  UpEnumerator__5B_AbstractLexicalRuleAST_5D_ enumerator_2117 (temp_0) ;
   bool bool_1 = result.operator_not (SOURCE_FILE ("lexical-abstract-rule.galgas4", 42)).isValidAndTrue () ;
-  if (enumerator_2118.hasCurrentObject () && bool_1) {
-    while (enumerator_2118.hasCurrentObject () && bool_1) {
-      result = callExtensionGetter_lexicalRuleUsesLoopLocalVar ((const cPtr_AbstractLexicalRuleAST *) enumerator_2118.current (HERE).ptr (), inCompiler COMMA_SOURCE_FILE ("lexical-abstract-rule.galgas4", 43)) ;
-      enumerator_2118.gotoNextObject () ;
-      if (enumerator_2118.hasCurrentObject ()) {
+  if (enumerator_2117.hasCurrentObject () && bool_1) {
+    while (enumerator_2117.hasCurrentObject () && bool_1) {
+      result = callExtensionGetter_lexicalRuleUsesLoopLocalVar ((const cPtr_AbstractLexicalRuleAST *) enumerator_2117.current (HERE).ptr (), inCompiler COMMA_SOURCE_FILE ("lexical-abstract-rule.galgas4", 43)) ;
+      enumerator_2117.gotoNextObject () ;
+      if (enumerator_2117.hasCurrentObject ()) {
         bool_1 = result.operator_not (SOURCE_FILE ("lexical-abstract-rule.galgas4", 42)).isValidAndTrue () ;
       }
     }
@@ -17295,7 +17295,7 @@ GGS_String GGS_GuiSimpleAttributeAST::getter_description (UNUSED_LOCATION_ARGS) 
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@GuiSimpleAttributeAST" ;
+    s = "GuiSimpleAttributeAST" ;
   }
   return GGS_String (s) ;
 }
@@ -17376,7 +17376,7 @@ GGS_String GGS_GuiCompoundAttributeAST::getter_description (UNUSED_LOCATION_ARGS
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@GuiCompoundAttributeAST" ;
+    s = "GuiCompoundAttributeAST" ;
   }
   return GGS_String (s) ;
 }
@@ -17449,7 +17449,7 @@ GGS_String GGS_TerminalLabelAST::getter_description (UNUSED_LOCATION_ARGS) const
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@TerminalLabelAST" ;
+    s = "TerminalLabelAST" ;
   }
   return GGS_String (s) ;
 }

@@ -55,7 +55,7 @@ final class AbstractExtensionGetterAST : SemanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func keyRepresentation () -> String {
-    result = "abstract extension func @" + self.mTypeName + " "
+    result = "abstract extension func " + self.mTypeName + " "
            + self.mAbstractExtensionGetterName
   }
 
@@ -70,11 +70,11 @@ final class AbstractExtensionGetterAST : SemanticDeclarationAST {
               ?!_ioExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
               ?!_ioExtensionOverrideDefinitionList : [SemanticDeclarationAST]) {
     let key = LocatedString (
-      "extension func @" + self.mTypeName + " " + self.mAbstractExtensionGetterName,
+      "extension func " + self.mTypeName + " " + self.mAbstractExtensionGetterName,
       self.mAbstractExtensionGetterName.location
     )
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
-    !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: .("@" + self.mTypeName, self.mTypeName.location))
+    !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: self.mTypeName)
   //---
     if not ioExtensionGetterMapForBuildingContext.contains (self.mTypeName.string) then
       !?ioExtensionGetterMapForBuildingContext.insertKey (self.mTypeName, .())
@@ -115,11 +115,11 @@ final class AbstractExtensionGetterAST : SemanticDeclarationAST {
   //--- Check self type is an abstract class
     if not (selfType.definition.typeKind is classType) then
       error self.mAbstractExtensionGetterName
-        : "cannot declare an extension func: '@" + selfType.definition.typeName.string + "' is not a class"
+        : "cannot declare an extension func: '" + selfType.definition.typeName.string + "' is not a class"
       
     elsif selfType.definition.isConcrete then
       error self.mAbstractExtensionGetterName
-        : "cannot declare an abstract extension func: '@" + selfType.definition.typeName.string + "' is not an abstract class"
+        : "cannot declare an abstract extension func: '" + selfType.definition.typeName.string + "' is not an abstract class"
       
     end
   //--- Compute proc signature
@@ -228,7 +228,7 @@ private func abstractExtensionGetterDeclaration (String class_name,
                                                  UnifiedTypeMapEntry return_type) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension func @#(!class_name)#.#(!getter_name)#
+//   Abstract extension func #(!class_name)#.#(!getter_name)#
 //--------------------------------------------------------------------------------------------------
 
 class GGS_#(!return_type.identifierRepresentation)# callExtensionGetter_#(!getter_name.identifierRepresentation)# (#(?^)#const class cPtr_#(!class_name.identifierRepresentation)# * inObject#(
@@ -254,7 +254,7 @@ private func abstractExtensionGetterImplementation (String class_name,
                                                     UnifiedTypeMapEntry return_type) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
-//  Abstract extension func @"#(!class_name)#.#(!getter_name)#
+//  Abstract extension func "#(!class_name)#.#(!getter_name)#
 //--------------------------------------------------------------------------------------------------
 
 GGS_#(!return_type.identifierRepresentation)# callExtensionGetter_#(!getter_name.identifierRepresentation)# (#(?^)#const cPtr_#(!class_name.identifierRepresentation)# * inObject#(

@@ -183,7 +183,7 @@ class GGS__5B_TemplateStringForInstructionEnumeratedObjectAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @AbstractTemplateStringEnumeratedCollectionAST reference class
+// Phase 1: AbstractTemplateStringEnumeratedCollectionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_AbstractTemplateStringEnumeratedCollectionAST : public AC_GALGAS_reference_class {
@@ -220,7 +220,7 @@ class GGS_AbstractTemplateStringEnumeratedCollectionAST : public AC_GALGAS_refer
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TemplateStringForInstructionEnumeratedObjectAST struct
+// Phase 1: TemplateStringForInstructionEnumeratedObjectAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TemplateStringForInstructionEnumeratedObjectAST final {
@@ -464,7 +464,7 @@ class GGS__5B_TemplateStringForInstructionEnumeratedElementAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TemplateStringForInstructionEnumeratedElementAST struct
+// Phase 1: TemplateStringForInstructionEnumeratedElementAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TemplateStringForInstructionEnumeratedElementAST final {
@@ -546,7 +546,7 @@ class GGS_TemplateStringForInstructionEnumeratedElementAST final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @AbstractTemplateStringEnumeratedCollectionAST class
+// Phase 2: pointer class for AbstractTemplateStringEnumeratedCollectionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_AbstractTemplateStringEnumeratedCollectionAST : public AbstractStrongPtrClass {
@@ -585,7 +585,7 @@ class cPtr_AbstractTemplateStringEnumeratedCollectionAST : public AbstractStrong
 
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension proc @AbstractTemplateStringEnumeratedCollectionAST.analyzeEnumeration
+//   Abstract extension proc AbstractTemplateStringEnumeratedCollectionAST.analyzeEnumeration
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_analyzeEnumeration (class cPtr_AbstractTemplateStringEnumeratedCollectionAST * inObject,
@@ -601,7 +601,7 @@ void callExtensionMethod_analyzeEnumeration (class cPtr_AbstractTemplateStringEn
                                              COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TemplateStringEnumeratedCollectionVarInExpAST reference class
+// Phase 1: TemplateStringEnumeratedCollectionVarInExpAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TemplateStringEnumeratedCollectionVarInExpAST : public GGS_AbstractTemplateStringEnumeratedCollectionAST {
@@ -650,7 +650,7 @@ class GGS_TemplateStringEnumeratedCollectionVarInExpAST : public GGS_AbstractTem
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @TemplateStringEnumeratedCollectionVarInExpAST class
+// Phase 2: pointer class for TemplateStringEnumeratedCollectionVarInExpAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_TemplateStringEnumeratedCollectionVarInExpAST : public cPtr_AbstractTemplateStringEnumeratedCollectionAST {
@@ -701,7 +701,7 @@ class cPtr_TemplateStringEnumeratedCollectionVarInExpAST : public cPtr_AbstractT
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@TemplateStringEnumeratedCollectionVarInExpAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "TemplateStringEnumeratedCollectionVarInExpAST" ; }
 
 
 
@@ -709,7 +709,7 @@ class cPtr_TemplateStringEnumeratedCollectionVarInExpAST : public cPtr_AbstractT
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TemplateStringEnumeratedCollectionCstListInExpAST reference class
+// Phase 1: TemplateStringEnumeratedCollectionCstListInExpAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TemplateStringEnumeratedCollectionCstListInExpAST : public GGS_AbstractTemplateStringEnumeratedCollectionAST {
@@ -755,7 +755,7 @@ class GGS_TemplateStringEnumeratedCollectionCstListInExpAST : public GGS_Abstrac
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @TemplateStringEnumeratedCollectionCstListInExpAST class
+// Phase 2: pointer class for TemplateStringEnumeratedCollectionCstListInExpAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_TemplateStringEnumeratedCollectionCstListInExpAST : public cPtr_AbstractTemplateStringEnumeratedCollectionAST {
@@ -803,7 +803,7 @@ class cPtr_TemplateStringEnumeratedCollectionCstListInExpAST : public cPtr_Abstr
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@TemplateStringEnumeratedCollectionCstListInExpAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "TemplateStringEnumeratedCollectionCstListInExpAST" ; }
 
 
 
@@ -984,7 +984,7 @@ class GGS__5B_TemplateStringForInstructionEnumeratedObjectForGeneration_5D_ fina
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TemplateStringForInstructionEnumeratedObjectForGeneration struct
+// Phase 1: TemplateStringForInstructionEnumeratedObjectForGeneration struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TemplateStringForInstructionEnumeratedObjectForGeneration final {
@@ -1066,7 +1066,7 @@ class GGS_TemplateStringForInstructionEnumeratedObjectForGeneration final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TemplateStringForInstructionAST reference class
+// Phase 1: TemplateStringForInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TemplateStringForInstructionAST : public GGS_TemplateStringAbstractInstructionAST {
@@ -1145,7 +1145,7 @@ class GGS_TemplateStringForInstructionAST : public GGS_TemplateStringAbstractIns
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @TemplateStringForInstructionAST class
+// Phase 2: pointer class for TemplateStringForInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_TemplateStringForInstructionAST : public cPtr_TemplateStringAbstractInstructionAST {
@@ -1224,7 +1224,7 @@ class cPtr_TemplateStringForInstructionAST : public cPtr_TemplateStringAbstractI
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@TemplateStringForInstructionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "TemplateStringForInstructionAST" ; }
 
 
 
@@ -1232,7 +1232,7 @@ class cPtr_TemplateStringForInstructionAST : public cPtr_TemplateStringAbstractI
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TemplateStringForInstructionForGeneration reference class
+// Phase 1: TemplateStringForInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TemplateStringForInstructionForGeneration : public GGS_TemplateStringInstructionForGeneration {
@@ -1293,7 +1293,7 @@ class GGS_TemplateStringForInstructionForGeneration : public GGS_TemplateStringI
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @TemplateStringForInstructionForGeneration class
+// Phase 2: pointer class for TemplateStringForInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_TemplateStringForInstructionForGeneration : public cPtr_TemplateStringInstructionForGeneration {
@@ -1351,7 +1351,7 @@ class cPtr_TemplateStringForInstructionForGeneration : public cPtr_TemplateStrin
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@TemplateStringForInstructionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "TemplateStringForInstructionForGeneration" ; }
 
 
 
@@ -1532,7 +1532,7 @@ class GGS__5B_TemplateStringInstructionSwitchBranchAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TemplateStringInstructionSwitchBranchAST struct
+// Phase 1: TemplateStringInstructionSwitchBranchAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TemplateStringInstructionSwitchBranchAST final {
@@ -1798,7 +1798,7 @@ class GGS__5B_TemplateStringInstructionSwitchBranchForGeneration_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TemplateStringInstructionSwitchBranchForGeneration struct
+// Phase 1: TemplateStringInstructionSwitchBranchForGeneration struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TemplateStringInstructionSwitchBranchForGeneration final {
@@ -1891,7 +1891,7 @@ class GGS_TemplateStringInstructionSwitchBranchForGeneration final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @AssociatedValueDescriptor struct
+// Phase 1: AssociatedValueDescriptor struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_AssociatedValueDescriptor final {
@@ -1964,7 +1964,7 @@ class GGS_AssociatedValueDescriptor final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TemplateStringInstructionSwitchAST reference class
+// Phase 1: TemplateStringInstructionSwitchAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TemplateStringInstructionSwitchAST : public GGS_TemplateStringAbstractInstructionAST {
@@ -2010,7 +2010,7 @@ class GGS_TemplateStringInstructionSwitchAST : public GGS_TemplateStringAbstract
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @TemplateStringInstructionSwitchAST class
+// Phase 2: pointer class for TemplateStringInstructionSwitchAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_TemplateStringInstructionSwitchAST : public cPtr_TemplateStringAbstractInstructionAST {
@@ -2056,7 +2056,7 @@ class cPtr_TemplateStringInstructionSwitchAST : public cPtr_TemplateStringAbstra
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@TemplateStringInstructionSwitchAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "TemplateStringInstructionSwitchAST" ; }
 
 
 
@@ -2064,7 +2064,7 @@ class cPtr_TemplateStringInstructionSwitchAST : public cPtr_TemplateStringAbstra
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TemplateStringInstructionSwitchForGeneration reference class
+// Phase 1: TemplateStringInstructionSwitchForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TemplateStringInstructionSwitchForGeneration : public GGS_TemplateStringInstructionForGeneration {
@@ -2110,7 +2110,7 @@ class GGS_TemplateStringInstructionSwitchForGeneration : public GGS_TemplateStri
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @TemplateStringInstructionSwitchForGeneration class
+// Phase 2: pointer class for TemplateStringInstructionSwitchForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_TemplateStringInstructionSwitchForGeneration : public cPtr_TemplateStringInstructionForGeneration {
@@ -2153,7 +2153,7 @@ class cPtr_TemplateStringInstructionSwitchForGeneration : public cPtr_TemplateSt
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@TemplateStringInstructionSwitchForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "TemplateStringInstructionSwitchForGeneration" ; }
 
 
 
@@ -2161,7 +2161,7 @@ class cPtr_TemplateStringInstructionSwitchForGeneration : public cPtr_TemplateSt
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TemplateEmitExpressionAST reference class
+// Phase 1: TemplateEmitExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TemplateEmitExpressionAST : public GGS_TemplateStringAbstractInstructionAST {
@@ -2204,7 +2204,7 @@ class GGS_TemplateEmitExpressionAST : public GGS_TemplateStringAbstractInstructi
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @TemplateEmitExpressionAST class
+// Phase 2: pointer class for TemplateEmitExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_TemplateEmitExpressionAST : public cPtr_TemplateStringAbstractInstructionAST {
@@ -2247,7 +2247,7 @@ class cPtr_TemplateEmitExpressionAST : public cPtr_TemplateStringAbstractInstruc
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@TemplateEmitExpressionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "TemplateEmitExpressionAST" ; }
 
 
 
@@ -2255,7 +2255,7 @@ class cPtr_TemplateEmitExpressionAST : public cPtr_TemplateStringAbstractInstruc
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TemplateEmitExpressionForGeneration reference class
+// Phase 1: TemplateEmitExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TemplateEmitExpressionForGeneration : public GGS_TemplateStringInstructionForGeneration {
@@ -2295,7 +2295,7 @@ class GGS_TemplateEmitExpressionForGeneration : public GGS_TemplateStringInstruc
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @TemplateEmitExpressionForGeneration class
+// Phase 2: pointer class for TemplateEmitExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_TemplateEmitExpressionForGeneration : public cPtr_TemplateStringInstructionForGeneration {
@@ -2332,7 +2332,7 @@ class cPtr_TemplateEmitExpressionForGeneration : public cPtr_TemplateStringInstr
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@TemplateEmitExpressionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "TemplateEmitExpressionForGeneration" ; }
 
 
 
@@ -2340,7 +2340,7 @@ class cPtr_TemplateEmitExpressionForGeneration : public cPtr_TemplateStringInstr
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TemplateStringExpressionAST reference class
+// Phase 1: TemplateStringExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TemplateStringExpressionAST : public GGS_SemanticExpressionAST {
@@ -2386,7 +2386,7 @@ class GGS_TemplateStringExpressionAST : public GGS_SemanticExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @TemplateStringExpressionAST class
+// Phase 2: pointer class for TemplateStringExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_TemplateStringExpressionAST : public cPtr_SemanticExpressionAST {
@@ -2433,7 +2433,7 @@ class cPtr_TemplateStringExpressionAST : public cPtr_SemanticExpressionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@TemplateStringExpressionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "TemplateStringExpressionAST" ; }
 
 
 
@@ -2441,7 +2441,7 @@ class cPtr_TemplateStringExpressionAST : public cPtr_SemanticExpressionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TemplateStringExpressionForGeneration reference class
+// Phase 1: TemplateStringExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TemplateStringExpressionForGeneration : public GGS_SemanticExpressionForGeneration {
@@ -2489,7 +2489,7 @@ class GGS_TemplateStringExpressionForGeneration : public GGS_SemanticExpressionF
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @TemplateStringExpressionForGeneration class
+// Phase 2: pointer class for TemplateStringExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_TemplateStringExpressionForGeneration : public cPtr_SemanticExpressionForGeneration {
@@ -2534,7 +2534,7 @@ class cPtr_TemplateStringExpressionForGeneration : public cPtr_SemanticExpressio
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@TemplateStringExpressionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "TemplateStringExpressionForGeneration" ; }
 
 
 
@@ -2542,7 +2542,7 @@ class cPtr_TemplateStringExpressionForGeneration : public cPtr_SemanticExpressio
 
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension proc @TemplateStringAbstractInstructionAST.enterExpressionInSemanticContext
+//   Abstract extension proc TemplateStringAbstractInstructionAST.enterExpressionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_enterExpressionInSemanticContext (class cPtr_TemplateStringAbstractInstructionAST * inObject,
@@ -2551,7 +2551,7 @@ void callExtensionMethod_enterExpressionInSemanticContext (class cPtr_TemplateSt
                                                            COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension proc @TemplateStringAbstractInstructionAST.templateInstructionAnalysis
+//   Abstract extension proc TemplateStringAbstractInstructionAST.templateInstructionAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_templateInstructionAnalysis (class cPtr_TemplateStringAbstractInstructionAST * inObject,
@@ -2565,7 +2565,7 @@ void callExtensionMethod_templateInstructionAnalysis (class cPtr_TemplateStringA
                                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension proc @TemplateStringInstructionForGeneration.templateCodeGeneration
+//   Abstract extension proc TemplateStringInstructionForGeneration.templateCodeGeneration
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_templateCodeGeneration (class cPtr_TemplateStringInstructionForGeneration * inObject,
@@ -2580,7 +2580,7 @@ void callExtensionMethod_templateCodeGeneration (class cPtr_TemplateStringInstru
                                                  COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @[TemplateStringInstructionForGeneration].generateTemplateCode
+//   Extension proc [TemplateStringInstructionForGeneration].generateTemplateCode
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_generateTemplateCode (const class GGS__5B_TemplateStringInstructionForGeneration_5D_ inObject,
@@ -2595,7 +2595,7 @@ void extensionMethod_generateTemplateCode (const class GGS__5B_TemplateStringIns
                                            COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TemplateStringInstructionAcquireColumnAST reference class
+// Phase 1: TemplateStringInstructionAcquireColumnAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TemplateStringInstructionAcquireColumnAST : public GGS_TemplateStringAbstractInstructionAST {
@@ -2632,7 +2632,7 @@ class GGS_TemplateStringInstructionAcquireColumnAST : public GGS_TemplateStringA
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @TemplateStringInstructionAcquireColumnAST class
+// Phase 2: pointer class for TemplateStringInstructionAcquireColumnAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_TemplateStringInstructionAcquireColumnAST : public cPtr_TemplateStringAbstractInstructionAST {
@@ -2667,7 +2667,7 @@ class cPtr_TemplateStringInstructionAcquireColumnAST : public cPtr_TemplateStrin
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@TemplateStringInstructionAcquireColumnAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "TemplateStringInstructionAcquireColumnAST" ; }
 
 
 
@@ -2675,7 +2675,7 @@ class cPtr_TemplateStringInstructionAcquireColumnAST : public cPtr_TemplateStrin
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TemplateStringInstructionAcquireColumnForGeneration reference class
+// Phase 1: TemplateStringInstructionAcquireColumnForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TemplateStringInstructionAcquireColumnForGeneration : public GGS_TemplateStringInstructionForGeneration {
@@ -2712,7 +2712,7 @@ class GGS_TemplateStringInstructionAcquireColumnForGeneration : public GGS_Templ
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @TemplateStringInstructionAcquireColumnForGeneration class
+// Phase 2: pointer class for TemplateStringInstructionAcquireColumnForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_TemplateStringInstructionAcquireColumnForGeneration : public cPtr_TemplateStringInstructionForGeneration {
@@ -2744,7 +2744,7 @@ class cPtr_TemplateStringInstructionAcquireColumnForGeneration : public cPtr_Tem
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@TemplateStringInstructionAcquireColumnForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "TemplateStringInstructionAcquireColumnForGeneration" ; }
 
 
 
@@ -2752,7 +2752,7 @@ class cPtr_TemplateStringInstructionAcquireColumnForGeneration : public cPtr_Tem
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TemplateStringInstructionApplyColumnAST reference class
+// Phase 1: TemplateStringInstructionApplyColumnAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TemplateStringInstructionApplyColumnAST : public GGS_TemplateStringAbstractInstructionAST {
@@ -2789,7 +2789,7 @@ class GGS_TemplateStringInstructionApplyColumnAST : public GGS_TemplateStringAbs
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @TemplateStringInstructionApplyColumnAST class
+// Phase 2: pointer class for TemplateStringInstructionApplyColumnAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_TemplateStringInstructionApplyColumnAST : public cPtr_TemplateStringAbstractInstructionAST {
@@ -2824,7 +2824,7 @@ class cPtr_TemplateStringInstructionApplyColumnAST : public cPtr_TemplateStringA
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@TemplateStringInstructionApplyColumnAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "TemplateStringInstructionApplyColumnAST" ; }
 
 
 
@@ -2832,7 +2832,7 @@ class cPtr_TemplateStringInstructionApplyColumnAST : public cPtr_TemplateStringA
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TemplateStringInstructionApplyColumnForGeneration reference class
+// Phase 1: TemplateStringInstructionApplyColumnForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TemplateStringInstructionApplyColumnForGeneration : public GGS_TemplateStringInstructionForGeneration {
@@ -2869,7 +2869,7 @@ class GGS_TemplateStringInstructionApplyColumnForGeneration : public GGS_Templat
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @TemplateStringInstructionApplyColumnForGeneration class
+// Phase 2: pointer class for TemplateStringInstructionApplyColumnForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_TemplateStringInstructionApplyColumnForGeneration : public cPtr_TemplateStringInstructionForGeneration {
@@ -2901,7 +2901,7 @@ class cPtr_TemplateStringInstructionApplyColumnForGeneration : public cPtr_Templ
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@TemplateStringInstructionApplyColumnForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "TemplateStringInstructionApplyColumnForGeneration" ; }
 
 
 
@@ -2909,7 +2909,7 @@ class cPtr_TemplateStringInstructionApplyColumnForGeneration : public cPtr_Templ
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TemplateStringIfInstructionAST reference class
+// Phase 1: TemplateStringIfInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TemplateStringIfInstructionAST : public GGS_TemplateStringAbstractInstructionAST {
@@ -2961,7 +2961,7 @@ class GGS_TemplateStringIfInstructionAST : public GGS_TemplateStringAbstractInst
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @TemplateStringIfInstructionAST class
+// Phase 2: pointer class for TemplateStringIfInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_TemplateStringIfInstructionAST : public cPtr_TemplateStringAbstractInstructionAST {
@@ -3013,7 +3013,7 @@ class cPtr_TemplateStringIfInstructionAST : public cPtr_TemplateStringAbstractIn
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@TemplateStringIfInstructionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "TemplateStringIfInstructionAST" ; }
 
 
 
@@ -3021,7 +3021,7 @@ class cPtr_TemplateStringIfInstructionAST : public cPtr_TemplateStringAbstractIn
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TemplateStringIfInstructionForGeneration reference class
+// Phase 1: TemplateStringIfInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TemplateStringIfInstructionForGeneration : public GGS_TemplateStringInstructionForGeneration {
@@ -3070,7 +3070,7 @@ class GGS_TemplateStringIfInstructionForGeneration : public GGS_TemplateStringIn
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @TemplateStringIfInstructionForGeneration class
+// Phase 2: pointer class for TemplateStringIfInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_TemplateStringIfInstructionForGeneration : public cPtr_TemplateStringInstructionForGeneration {
@@ -3116,7 +3116,7 @@ class cPtr_TemplateStringIfInstructionForGeneration : public cPtr_TemplateString
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@TemplateStringIfInstructionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "TemplateStringIfInstructionForGeneration" ; }
 
 
 
@@ -3124,7 +3124,7 @@ class cPtr_TemplateStringIfInstructionForGeneration : public cPtr_TemplateString
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TemplateStringEmitStringAST reference class
+// Phase 1: TemplateStringEmitStringAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TemplateStringEmitStringAST : public GGS_TemplateStringAbstractInstructionAST {
@@ -3164,7 +3164,7 @@ class GGS_TemplateStringEmitStringAST : public GGS_TemplateStringAbstractInstruc
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @TemplateStringEmitStringAST class
+// Phase 2: pointer class for TemplateStringEmitStringAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_TemplateStringEmitStringAST : public cPtr_TemplateStringAbstractInstructionAST {
@@ -3204,7 +3204,7 @@ class cPtr_TemplateStringEmitStringAST : public cPtr_TemplateStringAbstractInstr
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@TemplateStringEmitStringAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "TemplateStringEmitStringAST" ; }
 
 
 
@@ -3212,7 +3212,7 @@ class cPtr_TemplateStringEmitStringAST : public cPtr_TemplateStringAbstractInstr
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TemplateStringEmitStringForGeneration reference class
+// Phase 1: TemplateStringEmitStringForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TemplateStringEmitStringForGeneration : public GGS_TemplateStringInstructionForGeneration {
@@ -3252,7 +3252,7 @@ class GGS_TemplateStringEmitStringForGeneration : public GGS_TemplateStringInstr
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @TemplateStringEmitStringForGeneration class
+// Phase 2: pointer class for TemplateStringEmitStringForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_TemplateStringEmitStringForGeneration : public cPtr_TemplateStringInstructionForGeneration {
@@ -3289,7 +3289,7 @@ class cPtr_TemplateStringEmitStringForGeneration : public cPtr_TemplateStringIns
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@TemplateStringEmitStringForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "TemplateStringEmitStringForGeneration" ; }
 
 
 
@@ -3297,7 +3297,7 @@ class cPtr_TemplateStringEmitStringForGeneration : public cPtr_TemplateStringIns
 
 
 //--------------------------------------------------------------------------------------------------
-//  Extension func @[FunctionSignatureElement].initializerSignature (as function)
+//  Extension func [FunctionSignatureElement].initializerSignature (as function)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_String extensionGetter_initializerSignature (const class GGS__5B_FunctionSignatureElement_5D_ & inObject,
@@ -3305,7 +3305,7 @@ class GGS_String extensionGetter_initializerSignature (const class GGS__5B_Funct
                                                        COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Extension func @[FunctionSignatureElement].subcriptSignature (as function)
+//  Extension func [FunctionSignatureElement].subcriptSignature (as function)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_String extensionGetter_subcriptSignature (const class GGS__5B_FunctionSignatureElement_5D_ & inObject,
@@ -3313,7 +3313,7 @@ class GGS_String extensionGetter_subcriptSignature (const class GGS__5B_Function
                                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension mutating proc @InitializerMap.enter
+//   Extension mutating proc InitializerMap.enter
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_enter (class GGS_InitializerMap & ioObject,
@@ -3324,7 +3324,7 @@ void extensionSetter_enter (class GGS_InitializerMap & ioObject,
                             COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Extension func @UnifiedTypeMap.typeMapEntryForLKey (as function)
+//  Extension func UnifiedTypeMap.typeMapEntryForLKey (as function)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_UnifiedTypeMapEntry extensionGetter_typeMapEntryForLKey (const class GGS_UnifiedTypeMap & inObject,
@@ -3333,7 +3333,7 @@ class GGS_UnifiedTypeMapEntry extensionGetter_typeMapEntryForLKey (const class G
                                                                    COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Extension func @[FormalInputParameterAST].initializerSignature (as function)
+//  Extension func [FormalInputParameterAST].initializerSignature (as function)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_String extensionGetter_initializerSignature (const class GGS__5B_FormalInputParameterAST_5D_ & inObject,
@@ -3341,7 +3341,7 @@ class GGS_String extensionGetter_initializerSignature (const class GGS__5B_Forma
                                                        COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @OptionalMethodSignatureElement struct
+// Phase 1: OptionalMethodSignatureElement struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_OptionalMethodSignatureElement final {
@@ -3434,7 +3434,7 @@ class GGS_OptionalMethodSignatureElement final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @PropertyInCollectionInitializationAST_some struct
+// Phase 1: PropertyInCollectionInitializationAST_some struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_PropertyInCollectionInitializationAST_5F_some final {
@@ -3559,7 +3559,7 @@ class GGS_PropertyInCollectionInitializationAST_5F_some_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//  Extension func @[TypedProperty].initializerSignature (as function)
+//  Extension func [TypedProperty].initializerSignature (as function)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_String extensionGetter_initializerSignature (const class GGS__5B_TypedProperty_5D_ & inObject,
@@ -3567,7 +3567,7 @@ class GGS_String extensionGetter_initializerSignature (const class GGS__5B_Typed
                                                        COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @AccessControl_fileprivateAccess struct
+// Phase 1: AccessControl_fileprivateAccess struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_AccessControl_5F_fileprivateAccess final {
@@ -3688,7 +3688,7 @@ class GGS_AccessControl_5F_fileprivateAccess_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @AccessControl_fileprivateSetAccess struct
+// Phase 1: AccessControl_fileprivateSetAccess struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_AccessControl_5F_fileprivateSetAccess final {
@@ -3809,7 +3809,7 @@ class GGS_AccessControl_5F_fileprivateSetAccess_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @AccessControl_privateAccess struct
+// Phase 1: AccessControl_privateAccess struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_AccessControl_5F_privateAccess final {
@@ -3930,7 +3930,7 @@ class GGS_AccessControl_5F_privateAccess_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @AccessControl_privateSetAccess struct
+// Phase 1: AccessControl_privateSetAccess struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_AccessControl_5F_privateSetAccess final {
@@ -4051,7 +4051,7 @@ class GGS_AccessControl_5F_privateSetAccess_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @AccessControl_protectedAccess struct
+// Phase 1: AccessControl_protectedAccess struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_AccessControl_5F_protectedAccess final {
@@ -4172,7 +4172,7 @@ class GGS_AccessControl_5F_protectedAccess_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @AccessControl_protectedSetAccess struct
+// Phase 1: AccessControl_protectedSetAccess struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_AccessControl_5F_protectedSetAccess final {
@@ -4293,7 +4293,7 @@ class GGS_AccessControl_5F_protectedSetAccess_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalSendSearchAST struct
+// Phase 1: LexicalSendSearchAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalSendSearchAST final {
@@ -4364,7 +4364,7 @@ class GGS_LexicalSendSearchAST final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension proc @LexicalSendDefaultActionAST.checkLexicalDefaultAction
+//   Abstract extension proc LexicalSendDefaultActionAST.checkLexicalDefaultAction
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_checkLexicalDefaultAction (class cPtr_LexicalSendDefaultActionAST * inObject,
@@ -4373,7 +4373,7 @@ void callExtensionMethod_checkLexicalDefaultAction (class cPtr_LexicalSendDefaul
                                                     COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalSendTerminalByDefaultAST reference class
+// Phase 1: LexicalSendTerminalByDefaultAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalSendTerminalByDefaultAST : public GGS_LexicalSendDefaultActionAST {
@@ -4413,7 +4413,7 @@ class GGS_LexicalSendTerminalByDefaultAST : public GGS_LexicalSendDefaultActionA
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @LexicalSendTerminalByDefaultAST class
+// Phase 2: pointer class for LexicalSendTerminalByDefaultAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_LexicalSendTerminalByDefaultAST : public cPtr_LexicalSendDefaultActionAST {
@@ -4452,7 +4452,7 @@ class cPtr_LexicalSendTerminalByDefaultAST : public cPtr_LexicalSendDefaultActio
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@LexicalSendTerminalByDefaultAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "LexicalSendTerminalByDefaultAST" ; }
 
 
 
@@ -4460,7 +4460,7 @@ class cPtr_LexicalSendTerminalByDefaultAST : public cPtr_LexicalSendDefaultActio
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalErrorByDefaultAST reference class
+// Phase 1: LexicalErrorByDefaultAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalErrorByDefaultAST : public GGS_LexicalSendDefaultActionAST {
@@ -4500,7 +4500,7 @@ class GGS_LexicalErrorByDefaultAST : public GGS_LexicalSendDefaultActionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @LexicalErrorByDefaultAST class
+// Phase 2: pointer class for LexicalErrorByDefaultAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_LexicalErrorByDefaultAST : public cPtr_LexicalSendDefaultActionAST {
@@ -4539,7 +4539,7 @@ class cPtr_LexicalErrorByDefaultAST : public cPtr_LexicalSendDefaultActionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@LexicalErrorByDefaultAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "LexicalErrorByDefaultAST" ; }
 
 
 
@@ -4547,7 +4547,7 @@ class cPtr_LexicalErrorByDefaultAST : public cPtr_LexicalSendDefaultActionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalWhileBranchAST struct
+// Phase 1: LexicalWhileBranchAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalWhileBranchAST final {
@@ -4618,7 +4618,7 @@ class GGS_LexicalWhileBranchAST final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalSelectBranchAST struct
+// Phase 1: LexicalSelectBranchAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalSelectBranchAST final {
@@ -4689,7 +4689,7 @@ class GGS_LexicalSelectBranchAST final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalTypeMap map
+// Phase 1: LexicalTypeMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -4851,7 +4851,7 @@ class GGS_LexicalTypeMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalTypeMap_element struct
+// Phase 1: LexicalTypeMap_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalTypeMap_5F_element final {
@@ -5156,7 +5156,7 @@ class GGS__5B_SyntaxComponentAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SyntaxComponentAST struct
+// Phase 1: SyntaxComponentAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SyntaxComponentAST final {
@@ -5260,7 +5260,7 @@ class GGS_SyntaxComponentAST final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @SemanticInstructionForGeneration.appendSyntaxSignature
+//   Extension proc SemanticInstructionForGeneration.appendSyntaxSignature
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_appendSyntaxSignature (class cPtr_SemanticInstructionForGeneration * inObject,
@@ -5270,7 +5270,7 @@ void callExtensionMethod_appendSyntaxSignature (class cPtr_SemanticInstructionFo
                                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension func @SemanticInstructionForGeneration.compareInstructionSyntaxSignature
+//   Extension func SemanticInstructionForGeneration.compareInstructionSyntaxSignature
 //--------------------------------------------------------------------------------------------------
 
 class GGS_Bool callExtensionGetter_compareInstructionSyntaxSignature (const cPtr_SemanticInstructionForGeneration * inObject,
@@ -5452,7 +5452,7 @@ class GGS__5B_LexicalSendSearchAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalStructuredSendInstructionAST reference class
+// Phase 1: LexicalStructuredSendInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalStructuredSendInstructionAST : public GGS_LexicalInstructionAST {
@@ -5495,7 +5495,7 @@ class GGS_LexicalStructuredSendInstructionAST : public GGS_LexicalInstructionAST
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @LexicalStructuredSendInstructionAST class
+// Phase 2: pointer class for LexicalStructuredSendInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_LexicalStructuredSendInstructionAST : public cPtr_LexicalInstructionAST {
@@ -5543,7 +5543,7 @@ class cPtr_LexicalStructuredSendInstructionAST : public cPtr_LexicalInstructionA
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@LexicalStructuredSendInstructionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "LexicalStructuredSendInstructionAST" ; }
 
 
 
@@ -5724,7 +5724,7 @@ class GGS__5B_AbstractLexicalRoutineActualArgumentAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @AbstractLexicalRoutineActualArgumentAST reference class
+// Phase 1: AbstractLexicalRoutineActualArgumentAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_AbstractLexicalRoutineActualArgumentAST : public AC_GALGAS_reference_class {
@@ -5764,7 +5764,7 @@ class GGS_AbstractLexicalRoutineActualArgumentAST : public AC_GALGAS_reference_c
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @AbstractLexicalRoutineActualArgumentAST class
+// Phase 2: pointer class for AbstractLexicalRoutineActualArgumentAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_AbstractLexicalRoutineActualArgumentAST : public AbstractStrongPtrClass {
@@ -5806,7 +5806,7 @@ class cPtr_AbstractLexicalRoutineActualArgumentAST : public AbstractStrongPtrCla
 
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension proc @AbstractLexicalRoutineActualArgumentAST.checkLexicalRoutineCallArgument
+//   Abstract extension proc AbstractLexicalRoutineActualArgumentAST.checkLexicalRoutineCallArgument
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_checkLexicalRoutineCallArgument (class cPtr_AbstractLexicalRoutineActualArgumentAST * inObject,
@@ -5817,7 +5817,7 @@ void callExtensionMethod_checkLexicalRoutineCallArgument (class cPtr_AbstractLex
                                                           COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension func @AbstractLexicalRoutineActualArgumentAST.generateSwiftCocoaRoutineArgument
+//   Abstract extension func AbstractLexicalRoutineActualArgumentAST.generateSwiftCocoaRoutineArgument
 //--------------------------------------------------------------------------------------------------
 
 class GGS_String callExtensionGetter_generateSwiftCocoaRoutineArgument (const class cPtr_AbstractLexicalRoutineActualArgumentAST * inObject,
@@ -5826,7 +5826,7 @@ class GGS_String callExtensionGetter_generateSwiftCocoaRoutineArgument (const cl
                                                                         COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension func @AbstractLexicalRoutineActualArgumentAST.generateRoutineArgument
+//   Abstract extension func AbstractLexicalRoutineActualArgumentAST.generateRoutineArgument
 //--------------------------------------------------------------------------------------------------
 
 class GGS_String callExtensionGetter_generateRoutineArgument (const class cPtr_AbstractLexicalRoutineActualArgumentAST * inObject,
@@ -5834,7 +5834,7 @@ class GGS_String callExtensionGetter_generateRoutineArgument (const class cPtr_A
                                                               COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalAttributeInputOutputArgumentAST reference class
+// Phase 1: LexicalAttributeInputOutputArgumentAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalAttributeInputOutputArgumentAST : public GGS_AbstractLexicalRoutineActualArgumentAST {
@@ -5875,7 +5875,7 @@ class GGS_LexicalAttributeInputOutputArgumentAST : public GGS_AbstractLexicalRou
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @LexicalAttributeInputOutputArgumentAST class
+// Phase 2: pointer class for LexicalAttributeInputOutputArgumentAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_LexicalAttributeInputOutputArgumentAST : public cPtr_AbstractLexicalRoutineActualArgumentAST {
@@ -5917,7 +5917,7 @@ class cPtr_LexicalAttributeInputOutputArgumentAST : public cPtr_AbstractLexicalR
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@LexicalAttributeInputOutputArgumentAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "LexicalAttributeInputOutputArgumentAST" ; }
 
 
 
@@ -5925,7 +5925,7 @@ class cPtr_LexicalAttributeInputOutputArgumentAST : public cPtr_AbstractLexicalR
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalFormalInputArgumentAST reference class
+// Phase 1: LexicalFormalInputArgumentAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalFormalInputArgumentAST : public GGS_AbstractLexicalRoutineActualArgumentAST {
@@ -5966,7 +5966,7 @@ class GGS_LexicalFormalInputArgumentAST : public GGS_AbstractLexicalRoutineActua
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @LexicalFormalInputArgumentAST class
+// Phase 2: pointer class for LexicalFormalInputArgumentAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_LexicalFormalInputArgumentAST : public cPtr_AbstractLexicalRoutineActualArgumentAST {
@@ -6008,7 +6008,7 @@ class cPtr_LexicalFormalInputArgumentAST : public cPtr_AbstractLexicalRoutineAct
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@LexicalFormalInputArgumentAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "LexicalFormalInputArgumentAST" ; }
 
 
 
@@ -6016,7 +6016,7 @@ class cPtr_LexicalFormalInputArgumentAST : public cPtr_AbstractLexicalRoutineAct
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalRoutineCallInstructionAST reference class
+// Phase 1: LexicalRoutineCallInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalRoutineCallInstructionAST : public GGS_LexicalInstructionAST {
@@ -6062,7 +6062,7 @@ class GGS_LexicalRoutineCallInstructionAST : public GGS_LexicalInstructionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @LexicalRoutineCallInstructionAST class
+// Phase 2: pointer class for LexicalRoutineCallInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_LexicalRoutineCallInstructionAST : public cPtr_LexicalInstructionAST {
@@ -6113,7 +6113,7 @@ class cPtr_LexicalRoutineCallInstructionAST : public cPtr_LexicalInstructionAST 
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@LexicalRoutineCallInstructionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "LexicalRoutineCallInstructionAST" ; }
 
 
 
@@ -6121,7 +6121,7 @@ class cPtr_LexicalRoutineCallInstructionAST : public cPtr_LexicalInstructionAST 
 
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension proc @LexicalInstructionAST.checkLexicalInstruction
+//   Abstract extension proc LexicalInstructionAST.checkLexicalInstruction
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_checkLexicalInstruction (class cPtr_LexicalInstructionAST * inObject,
@@ -6131,7 +6131,7 @@ void callExtensionMethod_checkLexicalInstruction (class cPtr_LexicalInstructionA
                                                   COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension func @LexicalInstructionAST.generateLexicalInstructionCode
+//   Abstract extension func LexicalInstructionAST.generateLexicalInstructionCode
 //--------------------------------------------------------------------------------------------------
 
 class GGS_String callExtensionGetter_generateLexicalInstructionCode (const class cPtr_LexicalInstructionAST * inObject,
@@ -6141,7 +6141,7 @@ class GGS_String callExtensionGetter_generateLexicalInstructionCode (const class
                                                                      COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension func @LexicalInstructionAST.lexicalInstructionUsesLoopLocalVariable
+//   Abstract extension func LexicalInstructionAST.lexicalInstructionUsesLoopLocalVariable
 //--------------------------------------------------------------------------------------------------
 
 class GGS_Bool callExtensionGetter_lexicalInstructionUsesLoopLocalVariable (const class cPtr_LexicalInstructionAST * inObject,
@@ -6149,7 +6149,7 @@ class GGS_Bool callExtensionGetter_lexicalInstructionUsesLoopLocalVariable (cons
                                                                             COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension func @LexicalInstructionAST.generateSwiftInstructionCode
+//   Abstract extension func LexicalInstructionAST.generateSwiftInstructionCode
 //--------------------------------------------------------------------------------------------------
 
 class GGS_String callExtensionGetter_generateSwiftInstructionCode (const class cPtr_LexicalInstructionAST * inObject,
@@ -6159,7 +6159,7 @@ class GGS_String callExtensionGetter_generateSwiftInstructionCode (const class c
                                                                    COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalTagInstructionAST reference class
+// Phase 1: LexicalTagInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalTagInstructionAST : public GGS_LexicalInstructionAST {
@@ -6199,7 +6199,7 @@ class GGS_LexicalTagInstructionAST : public GGS_LexicalInstructionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @LexicalTagInstructionAST class
+// Phase 2: pointer class for LexicalTagInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_LexicalTagInstructionAST : public cPtr_LexicalInstructionAST {
@@ -6244,7 +6244,7 @@ class cPtr_LexicalTagInstructionAST : public cPtr_LexicalInstructionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@LexicalTagInstructionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "LexicalTagInstructionAST" ; }
 
 
 
@@ -6425,7 +6425,7 @@ class GGS__5B_LexicalSelectBranchAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalSelectInstructionAST reference class
+// Phase 1: LexicalSelectInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalSelectInstructionAST : public GGS_LexicalInstructionAST {
@@ -6468,7 +6468,7 @@ class GGS_LexicalSelectInstructionAST : public GGS_LexicalInstructionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @LexicalSelectInstructionAST class
+// Phase 2: pointer class for LexicalSelectInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_LexicalSelectInstructionAST : public cPtr_LexicalInstructionAST {
@@ -6516,7 +6516,7 @@ class cPtr_LexicalSelectInstructionAST : public cPtr_LexicalInstructionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@LexicalSelectInstructionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "LexicalSelectInstructionAST" ; }
 
 
 
@@ -6524,7 +6524,7 @@ class cPtr_LexicalSelectInstructionAST : public cPtr_LexicalInstructionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalSimpleSendInstructionAST reference class
+// Phase 1: LexicalSimpleSendInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalSimpleSendInstructionAST : public GGS_LexicalInstructionAST {
@@ -6564,7 +6564,7 @@ class GGS_LexicalSimpleSendInstructionAST : public GGS_LexicalInstructionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @LexicalSimpleSendInstructionAST class
+// Phase 2: pointer class for LexicalSimpleSendInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_LexicalSimpleSendInstructionAST : public cPtr_LexicalInstructionAST {
@@ -6609,7 +6609,7 @@ class cPtr_LexicalSimpleSendInstructionAST : public cPtr_LexicalInstructionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@LexicalSimpleSendInstructionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "LexicalSimpleSendInstructionAST" ; }
 
 
 
@@ -6617,7 +6617,7 @@ class cPtr_LexicalSimpleSendInstructionAST : public cPtr_LexicalInstructionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalRewindInstructionAST reference class
+// Phase 1: LexicalRewindInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalRewindInstructionAST : public GGS_LexicalInstructionAST {
@@ -6660,7 +6660,7 @@ class GGS_LexicalRewindInstructionAST : public GGS_LexicalInstructionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @LexicalRewindInstructionAST class
+// Phase 2: pointer class for LexicalRewindInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_LexicalRewindInstructionAST : public cPtr_LexicalInstructionAST {
@@ -6708,7 +6708,7 @@ class cPtr_LexicalRewindInstructionAST : public cPtr_LexicalInstructionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@LexicalRewindInstructionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "LexicalRewindInstructionAST" ; }
 
 
 
@@ -6889,7 +6889,7 @@ class GGS__5B_LexicalWhileBranchAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalRepeatInstructionAST reference class
+// Phase 1: LexicalRepeatInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalRepeatInstructionAST : public GGS_LexicalInstructionAST {
@@ -6935,7 +6935,7 @@ class GGS_LexicalRepeatInstructionAST : public GGS_LexicalInstructionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @LexicalRepeatInstructionAST class
+// Phase 2: pointer class for LexicalRepeatInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_LexicalRepeatInstructionAST : public cPtr_LexicalInstructionAST {
@@ -6986,7 +6986,7 @@ class cPtr_LexicalRepeatInstructionAST : public cPtr_LexicalInstructionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@LexicalRepeatInstructionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "LexicalRepeatInstructionAST" ; }
 
 
 
@@ -6994,7 +6994,7 @@ class cPtr_LexicalRepeatInstructionAST : public cPtr_LexicalInstructionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalWarningInstructionAST reference class
+// Phase 1: LexicalWarningInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalWarningInstructionAST : public GGS_LexicalInstructionAST {
@@ -7034,7 +7034,7 @@ class GGS_LexicalWarningInstructionAST : public GGS_LexicalInstructionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @LexicalWarningInstructionAST class
+// Phase 2: pointer class for LexicalWarningInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_LexicalWarningInstructionAST : public cPtr_LexicalInstructionAST {
@@ -7079,7 +7079,7 @@ class cPtr_LexicalWarningInstructionAST : public cPtr_LexicalInstructionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@LexicalWarningInstructionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "LexicalWarningInstructionAST" ; }
 
 
 
@@ -7087,7 +7087,7 @@ class cPtr_LexicalWarningInstructionAST : public cPtr_LexicalInstructionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalDropInstructionAST reference class
+// Phase 1: LexicalDropInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalDropInstructionAST : public GGS_LexicalInstructionAST {
@@ -7127,7 +7127,7 @@ class GGS_LexicalDropInstructionAST : public GGS_LexicalInstructionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @LexicalDropInstructionAST class
+// Phase 2: pointer class for LexicalDropInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_LexicalDropInstructionAST : public cPtr_LexicalInstructionAST {
@@ -7172,7 +7172,7 @@ class cPtr_LexicalDropInstructionAST : public cPtr_LexicalInstructionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@LexicalDropInstructionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "LexicalDropInstructionAST" ; }
 
 
 
@@ -7180,7 +7180,7 @@ class cPtr_LexicalDropInstructionAST : public cPtr_LexicalInstructionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalErrorInstructionAST reference class
+// Phase 1: LexicalErrorInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalErrorInstructionAST : public GGS_LexicalInstructionAST {
@@ -7220,7 +7220,7 @@ class GGS_LexicalErrorInstructionAST : public GGS_LexicalInstructionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @LexicalErrorInstructionAST class
+// Phase 2: pointer class for LexicalErrorInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_LexicalErrorInstructionAST : public cPtr_LexicalInstructionAST {
@@ -7265,7 +7265,7 @@ class cPtr_LexicalErrorInstructionAST : public cPtr_LexicalInstructionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@LexicalErrorInstructionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "LexicalErrorInstructionAST" ; }
 
 
 
@@ -7273,7 +7273,7 @@ class cPtr_LexicalErrorInstructionAST : public cPtr_LexicalInstructionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-//  Extension func @Location.sourceFile (as function)
+//  Extension func Location.sourceFile (as function)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_String extensionGetter_sourceFile (const class GGS_Location & inObject,
@@ -7281,7 +7281,7 @@ class GGS_String extensionGetter_sourceFile (const class GGS_Location & inObject
                                              COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Extension func @Location.commaSourceFile (as function)
+//  Extension func Location.commaSourceFile (as function)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_String extensionGetter_commaSourceFile (const class GGS_Location & inObject,
@@ -7289,7 +7289,7 @@ class GGS_String extensionGetter_commaSourceFile (const class GGS_Location & inO
                                                   COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @[SemanticInstructionAST].enterInstructionListInSemanticContext
+//   Extension proc [SemanticInstructionAST].enterInstructionListInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_enterInstructionListInSemanticContext (const class GGS__5B_SemanticInstructionAST_5D_ inObject,
@@ -7298,7 +7298,7 @@ void extensionMethod_enterInstructionListInSemanticContext (const class GGS__5B_
                                                             COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension proc @SemanticInstructionAST.enterInstructionInSemanticContext
+//   Abstract extension proc SemanticInstructionAST.enterInstructionInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_enterInstructionInSemanticContext (class cPtr_SemanticInstructionAST * inObject,
@@ -7307,7 +7307,7 @@ void callExtensionMethod_enterInstructionInSemanticContext (class cPtr_SemanticI
                                                             COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @GrammarLabelMap map
+// Phase 1: GrammarLabelMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -7469,7 +7469,7 @@ class GGS_GrammarLabelMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @GrammarLabelMap_element struct
+// Phase 1: GrammarLabelMap_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_GrammarLabelMap_5F_element final {
@@ -7601,7 +7601,7 @@ class GGS_GrammarLabelMap_5F_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @GrammarMap_element struct
+// Phase 1: GrammarMap_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_GrammarMap_5F_element final {
@@ -7755,7 +7755,7 @@ class GGS_GrammarMap_5F_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @FunctionMap_element struct
+// Phase 1: FunctionMap_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_FunctionMap_5F_element final {
@@ -7909,7 +7909,7 @@ class GGS_FunctionMap_5F_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexiqueComponentMapForSemanticAnalysis_element struct
+// Phase 1: LexiqueComponentMapForSemanticAnalysis_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexiqueComponentMapForSemanticAnalysis_5F_element final {
@@ -8085,7 +8085,7 @@ class GGS_LexiqueComponentMapForSemanticAnalysis_5F_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SyntaxComponentMap_element struct
+// Phase 1: SyntaxComponentMap_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SyntaxComponentMap_5F_element final {
@@ -8250,7 +8250,7 @@ class GGS_SyntaxComponentMap_5F_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @GlobalConstantMap_element struct
+// Phase 1: GlobalConstantMap_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_GlobalConstantMap_5F_element final {
@@ -8393,7 +8393,7 @@ class GGS_GlobalConstantMap_5F_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @WrapperDirectoryMap map
+// Phase 1: WrapperDirectoryMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -8575,7 +8575,7 @@ class GGS_WrapperDirectoryMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @WrapperFileMap map
+// Phase 1: WrapperFileMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -8767,7 +8767,7 @@ class GGS_WrapperFileMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @FilewrapperMap_element struct
+// Phase 1: FilewrapperMap_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_FilewrapperMap_5F_element final {
@@ -8943,7 +8943,7 @@ class GGS_FilewrapperMap_5F_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ExtensionInitializerMapForType map
+// Phase 1: ExtensionInitializerMapForType map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -9100,7 +9100,7 @@ class GGS_ExtensionInitializerMapForType final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ExtensionInitializerMapForType_element struct
+// Phase 1: ExtensionInitializerMapForType_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ExtensionInitializerMapForType_5F_element final {
@@ -9232,7 +9232,7 @@ class GGS_ExtensionInitializerMapForType_5F_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ExtensionInitializerForBuildingContext_element struct
+// Phase 1: ExtensionInitializerForBuildingContext_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ExtensionInitializerForBuildingContext_5F_element final {
@@ -9364,7 +9364,7 @@ class GGS_ExtensionInitializerForBuildingContext_5F_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ExtensionMethodMapForType map
+// Phase 1: ExtensionMethodMapForType map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -9530,7 +9530,7 @@ class GGS_ExtensionMethodMapForType final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ExtensionMethodMapForType_element struct
+// Phase 1: ExtensionMethodMapForType_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ExtensionMethodMapForType_5F_element final {
@@ -9673,7 +9673,7 @@ class GGS_ExtensionMethodMapForType_5F_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ExtensionMethodMapForBuildingContext_element struct
+// Phase 1: ExtensionMethodMapForBuildingContext_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ExtensionMethodMapForBuildingContext_5F_element final {
@@ -9805,7 +9805,7 @@ class GGS_ExtensionMethodMapForBuildingContext_5F_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ExtensionSetterMapForType map
+// Phase 1: ExtensionSetterMapForType map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -9962,7 +9962,7 @@ class GGS_ExtensionSetterMapForType final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ExtensionSetterMapForType_element struct
+// Phase 1: ExtensionSetterMapForType_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ExtensionSetterMapForType_5F_element final {
@@ -10094,7 +10094,7 @@ class GGS_ExtensionSetterMapForType_5F_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ExtensionSetterMapForBuildingContext_element struct
+// Phase 1: ExtensionSetterMapForBuildingContext_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ExtensionSetterMapForBuildingContext_5F_element final {
@@ -10226,7 +10226,7 @@ class GGS_ExtensionSetterMapForBuildingContext_5F_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ExtensionGetterMapForType map
+// Phase 1: ExtensionGetterMapForType map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -10401,7 +10401,7 @@ class GGS_ExtensionGetterMapForType final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ExtensionGetterMapForType_element struct
+// Phase 1: ExtensionGetterMapForType_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ExtensionGetterMapForType_5F_element final {
@@ -10555,7 +10555,7 @@ class GGS_ExtensionGetterMapForType_5F_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ExtensionGetterMapForBuildingContext_element struct
+// Phase 1: ExtensionGetterMapForBuildingContext_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ExtensionGetterMapForBuildingContext_5F_element final {

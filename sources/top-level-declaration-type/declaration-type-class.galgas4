@@ -48,13 +48,13 @@ syntax extension galgas4Syntax {
       finalClass = false
     end
     $class$
-    $@type$ (?let className : LocatedString) indexing (classDefinition)
+    $TypeName$ (?let className : LocatedString) indexing (classDefinition)
     let superClassName : LocatedString // Empty if no super class
     select
       superClassName = "".nowhere
     or
       $:$
-      $@type$ (? superClassName) indexing (classReferencedAsSuperClass)
+      $TypeName$ (? superClassName) indexing (classReferencedAsSuperClass)
     end
     let generateInSeparateFile : Bool
     select
@@ -90,7 +90,7 @@ syntax extension galgas4Syntax {
 }
 
 //--------------------------------------------------------------------------------------------------
-//! @classDeclarationAST
+//! classDeclarationAST
 //--------------------------------------------------------------------------------------------------
 
 final class ClassDeclarationAST : SemanticDeclarationAST {
@@ -120,7 +120,7 @@ final class ClassDeclarationAST : SemanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func keyRepresentation () -> String {
-    result = "class @" + self.mClassTypeName
+    result = "class " + self.mClassTypeName
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -133,18 +133,18 @@ final class ClassDeclarationAST : SemanticDeclarationAST {
             ?!_ioExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
             ?!_ioExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
             ?!_ioExtensionOverrideDefinitionList : [SemanticDeclarationAST]) {
-    let key = LocatedString ("@" + self.mClassTypeName, self.mClassTypeName.location)
+    let key = self.mClassTypeName
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   //--- Add edge from super class
     if self.mSuperClassName.string != "" then
       !?ioSemanticTypePrecedenceGraph.addEdge (
         !from: key,
-        !to: .("@" + self.mSuperClassName, self.mSuperClassName.location)
+        !to: self.mSuperClassName
       )
     end
   //--- Add edge from property types, note type if optional type
     for property in self.mPropertyList do
-      let propertyKey = LocatedString ("@" + property.typeName, self.mSuperClassName.location)
+      let propertyKey = LocatedString (property.typeName, self.mSuperClassName.location)
       if property.typeName.string.lastCharacter == '?' then
         !?ioSemanticTypePrecedenceGraph.noteNode (propertyKey)
       else
@@ -186,10 +186,10 @@ final class ClassDeclarationAST : SemanticDeclarationAST {
       generateHeaderInSeparateFile = superTypeDefinition.generateHeaderInSeparateFile
     //---
       if not (superTypeDefinition.typeKind is classType) then
-        error self.mSuperClassName : "the @" + self.mSuperClassName + " should be a class type"
+        error self.mSuperClassName : "the " + self.mSuperClassName + " should be a class type"
       end
       if superTypeDefinition.isFinal then
-        error self.mSuperClassName : "cannot inherit from the @" + self.mSuperClassName + " final class"
+        error self.mSuperClassName : "cannot inherit from the " + self.mSuperClassName + " final class"
       end
     //--- Mark all setters as inherited
       setterMap = .()
@@ -491,7 +491,7 @@ final class ClassDeclarationAST : SemanticDeclarationAST {
 }
 
 //--------------------------------------------------------------------------------------------------
-//! @classTypeForGeneration
+//! classTypeForGeneration
 //--------------------------------------------------------------------------------------------------
 
 final class ClassTypeForGeneration : SemanticTypeForGeneration {
@@ -738,7 +738,7 @@ private func referenceClassTypeHeader1 (String type_identifier,
                                         [TypedProperty] current_property_list) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
-//#(!" Phase 1: @" + type_identifier)# reference class
+//#(!" Phase 1: " + type_identifier)# reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_#(!type_identifier)# : public #(
@@ -775,7 +775,7 @@ private func referenceClassTypeHeader2part1 (String type_name,
                                              InitializerMap initializer_map) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
-//#(!" Phase 2: pointer class for @" + type_name + " class")#
+//#(!" Phase 2: pointer class for " + type_name + " class")#
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_#(!type_identifier)# : public #(if super_type_identifier == "" then)#AbstractStrongPtrClass#(else)#cPtr_#(!super_type_identifier end)# {
@@ -847,7 +847,7 @@ private func referenceClassTypeHeader2part2 (String type_name,
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@#(!type_name)#" ; }
+  public: virtual const char * internalDescription (void) const override { return "#(!type_name)#" ; }
 
 #(end
 )#
@@ -873,7 +873,7 @@ private func referenceClassTypeSpecificImplementation (String type_name,
                                                        ?Bool clonable) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
-//#(!" @" + type_identifier)# reference class
+//#(!" " + type_identifier)# reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_#(!type_identifier)#::objectCompare (const GGS_#(!type_identifier)# & inOperand) const {
@@ -993,7 +993,7 @@ void GGS_#(!type_identifier)#::setProperty_#(!property.name.string.identifierRep
 end
 
 )#//--------------------------------------------------------------------------------------------------
-//#(!"Pointer class for @" + type_name + " class")#
+//#(!"Pointer class for " + type_name + " class")#
 //--------------------------------------------------------------------------------------------------
 
 #(if initializer_argument_list.count != 0 then

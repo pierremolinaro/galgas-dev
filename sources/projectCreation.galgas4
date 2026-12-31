@@ -155,7 +155,7 @@ lexique #(!project_name)#_lexique {
 //   Identifiers and keywords
 //-----------------------------------------------------------------------------------------------------------------------
 
-var @String tokenString
+var tokenString : String
 
 case $identifier$ ! tokenString #errorMessage "an identifier"
 
@@ -177,7 +177,7 @@ rule 'a'->'z' |  'A'->'Z' {
 //   Literal decimal integers
 //-----------------------------------------------------------------------------------------------------------------------
 
-var @U32 uint32value
+var uint32value : U32
 case $integer$ !uint32value style integerStyle #errorMessage "a 32-bit unsigned decimal number"
 
 #errorMessage decimalNumberTooLarge : "decimal number too large"
@@ -256,7 +256,7 @@ rule '\\u{1}' -> ' ' {
 private func projectCreation_program () -> String {
   result = """
 
-proc buildProject (?sourceFilePath: @String _inSourcePath) {
+proc buildProject (?sourceFilePath: _inSourcePath : String) {
 
 }
 

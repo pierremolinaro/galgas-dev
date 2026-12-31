@@ -180,7 +180,7 @@ final class TemplateStringInstructionSwitchAST : TemplateStringAbstractInstructi
               for descriptor in associatedTypeList, associatedValue in templateInstructionSwitchBranch.associatedValuesExtraction do (idx)
                 if associatedValue.mExtractedValueTypeName.string != "" then // Explicit type ?
                   if descriptor.type.definition.typeName.string != associatedValue.mExtractedValueTypeName.string then
-                    error associatedValue.mExtractedValueTypeName : "the required type is '@" + descriptor.type.definition.typeName.string + "'"
+                    error associatedValue.mExtractedValueTypeName : "the required type is '" + descriptor.type.definition.typeName.string + "'"
                   end
                 end
                 let cppName = "extractedValue_" + associatedValue.mExtractedValueName.location.startLocationIndex
@@ -211,7 +211,7 @@ final class TemplateStringInstructionSwitchAST : TemplateStringAbstractInstructi
             end
           else
             error constantName
-            : "'" + constantName + "' is not a constant of '@"
+            : "'" + constantName + "' is not a constant of '"
             + switchExpression.mResultType.definition.typeName.string + "' enumeration type"
           end
         end

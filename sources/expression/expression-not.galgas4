@@ -28,24 +28,6 @@ final class NotExpressionAST : SemanticExpressionAST {
 //! SYNTAX
 //--------------------------------------------------------------------------------------------------
 
-//syntax extension galgas3ExpressionSyntax {
-//
-//  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-//
-//  rule <factor_ggs3> (?!@galgasDeclarationAST ioDeclarations,
-//                     !@semanticExpressionAST outExpression ) {
-//    let operatorLocation = @Location.here
-//    $not$
-//    <factor_ggs3> (!?ioDeclarations, ?outExpression)
-//    outExpression = @notExpressionAST (!operatorLocation, outExpression)
-//  }
-//
-//  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-//
-//}
-
-//--------------------------------------------------------------------------------------------------
-
 syntax extension galgas4Syntax {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -100,7 +82,7 @@ override proc NotExpressionAST.analyzeSemanticExpression
     outExpression = TrueExpressionForGeneration (inAnalysisContext.predefinedTypes.mBoolType, self.mOperatorLocation)
   elsif not type.definition.features.contains (.prefixNotOperator) then
     error self.mOperatorLocation
-    : "operand type is '@" + type.definition.typeName.string + "' and does not support the 'not' operator"
+    : "operand type is '" + type.definition.typeName.string + "' and does not support the 'not' operator"
     spoil outExpression
   else
   //--- Generate expression

@@ -67,13 +67,13 @@ GGS_String GGS_LexicalAttributeAST::getter_description (UNUSED_LOCATION_ARGS) co
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@LexicalAttributeAST" ;
+    s = "LexicalAttributeAST" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_TerminalDeclarationAST_5D_' array
+//Class for element of '_5B_TerminalDeclarationAST_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_TerminalDeclarationAST_5D_::GGS__5B_TerminalDeclarationAST_5D_ (void) :
@@ -450,7 +450,7 @@ void GGS__5B_TerminalDeclarationAST_5D_::writeSubscript__3F_ (const GGS_U_33__32
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_TerminalDeclarationAST_5D_
+// Down Enumerator for _5B_TerminalDeclarationAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_TerminalDeclarationAST_5D_::DownEnumerator__5B_TerminalDeclarationAST_5D_ (const GGS__5B_TerminalDeclarationAST_5D_ & inOperand) :
@@ -465,7 +465,7 @@ GGS_TerminalDeclarationAST DownEnumerator__5B_TerminalDeclarationAST_5D_::curren
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_TerminalDeclarationAST_5D_
+// Up Enumerator for _5B_TerminalDeclarationAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_TerminalDeclarationAST_5D_::UpEnumerator__5B_TerminalDeclarationAST_5D_ (const GGS__5B_TerminalDeclarationAST_5D_ & inOperand) :
@@ -480,7 +480,7 @@ GGS_TerminalDeclarationAST UpEnumerator__5B_TerminalDeclarationAST_5D_::current 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_LexicalMessageDeclarationAST_5D_' array
+//Class for element of '_5B_LexicalMessageDeclarationAST_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_LexicalMessageDeclarationAST_5D_::GGS__5B_LexicalMessageDeclarationAST_5D_ (void) :
@@ -857,7 +857,7 @@ void GGS__5B_LexicalMessageDeclarationAST_5D_::writeSubscript__3F_ (const GGS_U_
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_LexicalMessageDeclarationAST_5D_
+// Down Enumerator for _5B_LexicalMessageDeclarationAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_LexicalMessageDeclarationAST_5D_::DownEnumerator__5B_LexicalMessageDeclarationAST_5D_ (const GGS__5B_LexicalMessageDeclarationAST_5D_ & inOperand) :
@@ -872,7 +872,7 @@ GGS_LexicalMessageDeclarationAST DownEnumerator__5B_LexicalMessageDeclarationAST
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_LexicalMessageDeclarationAST_5D_
+// Up Enumerator for _5B_LexicalMessageDeclarationAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_LexicalMessageDeclarationAST_5D_::UpEnumerator__5B_LexicalMessageDeclarationAST_5D_ (const GGS__5B_LexicalMessageDeclarationAST_5D_ & inOperand) :
@@ -954,13 +954,13 @@ GGS_String GGS_LexicalMessageDeclarationAST::getter_description (UNUSED_LOCATION
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@LexicalMessageDeclarationAST" ;
+    s = "LexicalMessageDeclarationAST" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_LexicalListDeclarationAST_5D_' array
+//Class for element of '_5B_LexicalListDeclarationAST_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_LexicalListDeclarationAST_5D_::GGS__5B_LexicalListDeclarationAST_5D_ (void) :
@@ -1337,7 +1337,7 @@ void GGS__5B_LexicalListDeclarationAST_5D_::writeSubscript__3F_ (const GGS_U_33_
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_LexicalListDeclarationAST_5D_
+// Down Enumerator for _5B_LexicalListDeclarationAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_LexicalListDeclarationAST_5D_::DownEnumerator__5B_LexicalListDeclarationAST_5D_ (const GGS__5B_LexicalListDeclarationAST_5D_ & inOperand) :
@@ -1352,7 +1352,7 @@ GGS_LexicalListDeclarationAST DownEnumerator__5B_LexicalListDeclarationAST_5D_::
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_LexicalListDeclarationAST_5D_
+// Up Enumerator for _5B_LexicalListDeclarationAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_LexicalListDeclarationAST_5D_::UpEnumerator__5B_LexicalListDeclarationAST_5D_ (const GGS__5B_LexicalListDeclarationAST_5D_ & inOperand) :
@@ -1367,7 +1367,7 @@ GGS_LexicalListDeclarationAST UpEnumerator__5B_LexicalListDeclarationAST_5D_::cu
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_AbstractLexicalRuleAST_5D_' array
+//Class for element of '_5B_AbstractLexicalRuleAST_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_AbstractLexicalRuleAST_5D_::GGS__5B_AbstractLexicalRuleAST_5D_ (void) :
@@ -1744,7 +1744,7 @@ void GGS__5B_AbstractLexicalRuleAST_5D_::writeSubscript__3F_ (const GGS_U_33__32
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_AbstractLexicalRuleAST_5D_
+// Down Enumerator for _5B_AbstractLexicalRuleAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_AbstractLexicalRuleAST_5D_::DownEnumerator__5B_AbstractLexicalRuleAST_5D_ (const GGS__5B_AbstractLexicalRuleAST_5D_ & inOperand) :
@@ -1759,7 +1759,7 @@ GGS_AbstractLexicalRuleAST DownEnumerator__5B_AbstractLexicalRuleAST_5D_::curren
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_AbstractLexicalRuleAST_5D_
+// Up Enumerator for _5B_AbstractLexicalRuleAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_AbstractLexicalRuleAST_5D_::UpEnumerator__5B_AbstractLexicalRuleAST_5D_ (const GGS__5B_AbstractLexicalRuleAST_5D_ & inOperand) :
@@ -1774,7 +1774,7 @@ GGS_AbstractLexicalRuleAST UpEnumerator__5B_AbstractLexicalRuleAST_5D_::current 
 }
 
 //--------------------------------------------------------------------------------------------------
-// @AbstractLexicalRuleAST reference class
+// AbstractLexicalRuleAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_AbstractLexicalRuleAST::objectCompare (const GGS_AbstractLexicalRuleAST & inOperand) const {
@@ -1811,7 +1811,7 @@ AC_GALGAS_reference_class (inSourcePtr) {
   macroNullOrValidSharedObject (inSourcePtr, cPtr_AbstractLexicalRuleAST) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @AbstractLexicalRuleAST class
+//Pointer class for AbstractLexicalRuleAST class
 //--------------------------------------------------------------------------------------------------
 
 
@@ -1824,7 +1824,7 @@ AbstractStrongPtrClass (inCompiler COMMA_THERE) {
 
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_IndexingAST_5D_' array
+//Class for element of '_5B_IndexingAST_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_IndexingAST_5D_::GGS__5B_IndexingAST_5D_ (void) :
@@ -2201,7 +2201,7 @@ void GGS__5B_IndexingAST_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_IndexingAST_5D_
+// Down Enumerator for _5B_IndexingAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_IndexingAST_5D_::DownEnumerator__5B_IndexingAST_5D_ (const GGS__5B_IndexingAST_5D_ & inOperand) :
@@ -2216,7 +2216,7 @@ GGS_IndexingAST DownEnumerator__5B_IndexingAST_5D_::current (LOCATION_ARGS) cons
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_IndexingAST_5D_
+// Up Enumerator for _5B_IndexingAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_IndexingAST_5D_::UpEnumerator__5B_IndexingAST_5D_ (const GGS__5B_IndexingAST_5D_ & inOperand) :
@@ -2298,13 +2298,13 @@ GGS_String GGS_IndexingAST::getter_description (UNUSED_LOCATION_ARGS) const {
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@IndexingAST" ;
+    s = "IndexingAST" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_LexicalRoutineAST_5D_' array
+//Class for element of '_5B_LexicalRoutineAST_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_LexicalRoutineAST_5D_::GGS__5B_LexicalRoutineAST_5D_ (void) :
@@ -2681,7 +2681,7 @@ void GGS__5B_LexicalRoutineAST_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inI
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_LexicalRoutineAST_5D_
+// Down Enumerator for _5B_LexicalRoutineAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_LexicalRoutineAST_5D_::DownEnumerator__5B_LexicalRoutineAST_5D_ (const GGS__5B_LexicalRoutineAST_5D_ & inOperand) :
@@ -2696,7 +2696,7 @@ GGS_LexicalRoutineAST DownEnumerator__5B_LexicalRoutineAST_5D_::current (LOCATIO
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_LexicalRoutineAST_5D_
+// Up Enumerator for _5B_LexicalRoutineAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_LexicalRoutineAST_5D_::UpEnumerator__5B_LexicalRoutineAST_5D_ (const GGS__5B_LexicalRoutineAST_5D_ & inOperand) :
@@ -2711,7 +2711,7 @@ GGS_LexicalRoutineAST UpEnumerator__5B_LexicalRoutineAST_5D_::current (LOCATION_
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_LexicalInstructionAST_5D_' array
+//Class for element of '_5B_LexicalInstructionAST_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_LexicalInstructionAST_5D_::GGS__5B_LexicalInstructionAST_5D_ (void) :
@@ -3088,7 +3088,7 @@ void GGS__5B_LexicalInstructionAST_5D_::writeSubscript__3F_ (const GGS_U_33__32_
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_LexicalInstructionAST_5D_
+// Down Enumerator for _5B_LexicalInstructionAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_LexicalInstructionAST_5D_::DownEnumerator__5B_LexicalInstructionAST_5D_ (const GGS__5B_LexicalInstructionAST_5D_ & inOperand) :
@@ -3103,7 +3103,7 @@ GGS_LexicalInstructionAST DownEnumerator__5B_LexicalInstructionAST_5D_::current 
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_LexicalInstructionAST_5D_
+// Up Enumerator for _5B_LexicalInstructionAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_LexicalInstructionAST_5D_::UpEnumerator__5B_LexicalInstructionAST_5D_ (const GGS__5B_LexicalInstructionAST_5D_ & inOperand) :
@@ -3118,7 +3118,7 @@ GGS_LexicalInstructionAST UpEnumerator__5B_LexicalInstructionAST_5D_::current (L
 }
 
 //--------------------------------------------------------------------------------------------------
-// @LexicalInstructionAST reference class
+// LexicalInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_LexicalInstructionAST::objectCompare (const GGS_LexicalInstructionAST & inOperand) const {
@@ -3155,7 +3155,7 @@ AC_GALGAS_reference_class (inSourcePtr) {
   macroNullOrValidSharedObject (inSourcePtr, cPtr_LexicalInstructionAST) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @LexicalInstructionAST class
+//Pointer class for LexicalInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 
@@ -3168,7 +3168,7 @@ AbstractStrongPtrClass (inCompiler COMMA_THERE) {
 
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_LexicalRoutineOrFunctionFormalInputArgumentAST_5D_' array
+//Class for element of '_5B_LexicalRoutineOrFunctionFormalInputArgumentAST_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_LexicalRoutineOrFunctionFormalInputArgumentAST_5D_::GGS__5B_LexicalRoutineOrFunctionFormalInputArgumentAST_5D_ (void) :
@@ -3545,7 +3545,7 @@ void GGS__5B_LexicalRoutineOrFunctionFormalInputArgumentAST_5D_::writeSubscript_
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_LexicalRoutineOrFunctionFormalInputArgumentAST_5D_
+// Down Enumerator for _5B_LexicalRoutineOrFunctionFormalInputArgumentAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_LexicalRoutineOrFunctionFormalInputArgumentAST_5D_::DownEnumerator__5B_LexicalRoutineOrFunctionFormalInputArgumentAST_5D_ (const GGS__5B_LexicalRoutineOrFunctionFormalInputArgumentAST_5D_ & inOperand) :
@@ -3560,7 +3560,7 @@ GGS_LexicalRoutineOrFunctionFormalInputArgumentAST DownEnumerator__5B_LexicalRou
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_LexicalRoutineOrFunctionFormalInputArgumentAST_5D_
+// Up Enumerator for _5B_LexicalRoutineOrFunctionFormalInputArgumentAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_LexicalRoutineOrFunctionFormalInputArgumentAST_5D_::UpEnumerator__5B_LexicalRoutineOrFunctionFormalInputArgumentAST_5D_ (const GGS__5B_LexicalRoutineOrFunctionFormalInputArgumentAST_5D_ & inOperand) :
@@ -3575,7 +3575,7 @@ GGS_LexicalRoutineOrFunctionFormalInputArgumentAST UpEnumerator__5B_LexicalRouti
 }
 
 //--------------------------------------------------------------------------------------------------
-// @LexicalRoutineOrFunctionFormalInputArgumentAST reference class
+// LexicalRoutineOrFunctionFormalInputArgumentAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_LexicalRoutineOrFunctionFormalInputArgumentAST::objectCompare (const GGS_LexicalRoutineOrFunctionFormalInputArgumentAST & inOperand) const {
@@ -3612,7 +3612,7 @@ AC_GALGAS_reference_class (inSourcePtr) {
   macroNullOrValidSharedObject (inSourcePtr, cPtr_LexicalRoutineOrFunctionFormalInputArgumentAST) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @LexicalRoutineOrFunctionFormalInputArgumentAST class
+//Pointer class for LexicalRoutineOrFunctionFormalInputArgumentAST class
 //--------------------------------------------------------------------------------------------------
 
 
@@ -3625,7 +3625,7 @@ AbstractStrongPtrClass (inCompiler COMMA_THERE) {
 
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_SentLexicalAttributeAST_5D_' array
+//Class for element of '_5B_SentLexicalAttributeAST_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_SentLexicalAttributeAST_5D_::GGS__5B_SentLexicalAttributeAST_5D_ (void) :
@@ -4002,7 +4002,7 @@ void GGS__5B_SentLexicalAttributeAST_5D_::writeSubscript__3F_ (const GGS_U_33__3
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_SentLexicalAttributeAST_5D_
+// Down Enumerator for _5B_SentLexicalAttributeAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_SentLexicalAttributeAST_5D_::DownEnumerator__5B_SentLexicalAttributeAST_5D_ (const GGS__5B_SentLexicalAttributeAST_5D_ & inOperand) :
@@ -4017,7 +4017,7 @@ GGS_SentLexicalAttributeAST DownEnumerator__5B_SentLexicalAttributeAST_5D_::curr
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_SentLexicalAttributeAST_5D_
+// Up Enumerator for _5B_SentLexicalAttributeAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_SentLexicalAttributeAST_5D_::UpEnumerator__5B_SentLexicalAttributeAST_5D_ (const GGS__5B_SentLexicalAttributeAST_5D_ & inOperand) :
@@ -4099,13 +4099,13 @@ GGS_String GGS_SentLexicalAttributeAST::getter_description (UNUSED_LOCATION_ARGS
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@SentLexicalAttributeAST" ;
+    s = "SentLexicalAttributeAST" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_LexicalListEntryAST_5D_' array
+//Class for element of '_5B_LexicalListEntryAST_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_LexicalListEntryAST_5D_::GGS__5B_LexicalListEntryAST_5D_ (void) :
@@ -4482,7 +4482,7 @@ void GGS__5B_LexicalListEntryAST_5D_::writeSubscript__3F_ (const GGS_U_33__32_ i
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_LexicalListEntryAST_5D_
+// Down Enumerator for _5B_LexicalListEntryAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_LexicalListEntryAST_5D_::DownEnumerator__5B_LexicalListEntryAST_5D_ (const GGS__5B_LexicalListEntryAST_5D_ & inOperand) :
@@ -4497,7 +4497,7 @@ GGS_LexicalListEntryAST DownEnumerator__5B_LexicalListEntryAST_5D_::current (LOC
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_LexicalListEntryAST_5D_
+// Up Enumerator for _5B_LexicalListEntryAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_LexicalListEntryAST_5D_::UpEnumerator__5B_LexicalListEntryAST_5D_ (const GGS__5B_LexicalListEntryAST_5D_ & inOperand) :
@@ -4587,13 +4587,13 @@ GGS_String GGS_LexicalListEntryAST::getter_description (UNUSED_LOCATION_ARGS) co
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@LexicalListEntryAST" ;
+    s = "LexicalListEntryAST" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_SemanticDeclarationAST_5D_' array
+//Class for element of '_5B_SemanticDeclarationAST_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_SemanticDeclarationAST_5D_::GGS__5B_SemanticDeclarationAST_5D_ (void) :
@@ -4970,7 +4970,7 @@ void GGS__5B_SemanticDeclarationAST_5D_::writeSubscript__3F_ (const GGS_U_33__32
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_SemanticDeclarationAST_5D_
+// Down Enumerator for _5B_SemanticDeclarationAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_SemanticDeclarationAST_5D_::DownEnumerator__5B_SemanticDeclarationAST_5D_ (const GGS__5B_SemanticDeclarationAST_5D_ & inOperand) :
@@ -4985,7 +4985,7 @@ GGS_SemanticDeclarationAST DownEnumerator__5B_SemanticDeclarationAST_5D_::curren
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_SemanticDeclarationAST_5D_
+// Up Enumerator for _5B_SemanticDeclarationAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_SemanticDeclarationAST_5D_::UpEnumerator__5B_SemanticDeclarationAST_5D_ (const GGS__5B_SemanticDeclarationAST_5D_ & inOperand) :
@@ -5000,7 +5000,7 @@ GGS_SemanticDeclarationAST UpEnumerator__5B_SemanticDeclarationAST_5D_::current 
 }
 
 //--------------------------------------------------------------------------------------------------
-// @SemanticDeclarationAST reference class
+// SemanticDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_SemanticDeclarationAST::objectCompare (const GGS_SemanticDeclarationAST & inOperand) const {
@@ -5051,7 +5051,7 @@ GGS_Bool GGS_SemanticDeclarationAST::readProperty_isPredefined (void) const {
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @SemanticDeclarationAST class
+//Pointer class for SemanticDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_SemanticDeclarationAST::cPtr_SemanticDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -5071,7 +5071,7 @@ mProperty_isPredefined () {
 
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_LexicalSentValue_5D_' array
+//Class for element of '_5B_LexicalSentValue_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_LexicalSentValue_5D_::GGS__5B_LexicalSentValue_5D_ (void) :
@@ -5448,7 +5448,7 @@ void GGS__5B_LexicalSentValue_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIn
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_LexicalSentValue_5D_
+// Down Enumerator for _5B_LexicalSentValue_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_LexicalSentValue_5D_::DownEnumerator__5B_LexicalSentValue_5D_ (const GGS__5B_LexicalSentValue_5D_ & inOperand) :
@@ -5463,7 +5463,7 @@ GGS_LexicalSentValue DownEnumerator__5B_LexicalSentValue_5D_::current (LOCATION_
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_LexicalSentValue_5D_
+// Up Enumerator for _5B_LexicalSentValue_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_LexicalSentValue_5D_::UpEnumerator__5B_LexicalSentValue_5D_ (const GGS__5B_LexicalSentValue_5D_ & inOperand) :
@@ -5478,7 +5478,7 @@ GGS_LexicalSentValue UpEnumerator__5B_LexicalSentValue_5D_::current (LOCATION_AR
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_SemanticDeclarationForGeneration_5D_' array
+//Class for element of '_5B_SemanticDeclarationForGeneration_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_SemanticDeclarationForGeneration_5D_::GGS__5B_SemanticDeclarationForGeneration_5D_ (void) :
@@ -5855,7 +5855,7 @@ void GGS__5B_SemanticDeclarationForGeneration_5D_::writeSubscript__3F_ (const GG
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_SemanticDeclarationForGeneration_5D_
+// Down Enumerator for _5B_SemanticDeclarationForGeneration_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_SemanticDeclarationForGeneration_5D_::DownEnumerator__5B_SemanticDeclarationForGeneration_5D_ (const GGS__5B_SemanticDeclarationForGeneration_5D_ & inOperand) :
@@ -5870,7 +5870,7 @@ GGS_SemanticDeclarationForGeneration DownEnumerator__5B_SemanticDeclarationForGe
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_SemanticDeclarationForGeneration_5D_
+// Up Enumerator for _5B_SemanticDeclarationForGeneration_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_SemanticDeclarationForGeneration_5D_::UpEnumerator__5B_SemanticDeclarationForGeneration_5D_ (const GGS__5B_SemanticDeclarationForGeneration_5D_ & inOperand) :
@@ -5885,7 +5885,7 @@ GGS_SemanticDeclarationForGeneration UpEnumerator__5B_SemanticDeclarationForGene
 }
 
 //--------------------------------------------------------------------------------------------------
-// @SemanticDeclarationForGeneration reference class
+// SemanticDeclarationForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_SemanticDeclarationForGeneration::objectCompare (const GGS_SemanticDeclarationForGeneration & inOperand) const {
@@ -5936,7 +5936,7 @@ GGS_String GGS_SemanticDeclarationForGeneration::readProperty_infoMessage (void)
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @SemanticDeclarationForGeneration class
+//Pointer class for SemanticDeclarationForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_SemanticDeclarationForGeneration::cPtr_SemanticDeclarationForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -5956,7 +5956,7 @@ mProperty_infoMessage () {
 
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_TerminalAST_5D_' array
+//Class for element of '_5B_TerminalAST_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_TerminalAST_5D_::GGS__5B_TerminalAST_5D_ (void) :
@@ -6333,7 +6333,7 @@ void GGS__5B_TerminalAST_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_TerminalAST_5D_
+// Down Enumerator for _5B_TerminalAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_TerminalAST_5D_::DownEnumerator__5B_TerminalAST_5D_ (const GGS__5B_TerminalAST_5D_ & inOperand) :
@@ -6348,7 +6348,7 @@ GGS_TerminalAST DownEnumerator__5B_TerminalAST_5D_::current (LOCATION_ARGS) cons
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_TerminalAST_5D_
+// Up Enumerator for _5B_TerminalAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_TerminalAST_5D_::UpEnumerator__5B_TerminalAST_5D_ (const GGS__5B_TerminalAST_5D_ & inOperand) :
@@ -6454,13 +6454,13 @@ GGS_String GGS_TerminalAST::getter_description (UNUSED_LOCATION_ARGS) const {
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@TerminalAST" ;
+    s = "TerminalAST" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @LexiqueComponentAST reference class
+// LexiqueComponentAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_LexiqueComponentAST::objectCompare (const GGS_LexiqueComponentAST & inOperand) const {
@@ -6634,7 +6634,7 @@ GGS__5B_IndexingAST_5D_ GGS_LexiqueComponentAST::readProperty_mIndexingListAST (
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @LexiqueComponentAST class
+//Pointer class for LexiqueComponentAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_LexiqueComponentAST::cPtr_LexiqueComponentAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -6691,7 +6691,7 @@ AbstractStrongPtrClass * cPtr_LexiqueComponentAST::duplicate (Compiler * inCompi
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Enum @XcodeProject (no associated value)
+//  Enum XcodeProject (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 GGS_XcodeProject::GGS_XcodeProject (void) :
@@ -6833,13 +6833,13 @@ GGS_String GGS_SortedLexicalStyle::getter_description (UNUSED_LOCATION_ARGS) con
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@SortedLexicalStyle" ;
+    s = "SortedLexicalStyle" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@SortedLexicalStyleArray' array
+//Class for element of 'SortedLexicalStyleArray' array
 //--------------------------------------------------------------------------------------------------
 
 static int32_t compareForSorting_SortedLexicalStyleArray (const GGS_SortedLexicalStyle & inLeft,
@@ -7157,7 +7157,7 @@ GGS_SortedLexicalStyle GGS_SortedLexicalStyleArray::readSubscript__3F_ (const GG
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @SortedLexicalStyleArray
+// Down Enumerator for SortedLexicalStyleArray
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator_SortedLexicalStyleArray::DownEnumerator_SortedLexicalStyleArray (const GGS_SortedLexicalStyleArray & inOperand) :
@@ -7172,7 +7172,7 @@ GGS_SortedLexicalStyle DownEnumerator_SortedLexicalStyleArray::current (LOCATION
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @SortedLexicalStyleArray
+// Up Enumerator for SortedLexicalStyleArray
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator_SortedLexicalStyleArray::UpEnumerator_SortedLexicalStyleArray (const GGS_SortedLexicalStyleArray & inOperand) :
@@ -8489,7 +8489,7 @@ uint32_t Lexique_projectComponentScanner::styleIndexForTerminal (const int32_t i
   return (inTerminalIndex >= 0) ? kTerminalSymbolStyles [inTerminalIndex] : 0 ;
 }
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_ProjectBuildOption_5D_' array
+//Class for element of '_5B_ProjectBuildOption_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_ProjectBuildOption_5D_::GGS__5B_ProjectBuildOption_5D_ (void) :
@@ -8866,7 +8866,7 @@ void GGS__5B_ProjectBuildOption_5D_::writeSubscript__3F_ (const GGS_U_33__32_ in
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_ProjectBuildOption_5D_
+// Down Enumerator for _5B_ProjectBuildOption_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_ProjectBuildOption_5D_::DownEnumerator__5B_ProjectBuildOption_5D_ (const GGS__5B_ProjectBuildOption_5D_ & inOperand) :
@@ -8881,7 +8881,7 @@ GGS_ProjectBuildOption DownEnumerator__5B_ProjectBuildOption_5D_::current (LOCAT
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_ProjectBuildOption_5D_
+// Up Enumerator for _5B_ProjectBuildOption_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_ProjectBuildOption_5D_::UpEnumerator__5B_ProjectBuildOption_5D_ (const GGS__5B_ProjectBuildOption_5D_ & inOperand) :
@@ -8979,13 +8979,13 @@ GGS_String GGS_ProjectBuildOption::getter_description (UNUSED_LOCATION_ARGS) con
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ProjectBuildOption" ;
+    s = "ProjectBuildOption" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_ProjectBuildSource_5D_' array
+//Class for element of '_5B_ProjectBuildSource_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_ProjectBuildSource_5D_::GGS__5B_ProjectBuildSource_5D_ (void) :
@@ -9362,7 +9362,7 @@ void GGS__5B_ProjectBuildSource_5D_::writeSubscript__3F_ (const GGS_U_33__32_ in
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_ProjectBuildSource_5D_
+// Down Enumerator for _5B_ProjectBuildSource_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_ProjectBuildSource_5D_::DownEnumerator__5B_ProjectBuildSource_5D_ (const GGS__5B_ProjectBuildSource_5D_ & inOperand) :
@@ -9377,7 +9377,7 @@ GGS_ProjectBuildSource DownEnumerator__5B_ProjectBuildSource_5D_::current (LOCAT
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_ProjectBuildSource_5D_
+// Up Enumerator for _5B_ProjectBuildSource_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_ProjectBuildSource_5D_::UpEnumerator__5B_ProjectBuildSource_5D_ (const GGS__5B_ProjectBuildSource_5D_ & inOperand) :
@@ -9475,7 +9475,7 @@ GGS_String GGS_ProjectBuildSource::getter_description (UNUSED_LOCATION_ARGS) con
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ProjectBuildSource" ;
+    s = "ProjectBuildSource" ;
   }
   return GGS_String (s) ;
 }
@@ -9771,7 +9771,7 @@ GGS_ProjectTargets GGS_ProjectTargets::operator_tilde (UNUSED_LOCATION_ARGS) con
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Map type @LexicalStyleMap
+//  Map type LexicalStyleMap
 //--------------------------------------------------------------------------------------------------
 
 #include "GenericMapRoot.h"
@@ -10079,7 +10079,7 @@ void GGS_LexicalStyleMap::setter_setMStyleIndexForKey (GGS_U_33__32_ inValue,
   }
 }
 //--------------------------------------------------------------------------------------------------
-//  Down Enumerator for @LexicalStyleMap
+//  Down Enumerator for LexicalStyleMap
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator_LexicalStyleMap::DownEnumerator_LexicalStyleMap (const GGS_LexicalStyleMap & inMap) :
@@ -10113,7 +10113,7 @@ GGS_U_33__32_ DownEnumerator_LexicalStyleMap::current_mStyleIndex (LOCATION_ARGS
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Up Enumerator for @LexicalStyleMap
+//  Up Enumerator for LexicalStyleMap
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator_LexicalStyleMap::UpEnumerator_LexicalStyleMap (const GGS_LexicalStyleMap & inMap) :
@@ -10303,7 +10303,7 @@ GGS_String GGS_ProjectSettings::getter_description (UNUSED_LOCATION_ARGS) const 
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ProjectSettings" ;
+    s = "ProjectSettings" ;
   }
   return GGS_String (s) ;
 }
@@ -10344,332 +10344,332 @@ void cParser_projectComponentSyntax::rule_projectComponentSyntax_project_5F_comp
   var_stringBuildOptionArray_2185.plusPlusAssignOperation (GGS_ProjectBuildOption::init_21__21__21__21_ (GGS_String ("outputKeywordList").getter_here (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 121)), GGS_LocatedChar::init_21__21_ (GGS_Char (utf32 (0)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 122)), inCompiler COMMA_HERE), GGS_String ("output-keyword-list-file").getter_here (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 123)), GGS_String ("Output a Latex file containing keyword list").getter_here (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 124)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 120)) ;
   var_stringBuildOptionArray_2185.plusPlusAssignOperation (GGS_ProjectBuildOption::init_21__21__21__21_ (GGS_String ("mode").getter_here (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 128)), GGS_LocatedChar::init_21__21_ (GGS_Char (utf32 (0)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 129)), inCompiler COMMA_HERE), GGS_String ("mode").getter_here (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 130)), GGS_String ("'lexical-only', 'syntax-only' or 'latex'").getter_here (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 131)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 127)) ;
   GGS__5B_ProjectBuildSource_5D_ temp_0 = GGS__5B_ProjectBuildSource_5D_::init (SOURCE_FILE ("projectComponentSyntax.galgas4", 134)) ;
-  GGS__5B_ProjectBuildSource_5D_ var_projectBuildSourceArray_4931 = temp_0 ;
-  GGS_StringSet var_optionInvocationStringSet_4991 = GGS_StringSet::init (HERE) ;
-  GGS_StringSet var_optionInvocationCharSet_5043 = GGS_StringSet::init (HERE) ;
-  GGS_StringSet var_optionIdentifierSet_5093 = GGS_StringSet::init (HERE) ;
-  UpEnumerator__5B_ProjectBuildOption_5D_ enumerator_5153 (var_boolBuildOptionArray_2127) ;
-  while (enumerator_5153.hasCurrentObject ()) {
-    var_optionIdentifierSet_5093.plusPlusAssignOperation (enumerator_5153.current (HERE).readProperty_mIdentifier ().readProperty_string ()  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 139)) ;
-    var_optionInvocationStringSet_4991.plusPlusAssignOperation (enumerator_5153.current (HERE).readProperty_mInvocationString ().readProperty_string ()  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 140)) ;
-    enumerator_5153.gotoNextObject () ;
+  GGS__5B_ProjectBuildSource_5D_ var_projectBuildSourceArray_4929 = temp_0 ;
+  GGS_StringSet var_optionInvocationStringSet_4989 = GGS_StringSet::init (HERE) ;
+  GGS_StringSet var_optionInvocationCharSet_5041 = GGS_StringSet::init (HERE) ;
+  GGS_StringSet var_optionIdentifierSet_5091 = GGS_StringSet::init (HERE) ;
+  UpEnumerator__5B_ProjectBuildOption_5D_ enumerator_5151 (var_boolBuildOptionArray_2127) ;
+  while (enumerator_5151.hasCurrentObject ()) {
+    var_optionIdentifierSet_5091.plusPlusAssignOperation (enumerator_5151.current (HERE).readProperty_mIdentifier ().readProperty_string ()  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 139)) ;
+    var_optionInvocationStringSet_4989.plusPlusAssignOperation (enumerator_5151.current (HERE).readProperty_mInvocationString ().readProperty_string ()  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 140)) ;
+    enumerator_5151.gotoNextObject () ;
   }
-  UpEnumerator__5B_ProjectBuildOption_5D_ enumerator_5324 (var_stringBuildOptionArray_2185) ;
-  while (enumerator_5324.hasCurrentObject ()) {
-    var_optionIdentifierSet_5093.plusPlusAssignOperation (enumerator_5324.current (HERE).readProperty_mIdentifier ().readProperty_string ()  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 143)) ;
-    var_optionInvocationStringSet_4991.plusPlusAssignOperation (enumerator_5324.current (HERE).readProperty_mInvocationString ().readProperty_string ()  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 144)) ;
-    enumerator_5324.gotoNextObject () ;
+  UpEnumerator__5B_ProjectBuildOption_5D_ enumerator_5322 (var_stringBuildOptionArray_2185) ;
+  while (enumerator_5322.hasCurrentObject ()) {
+    var_optionIdentifierSet_5091.plusPlusAssignOperation (enumerator_5322.current (HERE).readProperty_mIdentifier ().readProperty_string ()  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 143)) ;
+    var_optionInvocationStringSet_4989.plusPlusAssignOperation (enumerator_5322.current (HERE).readProperty_mInvocationString ().readProperty_string ()  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 144)) ;
+    enumerator_5322.gotoNextObject () ;
   }
-  UpEnumerator__5B_ProjectBuildOption_5D_ enumerator_5498 (var_stringBuildOptionArray_2185) ;
-  while (enumerator_5498.hasCurrentObject ()) {
-    var_optionIdentifierSet_5093.plusPlusAssignOperation (enumerator_5498.current (HERE).readProperty_mIdentifier ().readProperty_string ()  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 147)) ;
-    var_optionInvocationStringSet_4991.plusPlusAssignOperation (enumerator_5498.current (HERE).readProperty_mInvocationString ().readProperty_string ()  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 148)) ;
-    enumerator_5498.gotoNextObject () ;
+  UpEnumerator__5B_ProjectBuildOption_5D_ enumerator_5496 (var_stringBuildOptionArray_2185) ;
+  while (enumerator_5496.hasCurrentObject ()) {
+    var_optionIdentifierSet_5091.plusPlusAssignOperation (enumerator_5496.current (HERE).readProperty_mIdentifier ().readProperty_string ()  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 147)) ;
+    var_optionInvocationStringSet_4989.plusPlusAssignOperation (enumerator_5496.current (HERE).readProperty_mInvocationString ().readProperty_string ()  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 148)) ;
+    enumerator_5496.gotoNextObject () ;
   }
   bool repeatFlag_1 = true ;
   while (repeatFlag_1) {
     switch (select_projectComponentSyntax_0 (inCompiler)) {
     case 2: {
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_u_33__32__2D_build_2D_option COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 156)) ;
-      GGS_LocatedString var_optionIdentifier_5838 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_LocatedString var_optionIdentifier_5836 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_identifier COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 157)) ;
       GalgasBool test_2 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_2) {
-        test_2 = var_optionIdentifierSet_5093.getter_contains (var_optionIdentifier_5838.readProperty_string () COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 158)).boolEnum () ;
+        test_2 = var_optionIdentifierSet_5091.getter_contains (var_optionIdentifier_5836.readProperty_string () COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 158)).boolEnum () ;
         if (GalgasBool::boolTrue == test_2) {
           GenericArray <FixItDescription> fixItArray3 ;
-          inCompiler->emitSemanticError (var_optionIdentifier_5838.readProperty_location (), GGS_String ("duplicated option identifier"), fixItArray3  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 159)) ;
+          inCompiler->emitSemanticError (var_optionIdentifier_5836.readProperty_location (), GGS_String ("duplicated option identifier"), fixItArray3  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 159)) ;
         }
       }
-      var_optionIdentifierSet_5093.plusPlusAssignOperation (var_optionIdentifier_5838.readProperty_string ()  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 161)) ;
+      var_optionIdentifierSet_5091.plusPlusAssignOperation (var_optionIdentifier_5836.readProperty_string ()  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 161)) ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__3A_ COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 162)) ;
-      GGS_LocatedChar var_invocationChar_6090 ;
+      GGS_LocatedChar var_invocationChar_6088 ;
       switch (select_projectComponentSyntax_1 (inCompiler)) {
       case 1: {
-        var_invocationChar_6090 = inCompiler->synthetizedAttribute_charValue () ;
+        var_invocationChar_6088 = inCompiler->synthetizedAttribute_charValue () ;
         inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__27_char_27_ COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 165)) ;
       } break ;
       case 2: {
-        var_invocationChar_6090 = GGS_LocatedChar::init_21__21_ (GGS_Char (utf32 (0)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 167)), inCompiler COMMA_HERE) ;
+        var_invocationChar_6088 = GGS_LocatedChar::init_21__21_ (GGS_Char (utf32 (0)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 167)), inCompiler COMMA_HERE) ;
       } break ;
       default:
         break ;
       }
-      GGS_LocatedString var_invocationString_6247 ;
+      GGS_LocatedString var_invocationString_6245 ;
       switch (select_projectComponentSyntax_2 (inCompiler)) {
       case 1: {
-        var_invocationString_6247 = inCompiler->synthetizedAttribute_tokenString () ;
+        var_invocationString_6245 = inCompiler->synthetizedAttribute_tokenString () ;
         inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_literal_2D_string COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 171)) ;
       } break ;
       case 2: {
-        var_invocationString_6247 = GGS_String::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 173)) ;
+        var_invocationString_6245 = GGS_String::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 173)) ;
       } break ;
       default:
         break ;
       }
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__2D__3E_ COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 175)) ;
-      GGS_LocatedString var_explanationString_6432 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_LocatedString var_explanationString_6430 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_literal_2D_string COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 176)) ;
-      var_u_33__32_BuildOptionArray_2245.plusPlusAssignOperation (GGS_ProjectBuildOption::init_21__21__21__21_ (var_optionIdentifier_5838, var_invocationChar_6090, var_invocationString_6247, var_explanationString_6432, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 177)) ;
+      var_u_33__32_BuildOptionArray_2245.plusPlusAssignOperation (GGS_ProjectBuildOption::init_21__21__21__21_ (var_optionIdentifier_5836, var_invocationChar_6088, var_invocationString_6245, var_explanationString_6430, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 177)) ;
       GalgasBool test_4 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_4) {
-        test_4 = GGS_Bool (ComparisonKind::notEqual, var_invocationString_6247.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
+        test_4 = GGS_Bool (ComparisonKind::notEqual, var_invocationString_6245.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
         if (GalgasBool::boolTrue == test_4) {
           GalgasBool test_5 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_5) {
-            test_5 = var_optionInvocationStringSet_4991.getter_contains (var_invocationString_6247.readProperty_string () COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 179)).boolEnum () ;
+            test_5 = var_optionInvocationStringSet_4989.getter_contains (var_invocationString_6245.readProperty_string () COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 179)).boolEnum () ;
             if (GalgasBool::boolTrue == test_5) {
               GenericArray <FixItDescription> fixItArray6 ;
-              inCompiler->emitSemanticError (var_invocationString_6247.readProperty_location (), GGS_String ("Duplicated invocation string"), fixItArray6  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 180)) ;
+              inCompiler->emitSemanticError (var_invocationString_6245.readProperty_location (), GGS_String ("Duplicated invocation string"), fixItArray6  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 180)) ;
             }
           }
         }
       }
-      var_optionInvocationStringSet_4991.plusPlusAssignOperation (var_invocationString_6247.readProperty_string ()  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 183)) ;
+      var_optionInvocationStringSet_4989.plusPlusAssignOperation (var_invocationString_6245.readProperty_string ()  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 183)) ;
       GalgasBool test_7 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_7) {
-        test_7 = GGS_Bool (ComparisonKind::notEqual, var_invocationChar_6090.readProperty_char ().objectCompare (GGS_Char (utf32 (0)))).boolEnum () ;
+        test_7 = GGS_Bool (ComparisonKind::notEqual, var_invocationChar_6088.readProperty_char ().objectCompare (GGS_Char (utf32 (0)))).boolEnum () ;
         if (GalgasBool::boolTrue == test_7) {
           GalgasBool test_8 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_8) {
-            test_8 = var_optionInvocationCharSet_5043.getter_contains (var_invocationChar_6090.readProperty_char ().getter_string (SOURCE_FILE ("projectComponentSyntax.galgas4", 185)) COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 185)).boolEnum () ;
+            test_8 = var_optionInvocationCharSet_5041.getter_contains (var_invocationChar_6088.readProperty_char ().getter_string (SOURCE_FILE ("projectComponentSyntax.galgas4", 185)) COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 185)).boolEnum () ;
             if (GalgasBool::boolTrue == test_8) {
               GenericArray <FixItDescription> fixItArray9 ;
-              inCompiler->emitSemanticError (var_invocationChar_6090.readProperty_location (), GGS_String ("Duplicated invocation character"), fixItArray9  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 186)) ;
+              inCompiler->emitSemanticError (var_invocationChar_6088.readProperty_location (), GGS_String ("Duplicated invocation character"), fixItArray9  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 186)) ;
             }
           }
-          var_optionInvocationCharSet_5043.plusPlusAssignOperation (var_invocationChar_6090.readProperty_char ().getter_string (SOURCE_FILE ("projectComponentSyntax.galgas4", 188))  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 188)) ;
+          var_optionInvocationCharSet_5041.plusPlusAssignOperation (var_invocationChar_6088.readProperty_char ().getter_string (SOURCE_FILE ("projectComponentSyntax.galgas4", 188))  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 188)) ;
         }
       }
       GalgasBool test_10 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_10) {
-        test_10 = GGS_Bool (ComparisonKind::equal, var_invocationString_6247.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
+        test_10 = GGS_Bool (ComparisonKind::equal, var_invocationString_6245.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
         if (GalgasBool::boolTrue == test_10) {
-          test_10 = GGS_Bool (ComparisonKind::equal, var_invocationChar_6090.readProperty_char ().objectCompare (GGS_Char (utf32 (0)))).boolEnum () ;
+          test_10 = GGS_Bool (ComparisonKind::equal, var_invocationChar_6088.readProperty_char ().objectCompare (GGS_Char (utf32 (0)))).boolEnum () ;
           if (GalgasBool::boolTrue == test_10) {
             GenericArray <FixItDescription> fixItArray11 ;
-            inCompiler->emitSemanticError (var_optionIdentifier_5838.readProperty_location (), GGS_String ("both the invocation character and the invocation string must not be empty"), fixItArray11  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 191)) ;
+            inCompiler->emitSemanticError (var_optionIdentifier_5836.readProperty_location (), GGS_String ("both the invocation character and the invocation string must not be empty"), fixItArray11  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 191)) ;
           }
         }
       }
     } break ;
     case 3: {
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_string_2D_build_2D_option COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 194)) ;
-      GGS_LocatedString var_optionIdentifier_7367 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_LocatedString var_optionIdentifier_7365 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_identifier COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 195)) ;
       GalgasBool test_12 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_12) {
-        test_12 = var_optionIdentifierSet_5093.getter_contains (var_optionIdentifier_7367.readProperty_string () COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 196)).boolEnum () ;
+        test_12 = var_optionIdentifierSet_5091.getter_contains (var_optionIdentifier_7365.readProperty_string () COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 196)).boolEnum () ;
         if (GalgasBool::boolTrue == test_12) {
           GenericArray <FixItDescription> fixItArray13 ;
-          inCompiler->emitSemanticError (var_optionIdentifier_7367.readProperty_location (), GGS_String ("duplicated option identifier"), fixItArray13  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 197)) ;
+          inCompiler->emitSemanticError (var_optionIdentifier_7365.readProperty_location (), GGS_String ("duplicated option identifier"), fixItArray13  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 197)) ;
         }
       }
-      var_optionIdentifierSet_5093.plusPlusAssignOperation (var_optionIdentifier_7367.readProperty_string ()  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 199)) ;
+      var_optionIdentifierSet_5091.plusPlusAssignOperation (var_optionIdentifier_7365.readProperty_string ()  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 199)) ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__3A_ COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 200)) ;
-      GGS_LocatedChar var_invocationChar_7619 ;
+      GGS_LocatedChar var_invocationChar_7617 ;
       switch (select_projectComponentSyntax_3 (inCompiler)) {
       case 1: {
-        var_invocationChar_7619 = inCompiler->synthetizedAttribute_charValue () ;
+        var_invocationChar_7617 = inCompiler->synthetizedAttribute_charValue () ;
         inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__27_char_27_ COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 203)) ;
       } break ;
       case 2: {
-        var_invocationChar_7619 = GGS_LocatedChar::init_21__21_ (GGS_Char (utf32 (0)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 205)), inCompiler COMMA_HERE) ;
+        var_invocationChar_7617 = GGS_LocatedChar::init_21__21_ (GGS_Char (utf32 (0)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 205)), inCompiler COMMA_HERE) ;
       } break ;
       default:
         break ;
       }
-      GGS_LocatedString var_invocationString_7776 ;
+      GGS_LocatedString var_invocationString_7774 ;
       switch (select_projectComponentSyntax_4 (inCompiler)) {
       case 1: {
-        var_invocationString_7776 = inCompiler->synthetizedAttribute_tokenString () ;
+        var_invocationString_7774 = inCompiler->synthetizedAttribute_tokenString () ;
         inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_literal_2D_string COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 209)) ;
       } break ;
       case 2: {
-        var_invocationString_7776 = GGS_String::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 211)) ;
+        var_invocationString_7774 = GGS_String::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 211)) ;
       } break ;
       default:
         break ;
       }
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__2D__3E_ COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 213)) ;
-      GGS_LocatedString var_explanationString_7961 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_LocatedString var_explanationString_7959 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_literal_2D_string COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 214)) ;
-      var_stringBuildOptionArray_2185.plusPlusAssignOperation (GGS_ProjectBuildOption::init_21__21__21__21_ (var_optionIdentifier_7367, var_invocationChar_7619, var_invocationString_7776, var_explanationString_7961, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 215)) ;
+      var_stringBuildOptionArray_2185.plusPlusAssignOperation (GGS_ProjectBuildOption::init_21__21__21__21_ (var_optionIdentifier_7365, var_invocationChar_7617, var_invocationString_7774, var_explanationString_7959, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 215)) ;
       GalgasBool test_14 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_14) {
-        test_14 = GGS_Bool (ComparisonKind::notEqual, var_invocationString_7776.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
+        test_14 = GGS_Bool (ComparisonKind::notEqual, var_invocationString_7774.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
         if (GalgasBool::boolTrue == test_14) {
           GalgasBool test_15 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_15) {
-            test_15 = var_optionInvocationStringSet_4991.getter_contains (var_invocationString_7776.readProperty_string () COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 217)).boolEnum () ;
+            test_15 = var_optionInvocationStringSet_4989.getter_contains (var_invocationString_7774.readProperty_string () COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 217)).boolEnum () ;
             if (GalgasBool::boolTrue == test_15) {
               GenericArray <FixItDescription> fixItArray16 ;
-              inCompiler->emitSemanticError (var_invocationString_7776.readProperty_location (), GGS_String ("Duplicated invocation string"), fixItArray16  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 218)) ;
+              inCompiler->emitSemanticError (var_invocationString_7774.readProperty_location (), GGS_String ("Duplicated invocation string"), fixItArray16  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 218)) ;
             }
           }
         }
       }
-      var_optionInvocationStringSet_4991.plusPlusAssignOperation (var_invocationString_7776.readProperty_string ()  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 221)) ;
+      var_optionInvocationStringSet_4989.plusPlusAssignOperation (var_invocationString_7774.readProperty_string ()  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 221)) ;
       GalgasBool test_17 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_17) {
-        test_17 = GGS_Bool (ComparisonKind::notEqual, var_invocationChar_7619.readProperty_char ().objectCompare (GGS_Char (utf32 (0)))).boolEnum () ;
+        test_17 = GGS_Bool (ComparisonKind::notEqual, var_invocationChar_7617.readProperty_char ().objectCompare (GGS_Char (utf32 (0)))).boolEnum () ;
         if (GalgasBool::boolTrue == test_17) {
           GalgasBool test_18 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_18) {
-            test_18 = var_optionInvocationCharSet_5043.getter_contains (var_invocationChar_7619.readProperty_char ().getter_string (SOURCE_FILE ("projectComponentSyntax.galgas4", 223)) COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 223)).boolEnum () ;
+            test_18 = var_optionInvocationCharSet_5041.getter_contains (var_invocationChar_7617.readProperty_char ().getter_string (SOURCE_FILE ("projectComponentSyntax.galgas4", 223)) COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 223)).boolEnum () ;
             if (GalgasBool::boolTrue == test_18) {
               GenericArray <FixItDescription> fixItArray19 ;
-              inCompiler->emitSemanticError (var_invocationChar_7619.readProperty_location (), GGS_String ("Duplicated invocation character"), fixItArray19  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 224)) ;
+              inCompiler->emitSemanticError (var_invocationChar_7617.readProperty_location (), GGS_String ("Duplicated invocation character"), fixItArray19  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 224)) ;
             }
           }
-          var_optionInvocationCharSet_5043.plusPlusAssignOperation (var_invocationChar_7619.readProperty_char ().getter_string (SOURCE_FILE ("projectComponentSyntax.galgas4", 226))  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 226)) ;
+          var_optionInvocationCharSet_5041.plusPlusAssignOperation (var_invocationChar_7617.readProperty_char ().getter_string (SOURCE_FILE ("projectComponentSyntax.galgas4", 226))  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 226)) ;
         }
       }
       GalgasBool test_20 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_20) {
-        test_20 = GGS_Bool (ComparisonKind::equal, var_invocationString_7776.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
+        test_20 = GGS_Bool (ComparisonKind::equal, var_invocationString_7774.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
         if (GalgasBool::boolTrue == test_20) {
-          test_20 = GGS_Bool (ComparisonKind::equal, var_invocationChar_7619.readProperty_char ().objectCompare (GGS_Char (utf32 (0)))).boolEnum () ;
+          test_20 = GGS_Bool (ComparisonKind::equal, var_invocationChar_7617.readProperty_char ().objectCompare (GGS_Char (utf32 (0)))).boolEnum () ;
           if (GalgasBool::boolTrue == test_20) {
             GenericArray <FixItDescription> fixItArray21 ;
-            inCompiler->emitSemanticError (var_optionIdentifier_7367.readProperty_location (), GGS_String ("both the invocation character and the invocation string must not be empty"), fixItArray21  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 229)) ;
+            inCompiler->emitSemanticError (var_optionIdentifier_7365.readProperty_location (), GGS_String ("both the invocation character and the invocation string must not be empty"), fixItArray21  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 229)) ;
           }
         }
       }
     } break ;
     case 4: {
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_bool_2D_build_2D_option COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 232)) ;
-      GGS_LocatedString var_optionIdentifier_8897 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_LocatedString var_optionIdentifier_8895 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_identifier COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 233)) ;
       GalgasBool test_22 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_22) {
-        test_22 = var_optionIdentifierSet_5093.getter_contains (var_optionIdentifier_8897.readProperty_string () COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 234)).boolEnum () ;
+        test_22 = var_optionIdentifierSet_5091.getter_contains (var_optionIdentifier_8895.readProperty_string () COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 234)).boolEnum () ;
         if (GalgasBool::boolTrue == test_22) {
           GenericArray <FixItDescription> fixItArray23 ;
-          inCompiler->emitSemanticError (var_optionIdentifier_8897.readProperty_location (), GGS_String ("duplicated option identifier"), fixItArray23  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 235)) ;
+          inCompiler->emitSemanticError (var_optionIdentifier_8895.readProperty_location (), GGS_String ("duplicated option identifier"), fixItArray23  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 235)) ;
         }
       }
-      var_optionIdentifierSet_5093.plusPlusAssignOperation (var_optionIdentifier_8897.readProperty_string ()  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 237)) ;
+      var_optionIdentifierSet_5091.plusPlusAssignOperation (var_optionIdentifier_8895.readProperty_string ()  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 237)) ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__3A_ COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 238)) ;
-      GGS_LocatedChar var_invocationChar_9149 ;
+      GGS_LocatedChar var_invocationChar_9147 ;
       switch (select_projectComponentSyntax_5 (inCompiler)) {
       case 1: {
-        var_invocationChar_9149 = inCompiler->synthetizedAttribute_charValue () ;
+        var_invocationChar_9147 = inCompiler->synthetizedAttribute_charValue () ;
         inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__27_char_27_ COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 241)) ;
       } break ;
       case 2: {
-        var_invocationChar_9149 = GGS_LocatedChar::init_21__21_ (GGS_Char (utf32 (0)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 243)), inCompiler COMMA_HERE) ;
+        var_invocationChar_9147 = GGS_LocatedChar::init_21__21_ (GGS_Char (utf32 (0)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 243)), inCompiler COMMA_HERE) ;
       } break ;
       default:
         break ;
       }
-      GGS_LocatedString var_invocationString_9306 ;
+      GGS_LocatedString var_invocationString_9304 ;
       switch (select_projectComponentSyntax_6 (inCompiler)) {
       case 1: {
-        var_invocationString_9306 = inCompiler->synthetizedAttribute_tokenString () ;
+        var_invocationString_9304 = inCompiler->synthetizedAttribute_tokenString () ;
         inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_literal_2D_string COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 247)) ;
       } break ;
       case 2: {
-        var_invocationString_9306 = GGS_String::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 249)) ;
+        var_invocationString_9304 = GGS_String::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 249)) ;
       } break ;
       default:
         break ;
       }
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__2D__3E_ COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 251)) ;
-      GGS_LocatedString var_explanationString_9491 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_LocatedString var_explanationString_9489 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_literal_2D_string COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 252)) ;
-      var_boolBuildOptionArray_2127.plusPlusAssignOperation (GGS_ProjectBuildOption::init_21__21__21__21_ (var_optionIdentifier_8897, var_invocationChar_9149, var_invocationString_9306, var_explanationString_9491, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 253)) ;
+      var_boolBuildOptionArray_2127.plusPlusAssignOperation (GGS_ProjectBuildOption::init_21__21__21__21_ (var_optionIdentifier_8895, var_invocationChar_9147, var_invocationString_9304, var_explanationString_9489, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 253)) ;
       GalgasBool test_24 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_24) {
-        test_24 = GGS_Bool (ComparisonKind::notEqual, var_invocationString_9306.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
+        test_24 = GGS_Bool (ComparisonKind::notEqual, var_invocationString_9304.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
         if (GalgasBool::boolTrue == test_24) {
           GalgasBool test_25 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_25) {
-            test_25 = var_optionInvocationStringSet_4991.getter_contains (var_invocationString_9306.readProperty_string () COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 255)).boolEnum () ;
+            test_25 = var_optionInvocationStringSet_4989.getter_contains (var_invocationString_9304.readProperty_string () COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 255)).boolEnum () ;
             if (GalgasBool::boolTrue == test_25) {
               GenericArray <FixItDescription> fixItArray26 ;
-              inCompiler->emitSemanticError (var_invocationString_9306.readProperty_location (), GGS_String ("Duplicated invocation string"), fixItArray26  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 256)) ;
+              inCompiler->emitSemanticError (var_invocationString_9304.readProperty_location (), GGS_String ("Duplicated invocation string"), fixItArray26  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 256)) ;
             }
           }
         }
       }
-      var_optionInvocationStringSet_4991.plusPlusAssignOperation (var_invocationString_9306.readProperty_string ()  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 259)) ;
+      var_optionInvocationStringSet_4989.plusPlusAssignOperation (var_invocationString_9304.readProperty_string ()  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 259)) ;
       GalgasBool test_27 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_27) {
-        test_27 = GGS_Bool (ComparisonKind::notEqual, var_invocationChar_9149.readProperty_char ().objectCompare (GGS_Char (utf32 (0)))).boolEnum () ;
+        test_27 = GGS_Bool (ComparisonKind::notEqual, var_invocationChar_9147.readProperty_char ().objectCompare (GGS_Char (utf32 (0)))).boolEnum () ;
         if (GalgasBool::boolTrue == test_27) {
           GalgasBool test_28 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_28) {
-            test_28 = var_optionInvocationCharSet_5043.getter_contains (var_invocationChar_9149.readProperty_char ().getter_string (SOURCE_FILE ("projectComponentSyntax.galgas4", 261)) COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 261)).boolEnum () ;
+            test_28 = var_optionInvocationCharSet_5041.getter_contains (var_invocationChar_9147.readProperty_char ().getter_string (SOURCE_FILE ("projectComponentSyntax.galgas4", 261)) COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 261)).boolEnum () ;
             if (GalgasBool::boolTrue == test_28) {
               GenericArray <FixItDescription> fixItArray29 ;
-              inCompiler->emitSemanticError (var_invocationChar_9149.readProperty_location (), GGS_String ("Duplicated invocation character"), fixItArray29  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 262)) ;
+              inCompiler->emitSemanticError (var_invocationChar_9147.readProperty_location (), GGS_String ("Duplicated invocation character"), fixItArray29  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 262)) ;
             }
           }
-          var_optionInvocationCharSet_5043.plusPlusAssignOperation (var_invocationChar_9149.readProperty_char ().getter_string (SOURCE_FILE ("projectComponentSyntax.galgas4", 264))  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 264)) ;
+          var_optionInvocationCharSet_5041.plusPlusAssignOperation (var_invocationChar_9147.readProperty_char ().getter_string (SOURCE_FILE ("projectComponentSyntax.galgas4", 264))  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 264)) ;
         }
       }
       GalgasBool test_30 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_30) {
-        test_30 = GGS_Bool (ComparisonKind::equal, var_invocationString_9306.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
+        test_30 = GGS_Bool (ComparisonKind::equal, var_invocationString_9304.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
         if (GalgasBool::boolTrue == test_30) {
-          test_30 = GGS_Bool (ComparisonKind::equal, var_invocationChar_9149.readProperty_char ().objectCompare (GGS_Char (utf32 (0)))).boolEnum () ;
+          test_30 = GGS_Bool (ComparisonKind::equal, var_invocationChar_9147.readProperty_char ().objectCompare (GGS_Char (utf32 (0)))).boolEnum () ;
           if (GalgasBool::boolTrue == test_30) {
             GenericArray <FixItDescription> fixItArray31 ;
-            inCompiler->emitSemanticError (var_optionIdentifier_8897.readProperty_location (), GGS_String ("both the invocation character and the invocation string must not be empty"), fixItArray31  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 267)) ;
+            inCompiler->emitSemanticError (var_optionIdentifier_8895.readProperty_location (), GGS_String ("both the invocation character and the invocation string must not be empty"), fixItArray31  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 267)) ;
           }
         }
       }
     } break ;
     case 5: {
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_lexical_2D_style COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 270)) ;
-      GGS_LocatedString var_styleName_10421 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_LocatedString var_styleName_10419 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_identifier COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 271)) ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__3A_ COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 272)) ;
-      GGS_LocatedString var_styleComment_10487 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_LocatedString var_styleComment_10485 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_literal_2D_string COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 273)) ;
       {
-      var_lexicalStyleMap_2079.setter_insert (var_styleName_10421, var_styleComment_10487, var_lexicalStyleMap_2079.getter_count (SOURCE_FILE ("projectComponentSyntax.galgas4", 274)).add_operation (GGS_U_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 274)), inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 274)) ;
+      var_lexicalStyleMap_2079.setter_insert (var_styleName_10419, var_styleComment_10485, var_lexicalStyleMap_2079.getter_count (SOURCE_FILE ("projectComponentSyntax.galgas4", 274)).add_operation (GGS_U_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 274)), inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 274)) ;
       }
     } break ;
     case 6: {
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_productName COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 276)) ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__3A_ COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 277)) ;
-      GGS_LocatedString var_featureValue_10671 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_LocatedString var_featureValue_10669 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_literal_2D_string COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 278)) ;
       GalgasBool test_32 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_32) {
         test_32 = var_productNameDefined_2044.boolEnum () ;
         if (GalgasBool::boolTrue == test_32) {
           GenericArray <FixItDescription> fixItArray33 ;
-          inCompiler->emitSemanticError (var_featureValue_10671.readProperty_location (), GGS_String ("duplicated attribute"), fixItArray33  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 280)) ;
+          inCompiler->emitSemanticError (var_featureValue_10669.readProperty_location (), GGS_String ("duplicated attribute"), fixItArray33  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 280)) ;
         }
       }
-      var_productName_2011 = var_featureValue_10671 ;
+      var_productName_2011 = var_featureValue_10669 ;
       var_productNameDefined_2044 = GGS_Bool (true) ;
     } break ;
     case 7: {
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_version COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 285)) ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__3A_ COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 286)) ;
-      GGS_LocatedBigInt var_major_10927 = inCompiler->synthetizedAttribute_bigintValue () ;
+      GGS_LocatedBigInt var_major_10925 = inCompiler->synthetizedAttribute_bigintValue () ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_literalInt COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 287)) ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__2E_ COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 288)) ;
-      GGS_LocatedBigInt var_minor_10969 = inCompiler->synthetizedAttribute_bigintValue () ;
+      GGS_LocatedBigInt var_minor_10967 = inCompiler->synthetizedAttribute_bigintValue () ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_literalInt COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 289)) ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__2E_ COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 290)) ;
-      GGS_LocatedBigInt var_rev_11011 = inCompiler->synthetizedAttribute_bigintValue () ;
+      GGS_LocatedBigInt var_rev_11009 = inCompiler->synthetizedAttribute_bigintValue () ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_literalInt COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 291)) ;
       GalgasBool test_34 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_34) {
         test_34 = var_versionDefined_1980.boolEnum () ;
         if (GalgasBool::boolTrue == test_34) {
           GenericArray <FixItDescription> fixItArray35 ;
-          inCompiler->emitSemanticError (var_rev_11011.readProperty_location ().getter_unioning (var_major_10927.readProperty_location (), inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 293)), GGS_String ("duplicated attribute"), fixItArray35  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 293)) ;
+          inCompiler->emitSemanticError (var_rev_11009.readProperty_location ().getter_unioning (var_major_10925.readProperty_location (), inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 293)), GGS_String ("duplicated attribute"), fixItArray35  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 293)) ;
         }
       }
-      var_majorVersion_1891 = var_major_10927.readProperty_bigint ().getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 295)) ;
-      var_minorVersion_1922 = var_minor_10969.readProperty_bigint ().getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 296)) ;
-      var_revision_1953 = var_rev_11011.readProperty_bigint ().getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 297)) ;
+      var_majorVersion_1891 = var_major_10925.readProperty_bigint ().getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 295)) ;
+      var_minorVersion_1922 = var_minor_10967.readProperty_bigint ().getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 296)) ;
+      var_revision_1953 = var_rev_11009.readProperty_bigint ().getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 297)) ;
       var_versionDefined_1980 = GGS_Bool (true) ;
     } break ;
     case 8: {
@@ -10795,81 +10795,81 @@ void cParser_projectComponentSyntax::rule_projectComponentSyntax_project_5F_comp
     case 18: {
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_macAppBundleBaseName COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 360)) ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__3A_ COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 361)) ;
-      GGS_LocatedString var_featureValue_13191 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_LocatedString var_featureValue_13189 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_literal_2D_string COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 362)) ;
       GalgasBool test_56 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_56) {
         test_56 = var_macAppBundleBaseNameDefined_1697.boolEnum () ;
         if (GalgasBool::boolTrue == test_56) {
           GenericArray <FixItDescription> fixItArray57 ;
-          inCompiler->emitSemanticError (var_featureValue_13191.readProperty_location (), GGS_String ("duplicated attribute"), fixItArray57  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 364)) ;
+          inCompiler->emitSemanticError (var_featureValue_13189.readProperty_location (), GGS_String ("duplicated attribute"), fixItArray57  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 364)) ;
         }
       }
-      var_macAppBundleBaseName_1655 = var_featureValue_13191 ;
+      var_macAppBundleBaseName_1655 = var_featureValue_13189 ;
       var_macAppBundleBaseNameDefined_1697 = GGS_Bool (true) ;
     } break ;
     case 19: {
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_libpmCustomPath COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 369)) ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__3A_ COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 370)) ;
-      GGS_LocatedString var_featureValue_13486 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_LocatedString var_featureValue_13484 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_literal_2D_string COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 371)) ;
       GalgasBool test_58 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_58) {
         test_58 = var_libpmCustomPathDefined_1778.boolEnum () ;
         if (GalgasBool::boolTrue == test_58) {
           GenericArray <FixItDescription> fixItArray59 ;
-          inCompiler->emitSemanticError (var_featureValue_13486.readProperty_location (), GGS_String ("duplicated attribute"), fixItArray59  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 373)) ;
+          inCompiler->emitSemanticError (var_featureValue_13484.readProperty_location (), GGS_String ("duplicated attribute"), fixItArray59  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 373)) ;
         }
       }
-      var_libpmCustomPath_1741 = var_featureValue_13486 ;
+      var_libpmCustomPath_1741 = var_featureValue_13484 ;
       var_libpmCustomPathDefined_1778 = GGS_Bool (true) ;
     } break ;
     case 20: {
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_macCodeSign COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 378)) ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__3A_ COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 379)) ;
-      GGS_LocatedString var_featureValue_13762 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_LocatedString var_featureValue_13760 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_literal_2D_string COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 380)) ;
       GalgasBool test_60 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_60) {
         test_60 = var_macAppCodeSignDefined_1853.boolEnum () ;
         if (GalgasBool::boolTrue == test_60) {
           GenericArray <FixItDescription> fixItArray61 ;
-          inCompiler->emitSemanticError (var_featureValue_13762.readProperty_location (), GGS_String ("duplicated attribute"), fixItArray61  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 382)) ;
+          inCompiler->emitSemanticError (var_featureValue_13760.readProperty_location (), GGS_String ("duplicated attribute"), fixItArray61  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 382)) ;
         }
       }
-      var_macAppCodeSign_1817 = var_featureValue_13762 ;
+      var_macAppCodeSign_1817 = var_featureValue_13760 ;
       var_macAppCodeSignDefined_1853 = GGS_Bool (true) ;
     } break ;
     case 21: {
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_build_2D_source_2D_with_2D_extension COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 387)) ;
-      GGS_LocatedString var_sourceExtension_14041 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_LocatedString var_sourceExtension_14039 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_literal_2D_string COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 388)) ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_grammar COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 389)) ;
-      GGS_LocatedString var_grammarName_14100 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_LocatedString var_grammarName_14098 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_identifier COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 390)) ;
-      GGS_Bool var_performParsing_14123 ;
+      GGS_Bool var_performParsing_14121 ;
       switch (select_projectComponentSyntax_7 (inCompiler)) {
       case 1: {
-        var_performParsing_14123 = GGS_Bool (true) ;
+        var_performParsing_14121 = GGS_Bool (true) ;
       } break ;
       case 2: {
         inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_no_2D_parsing COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 395)) ;
-        var_performParsing_14123 = GGS_Bool (false) ;
+        var_performParsing_14121 = GGS_Bool (false) ;
       } break ;
       default:
         break ;
       }
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_proc COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 398)) ;
-      GGS_LocatedString var_procName_14300 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_LocatedString var_procName_14298 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_identifier COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 399)) ;
-      var_projectBuildSourceArray_4931.plusPlusAssignOperation (GGS_ProjectBuildSource::init_21__21__21__21_ (var_sourceExtension_14041, var_grammarName_14100, var_performParsing_14123, var_procName_14300, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 400)) ;
+      var_projectBuildSourceArray_4929.plusPlusAssignOperation (GGS_ProjectBuildSource::init_21__21__21__21_ (var_sourceExtension_14039, var_grammarName_14098, var_performParsing_14121, var_procName_14298, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 400)) ;
     } break ;
     default:
       repeatFlag_1 = false ;
       break ;
     }
   }
-  outArgument_outProject = GGS_ProjectSettings::init_21_productName_21_majorVersion_21_minorVersion_21_revision_21_targets_21_libpmCustomPath_21_macAppBundleBaseName_21_macAppCodeSign_21_lexicalStyleMap_21_boolBuildOptionArray_21_stringBuildOptionArray_21_u_33__32_BuildOptionArray_21_projectBuildSourceArray (var_productName_2011.readProperty_string (), var_majorVersion_1891, var_minorVersion_1922, var_revision_1953, var_targets_1619, var_libpmCustomPath_1741, var_macAppBundleBaseName_1655, var_macAppCodeSign_1817, var_lexicalStyleMap_2079, var_boolBuildOptionArray_2127, var_stringBuildOptionArray_2185, var_u_33__32_BuildOptionArray_2245, var_projectBuildSourceArray_4931, inCompiler COMMA_HERE) ;
+  outArgument_outProject = GGS_ProjectSettings::init_21_productName_21_majorVersion_21_minorVersion_21_revision_21_targets_21_libpmCustomPath_21_macAppBundleBaseName_21_macAppCodeSign_21_lexicalStyleMap_21_boolBuildOptionArray_21_stringBuildOptionArray_21_u_33__32_BuildOptionArray_21_projectBuildSourceArray (var_productName_2011.readProperty_string (), var_majorVersion_1891, var_minorVersion_1922, var_revision_1953, var_targets_1619, var_libpmCustomPath_1741, var_macAppBundleBaseName_1655, var_macAppCodeSign_1817, var_lexicalStyleMap_2079, var_boolBuildOptionArray_2127, var_stringBuildOptionArray_2185, var_u_33__32_BuildOptionArray_2245, var_projectBuildSourceArray_4929, inCompiler COMMA_HERE) ;
   GalgasBool test_62 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_62) {
     test_62 = var_versionDefined_1980.operator_not (SOURCE_FILE ("projectComponentSyntax.galgas4", 417)).boolEnum () ;
@@ -11061,7 +11061,7 @@ void cParser_projectComponentSyntax::rule_projectComponentSyntax_project_5F_comp
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_TypedProperty_5D_' array
+//Class for element of '_5B_TypedProperty_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_TypedProperty_5D_::GGS__5B_TypedProperty_5D_ (void) :
@@ -11438,7 +11438,7 @@ void GGS__5B_TypedProperty_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_TypedProperty_5D_
+// Down Enumerator for _5B_TypedProperty_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_TypedProperty_5D_::DownEnumerator__5B_TypedProperty_5D_ (const GGS__5B_TypedProperty_5D_ & inOperand) :
@@ -11453,7 +11453,7 @@ GGS_TypedProperty DownEnumerator__5B_TypedProperty_5D_::current (LOCATION_ARGS) 
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_TypedProperty_5D_
+// Up Enumerator for _5B_TypedProperty_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_TypedProperty_5D_::UpEnumerator__5B_TypedProperty_5D_ (const GGS__5B_TypedProperty_5D_ & inOperand) :
@@ -11468,7 +11468,7 @@ GGS_TypedProperty UpEnumerator__5B_TypedProperty_5D_::current (LOCATION_ARGS) co
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_EnumerationDescriptor_5D_' array
+//Class for element of '_5B_EnumerationDescriptor_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_EnumerationDescriptor_5D_::GGS__5B_EnumerationDescriptor_5D_ (void) :
@@ -11845,7 +11845,7 @@ void GGS__5B_EnumerationDescriptor_5D_::writeSubscript__3F_ (const GGS_U_33__32_
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_EnumerationDescriptor_5D_
+// Down Enumerator for _5B_EnumerationDescriptor_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_EnumerationDescriptor_5D_::DownEnumerator__5B_EnumerationDescriptor_5D_ (const GGS__5B_EnumerationDescriptor_5D_ & inOperand) :
@@ -11860,7 +11860,7 @@ GGS_EnumerationDescriptor DownEnumerator__5B_EnumerationDescriptor_5D_::current 
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_EnumerationDescriptor_5D_
+// Up Enumerator for _5B_EnumerationDescriptor_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_EnumerationDescriptor_5D_::UpEnumerator__5B_EnumerationDescriptor_5D_ (const GGS__5B_EnumerationDescriptor_5D_ & inOperand) :
@@ -11942,13 +11942,13 @@ GGS_String GGS_EnumerationDescriptor::getter_description (UNUSED_LOCATION_ARGS) 
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@EnumerationDescriptor" ;
+    s = "EnumerationDescriptor" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Enum @TypeKindEnum (no associated value)
+//  Enum TypeKindEnum (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 GGS_TypeKindEnum::GGS_TypeKindEnum (void) :
@@ -12027,7 +12027,7 @@ GGS_String GGS_TypeKindEnum::getter_description (UNUSED_LOCATION_ARGS) const {
 
 
 //--------------------------------------------------------------------------------------------------
-//  Map type @ConstantIndexMap
+//  Map type ConstantIndexMap
 //--------------------------------------------------------------------------------------------------
 
 #include "GenericMapRoot.h"
@@ -12356,7 +12356,7 @@ ComparisonResult GGS_ConstantIndexMap::objectCompare (const GGS_ConstantIndexMap
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Down Enumerator for @ConstantIndexMap
+//  Down Enumerator for ConstantIndexMap
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator_ConstantIndexMap::DownEnumerator_ConstantIndexMap (const GGS_ConstantIndexMap & inMap) :
@@ -12390,7 +12390,7 @@ GGS__5B_AssociatedValueDescriptor_5D_ DownEnumerator_ConstantIndexMap::current_m
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Up Enumerator for @ConstantIndexMap
+//  Up Enumerator for ConstantIndexMap
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator_ConstantIndexMap::UpEnumerator_ConstantIndexMap (const GGS_ConstantIndexMap & inMap) :
@@ -12425,7 +12425,7 @@ GGS__5B_AssociatedValueDescriptor_5D_ UpEnumerator_ConstantIndexMap::current_mAs
 
 
 //--------------------------------------------------------------------------------------------------
-//  Map type @PropertyMap
+//  Map type PropertyMap
 //--------------------------------------------------------------------------------------------------
 
 #include "GenericMapRoot.h"
@@ -12758,7 +12758,7 @@ void GGS_PropertyMap::setter_setMPropertyTypeForKey (GGS_UnifiedTypeMapEntry inV
   }
 }
 //--------------------------------------------------------------------------------------------------
-//  Down Enumerator for @PropertyMap
+//  Down Enumerator for PropertyMap
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator_PropertyMap::DownEnumerator_PropertyMap (const GGS_PropertyMap & inMap) :
@@ -12798,7 +12798,7 @@ GGS_UnifiedTypeMapEntry DownEnumerator_PropertyMap::current_mPropertyType (LOCAT
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Up Enumerator for @PropertyMap
+//  Up Enumerator for PropertyMap
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator_PropertyMap::UpEnumerator_PropertyMap (const GGS_PropertyMap & inMap) :
@@ -12839,7 +12839,7 @@ GGS_UnifiedTypeMapEntry UpEnumerator_PropertyMap::current_mPropertyType (LOCATIO
 
 
 //--------------------------------------------------------------------------------------------------
-//  Map type @InitializerMap
+//  Map type InitializerMap
 //--------------------------------------------------------------------------------------------------
 
 #include "GenericMapRoot.h"
@@ -13147,7 +13147,7 @@ void GGS_InitializerMap::setter_setHasCompilerArgumentForKey (GGS_Bool inValue,
   }
 }
 //--------------------------------------------------------------------------------------------------
-//  Down Enumerator for @InitializerMap
+//  Down Enumerator for InitializerMap
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator_InitializerMap::DownEnumerator_InitializerMap (const GGS_InitializerMap & inMap) :
@@ -13181,7 +13181,7 @@ GGS_Bool DownEnumerator_InitializerMap::current_hasCompilerArgument (LOCATION_AR
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Up Enumerator for @InitializerMap
+//  Up Enumerator for InitializerMap
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator_InitializerMap::UpEnumerator_InitializerMap (const GGS_InitializerMap & inMap) :
@@ -13216,7 +13216,7 @@ GGS_Bool UpEnumerator_InitializerMap::current_hasCompilerArgument (LOCATION_ARGS
 
 
 //--------------------------------------------------------------------------------------------------
-//  Map type @ClassFunctionMap
+//  Map type ClassFunctionMap
 //--------------------------------------------------------------------------------------------------
 
 #include "GenericMapRoot.h"
@@ -13563,7 +13563,7 @@ void GGS_ClassFunctionMap::setter_setReturnedTypeForKey (GGS_UnifiedTypeMapEntry
   }
 }
 //--------------------------------------------------------------------------------------------------
-//  Down Enumerator for @ClassFunctionMap
+//  Down Enumerator for ClassFunctionMap
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator_ClassFunctionMap::DownEnumerator_ClassFunctionMap (const GGS_ClassFunctionMap & inMap) :
@@ -13603,7 +13603,7 @@ GGS_UnifiedTypeMapEntry DownEnumerator_ClassFunctionMap::current_returnedType (L
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Up Enumerator for @ClassFunctionMap
+//  Up Enumerator for ClassFunctionMap
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator_ClassFunctionMap::UpEnumerator_ClassFunctionMap (const GGS_ClassFunctionMap & inMap) :
@@ -13644,7 +13644,7 @@ GGS_UnifiedTypeMapEntry UpEnumerator_ClassFunctionMap::current_returnedType (LOC
 
 
 //--------------------------------------------------------------------------------------------------
-//  Map type @GetterMap
+//  Map type GetterMap
 //--------------------------------------------------------------------------------------------------
 
 #include "GenericMapRoot.h"
@@ -14069,7 +14069,7 @@ void GGS_GetterMap::setter_setMQualifierForKey (GGS_MethodQualifier inValue,
   }
 }
 //--------------------------------------------------------------------------------------------------
-//  Down Enumerator for @GetterMap
+//  Down Enumerator for GetterMap
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator_GetterMap::DownEnumerator_GetterMap (const GGS_GetterMap & inMap) :
@@ -14127,7 +14127,7 @@ GGS_MethodQualifier DownEnumerator_GetterMap::current_mQualifier (LOCATION_ARGS)
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Up Enumerator for @GetterMap
+//  Up Enumerator for GetterMap
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator_GetterMap::UpEnumerator_GetterMap (const GGS_GetterMap & inMap) :
@@ -14186,7 +14186,7 @@ GGS_MethodQualifier UpEnumerator_GetterMap::current_mQualifier (LOCATION_ARGS) c
 
 
 //--------------------------------------------------------------------------------------------------
-//  Map type @SetterMap
+//  Map type SetterMap
 //--------------------------------------------------------------------------------------------------
 
 #include "GenericMapRoot.h"
@@ -14559,7 +14559,7 @@ void GGS_SetterMap::setter_setMQualifierForKey (GGS_MethodQualifier inValue,
   }
 }
 //--------------------------------------------------------------------------------------------------
-//  Down Enumerator for @SetterMap
+//  Down Enumerator for SetterMap
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator_SetterMap::DownEnumerator_SetterMap (const GGS_SetterMap & inMap) :
@@ -14605,7 +14605,7 @@ GGS_MethodQualifier DownEnumerator_SetterMap::current_mQualifier (LOCATION_ARGS)
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Up Enumerator for @SetterMap
+//  Up Enumerator for SetterMap
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator_SetterMap::UpEnumerator_SetterMap (const GGS_SetterMap & inMap) :
@@ -14652,7 +14652,7 @@ GGS_MethodQualifier UpEnumerator_SetterMap::current_mQualifier (LOCATION_ARGS) c
 
 
 //--------------------------------------------------------------------------------------------------
-//  Map type @InstanceMethodMap
+//  Map type InstanceMethodMap
 //--------------------------------------------------------------------------------------------------
 
 #include "GenericMapRoot.h"
@@ -15070,7 +15070,7 @@ void GGS_InstanceMethodMap::setter_setMQualifierForKey (GGS_MethodQualifier inVa
   }
 }
 //--------------------------------------------------------------------------------------------------
-//  Down Enumerator for @InstanceMethodMap
+//  Down Enumerator for InstanceMethodMap
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator_InstanceMethodMap::DownEnumerator_InstanceMethodMap (const GGS_InstanceMethodMap & inMap) :
@@ -15122,7 +15122,7 @@ GGS_MethodQualifier DownEnumerator_InstanceMethodMap::current_mQualifier (LOCATI
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Up Enumerator for @InstanceMethodMap
+//  Up Enumerator for InstanceMethodMap
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator_InstanceMethodMap::UpEnumerator_InstanceMethodMap (const GGS_InstanceMethodMap & inMap) :
@@ -15175,7 +15175,7 @@ GGS_MethodQualifier UpEnumerator_InstanceMethodMap::current_mQualifier (LOCATION
 
 
 //--------------------------------------------------------------------------------------------------
-//  Map type @ClassMethodMap
+//  Map type ClassMethodMap
 //--------------------------------------------------------------------------------------------------
 
 #include "GenericMapRoot.h"
@@ -15496,7 +15496,7 @@ void GGS_ClassMethodMap::setter_setMHasCompilerArgumentForKey (GGS_Bool inValue,
   }
 }
 //--------------------------------------------------------------------------------------------------
-//  Down Enumerator for @ClassMethodMap
+//  Down Enumerator for ClassMethodMap
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator_ClassMethodMap::DownEnumerator_ClassMethodMap (const GGS_ClassMethodMap & inMap) :
@@ -15530,7 +15530,7 @@ GGS_Bool DownEnumerator_ClassMethodMap::current_mHasCompilerArgument (LOCATION_A
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Up Enumerator for @ClassMethodMap
+//  Up Enumerator for ClassMethodMap
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator_ClassMethodMap::UpEnumerator_ClassMethodMap (const GGS_ClassMethodMap & inMap) :
@@ -15565,7 +15565,7 @@ GGS_Bool UpEnumerator_ClassMethodMap::current_mHasCompilerArgument (LOCATION_ARG
 
 
 //--------------------------------------------------------------------------------------------------
-//  Map type @ReadSubscriptMap
+//  Map type ReadSubscriptMap
 //--------------------------------------------------------------------------------------------------
 
 #include "GenericMapRoot.h"
@@ -15873,7 +15873,7 @@ void GGS_ReadSubscriptMap::setter_setValueTypeForKey (GGS_UnifiedTypeMapEntry in
   }
 }
 //--------------------------------------------------------------------------------------------------
-//  Down Enumerator for @ReadSubscriptMap
+//  Down Enumerator for ReadSubscriptMap
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator_ReadSubscriptMap::DownEnumerator_ReadSubscriptMap (const GGS_ReadSubscriptMap & inMap) :
@@ -15907,7 +15907,7 @@ GGS_UnifiedTypeMapEntry DownEnumerator_ReadSubscriptMap::current_valueType (LOCA
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Up Enumerator for @ReadSubscriptMap
+//  Up Enumerator for ReadSubscriptMap
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator_ReadSubscriptMap::UpEnumerator_ReadSubscriptMap (const GGS_ReadSubscriptMap & inMap) :
@@ -15942,7 +15942,7 @@ GGS_UnifiedTypeMapEntry UpEnumerator_ReadSubscriptMap::current_valueType (LOCATI
 
 
 //--------------------------------------------------------------------------------------------------
-//  Map type @WriteSubscriptMap
+//  Map type WriteSubscriptMap
 //--------------------------------------------------------------------------------------------------
 
 #include "GenericMapRoot.h"
@@ -16250,7 +16250,7 @@ void GGS_WriteSubscriptMap::setter_setValueTypeForKey (GGS_UnifiedTypeMapEntry i
   }
 }
 //--------------------------------------------------------------------------------------------------
-//  Down Enumerator for @WriteSubscriptMap
+//  Down Enumerator for WriteSubscriptMap
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator_WriteSubscriptMap::DownEnumerator_WriteSubscriptMap (const GGS_WriteSubscriptMap & inMap) :
@@ -16284,7 +16284,7 @@ GGS_UnifiedTypeMapEntry DownEnumerator_WriteSubscriptMap::current_valueType (LOC
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Up Enumerator for @WriteSubscriptMap
+//  Up Enumerator for WriteSubscriptMap
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator_WriteSubscriptMap::UpEnumerator_WriteSubscriptMap (const GGS_WriteSubscriptMap & inMap) :
@@ -16939,7 +16939,7 @@ GGS_TypeFeatures GGS_TypeFeatures::operator_tilde (UNUSED_LOCATION_ARGS) const {
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Enum @HeaderKind (no associated value)
+//  Enum HeaderKind (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 GGS_HeaderKind::GGS_HeaderKind (void) :
@@ -17259,7 +17259,7 @@ GGS_String GGS_UnifiedTypeDefinition::getter_description (UNUSED_LOCATION_ARGS) 
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@UnifiedTypeDefinition" ;
+    s = "UnifiedTypeDefinition" ;
   }
   return GGS_String (s) ;
 }

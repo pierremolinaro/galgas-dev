@@ -314,7 +314,7 @@ syntax extension galgas4Syntax {
 
   rule <lexical_property_declaration> (?!ioLexicalAttributeList : [LexicalAttributeAST]) {
     $var$
-    $@type$ (?let typeName : LocatedString)
+    $TypeName$ (?let typeName : LocatedString)
     $identifier$ (?let name : LocatedString)
     ioLexicalAttributeList ++= .(typeName, name)
   }

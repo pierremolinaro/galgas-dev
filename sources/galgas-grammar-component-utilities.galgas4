@@ -140,11 +140,11 @@ proc checkLabelMap (let inNonTerminalLocation : Location,
         end
         if formalArgForGrammarAnalysis.mGalgasTypeNameForGrammarAnalysis.string != labelFormalArg.mFormalArgumentTypeName.string then
           error formalArgForGrammarAnalysis.mGalgasTypeNameForGrammarAnalysis :
-            " this formal parameter is declared of '@"
+            " this formal parameter is declared of '"
           + formalArgForGrammarAnalysis.mGalgasTypeNameForGrammarAnalysis
           + "' type, but declaration at "
           + inNonterminalSymbolLabelMapForGrammarAnalysis.locationForKey (aLabel.mLabelName.string).startLocationString
-          + " is declared with '@" + labelFormalArg.mFormalArgumentTypeName + "' type"
+          + " is declared with '" + labelFormalArg.mFormalArgumentTypeName + "' type"
           
         end
       end

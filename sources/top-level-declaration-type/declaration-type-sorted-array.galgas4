@@ -11,9 +11,9 @@ syntax extension galgas4Syntax {
 
   rule <declaration> (?!ioDeclarations : GalgasDeclarationAST) {
     $sortedarray$
-    $@type$ (?let sortedArrayTypeName)
+    $TypeName$ (?let sortedArrayTypeName)
     $:$
-    $@type$ (?let elementTypeName)
+    $TypeName$ (?let elementTypeName)
     ${$
     var sortDescriptorList : [SortedArraySortDescriptorAST] = .()
     repeat
@@ -67,7 +67,7 @@ final class SortedArrayTypeDeclarationAST : SemanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func keyRepresentation () ->String {
-    result = "sorted array [@" + self.sortedArrayTypeName + "]"
+    result = "sorted array [" + self.sortedArrayTypeName + "]"
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -95,10 +95,10 @@ final class SortedArrayTypeDeclarationAST : SemanticDeclarationAST {
                     ?!_ioExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
                     ?!_ioExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
                     ?!_ioExtensionOverrideDefinitionList : [SemanticDeclarationAST]) {
-    let key = LocatedString ("@" + self.sortedArrayTypeName, self.sortedArrayTypeName.location)
+    let key = self.sortedArrayTypeName
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
-    let elementKey = LocatedString ("@" + self.elementTypeName, self.elementTypeName.location)
-    !?ioSemanticTypePrecedenceGraph.noteNode (.("@" + self.elementTypeName, self.elementTypeName))
+    let elementKey = self.elementTypeName
+    !?ioSemanticTypePrecedenceGraph.noteNode (self.elementTypeName)
     !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: elementKey)
   }
 
@@ -499,7 +499,7 @@ private func sortedArrayTypeSpecificImplementation (String type_name,
                                                     ?[SortedArraySortProperty] sort_property_array) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
-//#(!"Class for element of '@" + type_name + "' array")#
+//#(!"Class for element of '" + type_name + "' array")#
 //--------------------------------------------------------------------------------------------------
 
 static int32_t compareForSorting_#(!type_identifier)# (#(?^)#const GGS_#(!element_type_identifier)# & inLeft,
@@ -847,7 +847,7 @@ ComparisonResult GGS_#(!type_identifier)#::objectCompare (const GGS_#(!type_iden
 
 #(end)#
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @#(!type_identifier)#
+// Down Enumerator for #(!type_identifier)#
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator_#(!type_identifier)#::DownEnumerator_#(!type_identifier)# (const GGS_#(!type_identifier)# & inOperand) :
@@ -862,7 +862,7 @@ GGS_#(!element_type_identifier)# DownEnumerator_#(!type_identifier)#::current (L
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @#(!type_identifier)#
+// Up Enumerator for #(!type_identifier)#
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator_#(!type_identifier)#::UpEnumerator_#(!type_identifier)# (#(?^)#const GGS_#(!type_identifier)# & inOperand) :

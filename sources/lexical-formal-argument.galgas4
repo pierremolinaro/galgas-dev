@@ -20,7 +20,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 //--------------------------------------------------------------------------------------------------
-//   @lexicalRoutineOrFunctionFormalInputArgumentAST
+//   lexicalRoutineOrFunctionFormalInputArgumentAST
 //--------------------------------------------------------------------------------------------------
 
 abstract class LexicalRoutineOrFunctionFormalInputArgumentAST {
@@ -40,7 +40,7 @@ abstract class LexicalRoutineOrFunctionFormalInputArgumentAST {
 }
 
 //--------------------------------------------------------------------------------------------------
-//   @lexicalAttributeInputArgumentAST
+//   lexicalAttributeInputArgumentAST
 //--------------------------------------------------------------------------------------------------
 
 final class LexicalAttributeInputArgumentAST : LexicalRoutineOrFunctionFormalInputArgumentAST {
@@ -57,9 +57,9 @@ final class LexicalAttributeInputArgumentAST : LexicalRoutineOrFunctionFormalInp
     )
   //--- Type check
     if attributeLexicalType != inLexicalRoutineFormalArgumentType then
-      error self.mAttributeName:"type error, attribute type is @"
+      error self.mAttributeName:"type error, attribute type is "
       + attributeLexicalType.lexicalTypeBaseName
-      + " type, but lexical routine prototype requires @"
+      + " type, but lexical routine prototype requires "
       + inLexicalRoutineFormalArgumentType.lexicalTypeBaseName
       + " type"
       
@@ -77,9 +77,9 @@ final class LexicalAttributeInputArgumentAST : LexicalRoutineOrFunctionFormalInp
     )
   //--- Type check
     if attributeLexicalType != inLexicalRoutineFormalArgumentType then
-      error self.mAttributeName:"type error, attribute type is @"
+      error self.mAttributeName:"type error, attribute type is "
       + attributeLexicalType.lexicalTypeBaseName
-      + " type, but lexical routine prototype requires @"
+      + " type, but lexical routine prototype requires "
       + inLexicalRoutineFormalArgumentType.lexicalTypeBaseName
       + " type"
       
@@ -91,7 +91,7 @@ final class LexicalAttributeInputArgumentAST : LexicalRoutineOrFunctionFormalInp
 }
 
 //--------------------------------------------------------------------------------------------------
-//   @lexicalCharacterInputArgumentAST
+//   lexicalCharacterInputArgumentAST
 //--------------------------------------------------------------------------------------------------
 
 final class LexicalCharacterInputArgumentAST : LexicalRoutineOrFunctionFormalInputArgumentAST {
@@ -103,8 +103,8 @@ final class LexicalCharacterInputArgumentAST : LexicalRoutineOrFunctionFormalInp
                                                    inLexicalRoutineFormalArgumentType : LexicalTypeEnum) {
   //--- Type check
     if LexicalTypeEnum.lexicalType_char != inLexicalRoutineFormalArgumentType then
-      error self.mCharacter:"type error, a literal character has @Char"
-      + " type, but lexical routine prototype requires an @"
+      error self.mCharacter:"type error, a literal character has Char"
+      + " type, but lexical routine prototype requires an "
       + inLexicalRoutineFormalArgumentType.lexicalTypeBaseName
       + " type value"
       
@@ -117,8 +117,8 @@ final class LexicalCharacterInputArgumentAST : LexicalRoutineOrFunctionFormalInp
                                                     inLexicalRoutineFormalArgumentType : LexicalTypeEnum ) {
   //--- Type check
     if LexicalTypeEnum.lexicalType_char != inLexicalRoutineFormalArgumentType then
-      error self.mCharacter:"type error, a literal character has @Char"
-      + " type, but lexical routine prototype requires an @"
+      error self.mCharacter:"type error, a literal character has Char"
+      + " type, but lexical routine prototype requires an "
       + inLexicalRoutineFormalArgumentType.lexicalTypeBaseName
       + " type value"
       
@@ -130,7 +130,7 @@ final class LexicalCharacterInputArgumentAST : LexicalRoutineOrFunctionFormalInp
 }
 
 //--------------------------------------------------------------------------------------------------
-// @lexicalUnsignedInputArgumentAST
+// lexicalUnsignedInputArgumentAST
 //--------------------------------------------------------------------------------------------------
 
 final class LexicalUnsignedInputArgumentAST : LexicalRoutineOrFunctionFormalInputArgumentAST {
@@ -143,8 +143,8 @@ final class LexicalUnsignedInputArgumentAST : LexicalRoutineOrFunctionFormalInpu
                                                    inLexicalRoutineFormalArgumentType : LexicalTypeEnum) {
   //--- Type check
     if LexicalTypeEnum.lexicalType_u32 != inLexicalRoutineFormalArgumentType then
-      error self.mUnsigned:"type error, a literal unsigned value has @U32"
-      + " type, but lexical routine prototype requires an @"
+      error self.mUnsigned:"type error, a literal unsigned value has U32"
+      + " type, but lexical routine prototype requires an "
       + inLexicalRoutineFormalArgumentType.lexicalTypeBaseName
       + " type value"
       
@@ -157,8 +157,8 @@ final class LexicalUnsignedInputArgumentAST : LexicalRoutineOrFunctionFormalInpu
                                                     inLexicalRoutineFormalArgumentType : LexicalTypeEnum) {
   //--- Type check
     if LexicalTypeEnum.lexicalType_u32 != inLexicalRoutineFormalArgumentType then
-      error self.mUnsigned:"type error, a literal character has @U32"
-      + " type, but lexical routine prototype requires an @"
+      error self.mUnsigned:"type error, a literal character has U32"
+      + " type, but lexical routine prototype requires an "
       + inLexicalRoutineFormalArgumentType.lexicalTypeBaseName
       + " type value"
       
@@ -170,7 +170,7 @@ final class LexicalUnsignedInputArgumentAST : LexicalRoutineOrFunctionFormalInpu
 }
 
 //--------------------------------------------------------------------------------------------------
-//   @lexicalCurrentCharacterInputArgumentAST
+//   lexicalCurrentCharacterInputArgumentAST
 //--------------------------------------------------------------------------------------------------
 
 final class LexicalCurrentCharacterInputArgumentAST : LexicalRoutineOrFunctionFormalInputArgumentAST {
@@ -182,8 +182,8 @@ final class LexicalCurrentCharacterInputArgumentAST : LexicalRoutineOrFunctionFo
                                                    inLexicalRoutineFormalArgumentType : LexicalTypeEnum) {
   //--- Type check
     if LexicalTypeEnum. lexicalType_char != inLexicalRoutineFormalArgumentType then
-      error self.mLocation:"type error, current character value has @Char"
-      + " type, but lexical routine prototype requires an @"
+      error self.mLocation:"type error, current character value has Char"
+      + " type, but lexical routine prototype requires an "
       + inLexicalRoutineFormalArgumentType.lexicalTypeBaseName
       + " type value"
       
@@ -196,8 +196,8 @@ final class LexicalCurrentCharacterInputArgumentAST : LexicalRoutineOrFunctionFo
                                                     inLexicalRoutineFormalArgumentType : LexicalTypeEnum ) {
   //--- Type check
     if LexicalTypeEnum.lexicalType_char != inLexicalRoutineFormalArgumentType then
-      error self.mLocation:"type error, current character value has @Char"
-      + " type, but lexical routine prototype requires an @"
+      error self.mLocation:"type error, current character value has Char"
+      + " type, but lexical routine prototype requires an "
       + inLexicalRoutineFormalArgumentType.lexicalTypeBaseName
       + " type value"
       
@@ -209,7 +209,7 @@ final class LexicalCurrentCharacterInputArgumentAST : LexicalRoutineOrFunctionFo
 }
 
 //--------------------------------------------------------------------------------------------------
-//   @lexicalFunctionInputArgumentAST
+//   lexicalFunctionInputArgumentAST
 //--------------------------------------------------------------------------------------------------
 
 final class LexicalFunctionInputArgumentAST : LexicalRoutineOrFunctionFormalInputArgumentAST {
@@ -228,9 +228,9 @@ final class LexicalFunctionInputArgumentAST : LexicalRoutineOrFunctionFormalInpu
     )
   //--- Returned type check
     if returnedLexicalFormalType != inLexicalRoutineFormalArgumentType then
-      error self.mFunctionName:"type error, the function returns an @"
+      error self.mFunctionName:"type error, the function returns an "
       + returnedLexicalFormalType.lexicalTypeBaseName
-      + " value, but lexical routine prototype requires an @"
+      + " value, but lexical routine prototype requires an "
       + inLexicalRoutineFormalArgumentType.lexicalTypeBaseName
       + " value"
       
@@ -264,9 +264,9 @@ final class LexicalFunctionInputArgumentAST : LexicalRoutineOrFunctionFormalInpu
     )
   //--- Returned type check
     if returnedLexicalFormalType != inLexicalRoutineFormalArgumentType then
-      error self.mFunctionName:"type error, the function returns an @"
+      error self.mFunctionName:"type error, the function returns an "
       + returnedLexicalFormalType.lexicalTypeBaseName
-      + " value, but lexical routine prototype requires an @"
+      + " value, but lexical routine prototype requires an "
       + inLexicalRoutineFormalArgumentType.lexicalTypeBaseName
       + " value"
       

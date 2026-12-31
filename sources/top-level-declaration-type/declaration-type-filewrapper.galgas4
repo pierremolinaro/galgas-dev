@@ -41,7 +41,7 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <filewrapper_declaration> (?private: inIsPrivate : Bool, ?!ioDeclarations : GalgasDeclarationAST) {
-    $@type$ (?let filewrapperName : LocatedString) indexing (filewrapperDefinition)
+    $TypeName$ (?let filewrapperName : LocatedString) indexing (filewrapperDefinition)
     $:$
     $literal-string$ (?let filewrapperPath : LocatedString)
     var filewrapperTextFileExtensionList : [LocatedString] = []
@@ -121,7 +121,7 @@ final class FilewrapperDeclarationAST : SemanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func keyRepresentation () -> String {
-    result = "file wrapper @" + self.mFilewrapperName
+    result = "file wrapper " + self.mFilewrapperName
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -134,7 +134,7 @@ final class FilewrapperDeclarationAST : SemanticDeclarationAST {
                      ?!_ioExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
                      ?!_ioExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
                      ?!_ioExtensionOverrideDefinitionList : [SemanticDeclarationAST]) {
-    let key = LocatedString ("@" + self.mFilewrapperName, self.mFilewrapperName.location)
+    let key = self.mFilewrapperName
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 

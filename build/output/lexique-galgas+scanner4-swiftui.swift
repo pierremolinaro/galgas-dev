@@ -108,7 +108,7 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
       11, // 10 : galgasScanner4_1__22__22__22_string_23__28_
       11, // 11 : galgasScanner4_1__29__23_string_23__28_
       11, // 12 : galgasScanner4_1__29__23_string_22__22__22_
-      3, // 13 : galgasScanner4_1__40_type
+      3, // 13 : galgasScanner4_1_TypeName
       5, // 14 : galgasScanner4_1__3F_selector_3A_
       4, // 15 : galgasScanner4_1__3F_
       5, // 16 : galgasScanner4_1__3F__21_selector_3A_
@@ -294,7 +294,7 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
       false, // 10 : galgasScanner4_1__22__22__22_string_23__28_
       false, // 11 : galgasScanner4_1__29__23_string_23__28_
       false, // 12 : galgasScanner4_1__29__23_string_22__22__22_
-      true, // 13 : galgasScanner4_1__40_type
+      true, // 13 : galgasScanner4_1_TypeName
       true, // 14 : galgasScanner4_1__3F_selector_3A_
       true, // 15 : galgasScanner4_1__3F_
       true, // 16 : galgasScanner4_1__3F__21_selector_3A_
@@ -1045,7 +1045,7 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
         }
       }
       loop = true
-      tokenCode = galgasScanner4_1__40_type
+      tokenCode = galgasScanner4_1_TypeName
     }else if scanningOk && (self.testForInputString ("?!", advance: true)) {
       let locationForTag_onlyInterrogationExclamationMark = self.savedScanningPoint ()
       if scanningOk && (self.testForChar_isUnicodeLetter ()) {
@@ -1380,7 +1380,7 @@ let galgasScanner4_1__22__22__22_multi_2D_line_2D_string_22__22__22_ : UInt16 = 
 let galgasScanner4_1__22__22__22_string_23__28_ : UInt16 = 10
 let galgasScanner4_1__29__23_string_23__28_ : UInt16 = 11
 let galgasScanner4_1__29__23_string_22__22__22_ : UInt16 = 12
-let galgasScanner4_1__40_type : UInt16 = 13
+let galgasScanner4_1_TypeName : UInt16 = 13
 let galgasScanner4_1__3F_selector_3A_ : UInt16 = 14
 let galgasScanner4_1__3F_ : UInt16 = 15
 let galgasScanner4_1__3F__21_selector_3A_ : UInt16 = 16

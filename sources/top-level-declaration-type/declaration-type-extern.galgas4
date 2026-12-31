@@ -25,7 +25,7 @@ syntax extension galgas4Syntax {
 
   rule <declaration> (?!ioDeclarations : GalgasDeclarationAST) {
     $extern$
-    $@type$ (?let externTypeName : LocatedString) indexing (externTypeDefinition)
+    $TypeName$ (?let externTypeName : LocatedString) indexing (externTypeDefinition)
     <externtype_cpp_predeclaration> (?let cppPredeclarationCode)
     <externtype_cpp_classdeclaration> (?let cppClassCode)
     ${$
@@ -102,7 +102,7 @@ syntax extension galgas4Syntax {
 //          let selector = "".here
 //          <type_definition> (!?ioDeclarations, ?let argumentTypeName)
 //          $identifier$ (?let argumentName)
-//          argumentTypeList ++= @(selector, argumentTypeName, argumentName)
+//          argumentTypeList ++= .(selector, argumentTypeName, argumentName)
         or
           let selector = "".here
           <type_definition> (!?ioDeclarations, ?let argumentTypeName)
@@ -137,8 +137,8 @@ syntax extension galgas4Syntax {
     //      $?$
     //      let selector = "".here
     //      <type_definition> (!?ioDeclarations, ?let argumentTypeName)
-    //      $identifier$ (?let @LocatedString argumentName)
-    //      argumentTypeList ++= @(selector, argumentTypeName, argumentName)
+    //      $identifier$ (?let LocatedString argumentName)
+    //      argumentTypeList ++= .(selector, argumentTypeName, argumentName)
         or
           let selector = "".here
           <type_definition> (!?ioDeclarations, ?let argumentTypeName)
@@ -256,14 +256,14 @@ final class ExternTypeDeclarationAST : SemanticDeclarationAST {
     ?!_ioExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
     ?!_ioExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
     ?!_ioExtensionOverrideDefinitionList : [SemanticDeclarationAST]) {
-    let key = LocatedString ("@" + self.mExternTypeName, self.mExternTypeName.location)
+    let key = self.mExternTypeName
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func keyRepresentation () ->String {
-    result = "extern @" + self.mExternTypeName
+    result = "extern " + self.mExternTypeName
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -278,7 +278,6 @@ final class ExternTypeDeclarationAST : SemanticDeclarationAST {
     ?!_ioSemanticContext : SemanticContext) {
   //---
     commonGetterMapForAllTypes (!?ioTypeMap, ?var GetterMap getterMap )
-//    var @classFunctionMap classFunctionMap = @()
     var setterMap : SetterMap = .()
     var instanceMethodMap : InstanceMethodMap = .()
   //--- Initializers
@@ -480,7 +479,7 @@ private func externTypeHeader1 (String type_name,
                                 ?String code) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
-//  Phase 1: @#(!type_name)# extern type
+//  Phase 1: #(!type_name)# extern type
 //--------------------------------------------------------------------------------------------------
 
 #(!pre_declaration)#

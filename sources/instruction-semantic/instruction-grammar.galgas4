@@ -260,10 +260,10 @@ override proc GrammarInFileInstructionAST.analyzeSemanticInstruction (
     !?ioVariableMap,
     ?let SemanticExpressionForGeneration sourceExpression
   )
-//--- Check source expression type: @LocatedString for file, @String for source string itself
+//--- Check source expression type: LocatedString for file, String for source string itself
   if sourceExpression.mResultType != inAnalysisContext.predefinedTypes.mLStringType then
     error self.mEndOfSourceExpression
-    :"this expression is the source file path and its type should be '@LocatedString', but it is '@"
+    :"this expression is the source file path and its type should be 'LocatedString', but it is '"
      + sourceExpression.mResultType.definition.typeName.string + "'"
     
   end
@@ -337,10 +337,10 @@ override proc GrammarInStringInstructionAST.analyzeSemanticInstruction (
     !?ioVariableMap,
     ?let SemanticExpressionForGeneration sourceExpression
   )
-//--- Check source expression type: @String
+//--- Check source expression type: String
   if sourceExpression.mResultType != inAnalysisContext.predefinedTypes.mStringType then
     error self.mEndOfSourceExpression
-    :"this expression is the source string and its type should be '@String', but it is '@"
+    :"this expression is the source string and its type should be 'String', but it is '"
      + sourceExpression.mResultType.definition.typeName.string + "'"
     
   end
@@ -354,10 +354,10 @@ override proc GrammarInStringInstructionAST.analyzeSemanticInstruction (
     !?ioVariableMap,
     ?let SemanticExpressionForGeneration nameExpression
   )
-//--- Check name expression type: @String
+//--- Check name expression type: String
   if nameExpression.mResultType != inAnalysisContext.predefinedTypes.mStringType then
     error self.mEndOfNameExpression
-    :"this expression is the name string and its type should be '@String', but it is '@"
+    :"this expression is the name string and its type should be 'String', but it is '"
      + sourceExpression.mResultType.definition.typeName.string + "'"
     
   end

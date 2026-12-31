@@ -251,7 +251,7 @@ final class TemplateStringEnumeratedCollectionVarInExpAST : AbstractTemplateStri
     outEnumeratorCppName = "enumerator_" + self.mEndOfEnumerationExpression.startLocationIndex
     let enumeratedElementType = outEnumerationExpression.mResultType.definition.typeForEnumeratedElement
     if enumeratedElementType == .null then
-      error self.mEndOfEnumerationExpression : "an '@" + outEnumerationExpression.mResultType.definition.typeName.string + "' object cannot be enumerated"
+      error self.mEndOfEnumerationExpression : "an '" + outEnumerationExpression.mResultType.definition.typeName.string + "' object cannot be enumerated"
     elsif self.mEnumerationVariable.string != "" then
       ioLocalConstantListForDoBranch ++= .(enumeratedElementType, self.mEnumerationVariable, false, outEnumeratorCppName + ".current (HERE)")
     end
@@ -259,7 +259,7 @@ final class TemplateStringEnumeratedCollectionVarInExpAST : AbstractTemplateStri
     if self.mEnumerationOptionalTypeName.string != "" then
       let explicitType = ioTypeMap.typeMapEntryForLKey (self.mEnumerationOptionalTypeName)
       if enumeratedElementType.definition.typeName.string != explicitType.definition.typeName.string then
-        error self.mEnumerationOptionalTypeName: "the '@" + enumeratedElementType.definition.typeName.string + "' type is expected here"
+        error self.mEnumerationOptionalTypeName: "the '" + enumeratedElementType.definition.typeName.string + "' type is expected here"
       end
     end
   //---
@@ -305,7 +305,7 @@ final class TemplateStringEnumeratedCollectionCstListInExpAST : AbstractTemplate
     outEnumeratorCppName = "enumerator_" + self.mEndOfEnumerationExpression.startLocationIndex
     let enumerationDescriptorList = outEnumerationExpression.mResultType.definition.enumerationDescriptorList
     if enumerationDescriptorList.count == 0 then
-      error self.mEndOfEnumerationExpression : "an '@" + outEnumerationExpression.mResultType.definition.typeName.string + "' object cannot be enumerated"
+      error self.mEndOfEnumerationExpression : "an '" + outEnumerationExpression.mResultType.definition.typeName.string + "' object cannot be enumerated"
   //--- Arguments
     elsif self.mElementList.count == 0 then
       let currentTypedAttributeList = outEnumerationExpression.mResultType.definition.enumerationDescriptorList
@@ -319,7 +319,7 @@ final class TemplateStringEnumeratedCollectionCstListInExpAST : AbstractTemplate
       end
     elsif self.mElementList.count != enumerationDescriptorList.count then
       error self.mEndOfEnumerationExpression
-      :"the '@" + outEnumerationExpression.mResultType.definition.typeName.string + "' type requires "
+      :"the '" + outEnumerationExpression.mResultType.definition.typeName.string + "' type requires "
       + enumerationDescriptorList.count.string + " argument"
       + if (enumerationDescriptorList.count > 1) then "s" else "" end
       + " for enumeration: this list provides "
@@ -338,7 +338,7 @@ final class TemplateStringEnumeratedCollectionCstListInExpAST : AbstractTemplate
           if element.mOptionalTypeName.string != "" then
             let foundType = ioTypeMap.typeMapEntryForLKey (element.mOptionalTypeName)
             if foundType != descriptor.mEnumeratedType then
-              error element.mOptionalTypeName : "incorrect '@" + foundType.definition.typeName.string + "' type: '@" + descriptor.mEnumeratedType.definition.typeName.string + "' type required here"
+              error element.mOptionalTypeName : "incorrect '" + foundType.definition.typeName.string + "' type: '" + descriptor.mEnumeratedType.definition.typeName.string + "' type required here"
             end
           end
           ioLocalConstantListForDoBranch ++= .(

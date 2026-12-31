@@ -84,7 +84,7 @@ final class ExtensionMethodAST : SemanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func keyRepresentation () -> String {
-    result = "extension proc @" + self.mTypeName + " " + self.mExtensionMethodName
+    result = "extension proc " + self.mTypeName + " " + self.mExtensionMethodName
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -98,11 +98,11 @@ final class ExtensionMethodAST : SemanticDeclarationAST {
      ?!_ioExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
      ?!_ioExtensionOverrideDefinitionList : [SemanticDeclarationAST]) {
     let key = LocatedString (
-      "extension proc @" + self.mTypeName + " " + self.mExtensionMethodName,
+      "extension proc " + self.mTypeName + " " + self.mExtensionMethodName,
       self.mExtensionMethodName.location
     )
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
-    !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: .("@" + self.mTypeName, self.mTypeName.location))
+    !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: self.mTypeName)
   //---
     if not ioExtensionMethodMapForBuildingContext.contains (self.mTypeName.string) then
       !?ioExtensionMethodMapForBuildingContext.insertKey (
@@ -332,7 +332,7 @@ private func extensionMethodDeclaration (String class_name,
                                          [FormalParameterForGeneration] formal_argument_list) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @#(!class_name)#.#(!method_name)#
+//   Extension proc #(!class_name)#.#(!method_name)#
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_#(!method_name.identifierRepresentation)# (#(?^)#class cPtr_#(!class_name.identifierRepresentation)# * inObject#(
@@ -361,7 +361,7 @@ private func extensionMethodAsFunctionDeclaration (String type_name,
                                                    [FormalParameterForGeneration] formal_argument_list) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @#(!type_name)#.#(!method_name)#
+//   Extension proc #(!type_name)#.#(!method_name)#
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_#(!method_name.identifierRepresentation)# (#(?^)#const class GGS_#(!type_name.identifierRepresentation)# inObject#(
@@ -391,7 +391,7 @@ private func extensionMethodImplementation (String class_name,
                                             String method_implementation) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @#(!class_name)#.#(!method_name)#
+//   Extension proc #(!class_name)#.#(!method_name)#
 //--------------------------------------------------------------------------------------------------
 
 #(!method_implementation)#
@@ -448,7 +448,7 @@ func extensionMethodAsFunctionImplementation (String type_name,
                                               String method_implementation) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @#(!type_name)#.#(!method_name)#
+//   Extension proc #(!type_name)#.#(!method_name)#
 //--------------------------------------------------------------------------------------------------
 
 #(!method_implementation)#

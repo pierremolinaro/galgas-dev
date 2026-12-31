@@ -74,7 +74,7 @@ final class InitializerAST : SemanticDeclarationAST {
           ?!_ioExtensionOverrideDefinitionList : [SemanticDeclarationAST]) {
     let key = LocatedString (self.keyRepresentation, self.mTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
-    !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: .("@" + self.mTypeName, self.mTypeName))
+    !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: self.mTypeName)
   //---
     if not ioExtensionInitializerForBuildingContext.contains (self.mTypeName.string) then
       !?ioExtensionInitializerForBuildingContext.insertKey (
@@ -152,7 +152,7 @@ final class InitializerAST : SemanticDeclarationAST {
   //---
     let initializerName = self.mFormalParameterList.initializerSignature
     ioSemanticDeclarationListForGeneration ++= ExtensionInitializerForGeneration (
-      !infoMessage: "initializer @" + self.mTypeName + "." + initializerName,
+      !infoMessage: "initializer " + self.mTypeName + "." + initializerName,
       !generateHeader: false,
       !implementationCppFileName: "initializer-" + selfType.definition.typeName.string.fileNameRepresentation + "-" + initializerName.fileNameRepresentation,
       selfType,
@@ -279,7 +279,7 @@ final class ExtensionInitializerForGeneration : SemanticDeclarationWithHeaderFor
     )
     outImplementation = """
 //--------------------------------------------------------------------------------------------------
-//   INITIALIZER @#(!self.mReceiverType.definition.typeName.string)#.#(!self.initializerName)#
+//   INITIALIZER #(!self.mReceiverType.definition.typeName.string)#.#(!self.initializerName)#
 //--------------------------------------------------------------------------------------------------
 
 #(!initializerImplementation)#

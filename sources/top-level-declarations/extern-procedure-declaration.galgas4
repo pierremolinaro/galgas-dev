@@ -172,10 +172,6 @@ class RoutinePrototypeDeclarationForGeneration : SemanticDeclarationWithHeaderFo
 
   override proc appendDeclaration1 (?!_ioInclusionSet : StringSet,
                                     !outHeader : String) {
-//    outHeader = @semanticComponentGenerationTemplate.routineDeclaration (
-//      self.routineMangledName,
-//      self.mFormalArgumentList
-//    )
     let routine_name = self.routineMangledName
     outHeader = """
 //--------------------------------------------------------------------------------------------------

@@ -25,7 +25,7 @@ syntax extension galgas4Syntax {
 
   rule <declaration> (?!ioDeclarations : GalgasDeclarationAST) {
     $map$
-    $@type$ (?let mapTypeName : LocatedString) indexing (mapDefinition, structDefinition ".element")
+    $TypeName$ (?let mapTypeName : LocatedString) indexing (mapDefinition, structDefinition ".element")
     let isEquatable : Bool
     select
       isEquatable = false
@@ -214,7 +214,7 @@ final class MapDeclarationAST : SemanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func keyRepresentation () -> String {
-    result = "map @" + self.mMapTypeName
+    result = "map " + self.mMapTypeName
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -261,10 +261,10 @@ final class MapDeclarationAST : SemanticDeclarationAST {
                                          ?!_ioExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
                                          ?!_ioExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
                                          ?!_ioExtensionOverrideDefinitionList : [SemanticDeclarationAST]) {
-    let key = LocatedString ("@" + self.mMapTypeName, self.mMapTypeName.location)
+    let key = self.mMapTypeName
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
     for property in self.mPropertyList do
-      !?ioSemanticTypePrecedenceGraph.noteNode (LocatedString ("@" + property.typeName, property.typeName.location))
+      !?ioSemanticTypePrecedenceGraph.noteNode (property.typeName)
     end
   }
 
@@ -849,7 +849,7 @@ private func mapTypeHeader1 (?String type_identifier,
                              ?Bool generate_comparison) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
-//#(!" Phase 1: @" + type_identifier + " map")#
+//#(!" Phase 1: " + type_identifier + " map")#
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -980,7 +980,7 @@ private func mapTypeSpecificImplementation (String type_identifier,
                                             ?Bool overridable) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
-//  Map type @#(!type_identifier)#
+//  Map type #(!type_identifier)#
 //--------------------------------------------------------------------------------------------------
 
 #include "GenericMapRoot.h"
@@ -1465,7 +1465,7 @@ ComparisonResult GGS_#(!type_identifier)#::objectCompare (const GGS_#(!type_iden
 
 #(end
 )#//--------------------------------------------------------------------------------------------------
-//  Down Enumerator for @#(!type_identifier)#
+//  Down Enumerator for #(!type_identifier)#
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator_#(!type_identifier)#::DownEnumerator_#(!type_identifier)# (#(?^)#const GGS_#(!type_identifier)# & inMap) :
@@ -1497,7 +1497,7 @@ GGS_#(!property.typeEntry.identifierRepresentation)# DownEnumerator_#(!type_iden
 end
 
 )#//--------------------------------------------------------------------------------------------------
-//  Up Enumerator for @#(!type_identifier)#
+//  Up Enumerator for #(!type_identifier)#
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator_#(!type_identifier)#::UpEnumerator_#(!type_identifier)# (#(?^)#const GGS_#(!type_identifier)# & inMap) :

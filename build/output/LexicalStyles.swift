@@ -285,7 +285,7 @@ struct EditorSettingView : View {
           ColorPicker ("", selection: self.$mBackColorFor_attributeStyle).labelsHidden ()
         }
       }
-      LabeledContent ("Type Names (@...)") {
+      LabeledContent ("Type Names (names beginning with an uppercase letter)") {
         HStack {
           ColorPicker ("", selection: self.$mColorFor_typeNameStyle).labelsHidden ()
           Toggle ("Bold", isOn: self.$mBoldFor_typeNameStyle)

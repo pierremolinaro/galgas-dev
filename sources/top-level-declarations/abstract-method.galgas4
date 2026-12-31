@@ -61,11 +61,11 @@ final class AbstractExtensionMethodAST : SemanticDeclarationAST {
     ?!_ioExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
     ?!_ioExtensionOverrideDefinitionList : [SemanticDeclarationAST]) {
     let key = LocatedString (
-      "extension proc @" + self.mTypeName + " " + self.mAbstractExtensionMethodName,
+      "extension proc " + self.mTypeName + " " + self.mAbstractExtensionMethodName,
       self.mAbstractExtensionMethodName.location
     )
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
-    !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: .("@" + self.mTypeName, self.mTypeName.location))
+    !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: self.mTypeName)
   //---
     if not ioExtensionMethodMapForBuildingContext.contains (self.mTypeName.string) then
       !?ioExtensionMethodMapForBuildingContext.insertKey
@@ -92,7 +92,7 @@ final class AbstractExtensionMethodAST : SemanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func keyRepresentation () -> String {
-    result = "abstract extension proc @" + self.mTypeName + " " + self.mAbstractExtensionMethodName
+    result = "abstract extension proc " + self.mTypeName + " " + self.mAbstractExtensionMethodName
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -121,9 +121,9 @@ final class AbstractExtensionMethodAST : SemanticDeclarationAST {
     let selfType : UnifiedTypeMapEntry = ioTypeMap.typeMapEntryForLKey (self.mTypeName)
   //--- Check self type is an abstract class
     if not (selfType.definition.typeKind is classType) then
-      error self.mAbstractExtensionMethodName: "cannot declare a extension proc: '@" + selfType.definition.typeName.string + "' is not a class"
+      error self.mAbstractExtensionMethodName: "cannot declare a extension proc: '" + selfType.definition.typeName.string + "' is not a class"
     elsif selfType.definition.isConcrete then
-      error self.mAbstractExtensionMethodName: "cannot declare an abstract extension proc: '@" + selfType.definition.typeName.string + "' is not an abstract class"
+      error self.mAbstractExtensionMethodName: "cannot declare an abstract extension proc: '" + selfType.definition.typeName.string + "' is not an abstract class"
     end
   //--- Compute proc signature
     var formalParameterListForGeneration = [FormalParameterForGeneration] ()
@@ -228,7 +228,7 @@ private func abstractExtensionMethodDeclaration (String class_name,
                                                  [FormalParameterForGeneration] formal_argument_list) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension proc @#(!class_name)#.#(!method_name)#
+//   Abstract extension proc #(!class_name)#.#(!method_name)#
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_#(!method_name.identifierRepresentation)# (#(?^)#class cPtr_#(!class_name.identifierRepresentation)# * inObject#(
@@ -257,7 +257,7 @@ private func abstractExtensionMethodImplementation (UnifiedTypeMapEntry receiver
                                                     [FormalParameterForGeneration] formal_argument_list) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
-//  Abstract extension proc @#(!receiver_type.definition.typeName.string)#.#(!method_name)#
+//  Abstract extension proc #(!receiver_type.definition.typeName.string)#.#(!method_name)#
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_#(!method_name.identifierRepresentation)# (#(?^)#cPtr_#(!receiver_type.definition.typeName.string.identifierRepresentation)# * inObject#(

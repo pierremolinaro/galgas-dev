@@ -490,11 +490,11 @@ private proc emitClassGraphFile (let inDotDocumentFilePath : String,
       if definition.typeKind is classType then
         switch definition.superType
         case null :
-          document += "  \"@" + definition.typeName + "\" ;\n"
+          document += "  \"" + definition.typeName + "\" ;\n"
         case element (let superType) :
           if let solvedType = superType.mDefinition as? solved then
-            document += "  \"@" + definition.typeName + "\" ;\n"
-            document += "  \"@" + definition.typeName + "\" -> \"@"
+            document += "  \"" + definition.typeName + "\" ;\n"
+            document += "  \"" + definition.typeName + "\" -> \""
             document += solvedType.definition.typeName.string + "\" ;\n"
           end
         end

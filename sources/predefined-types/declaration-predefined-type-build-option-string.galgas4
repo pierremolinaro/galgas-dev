@@ -22,12 +22,12 @@
 
 final class BuildOptionInvocationStringDeclarationAST : SemanticDeclarationAST {
   private let buildOptionStringName : LocatedString #initArgLabel
-  private let buildOptionValueName : String #initArgLabel
+  private let buildOptionValueName : LocatedString #initArgLabel
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func keyRepresentation () -> String {
-    result = "build option @" + self.buildOptionStringName
+    result = "build option " + self.buildOptionStringName
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -40,9 +40,9 @@ final class BuildOptionInvocationStringDeclarationAST : SemanticDeclarationAST {
         ?!_ioExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
         ?!_ioExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
         ?!_ioExtensionOverrideDefinitionList : [SemanticDeclarationAST] ) {
-    let key = LocatedString ("@" + self.buildOptionStringName, self.buildOptionStringName.location)
+    let key = self.buildOptionStringName
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
-    let dep = LocatedString ("@" + self.buildOptionValueName, self.buildOptionStringName.location)
+    let dep = self.buildOptionValueName
     !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: dep)
   }
 

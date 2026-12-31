@@ -88,7 +88,7 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 override func OverridingAbstractExtensionMethodAST.keyRepresentation () -> String {
-  result = "overriding extension proc @" + self.mTypeName + " " + self.mOverridingExtensionMethodName
+  result = "overriding extension proc " + self.mTypeName + " " + self.mOverridingExtensionMethodName
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -150,9 +150,9 @@ override proc OverridingAbstractExtensionMethodAST.semanticAnalysis (
   let selfType : UnifiedTypeMapEntry = ioTypeMap.typeMapEntryForLKey (self.mTypeName)
 //--- Check type is an abstract class
   if not (selfType.definition.typeKind is classType) then
-    error self.mOverridingExtensionMethodName: "cannot declare a extension proc: '@" + selfType.definition.typeName.string + "' is not a class"
+    error self.mOverridingExtensionMethodName: "cannot declare a extension proc: '" + selfType.definition.typeName.string + "' is not a class"
   elsif selfType.definition.isConcrete then
-    error self.mOverridingExtensionMethodName: "cannot declare an abstract extension proc: '@" + selfType.definition.typeName.string + "' is not an abstract class"
+    error self.mOverridingExtensionMethodName: "cannot declare an abstract extension proc: '" + selfType.definition.typeName.string + "' is not an abstract class"
   end
 //--- Find base type name
   var baseTypeName : String = ""

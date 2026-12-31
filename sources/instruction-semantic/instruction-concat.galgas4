@@ -314,7 +314,7 @@ final class OpAssignExpressionInstructionAST : SemanticInstructionAST {
   //--- Check target variable type support 'X= exp' operator
     if not targetType.definition.features.contains (self.mOperator.features) then
       error self.mInstructionLocation
-      :"the target object has the '@" + targetType.definition.typeName.string
+      :"the target object has the '" + targetType.definition.typeName.string
       + "' type, but this type does not support the '" + self.mOperator.string + "' operator"
       
     end
@@ -410,7 +410,7 @@ final class PlusPlusEqualElementInstructionAST : SemanticInstructionAST {
   //--- Check target variable type support '++=' operator
     if not targetType.definition.supportArrayLiteral then
       error self.mInstructionLocation
-      :"the target object has the '@" + targetType.definition.typeName.string
+      :"the target object has the '" + targetType.definition.typeName.string
       + "' type, but this type does not support the '++=' operator"
       
     end

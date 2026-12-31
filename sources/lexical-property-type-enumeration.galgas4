@@ -200,18 +200,18 @@ func needsReferenceInInputOutputInCocoa () -> Bool {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func cocoaReset () -> String {
-    switch self
-      case lexicalType_string : result = " setString:@\"\"]"
-      case lexicalType_char   : result = " = 0"
-      case lexicalType_u32    : result = " = 0"
-      case lexicalType_u64    : result = " = 0"
-      case lexicalType_s32    : result = " = 0"
-      case lexicalType_s64    : result = " = 0"
-      case lexicalType_f64    : result = " = 0.0"
-      case lexicalType_bigint : result = " setString:@\"\"]"
-    end
-  }
+//  func cocoaReset () -> String {
+//    switch self
+//      case lexicalType_string : result = " setString:@\"\"]"
+//      case lexicalType_char   : result = " = 0"
+//      case lexicalType_u32    : result = " = 0"
+//      case lexicalType_u64    : result = " = 0"
+//      case lexicalType_s32    : result = " = 0"
+//      case lexicalType_s64    : result = " = 0"
+//      case lexicalType_f64    : result = " = 0.0"
+//      case lexicalType_bigint : result = " setString:@\"\"]"
+//    end
+//  }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

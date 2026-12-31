@@ -37,7 +37,7 @@ syntax extension galgas4Syntax {
 }
 
 //--------------------------------------------------------------------------------------------------
-//!   @functionCallExpressionAST
+//!   functionCallExpressionAST
 //--------------------------------------------------------------------------------------------------
 
 final class FunctionCallExpressionAST : SemanticExpressionAST {

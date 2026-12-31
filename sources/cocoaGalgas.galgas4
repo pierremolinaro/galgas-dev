@@ -51,37 +51,37 @@ gui cocoa {
 
     label $before$, ${$
     label $after$, ${$
-    label $map$, $@type$
-    label $optionset$, $@type$
-    label $enum$, $@type$
-    label $class$, $@type$
-    label $extern$, $@type$
-    label $struct$, $@type$
+    label $map$, $TypeName$
+    label $optionset$, $TypeName$
+    label $enum$, $TypeName$
+    label $class$, $TypeName$
+    label $extern$, $TypeName$
+    label $struct$, $TypeName$
     label $rule$, $<non_terminal>$
     label $proc$, $identifier$
     label $func$, $identifier$
     label $func$, $#usefull$, $identifier$
     label $filewrapper$, $identifier$, $in$
 
-    label $abstract$, $proc$, $@type$, $identifier$
-    label $override$, $proc$, $@type$, $identifier$
-    label $proc$, $@type$, $identifier$
+    label $abstract$, $proc$, $TypeName$, $identifier$
+    label $override$, $proc$, $TypeName$, $identifier$
+    label $proc$, $TypeName$, $identifier$
 
     label $abstract$, $proc$, $identifier$
     label $override$, $proc$, $identifier$
     label $proc$, $identifier$
 
-    label $abstract$, $func$, $@type$, $identifier$
-    label $override$,  $func$, $@type$, $identifier$
-    label $func$, $@type$, $identifier$
+    label $abstract$, $func$, $TypeName$, $identifier$
+    label $override$,  $func$, $TypeName$, $identifier$
+    label $func$, $TypeName$, $identifier$
 
     label $abstract$, $func$, $identifier$
     label $override$,  $func$, $identifier$
     label $func$, $identifier$
 
-    label $abstract$, $mutating$, $proc$, $@type$, $identifier$
-    label $override$,  $mutating$, $proc$, $@type$, $identifier$
-    label $mutating$, $proc$, $@type$, $identifier$
+    label $abstract$, $mutating$, $proc$, $TypeName$, $identifier$
+    label $override$,  $mutating$, $proc$, $TypeName$, $identifier$
+    label $mutating$, $proc$, $TypeName$, $identifier$
 
     label $abstract$, $mutating$, $proc$, $identifier$
     label $override$,  $mutating$, $proc$, $identifier$

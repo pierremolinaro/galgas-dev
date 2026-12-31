@@ -23,7 +23,7 @@ syntax extension galgas4Syntax {
 
   rule <declaration> (?!ioDeclarations : GalgasDeclarationAST) {
     $struct$
-    $@type$ (?let structTypeName : LocatedString) indexing (structDefinition)
+    $TypeName$ (?let structTypeName : LocatedString) indexing (structDefinition)
     let comparison : StructComparison
     select
       comparison = .none
@@ -103,10 +103,10 @@ final class StructDeclarationAST : SemanticDeclarationAST {
     ?!_ioExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
     ?!_ioExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
     ?!_ioExtensionOverrideDefinitionList : [SemanticDeclarationAST]) {
-    let key = LocatedString ("@" + self.structTypeName, self.structTypeName.location)
+    let key = self.structTypeName
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
     for property in self.mStructurePropertyListAST do
-      let propertyKey = LocatedString ("@" + property.typeName, property.typeName.location)
+      let propertyKey = property.typeName
       !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: propertyKey)
     end
   }
@@ -114,7 +114,7 @@ final class StructDeclarationAST : SemanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func keyRepresentation () -> String {
-    result = "struct @" + self.structTypeName
+    result = "struct " + self.structTypeName
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -421,7 +421,7 @@ private func structTypeHeader1 (String type_name,
                                 ?[TypedProperty] property_list) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
-//#(!" Phase 1: @" + type_name + " struct")#
+//#(!" Phase 1: " + type_name + " struct")#
 //--------------------------------------------------------------------------------------------------
 
 class GGS_#(!type_identifier)# final {
@@ -590,7 +590,7 @@ GGS_String GGS_#(!type_identifier)#::getter_description (UNUSED_LOCATION_ARGS) c
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@#(!type_name)#" ;
+    s = "#(!type_name)#" ;
   }
   return GGS_String (s) ;
 }

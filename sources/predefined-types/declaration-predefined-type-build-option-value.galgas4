@@ -26,7 +26,7 @@ final class BuildOptionValueDeclarationAST : SemanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func keyRepresentation () -> String {
-    result = "build option @" + self.buildOptionValueName
+    result = "build option " + self.buildOptionValueName
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -39,7 +39,7 @@ final class BuildOptionValueDeclarationAST : SemanticDeclarationAST {
         ?!_ioExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
         ?!_ioExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
         ?!_ioExtensionOverrideDefinitionList : [SemanticDeclarationAST] ) {
-    let key = LocatedString ("@" + self.buildOptionValueName, self.buildOptionValueName.location)
+    let key = self.buildOptionValueName
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 

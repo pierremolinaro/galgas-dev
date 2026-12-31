@@ -1,6 +1,6 @@
 #include "all-declarations-6.h"
 //--------------------------------------------------------------------------------------------------
-// @InitializerCallForGeneration reference class
+// InitializerCallForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_InitializerCallForGeneration::objectCompare (const GGS_InitializerCallForGeneration & inOperand) const {
@@ -102,7 +102,7 @@ GGS_Bool GGS_InitializerCallForGeneration::readProperty_mHasCompilerArgument (vo
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @InitializerCallForGeneration class
+//Pointer class for InitializerCallForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_InitializerCallForGeneration::cPtr_InitializerCallForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -141,7 +141,7 @@ AbstractStrongPtrClass * cPtr_InitializerCallForGeneration::duplicate (Compiler 
 }
 
 //--------------------------------------------------------------------------------------------------
-// @MultiplicationExpressionAST reference class
+// MultiplicationExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_MultiplicationExpressionAST::objectCompare (const GGS_MultiplicationExpressionAST & inOperand) const {
@@ -237,7 +237,7 @@ GGS_SemanticExpressionAST GGS_MultiplicationExpressionAST::readProperty_mRightEx
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @MultiplicationExpressionAST class
+//Pointer class for MultiplicationExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_MultiplicationExpressionAST::cPtr_MultiplicationExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -272,7 +272,7 @@ AbstractStrongPtrClass * cPtr_MultiplicationExpressionAST::duplicate (Compiler *
 }
 
 //--------------------------------------------------------------------------------------------------
-// @MultiplicationExpressionNoOverflowAST reference class
+// MultiplicationExpressionNoOverflowAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_MultiplicationExpressionNoOverflowAST::objectCompare (const GGS_MultiplicationExpressionNoOverflowAST & inOperand) const {
@@ -368,7 +368,7 @@ GGS_SemanticExpressionAST GGS_MultiplicationExpressionNoOverflowAST::readPropert
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @MultiplicationExpressionNoOverflowAST class
+//Pointer class for MultiplicationExpressionNoOverflowAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_MultiplicationExpressionNoOverflowAST::cPtr_MultiplicationExpressionNoOverflowAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -403,7 +403,7 @@ AbstractStrongPtrClass * cPtr_MultiplicationExpressionNoOverflowAST::duplicate (
 }
 
 //--------------------------------------------------------------------------------------------------
-// @DivisionExpressionAST reference class
+// DivisionExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_DivisionExpressionAST::objectCompare (const GGS_DivisionExpressionAST & inOperand) const {
@@ -499,7 +499,7 @@ GGS_SemanticExpressionAST GGS_DivisionExpressionAST::readProperty_mRightExpressi
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @DivisionExpressionAST class
+//Pointer class for DivisionExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_DivisionExpressionAST::cPtr_DivisionExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -534,7 +534,7 @@ AbstractStrongPtrClass * cPtr_DivisionExpressionAST::duplicate (Compiler * inCom
 }
 
 //--------------------------------------------------------------------------------------------------
-// @DivisionExpressionNoOverflowAST reference class
+// DivisionExpressionNoOverflowAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_DivisionExpressionNoOverflowAST::objectCompare (const GGS_DivisionExpressionNoOverflowAST & inOperand) const {
@@ -630,7 +630,7 @@ GGS_SemanticExpressionAST GGS_DivisionExpressionNoOverflowAST::readProperty_mRig
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @DivisionExpressionNoOverflowAST class
+//Pointer class for DivisionExpressionNoOverflowAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_DivisionExpressionNoOverflowAST::cPtr_DivisionExpressionNoOverflowAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -665,7 +665,7 @@ AbstractStrongPtrClass * cPtr_DivisionExpressionNoOverflowAST::duplicate (Compil
 }
 
 //--------------------------------------------------------------------------------------------------
-// @ModuloExpressionAST reference class
+// ModuloExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_ModuloExpressionAST::objectCompare (const GGS_ModuloExpressionAST & inOperand) const {
@@ -761,7 +761,7 @@ GGS_SemanticExpressionAST GGS_ModuloExpressionAST::readProperty_mRightExpression
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @ModuloExpressionAST class
+//Pointer class for ModuloExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_ModuloExpressionAST::cPtr_ModuloExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -796,7 +796,7 @@ AbstractStrongPtrClass * cPtr_ModuloExpressionAST::duplicate (Compiler * inCompi
 }
 
 //--------------------------------------------------------------------------------------------------
-// @SelfInExpressionAST reference class
+// SelfInExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_SelfInExpressionAST::objectCompare (const GGS_SelfInExpressionAST & inOperand) const {
@@ -862,7 +862,7 @@ GGS_Location GGS_SelfInExpressionAST::readProperty_mSelfLocation (void) const {
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @SelfInExpressionAST class
+//Pointer class for SelfInExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_SelfInExpressionAST::cPtr_SelfInExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -889,7 +889,7 @@ AbstractStrongPtrClass * cPtr_SelfInExpressionAST::duplicate (Compiler * inCompi
 }
 
 //--------------------------------------------------------------------------------------------------
-// @SelfInExpressionForGeneration reference class
+// SelfInExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_SelfInExpressionForGeneration::objectCompare (const GGS_SelfInExpressionForGeneration & inOperand) const {
@@ -961,7 +961,7 @@ GGS_String GGS_SelfInExpressionForGeneration::readProperty_mSelfCppName (void) c
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @SelfInExpressionForGeneration class
+//Pointer class for SelfInExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_SelfInExpressionForGeneration::cPtr_SelfInExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -992,7 +992,7 @@ AbstractStrongPtrClass * cPtr_SelfInExpressionForGeneration::duplicate (Compiler
 }
 
 //--------------------------------------------------------------------------------------------------
-// @TrueExpressionAST reference class
+// TrueExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_TrueExpressionAST::objectCompare (const GGS_TrueExpressionAST & inOperand) const {
@@ -1058,7 +1058,7 @@ GGS_Location GGS_TrueExpressionAST::readProperty_mLocation (void) const {
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @TrueExpressionAST class
+//Pointer class for TrueExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_TrueExpressionAST::cPtr_TrueExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -1085,7 +1085,7 @@ AbstractStrongPtrClass * cPtr_TrueExpressionAST::duplicate (Compiler * inCompile
 }
 
 //--------------------------------------------------------------------------------------------------
-// @FalseExpressionAST reference class
+// FalseExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_FalseExpressionAST::objectCompare (const GGS_FalseExpressionAST & inOperand) const {
@@ -1151,7 +1151,7 @@ GGS_Location GGS_FalseExpressionAST::readProperty_mLocation (void) const {
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @FalseExpressionAST class
+//Pointer class for FalseExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_FalseExpressionAST::cPtr_FalseExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -1178,7 +1178,7 @@ AbstractStrongPtrClass * cPtr_FalseExpressionAST::duplicate (Compiler * inCompil
 }
 
 //--------------------------------------------------------------------------------------------------
-// @TrueExpressionForGeneration reference class
+// TrueExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_TrueExpressionForGeneration::objectCompare (const GGS_TrueExpressionForGeneration & inOperand) const {
@@ -1235,7 +1235,7 @@ GGS_SemanticExpressionForGeneration (inSourcePtr) {
   macroNullOrValidSharedObject (inSourcePtr, cPtr_TrueExpressionForGeneration) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @TrueExpressionForGeneration class
+//Pointer class for TrueExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_TrueExpressionForGeneration::cPtr_TrueExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -1262,7 +1262,7 @@ AbstractStrongPtrClass * cPtr_TrueExpressionForGeneration::duplicate (Compiler *
 }
 
 //--------------------------------------------------------------------------------------------------
-// @FalseExpressionForGeneration reference class
+// FalseExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_FalseExpressionForGeneration::objectCompare (const GGS_FalseExpressionForGeneration & inOperand) const {
@@ -1319,7 +1319,7 @@ GGS_SemanticExpressionForGeneration (inSourcePtr) {
   macroNullOrValidSharedObject (inSourcePtr, cPtr_FalseExpressionForGeneration) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @FalseExpressionForGeneration class
+//Pointer class for FalseExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_FalseExpressionForGeneration::cPtr_FalseExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -1346,7 +1346,7 @@ AbstractStrongPtrClass * cPtr_FalseExpressionForGeneration::duplicate (Compiler 
 }
 
 //--------------------------------------------------------------------------------------------------
-//   Extension func @SemanticExpressionForGeneration.isTrueExpression
+//   Extension func SemanticExpressionForGeneration.isTrueExpression
 //--------------------------------------------------------------------------------------------------
 
 GGS_Bool cPtr_SemanticExpressionForGeneration::getter_isTrueExpression (Compiler */* inCompiler */
@@ -1372,7 +1372,7 @@ GGS_Bool callExtensionGetter_isTrueExpression (const cPtr_SemanticExpressionForG
 }
 
 //--------------------------------------------------------------------------------------------------
-// @UnaryPlusExpressionAST reference class
+// UnaryPlusExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_UnaryPlusExpressionAST::objectCompare (const GGS_UnaryPlusExpressionAST & inOperand) const {
@@ -1453,7 +1453,7 @@ GGS_SemanticExpressionAST GGS_UnaryPlusExpressionAST::readProperty_mExpression (
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @UnaryPlusExpressionAST class
+//Pointer class for UnaryPlusExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_UnaryPlusExpressionAST::cPtr_UnaryPlusExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -1484,7 +1484,7 @@ AbstractStrongPtrClass * cPtr_UnaryPlusExpressionAST::duplicate (Compiler * inCo
 }
 
 //--------------------------------------------------------------------------------------------------
-// @AsClassCastingInExpressionAST reference class
+// AsClassCastingInExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_AsClassCastingInExpressionAST::objectCompare (const GGS_AsClassCastingInExpressionAST & inOperand) const {
@@ -1580,7 +1580,7 @@ GGS_LocatedString GGS_AsClassCastingInExpressionAST::readProperty_mTypeName (voi
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @AsClassCastingInExpressionAST class
+//Pointer class for AsClassCastingInExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_AsClassCastingInExpressionAST::cPtr_AsClassCastingInExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -1615,7 +1615,7 @@ AbstractStrongPtrClass * cPtr_AsClassCastingInExpressionAST::duplicate (Compiler
 }
 
 //--------------------------------------------------------------------------------------------------
-// @IsInstanceOfClassInExpressionAST reference class
+// IsInstanceOfClassInExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_IsInstanceOfClassInExpressionAST::objectCompare (const GGS_IsInstanceOfClassInExpressionAST & inOperand) const {
@@ -1711,7 +1711,7 @@ GGS_LocatedString GGS_IsInstanceOfClassInExpressionAST::readProperty_mTypeName (
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @IsInstanceOfClassInExpressionAST class
+//Pointer class for IsInstanceOfClassInExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_IsInstanceOfClassInExpressionAST::cPtr_IsInstanceOfClassInExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -1746,7 +1746,7 @@ AbstractStrongPtrClass * cPtr_IsInstanceOfClassInExpressionAST::duplicate (Compi
 }
 
 //--------------------------------------------------------------------------------------------------
-// @IsInstanceOfEnumInExpressionAST reference class
+// IsInstanceOfEnumInExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_IsInstanceOfEnumInExpressionAST::objectCompare (const GGS_IsInstanceOfEnumInExpressionAST & inOperand) const {
@@ -1842,7 +1842,7 @@ GGS_LocatedString GGS_IsInstanceOfEnumInExpressionAST::readProperty_mEnumConstan
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @IsInstanceOfEnumInExpressionAST class
+//Pointer class for IsInstanceOfEnumInExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_IsInstanceOfEnumInExpressionAST::cPtr_IsInstanceOfEnumInExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -1877,7 +1877,7 @@ AbstractStrongPtrClass * cPtr_IsInstanceOfEnumInExpressionAST::duplicate (Compil
 }
 
 //--------------------------------------------------------------------------------------------------
-// @IsInstanceOfClassInExpressionForGeneration reference class
+// IsInstanceOfClassInExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_IsInstanceOfClassInExpressionForGeneration::objectCompare (const GGS_IsInstanceOfClassInExpressionForGeneration & inOperand) const {
@@ -1964,7 +1964,7 @@ GGS_UnifiedTypeMapEntry GGS_IsInstanceOfClassInExpressionForGeneration::readProp
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @IsInstanceOfClassInExpressionForGeneration class
+//Pointer class for IsInstanceOfClassInExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_IsInstanceOfClassInExpressionForGeneration::cPtr_IsInstanceOfClassInExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -1999,7 +1999,7 @@ AbstractStrongPtrClass * cPtr_IsInstanceOfClassInExpressionForGeneration::duplic
 }
 
 //--------------------------------------------------------------------------------------------------
-// @IsInstanceOfEnumInExpressionForGeneration reference class
+// IsInstanceOfEnumInExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_IsInstanceOfEnumInExpressionForGeneration::objectCompare (const GGS_IsInstanceOfEnumInExpressionForGeneration & inOperand) const {
@@ -2101,7 +2101,7 @@ GGS_String GGS_IsInstanceOfEnumInExpressionForGeneration::readProperty_mEnumCons
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @IsInstanceOfEnumInExpressionForGeneration class
+//Pointer class for IsInstanceOfEnumInExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_IsInstanceOfEnumInExpressionForGeneration::cPtr_IsInstanceOfEnumInExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -2140,7 +2140,7 @@ AbstractStrongPtrClass * cPtr_IsInstanceOfEnumInExpressionForGeneration::duplica
 }
 
 //--------------------------------------------------------------------------------------------------
-// @AsClassCastingInExpressionForGeneration reference class
+// AsClassCastingInExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_AsClassCastingInExpressionForGeneration::objectCompare (const GGS_AsClassCastingInExpressionForGeneration & inOperand) const {
@@ -2242,7 +2242,7 @@ GGS_UnifiedTypeMapEntry GGS_AsClassCastingInExpressionForGeneration::readPropert
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @AsClassCastingInExpressionForGeneration class
+//Pointer class for AsClassCastingInExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_AsClassCastingInExpressionForGeneration::cPtr_AsClassCastingInExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -2281,7 +2281,7 @@ AbstractStrongPtrClass * cPtr_AsClassCastingInExpressionForGeneration::duplicate
 }
 
 //--------------------------------------------------------------------------------------------------
-// @RightShiftExpressionAST reference class
+// RightShiftExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_RightShiftExpressionAST::objectCompare (const GGS_RightShiftExpressionAST & inOperand) const {
@@ -2377,7 +2377,7 @@ GGS_SemanticExpressionAST GGS_RightShiftExpressionAST::readProperty_mRightExpres
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @RightShiftExpressionAST class
+//Pointer class for RightShiftExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_RightShiftExpressionAST::cPtr_RightShiftExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -2412,7 +2412,7 @@ AbstractStrongPtrClass * cPtr_RightShiftExpressionAST::duplicate (Compiler * inC
 }
 
 //--------------------------------------------------------------------------------------------------
-// @LeftShiftExpressionAST reference class
+// LeftShiftExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_LeftShiftExpressionAST::objectCompare (const GGS_LeftShiftExpressionAST & inOperand) const {
@@ -2508,7 +2508,7 @@ GGS_SemanticExpressionAST GGS_LeftShiftExpressionAST::readProperty_mRightExpress
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @LeftShiftExpressionAST class
+//Pointer class for LeftShiftExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_LeftShiftExpressionAST::cPtr_LeftShiftExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -2543,7 +2543,7 @@ AbstractStrongPtrClass * cPtr_LeftShiftExpressionAST::duplicate (Compiler * inCo
 }
 
 //--------------------------------------------------------------------------------------------------
-// @AddExpressionAST reference class
+// AddExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_AddExpressionAST::objectCompare (const GGS_AddExpressionAST & inOperand) const {
@@ -2639,7 +2639,7 @@ GGS_SemanticExpressionAST GGS_AddExpressionAST::readProperty_mRightExpression (v
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @AddExpressionAST class
+//Pointer class for AddExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_AddExpressionAST::cPtr_AddExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -2674,7 +2674,7 @@ AbstractStrongPtrClass * cPtr_AddExpressionAST::duplicate (Compiler * inCompiler
 }
 
 //--------------------------------------------------------------------------------------------------
-// @AddExpressionNoOverflowAST reference class
+// AddExpressionNoOverflowAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_AddExpressionNoOverflowAST::objectCompare (const GGS_AddExpressionNoOverflowAST & inOperand) const {
@@ -2770,7 +2770,7 @@ GGS_SemanticExpressionAST GGS_AddExpressionNoOverflowAST::readProperty_mRightExp
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @AddExpressionNoOverflowAST class
+//Pointer class for AddExpressionNoOverflowAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_AddExpressionNoOverflowAST::cPtr_AddExpressionNoOverflowAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -2805,7 +2805,7 @@ AbstractStrongPtrClass * cPtr_AddExpressionNoOverflowAST::duplicate (Compiler * 
 }
 
 //--------------------------------------------------------------------------------------------------
-// @SubExpressionAST reference class
+// SubExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_SubExpressionAST::objectCompare (const GGS_SubExpressionAST & inOperand) const {
@@ -2901,7 +2901,7 @@ GGS_SemanticExpressionAST GGS_SubExpressionAST::readProperty_mRightExpression (v
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @SubExpressionAST class
+//Pointer class for SubExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_SubExpressionAST::cPtr_SubExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -2936,7 +2936,7 @@ AbstractStrongPtrClass * cPtr_SubExpressionAST::duplicate (Compiler * inCompiler
 }
 
 //--------------------------------------------------------------------------------------------------
-// @SubExpressionNoOverflowAST reference class
+// SubExpressionNoOverflowAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_SubExpressionNoOverflowAST::objectCompare (const GGS_SubExpressionNoOverflowAST & inOperand) const {
@@ -3032,7 +3032,7 @@ GGS_SemanticExpressionAST GGS_SubExpressionNoOverflowAST::readProperty_mRightExp
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @SubExpressionNoOverflowAST class
+//Pointer class for SubExpressionNoOverflowAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_SubExpressionNoOverflowAST::cPtr_SubExpressionNoOverflowAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -3067,7 +3067,7 @@ AbstractStrongPtrClass * cPtr_SubExpressionNoOverflowAST::duplicate (Compiler * 
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Enum @BinaryOperator (no associated value)
+//  Enum BinaryOperator (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 GGS_BinaryOperator::GGS_BinaryOperator (void) :
@@ -3227,7 +3227,7 @@ GGS_String GGS_BinaryOperator::getter_description (UNUSED_LOCATION_ARGS) const {
 
 
 //--------------------------------------------------------------------------------------------------
-// @BinaryOperatorExpressionForGeneration reference class
+// BinaryOperatorExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_BinaryOperatorExpressionForGeneration::objectCompare (const GGS_BinaryOperatorExpressionForGeneration & inOperand) const {
@@ -3329,7 +3329,7 @@ GGS_SemanticExpressionForGeneration GGS_BinaryOperatorExpressionForGeneration::r
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @BinaryOperatorExpressionForGeneration class
+//Pointer class for BinaryOperatorExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_BinaryOperatorExpressionForGeneration::cPtr_BinaryOperatorExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -3368,7 +3368,7 @@ AbstractStrongPtrClass * cPtr_BinaryOperatorExpressionForGeneration::duplicate (
 }
 
 //--------------------------------------------------------------------------------------------------
-// @OrExpressionAST reference class
+// OrExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_OrExpressionAST::objectCompare (const GGS_OrExpressionAST & inOperand) const {
@@ -3464,7 +3464,7 @@ GGS_SemanticExpressionAST GGS_OrExpressionAST::readProperty_mRightExpression (vo
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @OrExpressionAST class
+//Pointer class for OrExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_OrExpressionAST::cPtr_OrExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -3499,7 +3499,7 @@ AbstractStrongPtrClass * cPtr_OrExpressionAST::duplicate (Compiler * inCompiler 
 }
 
 //--------------------------------------------------------------------------------------------------
-// @OrShortExpressionAST reference class
+// OrShortExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_OrShortExpressionAST::objectCompare (const GGS_OrShortExpressionAST & inOperand) const {
@@ -3595,7 +3595,7 @@ GGS_SemanticExpressionAST GGS_OrShortExpressionAST::readProperty_mRightExpressio
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @OrShortExpressionAST class
+//Pointer class for OrShortExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_OrShortExpressionAST::cPtr_OrShortExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -3630,7 +3630,7 @@ AbstractStrongPtrClass * cPtr_OrShortExpressionAST::duplicate (Compiler * inComp
 }
 
 //--------------------------------------------------------------------------------------------------
-// @XorExpressionAST reference class
+// XorExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_XorExpressionAST::objectCompare (const GGS_XorExpressionAST & inOperand) const {
@@ -3726,7 +3726,7 @@ GGS_SemanticExpressionAST GGS_XorExpressionAST::readProperty_mRightExpression (v
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @XorExpressionAST class
+//Pointer class for XorExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_XorExpressionAST::cPtr_XorExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -3761,7 +3761,7 @@ AbstractStrongPtrClass * cPtr_XorExpressionAST::duplicate (Compiler * inCompiler
 }
 
 //--------------------------------------------------------------------------------------------------
-// @ClosedSliceExpressionAST reference class
+// ClosedSliceExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_ClosedSliceExpressionAST::objectCompare (const GGS_ClosedSliceExpressionAST & inOperand) const {
@@ -3857,7 +3857,7 @@ GGS_SemanticExpressionAST GGS_ClosedSliceExpressionAST::readProperty_mRightExpre
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @ClosedSliceExpressionAST class
+//Pointer class for ClosedSliceExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_ClosedSliceExpressionAST::cPtr_ClosedSliceExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -3892,7 +3892,7 @@ AbstractStrongPtrClass * cPtr_ClosedSliceExpressionAST::duplicate (Compiler * in
 }
 
 //--------------------------------------------------------------------------------------------------
-// @OpenedSliceExpressionAST reference class
+// OpenedSliceExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_OpenedSliceExpressionAST::objectCompare (const GGS_OpenedSliceExpressionAST & inOperand) const {
@@ -3988,7 +3988,7 @@ GGS_SemanticExpressionAST GGS_OpenedSliceExpressionAST::readProperty_mRightExpre
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @OpenedSliceExpressionAST class
+//Pointer class for OpenedSliceExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_OpenedSliceExpressionAST::cPtr_OpenedSliceExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -4023,7 +4023,7 @@ AbstractStrongPtrClass * cPtr_OpenedSliceExpressionAST::duplicate (Compiler * in
 }
 
 //--------------------------------------------------------------------------------------------------
-// @OrShortExpressionForGeneration reference class
+// OrShortExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_OrShortExpressionForGeneration::objectCompare (const GGS_OrShortExpressionForGeneration & inOperand) const {
@@ -4110,7 +4110,7 @@ GGS_SemanticExpressionForGeneration GGS_OrShortExpressionForGeneration::readProp
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @OrShortExpressionForGeneration class
+//Pointer class for OrShortExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_OrShortExpressionForGeneration::cPtr_OrShortExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -4145,7 +4145,7 @@ AbstractStrongPtrClass * cPtr_OrShortExpressionForGeneration::duplicate (Compile
 }
 
 //--------------------------------------------------------------------------------------------------
-// @OpenedSliceExpressionForGeneration reference class
+// OpenedSliceExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_OpenedSliceExpressionForGeneration::objectCompare (const GGS_OpenedSliceExpressionForGeneration & inOperand) const {
@@ -4232,7 +4232,7 @@ GGS_SemanticExpressionForGeneration GGS_OpenedSliceExpressionForGeneration::read
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @OpenedSliceExpressionForGeneration class
+//Pointer class for OpenedSliceExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_OpenedSliceExpressionForGeneration::cPtr_OpenedSliceExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -4267,7 +4267,7 @@ AbstractStrongPtrClass * cPtr_OpenedSliceExpressionForGeneration::duplicate (Com
 }
 
 //--------------------------------------------------------------------------------------------------
-// @ClosedSliceExpressionForGeneration reference class
+// ClosedSliceExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_ClosedSliceExpressionForGeneration::objectCompare (const GGS_ClosedSliceExpressionForGeneration & inOperand) const {
@@ -4354,7 +4354,7 @@ GGS_SemanticExpressionForGeneration GGS_ClosedSliceExpressionForGeneration::read
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @ClosedSliceExpressionForGeneration class
+//Pointer class for ClosedSliceExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_ClosedSliceExpressionForGeneration::cPtr_ClosedSliceExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -4389,7 +4389,7 @@ AbstractStrongPtrClass * cPtr_ClosedSliceExpressionForGeneration::duplicate (Com
 }
 
 //--------------------------------------------------------------------------------------------------
-// @StructPropertyAccessExpressionAST reference class
+// StructPropertyAccessExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_StructPropertyAccessExpressionAST::objectCompare (const GGS_StructPropertyAccessExpressionAST & inOperand) const {
@@ -4485,7 +4485,7 @@ GGS_LocatedString GGS_StructPropertyAccessExpressionAST::readProperty_propertyNa
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @StructPropertyAccessExpressionAST class
+//Pointer class for StructPropertyAccessExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_StructPropertyAccessExpressionAST::cPtr_StructPropertyAccessExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -4520,7 +4520,7 @@ AbstractStrongPtrClass * cPtr_StructPropertyAccessExpressionAST::duplicate (Comp
 }
 
 //--------------------------------------------------------------------------------------------------
-// @PropertyAccessExpressionForGeneration reference class
+// PropertyAccessExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_PropertyAccessExpressionForGeneration::objectCompare (const GGS_PropertyAccessExpressionForGeneration & inOperand) const {
@@ -4607,7 +4607,7 @@ GGS_String GGS_PropertyAccessExpressionForGeneration::readProperty_structFieldNa
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @PropertyAccessExpressionForGeneration class
+//Pointer class for PropertyAccessExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_PropertyAccessExpressionForGeneration::cPtr_PropertyAccessExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -4642,7 +4642,7 @@ AbstractStrongPtrClass * cPtr_PropertyAccessExpressionForGeneration::duplicate (
 }
 
 //--------------------------------------------------------------------------------------------------
-// @SubcriptReadAccessExpressionAST reference class
+// SubcriptReadAccessExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_SubcriptReadAccessExpressionAST::objectCompare (const GGS_SubcriptReadAccessExpressionAST & inOperand) const {
@@ -4738,7 +4738,7 @@ GGS_Location GGS_SubcriptReadAccessExpressionAST::readProperty_endOfArgsLocation
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @SubcriptReadAccessExpressionAST class
+//Pointer class for SubcriptReadAccessExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_SubcriptReadAccessExpressionAST::cPtr_SubcriptReadAccessExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -4773,7 +4773,7 @@ AbstractStrongPtrClass * cPtr_SubcriptReadAccessExpressionAST::duplicate (Compil
 }
 
 //--------------------------------------------------------------------------------------------------
-// @SubcriptReadAccessExpressionForGeneration reference class
+// SubcriptReadAccessExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_SubcriptReadAccessExpressionForGeneration::objectCompare (const GGS_SubcriptReadAccessExpressionForGeneration & inOperand) const {
@@ -4875,7 +4875,7 @@ GGS__5B_SemanticExpressionForGeneration_5D_ GGS_SubcriptReadAccessExpressionForG
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @SubcriptReadAccessExpressionForGeneration class
+//Pointer class for SubcriptReadAccessExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_SubcriptReadAccessExpressionForGeneration::cPtr_SubcriptReadAccessExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -4914,7 +4914,7 @@ AbstractStrongPtrClass * cPtr_SubcriptReadAccessExpressionForGeneration::duplica
 }
 
 //--------------------------------------------------------------------------------------------------
-// @TildeExpressionAST reference class
+// TildeExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_TildeExpressionAST::objectCompare (const GGS_TildeExpressionAST & inOperand) const {
@@ -4995,7 +4995,7 @@ GGS_SemanticExpressionAST GGS_TildeExpressionAST::readProperty_mExpression (void
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @TildeExpressionAST class
+//Pointer class for TildeExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_TildeExpressionAST::cPtr_TildeExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -5026,7 +5026,7 @@ AbstractStrongPtrClass * cPtr_TildeExpressionAST::duplicate (Compiler * inCompil
 }
 
 //--------------------------------------------------------------------------------------------------
-// @TildeExpressionForGeneration reference class
+// TildeExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_TildeExpressionForGeneration::objectCompare (const GGS_TildeExpressionForGeneration & inOperand) const {
@@ -5098,7 +5098,7 @@ GGS_SemanticExpressionForGeneration GGS_TildeExpressionForGeneration::readProper
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @TildeExpressionForGeneration class
+//Pointer class for TildeExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_TildeExpressionForGeneration::cPtr_TildeExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -5129,7 +5129,7 @@ AbstractStrongPtrClass * cPtr_TildeExpressionForGeneration::duplicate (Compiler 
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Enum @Comparison (no associated value)
+//  Enum Comparison (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 GGS_Comparison::GGS_Comparison (void) :
@@ -5235,7 +5235,7 @@ GGS_String GGS_Comparison::getter_description (UNUSED_LOCATION_ARGS) const {
 
 
 //--------------------------------------------------------------------------------------------------
-// @ComparisonExpressionAST reference class
+// ComparisonExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_ComparisonExpressionAST::objectCompare (const GGS_ComparisonExpressionAST & inOperand) const {
@@ -5346,7 +5346,7 @@ GGS_SemanticExpressionAST GGS_ComparisonExpressionAST::readProperty_mRightExpres
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @ComparisonExpressionAST class
+//Pointer class for ComparisonExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_ComparisonExpressionAST::cPtr_ComparisonExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -5385,7 +5385,7 @@ AbstractStrongPtrClass * cPtr_ComparisonExpressionAST::duplicate (Compiler * inC
 }
 
 //--------------------------------------------------------------------------------------------------
-// @ComparisonExpressionForGeneration reference class
+// ComparisonExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_ComparisonExpressionForGeneration::objectCompare (const GGS_ComparisonExpressionForGeneration & inOperand) const {
@@ -5487,7 +5487,7 @@ GGS_SemanticExpressionForGeneration GGS_ComparisonExpressionForGeneration::readP
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @ComparisonExpressionForGeneration class
+//Pointer class for ComparisonExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_ComparisonExpressionForGeneration::cPtr_ComparisonExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -5526,7 +5526,7 @@ AbstractStrongPtrClass * cPtr_ComparisonExpressionForGeneration::duplicate (Comp
 }
 
 //--------------------------------------------------------------------------------------------------
-// @LiteralDoubleExpressionAST reference class
+// LiteralDoubleExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_LiteralDoubleExpressionAST::objectCompare (const GGS_LiteralDoubleExpressionAST & inOperand) const {
@@ -5592,7 +5592,7 @@ GGS_LocatedF_36__34_ GGS_LiteralDoubleExpressionAST::readProperty_mValue (void) 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @LiteralDoubleExpressionAST class
+//Pointer class for LiteralDoubleExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_LiteralDoubleExpressionAST::cPtr_LiteralDoubleExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -5619,7 +5619,7 @@ AbstractStrongPtrClass * cPtr_LiteralDoubleExpressionAST::duplicate (Compiler * 
 }
 
 //--------------------------------------------------------------------------------------------------
-// @LiteralDoubleExpressionForGeneration reference class
+// LiteralDoubleExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_LiteralDoubleExpressionForGeneration::objectCompare (const GGS_LiteralDoubleExpressionForGeneration & inOperand) const {
@@ -5691,7 +5691,7 @@ GGS_F_36__34_ GGS_LiteralDoubleExpressionForGeneration::readProperty_mValue (voi
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @LiteralDoubleExpressionForGeneration class
+//Pointer class for LiteralDoubleExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_LiteralDoubleExpressionForGeneration::cPtr_LiteralDoubleExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -5722,7 +5722,7 @@ AbstractStrongPtrClass * cPtr_LiteralDoubleExpressionForGeneration::duplicate (C
 }
 
 //--------------------------------------------------------------------------------------------------
-// @FunctionCallExpressionAST reference class
+// FunctionCallExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_FunctionCallExpressionAST::objectCompare (const GGS_FunctionCallExpressionAST & inOperand) const {
@@ -5803,7 +5803,7 @@ GGS__5B_ActualOutputArgumentAST_5D_ GGS_FunctionCallExpressionAST::readProperty_
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @FunctionCallExpressionAST class
+//Pointer class for FunctionCallExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_FunctionCallExpressionAST::cPtr_FunctionCallExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -5834,7 +5834,7 @@ AbstractStrongPtrClass * cPtr_FunctionCallExpressionAST::duplicate (Compiler * i
 }
 
 //--------------------------------------------------------------------------------------------------
-// @FunctionCallExpressionForGeneration reference class
+// FunctionCallExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_FunctionCallExpressionForGeneration::objectCompare (const GGS_FunctionCallExpressionForGeneration & inOperand) const {
@@ -5921,7 +5921,7 @@ GGS__5B_SemanticExpressionForGeneration_5D_ GGS_FunctionCallExpressionForGenerat
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @FunctionCallExpressionForGeneration class
+//Pointer class for FunctionCallExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_FunctionCallExpressionForGeneration::cPtr_FunctionCallExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -5956,7 +5956,7 @@ AbstractStrongPtrClass * cPtr_FunctionCallExpressionForGeneration::duplicate (Co
 }
 
 //--------------------------------------------------------------------------------------------------
-// @AndShortExpressionAST reference class
+// AndShortExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_AndShortExpressionAST::objectCompare (const GGS_AndShortExpressionAST & inOperand) const {
@@ -6052,7 +6052,7 @@ GGS_SemanticExpressionAST GGS_AndShortExpressionAST::readProperty_mRightExpressi
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @AndShortExpressionAST class
+//Pointer class for AndShortExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_AndShortExpressionAST::cPtr_AndShortExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -6087,7 +6087,7 @@ AbstractStrongPtrClass * cPtr_AndShortExpressionAST::duplicate (Compiler * inCom
 }
 
 //--------------------------------------------------------------------------------------------------
-// @AndExpressionAST reference class
+// AndExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_AndExpressionAST::objectCompare (const GGS_AndExpressionAST & inOperand) const {
@@ -6183,7 +6183,7 @@ GGS_SemanticExpressionAST GGS_AndExpressionAST::readProperty_mRightExpression (v
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @AndExpressionAST class
+//Pointer class for AndExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_AndExpressionAST::cPtr_AndExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -6218,7 +6218,7 @@ AbstractStrongPtrClass * cPtr_AndExpressionAST::duplicate (Compiler * inCompiler
 }
 
 //--------------------------------------------------------------------------------------------------
-// @AndShortExpressionForGeneration reference class
+// AndShortExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_AndShortExpressionForGeneration::objectCompare (const GGS_AndShortExpressionForGeneration & inOperand) const {
@@ -6305,7 +6305,7 @@ GGS_SemanticExpressionForGeneration GGS_AndShortExpressionForGeneration::readPro
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @AndShortExpressionForGeneration class
+//Pointer class for AndShortExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_AndShortExpressionForGeneration::cPtr_AndShortExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -6340,7 +6340,7 @@ AbstractStrongPtrClass * cPtr_AndShortExpressionForGeneration::duplicate (Compil
 }
 
 //--------------------------------------------------------------------------------------------------
-// @IfExpressionAST reference class
+// IfExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_IfExpressionAST::objectCompare (const GGS_IfExpressionAST & inOperand) const {
@@ -6451,7 +6451,7 @@ GGS_SemanticExpressionAST GGS_IfExpressionAST::readProperty_mElseExpression (voi
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @IfExpressionAST class
+//Pointer class for IfExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_IfExpressionAST::cPtr_IfExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -6490,7 +6490,7 @@ AbstractStrongPtrClass * cPtr_IfExpressionAST::duplicate (Compiler * inCompiler 
 }
 
 //--------------------------------------------------------------------------------------------------
-// @IfExpressionForGeneration reference class
+// IfExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_IfExpressionForGeneration::objectCompare (const GGS_IfExpressionForGeneration & inOperand) const {
@@ -6592,7 +6592,7 @@ GGS_SemanticExpressionForGeneration GGS_IfExpressionForGeneration::readProperty_
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @IfExpressionForGeneration class
+//Pointer class for IfExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_IfExpressionForGeneration::cPtr_IfExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -6631,7 +6631,7 @@ AbstractStrongPtrClass * cPtr_IfExpressionForGeneration::duplicate (Compiler * i
 }
 
 //--------------------------------------------------------------------------------------------------
-// @NilExpressionAST reference class
+// NilExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_NilExpressionAST::objectCompare (const GGS_NilExpressionAST & inOperand) const {
@@ -6697,7 +6697,7 @@ GGS_Location GGS_NilExpressionAST::readProperty_mLocation (void) const {
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @NilExpressionAST class
+//Pointer class for NilExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_NilExpressionAST::cPtr_NilExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -6724,7 +6724,7 @@ AbstractStrongPtrClass * cPtr_NilExpressionAST::duplicate (Compiler * inCompiler
 }
 
 //--------------------------------------------------------------------------------------------------
-// @NilExpressionForGeneration reference class
+// NilExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_NilExpressionForGeneration::objectCompare (const GGS_NilExpressionForGeneration & inOperand) const {
@@ -6781,7 +6781,7 @@ GGS_SemanticExpressionForGeneration (inSourcePtr) {
   macroNullOrValidSharedObject (inSourcePtr, cPtr_NilExpressionForGeneration) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @NilExpressionForGeneration class
+//Pointer class for NilExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_NilExpressionForGeneration::cPtr_NilExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -6808,7 +6808,7 @@ AbstractStrongPtrClass * cPtr_NilExpressionForGeneration::duplicate (Compiler * 
 }
 
 //--------------------------------------------------------------------------------------------------
-// @GetterCallExpressionAST reference class
+// GetterCallExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_GetterCallExpressionAST::objectCompare (const GGS_GetterCallExpressionAST & inOperand) const {
@@ -6919,7 +6919,7 @@ GGS_Location GGS_GetterCallExpressionAST::readProperty_mExpressionLocation (void
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @GetterCallExpressionAST class
+//Pointer class for GetterCallExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_GetterCallExpressionAST::cPtr_GetterCallExpressionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -6958,7 +6958,7 @@ AbstractStrongPtrClass * cPtr_GetterCallExpressionAST::duplicate (Compiler * inC
 }
 
 //--------------------------------------------------------------------------------------------------
-// @GetterCallExpressionForGeneration reference class
+// GetterCallExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_GetterCallExpressionForGeneration::objectCompare (const GGS_GetterCallExpressionForGeneration & inOperand) const {
@@ -7105,7 +7105,7 @@ GGS_Bool GGS_GetterCallExpressionForGeneration::readProperty_mHasCompilerArgumen
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @GetterCallExpressionForGeneration class
+//Pointer class for GetterCallExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_GetterCallExpressionForGeneration::cPtr_GetterCallExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -7156,7 +7156,7 @@ AbstractStrongPtrClass * cPtr_GetterCallExpressionForGeneration::duplicate (Comp
 }
 
 //--------------------------------------------------------------------------------------------------
-// @ExternFunctionDeclarationAST reference class
+// ExternFunctionDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_ExternFunctionDeclarationAST::objectCompare (const GGS_ExternFunctionDeclarationAST & inOperand) const {
@@ -7285,7 +7285,7 @@ GGS_Bool GGS_ExternFunctionDeclarationAST::readProperty_isPrivate (void) const {
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @ExternFunctionDeclarationAST class
+//Pointer class for ExternFunctionDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_ExternFunctionDeclarationAST::cPtr_ExternFunctionDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -7330,7 +7330,7 @@ AbstractStrongPtrClass * cPtr_ExternFunctionDeclarationAST::duplicate (Compiler 
 }
 
 //--------------------------------------------------------------------------------------------------
-// @FunctionPrototypeDeclarationForGeneration reference class
+// FunctionPrototypeDeclarationForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_FunctionPrototypeDeclarationForGeneration::objectCompare (const GGS_FunctionPrototypeDeclarationForGeneration & inOperand) const {
@@ -7435,7 +7435,7 @@ GGS_UnifiedTypeMapEntry GGS_FunctionPrototypeDeclarationForGeneration::readPrope
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @FunctionPrototypeDeclarationForGeneration class
+//Pointer class for FunctionPrototypeDeclarationForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_FunctionPrototypeDeclarationForGeneration::cPtr_FunctionPrototypeDeclarationForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -7476,7 +7476,7 @@ AbstractStrongPtrClass * cPtr_FunctionPrototypeDeclarationForGeneration::duplica
 }
 
 //--------------------------------------------------------------------------------------------------
-// @OverridingExtensionGetterAST reference class
+// OverridingExtensionGetterAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_OverridingExtensionGetterAST::objectCompare (const GGS_OverridingExtensionGetterAST & inOperand) const {
@@ -7620,7 +7620,7 @@ GGS_Location GGS_OverridingExtensionGetterAST::readProperty_mEndOfReaderLocation
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @OverridingExtensionGetterAST class
+//Pointer class for OverridingExtensionGetterAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_OverridingExtensionGetterAST::cPtr_OverridingExtensionGetterAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -7669,7 +7669,7 @@ AbstractStrongPtrClass * cPtr_OverridingExtensionGetterAST::duplicate (Compiler 
 }
 
 //--------------------------------------------------------------------------------------------------
-// @OverrideExtensionGetterForGeneration reference class
+// OverrideExtensionGetterForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_OverrideExtensionGetterForGeneration::objectCompare (const GGS_OverrideExtensionGetterForGeneration & inOperand) const {
@@ -7849,7 +7849,7 @@ GGS__5B_SemanticInstructionForGeneration_5D_ GGS_OverrideExtensionGetterForGener
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @OverrideExtensionGetterForGeneration class
+//Pointer class for OverrideExtensionGetterForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_OverrideExtensionGetterForGeneration::cPtr_OverrideExtensionGetterForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -7910,7 +7910,7 @@ AbstractStrongPtrClass * cPtr_OverrideExtensionGetterForGeneration::duplicate (C
 }
 
 //--------------------------------------------------------------------------------------------------
-// @GlobalConstantDeclarationAST reference class
+// GlobalConstantDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_GlobalConstantDeclarationAST::objectCompare (const GGS_GlobalConstantDeclarationAST & inOperand) const {
@@ -8054,7 +8054,7 @@ GGS_Bool GGS_GlobalConstantDeclarationAST::readProperty_mIsUsefull (void) const 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @GlobalConstantDeclarationAST class
+//Pointer class for GlobalConstantDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_GlobalConstantDeclarationAST::cPtr_GlobalConstantDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -8103,7 +8103,7 @@ AbstractStrongPtrClass * cPtr_GlobalConstantDeclarationAST::duplicate (Compiler 
 }
 
 //--------------------------------------------------------------------------------------------------
-// @GlobalConstantDeclarationForGeneration reference class
+// GlobalConstantDeclarationForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_GlobalConstantDeclarationForGeneration::objectCompare (const GGS_GlobalConstantDeclarationForGeneration & inOperand) const {
@@ -8223,7 +8223,7 @@ GGS__5B_SemanticInstructionForGeneration_5D_ GGS_GlobalConstantDeclarationForGen
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @GlobalConstantDeclarationForGeneration class
+//Pointer class for GlobalConstantDeclarationForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_GlobalConstantDeclarationForGeneration::cPtr_GlobalConstantDeclarationForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -8268,7 +8268,7 @@ AbstractStrongPtrClass * cPtr_GlobalConstantDeclarationForGeneration::duplicate 
 }
 
 //--------------------------------------------------------------------------------------------------
-// @AbstractExtensionMethodAST reference class
+// AbstractExtensionMethodAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_AbstractExtensionMethodAST::objectCompare (const GGS_AbstractExtensionMethodAST & inOperand) const {
@@ -8367,7 +8367,7 @@ GGS__5B_FormalParameterAST_5D_ GGS_AbstractExtensionMethodAST::readProperty_mAbs
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @AbstractExtensionMethodAST class
+//Pointer class for AbstractExtensionMethodAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_AbstractExtensionMethodAST::cPtr_AbstractExtensionMethodAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -8404,7 +8404,7 @@ AbstractStrongPtrClass * cPtr_AbstractExtensionMethodAST::duplicate (Compiler * 
 }
 
 //--------------------------------------------------------------------------------------------------
-// @AbstractExtensionMethodForGeneration reference class
+// AbstractExtensionMethodForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_AbstractExtensionMethodForGeneration::objectCompare (const GGS_AbstractExtensionMethodForGeneration & inOperand) const {
@@ -8509,7 +8509,7 @@ GGS__5B_FormalParameterForGeneration_5D_ GGS_AbstractExtensionMethodForGeneratio
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @AbstractExtensionMethodForGeneration class
+//Pointer class for AbstractExtensionMethodForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_AbstractExtensionMethodForGeneration::cPtr_AbstractExtensionMethodForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -8550,7 +8550,7 @@ AbstractStrongPtrClass * cPtr_AbstractExtensionMethodForGeneration::duplicate (C
 }
 
 //--------------------------------------------------------------------------------------------------
-// @OverridingAbstractExtensionMethodAST reference class
+// OverridingAbstractExtensionMethodAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_OverridingAbstractExtensionMethodAST::objectCompare (const GGS_OverridingAbstractExtensionMethodAST & inOperand) const {
@@ -8649,7 +8649,7 @@ GGS__5B_FormalParameterAST_5D_ GGS_OverridingAbstractExtensionMethodAST::readPro
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @OverridingAbstractExtensionMethodAST class
+//Pointer class for OverridingAbstractExtensionMethodAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_OverridingAbstractExtensionMethodAST::cPtr_OverridingAbstractExtensionMethodAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -8686,7 +8686,7 @@ AbstractStrongPtrClass * cPtr_OverridingAbstractExtensionMethodAST::duplicate (C
 }
 
 //--------------------------------------------------------------------------------------------------
-// @ExtensionSetterAST reference class
+// ExtensionSetterAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_ExtensionSetterAST::objectCompare (const GGS_ExtensionSetterAST & inOperand) const {
@@ -8815,7 +8815,7 @@ GGS_Location GGS_ExtensionSetterAST::readProperty_mEndOfSetterDeclarationLocatio
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @ExtensionSetterAST class
+//Pointer class for ExtensionSetterAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_ExtensionSetterAST::cPtr_ExtensionSetterAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -8860,7 +8860,7 @@ AbstractStrongPtrClass * cPtr_ExtensionSetterAST::duplicate (Compiler * inCompil
 }
 
 //--------------------------------------------------------------------------------------------------
-// @ExtensionSetterForGeneration reference class
+// ExtensionSetterForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_ExtensionSetterForGeneration::objectCompare (const GGS_ExtensionSetterForGeneration & inOperand) const {
@@ -8995,7 +8995,7 @@ GGS__5B_SemanticInstructionForGeneration_5D_ GGS_ExtensionSetterForGeneration::r
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @ExtensionSetterForGeneration class
+//Pointer class for ExtensionSetterForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_ExtensionSetterForGeneration::cPtr_ExtensionSetterForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -9044,7 +9044,7 @@ AbstractStrongPtrClass * cPtr_ExtensionSetterForGeneration::duplicate (Compiler 
 }
 
 //--------------------------------------------------------------------------------------------------
-// @ExternProcedureDeclarationAST reference class
+// ExternProcedureDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_ExternProcedureDeclarationAST::objectCompare (const GGS_ExternProcedureDeclarationAST & inOperand) const {
@@ -9158,7 +9158,7 @@ GGS_Bool GGS_ExternProcedureDeclarationAST::readProperty_usefullProcedure (void)
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @ExternProcedureDeclarationAST class
+//Pointer class for ExternProcedureDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_ExternProcedureDeclarationAST::cPtr_ExternProcedureDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -9199,7 +9199,7 @@ AbstractStrongPtrClass * cPtr_ExternProcedureDeclarationAST::duplicate (Compiler
 }
 
 //--------------------------------------------------------------------------------------------------
-// @RoutinePrototypeDeclarationForGeneration reference class
+// RoutinePrototypeDeclarationForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_RoutinePrototypeDeclarationForGeneration::objectCompare (const GGS_RoutinePrototypeDeclarationForGeneration & inOperand) const {
@@ -9289,7 +9289,7 @@ GGS__5B_FormalParameterForGeneration_5D_ GGS_RoutinePrototypeDeclarationForGener
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @RoutinePrototypeDeclarationForGeneration class
+//Pointer class for RoutinePrototypeDeclarationForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_RoutinePrototypeDeclarationForGeneration::cPtr_RoutinePrototypeDeclarationForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -9326,7 +9326,7 @@ AbstractStrongPtrClass * cPtr_RoutinePrototypeDeclarationForGeneration::duplicat
 }
 
 //--------------------------------------------------------------------------------------------------
-// @FunctionDeclarationAST reference class
+// FunctionDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_FunctionDeclarationAST::objectCompare (const GGS_FunctionDeclarationAST & inOperand) const {
@@ -9425,7 +9425,7 @@ GGS_Location GGS_FunctionDeclarationAST::readProperty_mEndOfFunctionInstructionL
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @FunctionDeclarationAST class
+//Pointer class for FunctionDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_FunctionDeclarationAST::cPtr_FunctionDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -9468,7 +9468,7 @@ AbstractStrongPtrClass * cPtr_FunctionDeclarationAST::duplicate (Compiler * inCo
 }
 
 //--------------------------------------------------------------------------------------------------
-// @FunctionImplementationForGeneration reference class
+// FunctionImplementationForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_FunctionImplementationForGeneration::objectCompare (const GGS_FunctionImplementationForGeneration & inOperand) const {
@@ -9567,7 +9567,7 @@ GGS__5B_SemanticInstructionForGeneration_5D_ GGS_FunctionImplementationForGenera
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @FunctionImplementationForGeneration class
+//Pointer class for FunctionImplementationForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_FunctionImplementationForGeneration::cPtr_FunctionImplementationForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -9610,7 +9610,7 @@ AbstractStrongPtrClass * cPtr_FunctionImplementationForGeneration::duplicate (Co
 }
 
 //--------------------------------------------------------------------------------------------------
-// @InitializerAST reference class
+// InitializerAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_InitializerAST::objectCompare (const GGS_InitializerAST & inOperand) const {
@@ -9724,7 +9724,7 @@ GGS_Location GGS_InitializerAST::readProperty_mEndOfInitializerLocation (void) c
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @InitializerAST class
+//Pointer class for InitializerAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_InitializerAST::cPtr_InitializerAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -9765,7 +9765,7 @@ AbstractStrongPtrClass * cPtr_InitializerAST::duplicate (Compiler * inCompiler C
 }
 
 //--------------------------------------------------------------------------------------------------
-// @ExtensionInitializerForGeneration reference class
+// ExtensionInitializerForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_ExtensionInitializerForGeneration::objectCompare (const GGS_ExtensionInitializerForGeneration & inOperand) const {
@@ -9900,7 +9900,7 @@ GGS__5B_SemanticInstructionForGeneration_5D_ GGS_ExtensionInitializerForGenerati
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @ExtensionInitializerForGeneration class
+//Pointer class for ExtensionInitializerForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_ExtensionInitializerForGeneration::cPtr_ExtensionInitializerForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -9949,7 +9949,7 @@ AbstractStrongPtrClass * cPtr_ExtensionInitializerForGeneration::duplicate (Comp
 }
 
 //--------------------------------------------------------------------------------------------------
-// @ExtensionGetterAST reference class
+// ExtensionGetterAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_ExtensionGetterAST::objectCompare (const GGS_ExtensionGetterAST & inOperand) const {
@@ -10093,7 +10093,7 @@ GGS_Location GGS_ExtensionGetterAST::readProperty_mEndOfReaderLocation (void) co
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @ExtensionGetterAST class
+//Pointer class for ExtensionGetterAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_ExtensionGetterAST::cPtr_ExtensionGetterAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -10142,7 +10142,7 @@ AbstractStrongPtrClass * cPtr_ExtensionGetterAST::duplicate (Compiler * inCompil
 }
 
 //--------------------------------------------------------------------------------------------------
-// @ExtensionGetterForGeneration reference class
+// ExtensionGetterForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_ExtensionGetterForGeneration::objectCompare (const GGS_ExtensionGetterForGeneration & inOperand) const {
@@ -10322,7 +10322,7 @@ GGS__5B_SemanticInstructionForGeneration_5D_ GGS_ExtensionGetterForGeneration::r
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @ExtensionGetterForGeneration class
+//Pointer class for ExtensionGetterForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_ExtensionGetterForGeneration::cPtr_ExtensionGetterForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -10383,7 +10383,7 @@ AbstractStrongPtrClass * cPtr_ExtensionGetterForGeneration::duplicate (Compiler 
 }
 
 //--------------------------------------------------------------------------------------------------
-// @OverridingExtensionMethodAST reference class
+// OverridingExtensionMethodAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_OverridingExtensionMethodAST::objectCompare (const GGS_OverridingExtensionMethodAST & inOperand) const {
@@ -10512,7 +10512,7 @@ GGS_Location GGS_OverridingExtensionMethodAST::readProperty_mEndOfMethodLocation
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @OverridingExtensionMethodAST class
+//Pointer class for OverridingExtensionMethodAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_OverridingExtensionMethodAST::cPtr_OverridingExtensionMethodAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -10557,7 +10557,7 @@ AbstractStrongPtrClass * cPtr_OverridingExtensionMethodAST::duplicate (Compiler 
 }
 
 //--------------------------------------------------------------------------------------------------
-// @OverridingExtensionMethodForGeneration reference class
+// OverridingExtensionMethodForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_OverridingExtensionMethodForGeneration::objectCompare (const GGS_OverridingExtensionMethodForGeneration & inOperand) const {
@@ -10707,7 +10707,7 @@ GGS__5B_SemanticInstructionForGeneration_5D_ GGS_OverridingExtensionMethodForGen
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @OverridingExtensionMethodForGeneration class
+//Pointer class for OverridingExtensionMethodForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_OverridingExtensionMethodForGeneration::cPtr_OverridingExtensionMethodForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -10760,7 +10760,7 @@ AbstractStrongPtrClass * cPtr_OverridingExtensionMethodForGeneration::duplicate 
 }
 
 //--------------------------------------------------------------------------------------------------
-// @AbstractExtensionGetterAST reference class
+// AbstractExtensionGetterAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_AbstractExtensionGetterAST::objectCompare (const GGS_AbstractExtensionGetterAST & inOperand) const {
@@ -10874,7 +10874,7 @@ GGS_LocatedString GGS_AbstractExtensionGetterAST::readProperty_mAbstractExtensio
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @AbstractExtensionGetterAST class
+//Pointer class for AbstractExtensionGetterAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_AbstractExtensionGetterAST::cPtr_AbstractExtensionGetterAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -10915,7 +10915,7 @@ AbstractStrongPtrClass * cPtr_AbstractExtensionGetterAST::duplicate (Compiler * 
 }
 
 //--------------------------------------------------------------------------------------------------
-// @AbstractExtensionGetterForGeneration reference class
+// AbstractExtensionGetterForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_AbstractExtensionGetterForGeneration::objectCompare (const GGS_AbstractExtensionGetterForGeneration & inOperand) const {
@@ -11035,7 +11035,7 @@ GGS__5B_FormalInputParameterForGeneration_5D_ GGS_AbstractExtensionGetterForGene
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @AbstractExtensionGetterForGeneration class
+//Pointer class for AbstractExtensionGetterForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_AbstractExtensionGetterForGeneration::cPtr_AbstractExtensionGetterForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -11080,7 +11080,7 @@ AbstractStrongPtrClass * cPtr_AbstractExtensionGetterForGeneration::duplicate (C
 }
 
 //--------------------------------------------------------------------------------------------------
-// @OverridingAbstractExtensionGetterAST reference class
+// OverridingAbstractExtensionGetterAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_OverridingAbstractExtensionGetterAST::objectCompare (const GGS_OverridingAbstractExtensionGetterAST & inOperand) const {
@@ -11194,7 +11194,7 @@ GGS_LocatedString GGS_OverridingAbstractExtensionGetterAST::readProperty_mAbstra
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @OverridingAbstractExtensionGetterAST class
+//Pointer class for OverridingAbstractExtensionGetterAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_OverridingAbstractExtensionGetterAST::cPtr_OverridingAbstractExtensionGetterAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -11235,7 +11235,7 @@ AbstractStrongPtrClass * cPtr_OverridingAbstractExtensionGetterAST::duplicate (C
 }
 
 //--------------------------------------------------------------------------------------------------
-// @ProcDeclarationAST reference class
+// ProcDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_ProcDeclarationAST::objectCompare (const GGS_ProcDeclarationAST & inOperand) const {
@@ -11331,7 +11331,7 @@ GGS_Location GGS_ProcDeclarationAST::readProperty_mEndOfRoutineInstructionList (
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @ProcDeclarationAST class
+//Pointer class for ProcDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_ProcDeclarationAST::cPtr_ProcDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -11372,7 +11372,7 @@ AbstractStrongPtrClass * cPtr_ProcDeclarationAST::duplicate (Compiler * inCompil
 }
 
 //--------------------------------------------------------------------------------------------------
-// @RoutineImplementationForGeneration reference class
+// RoutineImplementationForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_RoutineImplementationForGeneration::objectCompare (const GGS_RoutineImplementationForGeneration & inOperand) const {
@@ -11468,7 +11468,7 @@ GGS__5B_SemanticInstructionForGeneration_5D_ GGS_RoutineImplementationForGenerat
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @RoutineImplementationForGeneration class
+//Pointer class for RoutineImplementationForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_RoutineImplementationForGeneration::cPtr_RoutineImplementationForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -11509,7 +11509,7 @@ AbstractStrongPtrClass * cPtr_RoutineImplementationForGeneration::duplicate (Com
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Enum @EquatableComparableExtension (no associated value)
+//  Enum EquatableComparableExtension (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 GGS_EquatableComparableExtension::GGS_EquatableComparableExtension (void) :
@@ -11561,7 +11561,7 @@ GGS_String GGS_EquatableComparableExtension::getter_description (UNUSED_LOCATION
 
 
 //--------------------------------------------------------------------------------------------------
-//  Map type @EquatableExtensionMap
+//  Map type EquatableExtensionMap
 //--------------------------------------------------------------------------------------------------
 
 #include "GenericMapRoot.h"
@@ -11845,7 +11845,7 @@ void GGS_EquatableExtensionMap::setter_setMExtensionForKey (GGS_EquatableCompara
   }
 }
 //--------------------------------------------------------------------------------------------------
-//  Down Enumerator for @EquatableExtensionMap
+//  Down Enumerator for EquatableExtensionMap
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator_EquatableExtensionMap::DownEnumerator_EquatableExtensionMap (const GGS_EquatableExtensionMap & inMap) :
@@ -11873,7 +11873,7 @@ GGS_EquatableComparableExtension DownEnumerator_EquatableExtensionMap::current_m
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Up Enumerator for @EquatableExtensionMap
+//  Up Enumerator for EquatableExtensionMap
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator_EquatableExtensionMap::UpEnumerator_EquatableExtensionMap (const GGS_EquatableExtensionMap & inMap) :
@@ -11902,7 +11902,7 @@ GGS_EquatableComparableExtension UpEnumerator_EquatableExtensionMap::current_mEx
 
 
 //--------------------------------------------------------------------------------------------------
-// @EquatableExtensionAST reference class
+// EquatableExtensionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_EquatableExtensionAST::objectCompare (const GGS_EquatableExtensionAST & inOperand) const {
@@ -11986,7 +11986,7 @@ GGS_EquatableComparableExtension GGS_EquatableExtensionAST::readProperty_mExtens
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @EquatableExtensionAST class
+//Pointer class for EquatableExtensionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_EquatableExtensionAST::cPtr_EquatableExtensionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -12019,7 +12019,7 @@ AbstractStrongPtrClass * cPtr_EquatableExtensionAST::duplicate (Compiler * inCom
 }
 
 //--------------------------------------------------------------------------------------------------
-// @ExtensionMethodAST reference class
+// ExtensionMethodAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_ExtensionMethodAST::objectCompare (const GGS_ExtensionMethodAST & inOperand) const {
@@ -12148,7 +12148,7 @@ GGS_Location GGS_ExtensionMethodAST::readProperty_mEndOfMethodLocation (void) co
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @ExtensionMethodAST class
+//Pointer class for ExtensionMethodAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_ExtensionMethodAST::cPtr_ExtensionMethodAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -12193,7 +12193,7 @@ AbstractStrongPtrClass * cPtr_ExtensionMethodAST::duplicate (Compiler * inCompil
 }
 
 //--------------------------------------------------------------------------------------------------
-// @ExtensionMethodForGeneration reference class
+// ExtensionMethodForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_ExtensionMethodForGeneration::objectCompare (const GGS_ExtensionMethodForGeneration & inOperand) const {
@@ -12343,7 +12343,7 @@ GGS__5B_SemanticInstructionForGeneration_5D_ GGS_ExtensionMethodForGeneration::r
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @ExtensionMethodForGeneration class
+//Pointer class for ExtensionMethodForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_ExtensionMethodForGeneration::cPtr_ExtensionMethodForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :

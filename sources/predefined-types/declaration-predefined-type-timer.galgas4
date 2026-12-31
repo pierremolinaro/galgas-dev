@@ -53,14 +53,14 @@ final class TimerTypeDeclarationAST : SemanticDeclarationAST {
     ?!_ioExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
     ?!_ioExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
     ?!_ioExtensionOverrideDefinitionList : [SemanticDeclarationAST]) {
-    let key = LocatedString ("@" + timer_type_name.string, .nowhere)
+    let key = timer_type_name
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func keyRepresentation () ->String {
-    result = "@" + timer_type_name
+    result = timer_type_name
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -219,7 +219,7 @@ final class TimerTypeDeclarationAST : SemanticDeclarationAST {
 private func timerCppDeclarationString () -> String {
     result = """
 //--------------------------------------------------------------------------------------------------
-//   @Timer type
+//   Timer type
 //--------------------------------------------------------------------------------------------------
 
 class GGS_Timer final {

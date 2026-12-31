@@ -91,7 +91,7 @@ syntax extension galgas4Syntax {
 }
 
 //--------------------------------------------------------------------------------------------------
-//! @assignmentInstructionAST
+//! AssignmentInstructionAST
 //--------------------------------------------------------------------------------------------------
 
 enum AssignmentSupplementAST {
@@ -228,7 +228,7 @@ final class AssignmentInstructionAST : SemanticInstructionAST {
 }
 
 //--------------------------------------------------------------------------------------------------
-//! @selfPropertyAssignmentInstructionAST
+//! SelfPropertyAssignmentInstructionAST
 //--------------------------------------------------------------------------------------------------
 
 final class SelfPropertyAssignmentInstructionAST : SemanticInstructionAST {
@@ -342,7 +342,7 @@ final class SelfPropertyAssignmentInstructionAST : SemanticInstructionAST {
 }
 
 //--------------------------------------------------------------------------------------------------
-//! @assignmentInstructionForGeneration
+//! AssignmentInstructionForGeneration
 //--------------------------------------------------------------------------------------------------
 
 enum AssignmentSupplementIR {

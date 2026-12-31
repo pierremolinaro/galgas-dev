@@ -107,7 +107,7 @@ final class CollectionValueAST : SemanticExpressionAST {
       error self.mTypeName : "Cannot infer type" spoil outExpression, defaultInitializerHasCompilerArgument
     elsif not targetType.definition.supportArrayLiteral then
       error self.mEndOfCollectionValue
-      : "the @" + targetType.definition.typeName.string
+      : "the " + targetType.definition.typeName.string
       + " type does not array literal value" spoil outExpression, defaultInitializerHasCompilerArgument
     else
       let initializerMap = targetType.definition.initializerMap
@@ -117,9 +117,6 @@ final class CollectionValueAST : SemanticExpressionAST {
       else
         error self.mTypeName : "the " + self.mTypeName + " has no .() initializer" spoil defaultInitializerHasCompilerArgument
       end
-//      if not initializerMap.contains (emptyArgumentList.initializerSignature) then
-//        error self.mTypeName : "the @" + self.mTypeName + " has no @() initializer"
-//      end
     //--- Usefull entity graph
       let nameForUsefulness = initializerNameForUsefulEntitiesGraph (
         targetType.definition.typeName,

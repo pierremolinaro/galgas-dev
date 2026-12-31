@@ -6,7 +6,7 @@ class GrammarVocabulary ;
 
 //--- END OF USER ZONE 1
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @AbstractSyntaxInstructionForGrammarAnalysis class
+// Phase 2: pointer class for AbstractSyntaxInstructionForGrammarAnalysis class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_AbstractSyntaxInstructionForGrammarAnalysis : public AbstractStrongPtrClass {

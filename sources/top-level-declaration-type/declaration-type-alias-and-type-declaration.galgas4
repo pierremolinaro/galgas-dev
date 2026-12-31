@@ -71,12 +71,12 @@ syntax extension galgas4Syntax {
 
    // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-//  rule <declaration> ?!@galgasDeclarationAST ioDeclarations {
+//  rule <declaration> ?!galgasDeclarationAST ioDeclarations {
 //    $typealias$
-//    $@type$ ?let aliasTypeName indexing dictionaryDefinition
+//    $TypeName$ ?let aliasTypeName indexing dictionaryDefinition
 //    $=$
-//    <type_definition> !?ioDeclarations ?let @LocatedString definedTypeName
-//    ioDeclarations.mDeclarationList += !@typealiasDeclarationAST {
+//    <type_definition> !?ioDeclarations ?let LocatedString definedTypeName
+//    ioDeclarations.mDeclarationList += !typealiasDeclarationAST {
 //      !isPredefined: false // Is not predefined
 //      !aliasTypeName
 //      !definedTypeName
@@ -119,7 +119,7 @@ syntax extension galgas4Syntax {
 
   rule <simple_type_definition> (?!_ioDeclarations : GalgasDeclarationAST,
                                 !outTypeName : LocatedString) {
-    $@type$ (?outTypeName)
+    $TypeName$ (?outTypeName)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

@@ -3,7 +3,7 @@
 
 //--- END OF USER ZONE 1
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @NonTerminalInstructionForGrammarAnalysis class
+// Phase 2: pointer class for NonTerminalInstructionForGrammarAnalysis class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_NonTerminalInstructionForGrammarAnalysis : public cPtr_AbstractSyntaxInstructionForGrammarAnalysis {
@@ -68,7 +68,7 @@ class cPtr_NonTerminalInstructionForGrammarAnalysis : public cPtr_AbstractSyntax
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@NonTerminalInstructionForGrammarAnalysis" ; }
+  public: virtual const char * internalDescription (void) const override { return "NonTerminalInstructionForGrammarAnalysis" ; }
 
 
 

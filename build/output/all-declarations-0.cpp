@@ -1,6 +1,6 @@
 #include "all-declarations-0.h"
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_ActualParameterAST_5D_' array
+//Class for element of '_5B_ActualParameterAST_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_ActualParameterAST_5D_::GGS__5B_ActualParameterAST_5D_ (void) :
@@ -377,7 +377,7 @@ void GGS__5B_ActualParameterAST_5D_::writeSubscript__3F_ (const GGS_U_33__32_ in
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_ActualParameterAST_5D_
+// Down Enumerator for _5B_ActualParameterAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_ActualParameterAST_5D_::DownEnumerator__5B_ActualParameterAST_5D_ (const GGS__5B_ActualParameterAST_5D_ & inOperand) :
@@ -392,7 +392,7 @@ GGS_ActualParameterAST DownEnumerator__5B_ActualParameterAST_5D_::current (LOCAT
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_ActualParameterAST_5D_
+// Up Enumerator for _5B_ActualParameterAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_ActualParameterAST_5D_::UpEnumerator__5B_ActualParameterAST_5D_ (const GGS__5B_ActualParameterAST_5D_ & inOperand) :
@@ -407,7 +407,7 @@ GGS_ActualParameterAST UpEnumerator__5B_ActualParameterAST_5D_::current (LOCATIO
 }
 
 //--------------------------------------------------------------------------------------------------
-// @ActualParameterAST reference class
+// ActualParameterAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_ActualParameterAST::objectCompare (const GGS_ActualParameterAST & inOperand) const {
@@ -444,7 +444,7 @@ AC_GALGAS_reference_class (inSourcePtr) {
   macroNullOrValidSharedObject (inSourcePtr, cPtr_ActualParameterAST) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @ActualParameterAST class
+//Pointer class for ActualParameterAST class
 //--------------------------------------------------------------------------------------------------
 
 
@@ -457,7 +457,7 @@ AbstractStrongPtrClass (inCompiler COMMA_THERE) {
 
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_SemanticInstructionForGeneration_5D_' array
+//Class for element of '_5B_SemanticInstructionForGeneration_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_SemanticInstructionForGeneration_5D_::GGS__5B_SemanticInstructionForGeneration_5D_ (void) :
@@ -834,7 +834,7 @@ void GGS__5B_SemanticInstructionForGeneration_5D_::writeSubscript__3F_ (const GG
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_SemanticInstructionForGeneration_5D_
+// Down Enumerator for _5B_SemanticInstructionForGeneration_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_SemanticInstructionForGeneration_5D_::DownEnumerator__5B_SemanticInstructionForGeneration_5D_ (const GGS__5B_SemanticInstructionForGeneration_5D_ & inOperand) :
@@ -849,7 +849,7 @@ GGS_SemanticInstructionForGeneration DownEnumerator__5B_SemanticInstructionForGe
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_SemanticInstructionForGeneration_5D_
+// Up Enumerator for _5B_SemanticInstructionForGeneration_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_SemanticInstructionForGeneration_5D_::UpEnumerator__5B_SemanticInstructionForGeneration_5D_ (const GGS__5B_SemanticInstructionForGeneration_5D_ & inOperand) :
@@ -864,7 +864,7 @@ GGS_SemanticInstructionForGeneration UpEnumerator__5B_SemanticInstructionForGene
 }
 
 //--------------------------------------------------------------------------------------------------
-// @SemanticInstructionForGeneration reference class
+// SemanticInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_SemanticInstructionForGeneration::objectCompare (const GGS_SemanticInstructionForGeneration & inOperand) const {
@@ -901,7 +901,7 @@ AC_GALGAS_reference_class (inSourcePtr) {
   macroNullOrValidSharedObject (inSourcePtr, cPtr_SemanticInstructionForGeneration) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @SemanticInstructionForGeneration class
+//Pointer class for SemanticInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 
@@ -914,7 +914,7 @@ AbstractStrongPtrClass (inCompiler COMMA_THERE) {
 
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_ActualParameterForGeneration_5D_' array
+//Class for element of '_5B_ActualParameterForGeneration_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_ActualParameterForGeneration_5D_::GGS__5B_ActualParameterForGeneration_5D_ (void) :
@@ -1291,7 +1291,7 @@ void GGS__5B_ActualParameterForGeneration_5D_::writeSubscript__3F_ (const GGS_U_
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_ActualParameterForGeneration_5D_
+// Down Enumerator for _5B_ActualParameterForGeneration_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_ActualParameterForGeneration_5D_::DownEnumerator__5B_ActualParameterForGeneration_5D_ (const GGS__5B_ActualParameterForGeneration_5D_ & inOperand) :
@@ -1306,7 +1306,7 @@ GGS_ActualParameterForGeneration DownEnumerator__5B_ActualParameterForGeneration
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_ActualParameterForGeneration_5D_
+// Up Enumerator for _5B_ActualParameterForGeneration_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_ActualParameterForGeneration_5D_::UpEnumerator__5B_ActualParameterForGeneration_5D_ (const GGS__5B_ActualParameterForGeneration_5D_ & inOperand) :
@@ -1321,7 +1321,7 @@ GGS_ActualParameterForGeneration UpEnumerator__5B_ActualParameterForGeneration_5
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Enum @UnifiedTypeMapEntry  (with associated values)
+//  Enum UnifiedTypeMapEntry  (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 class AssociatedValues_UnifiedTypeMapEntry_element final : public SharedObject {
@@ -1459,7 +1459,7 @@ ComparisonResult GGS_UnifiedTypeMapEntry::objectCompare (const GGS_UnifiedTypeMa
 
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_' array
+//Class for element of '_5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_::GGS__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_ (void) :
@@ -1836,7 +1836,7 @@ void GGS__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_::writeSubscript__3F
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_
+// Down Enumerator for _5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_::DownEnumerator__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_ (const GGS__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_ & inOperand) :
@@ -1851,7 +1851,7 @@ GGS_AbstractSyntaxInstructionForGrammarAnalysis DownEnumerator__5B_AbstractSynta
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_
+// Up Enumerator for _5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_::UpEnumerator__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_ (const GGS__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_ & inOperand) :
@@ -1866,7 +1866,7 @@ GGS_AbstractSyntaxInstructionForGrammarAnalysis UpEnumerator__5B_AbstractSyntaxI
 }
 
 //--------------------------------------------------------------------------------------------------
-// @AbstractSyntaxInstructionForGrammarAnalysis reference class
+// AbstractSyntaxInstructionForGrammarAnalysis reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_AbstractSyntaxInstructionForGrammarAnalysis::objectCompare (const GGS_AbstractSyntaxInstructionForGrammarAnalysis & inOperand) const {
@@ -1917,7 +1917,7 @@ GGS_Location GGS_AbstractSyntaxInstructionForGrammarAnalysis::readProperty_mStar
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @AbstractSyntaxInstructionForGrammarAnalysis class
+//Pointer class for AbstractSyntaxInstructionForGrammarAnalysis class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_AbstractSyntaxInstructionForGrammarAnalysis::cPtr_AbstractSyntaxInstructionForGrammarAnalysis (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -1937,7 +1937,7 @@ mProperty_mStartLocation () {
 
 
 //--------------------------------------------------------------------------------------------------
-// @SyntaxInstructionAST reference class
+// SyntaxInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_SyntaxInstructionAST::objectCompare (const GGS_SyntaxInstructionAST & inOperand) const {
@@ -1988,7 +1988,7 @@ GGS_Location GGS_SyntaxInstructionAST::readProperty_mInstructionLocation (void) 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @SyntaxInstructionAST class
+//Pointer class for SyntaxInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_SyntaxInstructionAST::cPtr_SyntaxInstructionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -2008,7 +2008,7 @@ mProperty_mInstructionLocation () {
 
 
 //--------------------------------------------------------------------------------------------------
-// @SemanticExpressionAST reference class
+// SemanticExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_SemanticExpressionAST::objectCompare (const GGS_SemanticExpressionAST & inOperand) const {
@@ -2045,7 +2045,7 @@ AC_GALGAS_reference_class (inSourcePtr) {
   macroNullOrValidSharedObject (inSourcePtr, cPtr_SemanticExpressionAST) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @SemanticExpressionAST class
+//Pointer class for SemanticExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 
@@ -2058,7 +2058,7 @@ AbstractStrongPtrClass (inCompiler COMMA_THERE) {
 
 
 //--------------------------------------------------------------------------------------------------
-// @SyntaxInstructionForGeneration reference class
+// SyntaxInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_SyntaxInstructionForGeneration::objectCompare (const GGS_SyntaxInstructionForGeneration & inOperand) const {
@@ -2109,7 +2109,7 @@ GGS_Location GGS_SyntaxInstructionForGeneration::readProperty_mInstructionLocati
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @SyntaxInstructionForGeneration class
+//Pointer class for SyntaxInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_SyntaxInstructionForGeneration::cPtr_SyntaxInstructionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -2129,7 +2129,7 @@ mProperty_mInstructionLocation () {
 
 
 //--------------------------------------------------------------------------------------------------
-// @SemanticExpressionForGeneration reference class
+// SemanticExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_SemanticExpressionForGeneration::objectCompare (const GGS_SemanticExpressionForGeneration & inOperand) const {
@@ -2194,7 +2194,7 @@ GGS_Location GGS_SemanticExpressionForGeneration::readProperty_mLocation (void) 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @SemanticExpressionForGeneration class
+//Pointer class for SemanticExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_SemanticExpressionForGeneration::cPtr_SemanticExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -2218,7 +2218,7 @@ mProperty_mLocation () {
 
 
 //--------------------------------------------------------------------------------------------------
-//  Enum @FixitElementAST  (with associated values)
+//  Enum FixitElementAST  (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 class AssociatedValues_FixitElementAST_fixItReplace final : public SharedObject {
@@ -2438,7 +2438,7 @@ GGS_String GGS_FixitElementAST::getter_description (UNUSED_LOCATION_ARGS) const 
 
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_FixitElementAST_5D_' array
+//Class for element of '_5B_FixitElementAST_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_FixitElementAST_5D_::GGS__5B_FixitElementAST_5D_ (void) :
@@ -2815,7 +2815,7 @@ void GGS__5B_FixitElementAST_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inInd
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_FixitElementAST_5D_
+// Down Enumerator for _5B_FixitElementAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_FixitElementAST_5D_::DownEnumerator__5B_FixitElementAST_5D_ (const GGS__5B_FixitElementAST_5D_ & inOperand) :
@@ -2830,7 +2830,7 @@ GGS_FixitElementAST DownEnumerator__5B_FixitElementAST_5D_::current (LOCATION_AR
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_FixitElementAST_5D_
+// Up Enumerator for _5B_FixitElementAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_FixitElementAST_5D_::UpEnumerator__5B_FixitElementAST_5D_ (const GGS__5B_FixitElementAST_5D_ & inOperand) :
@@ -2845,7 +2845,7 @@ GGS_FixitElementAST UpEnumerator__5B_FixitElementAST_5D_::current (LOCATION_ARGS
 }
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @[FixitElementAST].enterFixItListInSemanticContext
+//   Extension proc [FixitElementAST].enterFixItListInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_enterFixItListInSemanticContext (const GGS__5B_FixitElementAST_5D_ inObject,
@@ -2891,7 +2891,7 @@ void extensionMethod_enterFixItListInSemanticContext (const GGS__5B_FixitElement
 
 
 //--------------------------------------------------------------------------------------------------
-//  Enum @FixitElementForGeneration  (with associated values)
+//  Enum FixitElementForGeneration  (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 class AssociatedValues_FixitElementForGeneration_fixItReplace final : public SharedObject {
@@ -3099,7 +3099,7 @@ GGS_String GGS_FixitElementForGeneration::getter_description (UNUSED_LOCATION_AR
 
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_FixitElementForGeneration_5D_' array
+//Class for element of '_5B_FixitElementForGeneration_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_FixitElementForGeneration_5D_::GGS__5B_FixitElementForGeneration_5D_ (void) :
@@ -3476,7 +3476,7 @@ void GGS__5B_FixitElementForGeneration_5D_::writeSubscript__3F_ (const GGS_U_33_
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_FixitElementForGeneration_5D_
+// Down Enumerator for _5B_FixitElementForGeneration_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_FixitElementForGeneration_5D_::DownEnumerator__5B_FixitElementForGeneration_5D_ (const GGS__5B_FixitElementForGeneration_5D_ & inOperand) :
@@ -3491,7 +3491,7 @@ GGS_FixitElementForGeneration DownEnumerator__5B_FixitElementForGeneration_5D_::
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_FixitElementForGeneration_5D_
+// Up Enumerator for _5B_FixitElementForGeneration_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_FixitElementForGeneration_5D_::UpEnumerator__5B_FixitElementForGeneration_5D_ (const GGS__5B_FixitElementForGeneration_5D_ & inOperand) :
@@ -3506,7 +3506,7 @@ GGS_FixitElementForGeneration UpEnumerator__5B_FixitElementForGeneration_5D_::cu
 }
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @[FixitElementForGeneration].generateFixIt
+//   Extension proc [FixitElementForGeneration].generateFixIt
 //--------------------------------------------------------------------------------------------------
 
 void extensionMethod_generateFixIt (const GGS__5B_FixitElementForGeneration_5D_ inObject,
@@ -3523,9 +3523,9 @@ void extensionMethod_generateFixIt (const GGS__5B_FixitElementForGeneration_5D_ 
   ioArgument_ioTemporaryVariableIndex.plusAssignOperation(GGS_U_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("instruction-error.galgas4", 323)) ;
   ioArgument_ioGeneratedCode.plusAssignOperation(GGS_String ("GenericArray <FixItDescription> ").add_operation (outArgument_outFixItArrayCppName, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 324)).add_operation (GGS_String (" ;\n"), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 324)), inCompiler  COMMA_SOURCE_FILE ("instruction-error.galgas4", 324)) ;
   const GGS__5B_FixitElementForGeneration_5D_ temp_0 = inObject ;
-  UpEnumerator__5B_FixitElementForGeneration_5D_ enumerator_13603 (temp_0) ;
-  while (enumerator_13603.hasCurrentObject ()) {
-    switch (enumerator_13603.current (HERE).enumValue ()) {
+  UpEnumerator__5B_FixitElementForGeneration_5D_ enumerator_13585 (temp_0) ;
+  while (enumerator_13585.hasCurrentObject ()) {
+    switch (enumerator_13585.current (HERE).enumValue ()) {
     case GGS_FixitElementForGeneration::Enumeration::invalid:
       break ;
     case GGS_FixitElementForGeneration::Enumeration::enum_fixItRemove:
@@ -3535,39 +3535,39 @@ void extensionMethod_generateFixIt (const GGS__5B_FixitElementForGeneration_5D_ 
       break ;
     case GGS_FixitElementForGeneration::Enumeration::enum_fixItReplace:
       {
-        GGS_SemanticExpressionForGeneration extractedValue_13802_exp_0 ;
-        enumerator_13603.current (HERE).getAssociatedValuesFor_fixItReplace (extractedValue_13802_exp_0) ;
-        GGS_String var_receiverCppVarName_14013 ;
-        callExtensionMethod_generateExpression ((cPtr_SemanticExpressionForGeneration *) extractedValue_13802_exp_0.ptr (), ioArgument_ioGeneratedCode, ioArgument_ioInclusionSet, ioArgument_ioTemporaryVariableIndex, ioArgument_ioUnusedVariableCppNameSet, var_receiverCppVarName_14013, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 330)) ;
-        ioArgument_ioGeneratedCode.plusAssignOperation(GGS_String ("appendFixItActions (").add_operation (outArgument_outFixItArrayCppName, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 337)).add_operation (GGS_String (", EnumFixItKind::fixItReplace, "), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 337)).add_operation (var_receiverCppVarName_14013, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 337)).add_operation (GGS_String (") ;\n"), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 337)), inCompiler  COMMA_SOURCE_FILE ("instruction-error.galgas4", 337)) ;
+        GGS_SemanticExpressionForGeneration extractedValue_13784_exp_0 ;
+        enumerator_13585.current (HERE).getAssociatedValuesFor_fixItReplace (extractedValue_13784_exp_0) ;
+        GGS_String var_receiverCppVarName_13995 ;
+        callExtensionMethod_generateExpression ((cPtr_SemanticExpressionForGeneration *) extractedValue_13784_exp_0.ptr (), ioArgument_ioGeneratedCode, ioArgument_ioInclusionSet, ioArgument_ioTemporaryVariableIndex, ioArgument_ioUnusedVariableCppNameSet, var_receiverCppVarName_13995, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 330)) ;
+        ioArgument_ioGeneratedCode.plusAssignOperation(GGS_String ("appendFixItActions (").add_operation (outArgument_outFixItArrayCppName, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 337)).add_operation (GGS_String (", EnumFixItKind::fixItReplace, "), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 337)).add_operation (var_receiverCppVarName_13995, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 337)).add_operation (GGS_String (") ;\n"), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 337)), inCompiler  COMMA_SOURCE_FILE ("instruction-error.galgas4", 337)) ;
       }
       break ;
     case GGS_FixitElementForGeneration::Enumeration::enum_fixItInsertBefore:
       {
-        GGS_SemanticExpressionForGeneration extractedValue_14210_exp_0 ;
-        enumerator_13603.current (HERE).getAssociatedValuesFor_fixItInsertBefore (extractedValue_14210_exp_0) ;
-        GGS_String var_receiverCppVarName_14421 ;
-        callExtensionMethod_generateExpression ((cPtr_SemanticExpressionForGeneration *) extractedValue_14210_exp_0.ptr (), ioArgument_ioGeneratedCode, ioArgument_ioInclusionSet, ioArgument_ioTemporaryVariableIndex, ioArgument_ioUnusedVariableCppNameSet, var_receiverCppVarName_14421, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 339)) ;
-        ioArgument_ioGeneratedCode.plusAssignOperation(GGS_String ("appendFixItActions (").add_operation (outArgument_outFixItArrayCppName, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 346)).add_operation (GGS_String (", EnumFixItKind::fixItInsertBefore, "), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 346)).add_operation (var_receiverCppVarName_14421, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 346)).add_operation (GGS_String (") ;\n"), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 346)), inCompiler  COMMA_SOURCE_FILE ("instruction-error.galgas4", 346)) ;
+        GGS_SemanticExpressionForGeneration extractedValue_14192_exp_0 ;
+        enumerator_13585.current (HERE).getAssociatedValuesFor_fixItInsertBefore (extractedValue_14192_exp_0) ;
+        GGS_String var_receiverCppVarName_14403 ;
+        callExtensionMethod_generateExpression ((cPtr_SemanticExpressionForGeneration *) extractedValue_14192_exp_0.ptr (), ioArgument_ioGeneratedCode, ioArgument_ioInclusionSet, ioArgument_ioTemporaryVariableIndex, ioArgument_ioUnusedVariableCppNameSet, var_receiverCppVarName_14403, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 339)) ;
+        ioArgument_ioGeneratedCode.plusAssignOperation(GGS_String ("appendFixItActions (").add_operation (outArgument_outFixItArrayCppName, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 346)).add_operation (GGS_String (", EnumFixItKind::fixItInsertBefore, "), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 346)).add_operation (var_receiverCppVarName_14403, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 346)).add_operation (GGS_String (") ;\n"), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 346)), inCompiler  COMMA_SOURCE_FILE ("instruction-error.galgas4", 346)) ;
       }
       break ;
     case GGS_FixitElementForGeneration::Enumeration::enum_fixItInsertAfter:
       {
-        GGS_SemanticExpressionForGeneration extractedValue_14622_exp_0 ;
-        enumerator_13603.current (HERE).getAssociatedValuesFor_fixItInsertAfter (extractedValue_14622_exp_0) ;
-        GGS_String var_receiverCppVarName_14833 ;
-        callExtensionMethod_generateExpression ((cPtr_SemanticExpressionForGeneration *) extractedValue_14622_exp_0.ptr (), ioArgument_ioGeneratedCode, ioArgument_ioInclusionSet, ioArgument_ioTemporaryVariableIndex, ioArgument_ioUnusedVariableCppNameSet, var_receiverCppVarName_14833, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 348)) ;
-        ioArgument_ioGeneratedCode.plusAssignOperation(GGS_String ("appendFixItActions (").add_operation (outArgument_outFixItArrayCppName, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 355)).add_operation (GGS_String (", EnumFixItKind::fixItInsertAfter, "), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 355)).add_operation (var_receiverCppVarName_14833, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 355)).add_operation (GGS_String (") ;\n"), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 355)), inCompiler  COMMA_SOURCE_FILE ("instruction-error.galgas4", 355)) ;
+        GGS_SemanticExpressionForGeneration extractedValue_14604_exp_0 ;
+        enumerator_13585.current (HERE).getAssociatedValuesFor_fixItInsertAfter (extractedValue_14604_exp_0) ;
+        GGS_String var_receiverCppVarName_14815 ;
+        callExtensionMethod_generateExpression ((cPtr_SemanticExpressionForGeneration *) extractedValue_14604_exp_0.ptr (), ioArgument_ioGeneratedCode, ioArgument_ioInclusionSet, ioArgument_ioTemporaryVariableIndex, ioArgument_ioUnusedVariableCppNameSet, var_receiverCppVarName_14815, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 348)) ;
+        ioArgument_ioGeneratedCode.plusAssignOperation(GGS_String ("appendFixItActions (").add_operation (outArgument_outFixItArrayCppName, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 355)).add_operation (GGS_String (", EnumFixItKind::fixItInsertAfter, "), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 355)).add_operation (var_receiverCppVarName_14815, inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 355)).add_operation (GGS_String (") ;\n"), inCompiler COMMA_SOURCE_FILE ("instruction-error.galgas4", 355)), inCompiler  COMMA_SOURCE_FILE ("instruction-error.galgas4", 355)) ;
       }
       break ;
     }
-    enumerator_13603.gotoNextObject () ;
+    enumerator_13585.gotoNextObject () ;
   }
 }
 
 
 //--------------------------------------------------------------------------------------------------
-// @ErrorInstructionForGeneration reference class
+// ErrorInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_ErrorInstructionForGeneration::objectCompare (const GGS_ErrorInstructionForGeneration & inOperand) const {
@@ -3693,7 +3693,7 @@ GGS__5B_FixitElementForGeneration_5D_ GGS_ErrorInstructionForGeneration::readPro
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @ErrorInstructionForGeneration class
+//Pointer class for ErrorInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_ErrorInstructionForGeneration::cPtr_ErrorInstructionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -3736,7 +3736,7 @@ AbstractStrongPtrClass * cPtr_ErrorInstructionForGeneration::duplicate (Compiler
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_FormalParameterSignatureElement_5D_' array
+//Class for element of '_5B_FormalParameterSignatureElement_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_FormalParameterSignatureElement_5D_::GGS__5B_FormalParameterSignatureElement_5D_ (void) :
@@ -4113,7 +4113,7 @@ void GGS__5B_FormalParameterSignatureElement_5D_::writeSubscript__3F_ (const GGS
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_FormalParameterSignatureElement_5D_
+// Down Enumerator for _5B_FormalParameterSignatureElement_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_FormalParameterSignatureElement_5D_::DownEnumerator__5B_FormalParameterSignatureElement_5D_ (const GGS__5B_FormalParameterSignatureElement_5D_ & inOperand) :
@@ -4128,7 +4128,7 @@ GGS_FormalParameterSignatureElement DownEnumerator__5B_FormalParameterSignatureE
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_FormalParameterSignatureElement_5D_
+// Up Enumerator for _5B_FormalParameterSignatureElement_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_FormalParameterSignatureElement_5D_::UpEnumerator__5B_FormalParameterSignatureElement_5D_ (const GGS__5B_FormalParameterSignatureElement_5D_ & inOperand) :
@@ -4143,7 +4143,7 @@ GGS_FormalParameterSignatureElement UpEnumerator__5B_FormalParameterSignatureEle
 }
 
 //--------------------------------------------------------------------------------------------------
-// @ProcCallInstructionForGeneration reference class
+// ProcCallInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_ProcCallInstructionForGeneration::objectCompare (const GGS_ProcCallInstructionForGeneration & inOperand) const {
@@ -4224,7 +4224,7 @@ GGS__5B_ActualParameterForGeneration_5D_ GGS_ProcCallInstructionForGeneration::r
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @ProcCallInstructionForGeneration class
+//Pointer class for ProcCallInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_ProcCallInstructionForGeneration::cPtr_ProcCallInstructionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -4255,7 +4255,7 @@ AbstractStrongPtrClass * cPtr_ProcCallInstructionForGeneration::duplicate (Compi
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Enum @OpAssignmentOperator (no associated value)
+//  Enum OpAssignmentOperator (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 GGS_OpAssignmentOperator::GGS_OpAssignmentOperator (void) :
@@ -4352,7 +4352,7 @@ GGS_String GGS_OpAssignmentOperator::getter_description (UNUSED_LOCATION_ARGS) c
 
 
 //--------------------------------------------------------------------------------------------------
-//  Extension Getter @OpAssignmentOperator.string
+//  Extension Getter OpAssignmentOperator.string
 //--------------------------------------------------------------------------------------------------
 
 GGS_String extensionGetter_string (const GGS_OpAssignmentOperator & inObject,
@@ -4406,7 +4406,7 @@ GGS_String extensionGetter_string (const GGS_OpAssignmentOperator & inObject,
 
 
 //--------------------------------------------------------------------------------------------------
-//  Extension Getter @OpAssignmentOperator.cppFunctionName
+//  Extension Getter OpAssignmentOperator.cppFunctionName
 //--------------------------------------------------------------------------------------------------
 
 GGS_String extensionGetter_cppFunctionName (const GGS_OpAssignmentOperator & inObject,
@@ -4460,7 +4460,7 @@ GGS_String extensionGetter_cppFunctionName (const GGS_OpAssignmentOperator & inO
 
 
 //--------------------------------------------------------------------------------------------------
-// @OpAssignInstructionForGeneration reference class
+// OpAssignInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_OpAssignInstructionForGeneration::objectCompare (const GGS_OpAssignInstructionForGeneration & inOperand) const {
@@ -4616,7 +4616,7 @@ GGS_String GGS_OpAssignInstructionForGeneration::readProperty_mGeneratedMethod (
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @OpAssignInstructionForGeneration class
+//Pointer class for OpAssignInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_OpAssignInstructionForGeneration::cPtr_OpAssignInstructionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -4667,7 +4667,7 @@ AbstractStrongPtrClass * cPtr_OpAssignInstructionForGeneration::duplicate (Compi
 }
 
 //--------------------------------------------------------------------------------------------------
-// @PlusPlusAssignInstructionForGeneration reference class
+// PlusPlusAssignInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_PlusPlusAssignInstructionForGeneration::objectCompare (const GGS_PlusPlusAssignInstructionForGeneration & inOperand) const {
@@ -4808,7 +4808,7 @@ GGS_SemanticExpressionForGeneration GGS_PlusPlusAssignInstructionForGeneration::
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @PlusPlusAssignInstructionForGeneration class
+//Pointer class for PlusPlusAssignInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_PlusPlusAssignInstructionForGeneration::cPtr_PlusPlusAssignInstructionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -4855,7 +4855,7 @@ AbstractStrongPtrClass * cPtr_PlusPlusAssignInstructionForGeneration::duplicate 
 }
 
 //--------------------------------------------------------------------------------------------------
-// @WarningInstructionForGeneration reference class
+// WarningInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_WarningInstructionForGeneration::objectCompare (const GGS_WarningInstructionForGeneration & inOperand) const {
@@ -4966,7 +4966,7 @@ GGS__5B_FixitElementForGeneration_5D_ GGS_WarningInstructionForGeneration::readP
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @WarningInstructionForGeneration class
+//Pointer class for WarningInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_WarningInstructionForGeneration::cPtr_WarningInstructionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -5005,7 +5005,7 @@ AbstractStrongPtrClass * cPtr_WarningInstructionForGeneration::duplicate (Compil
 }
 
 //--------------------------------------------------------------------------------------------------
-// @AbstractGrammarInstructionSyntaxDirectedTranslationResult reference class
+// AbstractGrammarInstructionSyntaxDirectedTranslationResult reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_AbstractGrammarInstructionSyntaxDirectedTranslationResult::objectCompare (const GGS_AbstractGrammarInstructionSyntaxDirectedTranslationResult & inOperand) const {
@@ -5042,7 +5042,7 @@ AC_GALGAS_reference_class (inSourcePtr) {
   macroNullOrValidSharedObject (inSourcePtr, cPtr_AbstractGrammarInstructionSyntaxDirectedTranslationResult) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @AbstractGrammarInstructionSyntaxDirectedTranslationResult class
+//Pointer class for AbstractGrammarInstructionSyntaxDirectedTranslationResult class
 //--------------------------------------------------------------------------------------------------
 
 
@@ -5055,7 +5055,7 @@ AbstractStrongPtrClass (inCompiler COMMA_THERE) {
 
 
 //--------------------------------------------------------------------------------------------------
-//  Abstract extension proc @AbstractGrammarInstructionSyntaxDirectedTranslationResult.analyzeSDT
+//  Abstract extension proc AbstractGrammarInstructionSyntaxDirectedTranslationResult.analyzeSDT
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_analyzeSDT (cPtr_AbstractGrammarInstructionSyntaxDirectedTranslationResult * inObject,
@@ -5074,7 +5074,7 @@ void callExtensionMethod_analyzeSDT (cPtr_AbstractGrammarInstructionSyntaxDirect
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Abstract extension proc @AbstractGrammarInstructionSyntaxDirectedTranslationResult.analyzeGrammarInstructionSDT
+//  Abstract extension proc AbstractGrammarInstructionSyntaxDirectedTranslationResult.analyzeGrammarInstructionSDT
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_analyzeGrammarInstructionSDT (cPtr_AbstractGrammarInstructionSyntaxDirectedTranslationResult * inObject,
@@ -5095,7 +5095,7 @@ void callExtensionMethod_analyzeGrammarInstructionSDT (cPtr_AbstractGrammarInstr
 }
 
 //--------------------------------------------------------------------------------------------------
-// @GrammarInstructionSyntaxDirectedTranslationResultNone reference class
+// GrammarInstructionSyntaxDirectedTranslationResultNone reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_GrammarInstructionSyntaxDirectedTranslationResultNone::objectCompare (const GGS_GrammarInstructionSyntaxDirectedTranslationResultNone & inOperand) const {
@@ -5146,7 +5146,7 @@ GGS_AbstractGrammarInstructionSyntaxDirectedTranslationResult (inSourcePtr) {
   macroNullOrValidSharedObject (inSourcePtr, cPtr_GrammarInstructionSyntaxDirectedTranslationResultNone) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @GrammarInstructionSyntaxDirectedTranslationResultNone class
+//Pointer class for GrammarInstructionSyntaxDirectedTranslationResultNone class
 //--------------------------------------------------------------------------------------------------
 
 
@@ -5166,7 +5166,7 @@ AbstractStrongPtrClass * cPtr_GrammarInstructionSyntaxDirectedTranslationResultN
 }
 
 //--------------------------------------------------------------------------------------------------
-// @GrammarInstructionSyntaxDirectedTranslationDropResult reference class
+// GrammarInstructionSyntaxDirectedTranslationDropResult reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_GrammarInstructionSyntaxDirectedTranslationDropResult::objectCompare (const GGS_GrammarInstructionSyntaxDirectedTranslationDropResult & inOperand) const {
@@ -5232,7 +5232,7 @@ GGS_Location GGS_GrammarInstructionSyntaxDirectedTranslationDropResult::readProp
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @GrammarInstructionSyntaxDirectedTranslationDropResult class
+//Pointer class for GrammarInstructionSyntaxDirectedTranslationDropResult class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_GrammarInstructionSyntaxDirectedTranslationDropResult::cPtr_GrammarInstructionSyntaxDirectedTranslationDropResult (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -5259,7 +5259,7 @@ AbstractStrongPtrClass * cPtr_GrammarInstructionSyntaxDirectedTranslationDropRes
 }
 
 //--------------------------------------------------------------------------------------------------
-// @GrammarInstructionSyntaxDirectedTranslationResultInVar reference class
+// GrammarInstructionSyntaxDirectedTranslationResultInVar reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_GrammarInstructionSyntaxDirectedTranslationResultInVar::objectCompare (const GGS_GrammarInstructionSyntaxDirectedTranslationResultInVar & inOperand) const {
@@ -5325,7 +5325,7 @@ GGS_LocatedString GGS_GrammarInstructionSyntaxDirectedTranslationResultInVar::re
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @GrammarInstructionSyntaxDirectedTranslationResultInVar class
+//Pointer class for GrammarInstructionSyntaxDirectedTranslationResultInVar class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_GrammarInstructionSyntaxDirectedTranslationResultInVar::cPtr_GrammarInstructionSyntaxDirectedTranslationResultInVar (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -5352,7 +5352,7 @@ AbstractStrongPtrClass * cPtr_GrammarInstructionSyntaxDirectedTranslationResultI
 }
 
 //--------------------------------------------------------------------------------------------------
-// @GrammarInstructionSyntaxDirectedTranslationResultInDeclaredVar reference class
+// GrammarInstructionSyntaxDirectedTranslationResultInDeclaredVar reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_GrammarInstructionSyntaxDirectedTranslationResultInDeclaredVar::objectCompare (const GGS_GrammarInstructionSyntaxDirectedTranslationResultInDeclaredVar & inOperand) const {
@@ -5433,7 +5433,7 @@ GGS_LocatedString GGS_GrammarInstructionSyntaxDirectedTranslationResultInDeclare
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @GrammarInstructionSyntaxDirectedTranslationResultInDeclaredVar class
+//Pointer class for GrammarInstructionSyntaxDirectedTranslationResultInDeclaredVar class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_GrammarInstructionSyntaxDirectedTranslationResultInDeclaredVar::cPtr_GrammarInstructionSyntaxDirectedTranslationResultInDeclaredVar (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -5464,7 +5464,7 @@ AbstractStrongPtrClass * cPtr_GrammarInstructionSyntaxDirectedTranslationResultI
 }
 
 //--------------------------------------------------------------------------------------------------
-// @GrammarInstructionSyntaxDirectedTranslationResultInDeclaredConst reference class
+// GrammarInstructionSyntaxDirectedTranslationResultInDeclaredConst reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_GrammarInstructionSyntaxDirectedTranslationResultInDeclaredConst::objectCompare (const GGS_GrammarInstructionSyntaxDirectedTranslationResultInDeclaredConst & inOperand) const {
@@ -5545,7 +5545,7 @@ GGS_LocatedString GGS_GrammarInstructionSyntaxDirectedTranslationResultInDeclare
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @GrammarInstructionSyntaxDirectedTranslationResultInDeclaredConst class
+//Pointer class for GrammarInstructionSyntaxDirectedTranslationResultInDeclaredConst class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_GrammarInstructionSyntaxDirectedTranslationResultInDeclaredConst::cPtr_GrammarInstructionSyntaxDirectedTranslationResultInDeclaredConst (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -5576,7 +5576,7 @@ AbstractStrongPtrClass * cPtr_GrammarInstructionSyntaxDirectedTranslationResultI
 }
 
 //--------------------------------------------------------------------------------------------------
-// @GrammarInstructionWithSourceFileForGeneration reference class
+// GrammarInstructionWithSourceFileForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_GrammarInstructionWithSourceFileForGeneration::objectCompare (const GGS_GrammarInstructionWithSourceFileForGeneration & inOperand) const {
@@ -5747,7 +5747,7 @@ GGS_String GGS_GrammarInstructionWithSourceFileForGeneration::readProperty_mSynt
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @GrammarInstructionWithSourceFileForGeneration class
+//Pointer class for GrammarInstructionWithSourceFileForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_GrammarInstructionWithSourceFileForGeneration::cPtr_GrammarInstructionWithSourceFileForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -5802,7 +5802,7 @@ AbstractStrongPtrClass * cPtr_GrammarInstructionWithSourceFileForGeneration::dup
 }
 
 //--------------------------------------------------------------------------------------------------
-// @GrammarInstructionWithSourceExpressionForGeneration reference class
+// GrammarInstructionWithSourceExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_GrammarInstructionWithSourceExpressionForGeneration::objectCompare (const GGS_GrammarInstructionWithSourceExpressionForGeneration & inOperand) const {
@@ -5988,7 +5988,7 @@ GGS_String GGS_GrammarInstructionWithSourceExpressionForGeneration::readProperty
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @GrammarInstructionWithSourceExpressionForGeneration class
+//Pointer class for GrammarInstructionWithSourceExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_GrammarInstructionWithSourceExpressionForGeneration::cPtr_GrammarInstructionWithSourceExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -6047,7 +6047,7 @@ AbstractStrongPtrClass * cPtr_GrammarInstructionWithSourceExpressionForGeneratio
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Enum @MethodKind (no associated value)
+//  Enum MethodKind (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 GGS_MethodKind::GGS_MethodKind (void) :
@@ -6114,7 +6114,7 @@ ComparisonResult GGS_MethodKind::objectCompare (const GGS_MethodKind & inOperand
 
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_SemanticInstructionAST_5D_' array
+//Class for element of '_5B_SemanticInstructionAST_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_SemanticInstructionAST_5D_::GGS__5B_SemanticInstructionAST_5D_ (void) :
@@ -6491,7 +6491,7 @@ void GGS__5B_SemanticInstructionAST_5D_::writeSubscript__3F_ (const GGS_U_33__32
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_SemanticInstructionAST_5D_
+// Down Enumerator for _5B_SemanticInstructionAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_SemanticInstructionAST_5D_::DownEnumerator__5B_SemanticInstructionAST_5D_ (const GGS__5B_SemanticInstructionAST_5D_ & inOperand) :
@@ -6506,7 +6506,7 @@ GGS_SemanticInstructionAST DownEnumerator__5B_SemanticInstructionAST_5D_::curren
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_SemanticInstructionAST_5D_
+// Up Enumerator for _5B_SemanticInstructionAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_SemanticInstructionAST_5D_::UpEnumerator__5B_SemanticInstructionAST_5D_ (const GGS__5B_SemanticInstructionAST_5D_ & inOperand) :
@@ -6521,7 +6521,7 @@ GGS_SemanticInstructionAST UpEnumerator__5B_SemanticInstructionAST_5D_::current 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_CommaSeparatedExpressionElement_5D_' array
+//Class for element of '_5B_CommaSeparatedExpressionElement_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_CommaSeparatedExpressionElement_5D_::GGS__5B_CommaSeparatedExpressionElement_5D_ (void) :
@@ -6898,7 +6898,7 @@ void GGS__5B_CommaSeparatedExpressionElement_5D_::writeSubscript__3F_ (const GGS
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_CommaSeparatedExpressionElement_5D_
+// Down Enumerator for _5B_CommaSeparatedExpressionElement_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_CommaSeparatedExpressionElement_5D_::DownEnumerator__5B_CommaSeparatedExpressionElement_5D_ (const GGS__5B_CommaSeparatedExpressionElement_5D_ & inOperand) :
@@ -6913,7 +6913,7 @@ GGS_CommaSeparatedExpressionElement DownEnumerator__5B_CommaSeparatedExpressionE
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_CommaSeparatedExpressionElement_5D_
+// Up Enumerator for _5B_CommaSeparatedExpressionElement_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_CommaSeparatedExpressionElement_5D_::UpEnumerator__5B_CommaSeparatedExpressionElement_5D_ (const GGS__5B_CommaSeparatedExpressionElement_5D_ & inOperand) :
@@ -6928,7 +6928,7 @@ GGS_CommaSeparatedExpressionElement UpEnumerator__5B_CommaSeparatedExpressionEle
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Enum @CommaSeparatedExpressionElement  (with associated values)
+//  Enum CommaSeparatedExpressionElement  (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 class AssociatedValues_CommaSeparatedExpressionElement_regularExpression final : public SharedObject {
@@ -7163,7 +7163,7 @@ GGS_String GGS_CommaSeparatedExpressionElement::getter_description (UNUSED_LOCAT
 
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_CommaSeparatedExpressionElementForGeneration_5D_' array
+//Class for element of '_5B_CommaSeparatedExpressionElementForGeneration_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_::GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_ (void) :
@@ -7540,7 +7540,7 @@ void GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_::writeSubscript__3
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_CommaSeparatedExpressionElementForGeneration_5D_
+// Down Enumerator for _5B_CommaSeparatedExpressionElementForGeneration_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_CommaSeparatedExpressionElementForGeneration_5D_::DownEnumerator__5B_CommaSeparatedExpressionElementForGeneration_5D_ (const GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_ & inOperand) :
@@ -7555,7 +7555,7 @@ GGS_CommaSeparatedExpressionElementForGeneration DownEnumerator__5B_CommaSeparat
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_CommaSeparatedExpressionElementForGeneration_5D_
+// Up Enumerator for _5B_CommaSeparatedExpressionElementForGeneration_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_CommaSeparatedExpressionElementForGeneration_5D_::UpEnumerator__5B_CommaSeparatedExpressionElementForGeneration_5D_ (const GGS__5B_CommaSeparatedExpressionElementForGeneration_5D_ & inOperand) :
@@ -7570,7 +7570,7 @@ GGS_CommaSeparatedExpressionElementForGeneration UpEnumerator__5B_CommaSeparated
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Enum @CommaSeparatedExpressionElementForGeneration  (with associated values)
+//  Enum CommaSeparatedExpressionElementForGeneration  (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 class AssociatedValues_CommaSeparatedExpressionElementForGeneration_regular final : public SharedObject {
@@ -7864,7 +7864,7 @@ GGS_String GGS_CommaSeparatedExpressionElementForGeneration::getter_description 
 
 
 //--------------------------------------------------------------------------------------------------
-// @IfInstructionForGeneration reference class
+// IfInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_IfInstructionForGeneration::objectCompare (const GGS_IfInstructionForGeneration & inOperand) const {
@@ -7975,7 +7975,7 @@ GGS__5B_SemanticInstructionForGeneration_5D_ GGS_IfInstructionForGeneration::rea
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @IfInstructionForGeneration class
+//Pointer class for IfInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_IfInstructionForGeneration::cPtr_IfInstructionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -8014,7 +8014,7 @@ AbstractStrongPtrClass * cPtr_IfInstructionForGeneration::duplicate (Compiler * 
 }
 
 //--------------------------------------------------------------------------------------------------
-// @LoopInstructionWithoutVariantForGeneration reference class
+// LoopInstructionWithoutVariantForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_LoopInstructionWithoutVariantForGeneration::objectCompare (const GGS_LoopInstructionWithoutVariantForGeneration & inOperand) const {
@@ -8125,7 +8125,7 @@ GGS__5B_SemanticInstructionForGeneration_5D_ GGS_LoopInstructionWithoutVariantFo
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @LoopInstructionWithoutVariantForGeneration class
+//Pointer class for LoopInstructionWithoutVariantForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_LoopInstructionWithoutVariantForGeneration::cPtr_LoopInstructionWithoutVariantForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -8164,7 +8164,7 @@ AbstractStrongPtrClass * cPtr_LoopInstructionWithoutVariantForGeneration::duplic
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_ForInstructionEnumeratedObjectElementAST_5D_' array
+//Class for element of '_5B_ForInstructionEnumeratedObjectElementAST_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_ForInstructionEnumeratedObjectElementAST_5D_::GGS__5B_ForInstructionEnumeratedObjectElementAST_5D_ (void) :
@@ -8541,7 +8541,7 @@ void GGS__5B_ForInstructionEnumeratedObjectElementAST_5D_::writeSubscript__3F_ (
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_ForInstructionEnumeratedObjectElementAST_5D_
+// Down Enumerator for _5B_ForInstructionEnumeratedObjectElementAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_ForInstructionEnumeratedObjectElementAST_5D_::DownEnumerator__5B_ForInstructionEnumeratedObjectElementAST_5D_ (const GGS__5B_ForInstructionEnumeratedObjectElementAST_5D_ & inOperand) :
@@ -8556,7 +8556,7 @@ GGS_ForInstructionEnumeratedObjectElementAST DownEnumerator__5B_ForInstructionEn
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_ForInstructionEnumeratedObjectElementAST_5D_
+// Up Enumerator for _5B_ForInstructionEnumeratedObjectElementAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_ForInstructionEnumeratedObjectElementAST_5D_::UpEnumerator__5B_ForInstructionEnumeratedObjectElementAST_5D_ (const GGS__5B_ForInstructionEnumeratedObjectElementAST_5D_ & inOperand) :
@@ -8646,13 +8646,13 @@ GGS_String GGS_ForInstructionEnumeratedObjectElementAST::getter_description (UNU
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ForInstructionEnumeratedObjectElementAST" ;
+    s = "ForInstructionEnumeratedObjectElementAST" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_ForInstructionEnumeratedObjectAST_5D_' array
+//Class for element of '_5B_ForInstructionEnumeratedObjectAST_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_ForInstructionEnumeratedObjectAST_5D_::GGS__5B_ForInstructionEnumeratedObjectAST_5D_ (void) :
@@ -9029,7 +9029,7 @@ void GGS__5B_ForInstructionEnumeratedObjectAST_5D_::writeSubscript__3F_ (const G
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_ForInstructionEnumeratedObjectAST_5D_
+// Down Enumerator for _5B_ForInstructionEnumeratedObjectAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_ForInstructionEnumeratedObjectAST_5D_::DownEnumerator__5B_ForInstructionEnumeratedObjectAST_5D_ (const GGS__5B_ForInstructionEnumeratedObjectAST_5D_ & inOperand) :
@@ -9044,7 +9044,7 @@ GGS_ForInstructionEnumeratedObjectAST DownEnumerator__5B_ForInstructionEnumerate
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_ForInstructionEnumeratedObjectAST_5D_
+// Up Enumerator for _5B_ForInstructionEnumeratedObjectAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_ForInstructionEnumeratedObjectAST_5D_::UpEnumerator__5B_ForInstructionEnumeratedObjectAST_5D_ (const GGS__5B_ForInstructionEnumeratedObjectAST_5D_ & inOperand) :
@@ -9059,7 +9059,7 @@ GGS_ForInstructionEnumeratedObjectAST UpEnumerator__5B_ForInstructionEnumeratedO
 }
 
 //--------------------------------------------------------------------------------------------------
-// @AbstractEnumeratedCollectionAST reference class
+// AbstractEnumeratedCollectionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_AbstractEnumeratedCollectionAST::objectCompare (const GGS_AbstractEnumeratedCollectionAST & inOperand) const {
@@ -9096,7 +9096,7 @@ AC_GALGAS_reference_class (inSourcePtr) {
   macroNullOrValidSharedObject (inSourcePtr, cPtr_AbstractEnumeratedCollectionAST) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @AbstractEnumeratedCollectionAST class
+//Pointer class for AbstractEnumeratedCollectionAST class
 //--------------------------------------------------------------------------------------------------
 
 
@@ -9109,7 +9109,7 @@ AbstractStrongPtrClass (inCompiler COMMA_THERE) {
 
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_LocalConstant_5D_' array
+//Class for element of '_5B_LocalConstant_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_LocalConstant_5D_::GGS__5B_LocalConstant_5D_ (void) :
@@ -9486,7 +9486,7 @@ void GGS__5B_LocalConstant_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_LocalConstant_5D_
+// Down Enumerator for _5B_LocalConstant_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_LocalConstant_5D_::DownEnumerator__5B_LocalConstant_5D_ (const GGS__5B_LocalConstant_5D_ & inOperand) :
@@ -9501,7 +9501,7 @@ GGS_LocalConstant DownEnumerator__5B_LocalConstant_5D_::current (LOCATION_ARGS) 
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_LocalConstant_5D_
+// Up Enumerator for _5B_LocalConstant_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_LocalConstant_5D_::UpEnumerator__5B_LocalConstant_5D_ (const GGS__5B_LocalConstant_5D_ & inOperand) :
@@ -9599,13 +9599,13 @@ GGS_String GGS_LocalConstant::getter_description (UNUSED_LOCATION_ARGS) const {
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@LocalConstant" ;
+    s = "LocalConstant" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Abstract extension proc @AbstractEnumeratedCollectionAST.analyzeEnumeration
+//  Abstract extension proc AbstractEnumeratedCollectionAST.analyzeEnumeration
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_analyzeEnumeration (cPtr_AbstractEnumeratedCollectionAST * inObject,
@@ -9630,7 +9630,7 @@ void callExtensionMethod_analyzeEnumeration (cPtr_AbstractEnumeratedCollectionAS
 }
 
 //--------------------------------------------------------------------------------------------------
-// @EnumeratedCollectionVarInExpAST reference class
+// EnumeratedCollectionVarInExpAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_EnumeratedCollectionVarInExpAST::objectCompare (const GGS_EnumeratedCollectionVarInExpAST & inOperand) const {
@@ -9741,7 +9741,7 @@ GGS_Location GGS_EnumeratedCollectionVarInExpAST::readProperty_mEndOfEnumeration
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @EnumeratedCollectionVarInExpAST class
+//Pointer class for EnumeratedCollectionVarInExpAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_EnumeratedCollectionVarInExpAST::cPtr_EnumeratedCollectionVarInExpAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -9780,7 +9780,7 @@ AbstractStrongPtrClass * cPtr_EnumeratedCollectionVarInExpAST::duplicate (Compil
 }
 
 //--------------------------------------------------------------------------------------------------
-// @EnumeratedCollectionCstListInExpAST reference class
+// EnumeratedCollectionCstListInExpAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_EnumeratedCollectionCstListInExpAST::objectCompare (const GGS_EnumeratedCollectionCstListInExpAST & inOperand) const {
@@ -9876,7 +9876,7 @@ GGS_Location GGS_EnumeratedCollectionCstListInExpAST::readProperty_mEndOfEnumera
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @EnumeratedCollectionCstListInExpAST class
+//Pointer class for EnumeratedCollectionCstListInExpAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_EnumeratedCollectionCstListInExpAST::cPtr_EnumeratedCollectionCstListInExpAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -9911,7 +9911,7 @@ AbstractStrongPtrClass * cPtr_EnumeratedCollectionCstListInExpAST::duplicate (Co
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_ForInstructionEnumeratedObjectForGeneration_5D_' array
+//Class for element of '_5B_ForInstructionEnumeratedObjectForGeneration_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_ForInstructionEnumeratedObjectForGeneration_5D_::GGS__5B_ForInstructionEnumeratedObjectForGeneration_5D_ (void) :
@@ -10288,7 +10288,7 @@ void GGS__5B_ForInstructionEnumeratedObjectForGeneration_5D_::writeSubscript__3F
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_ForInstructionEnumeratedObjectForGeneration_5D_
+// Down Enumerator for _5B_ForInstructionEnumeratedObjectForGeneration_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_ForInstructionEnumeratedObjectForGeneration_5D_::DownEnumerator__5B_ForInstructionEnumeratedObjectForGeneration_5D_ (const GGS__5B_ForInstructionEnumeratedObjectForGeneration_5D_ & inOperand) :
@@ -10303,7 +10303,7 @@ GGS_ForInstructionEnumeratedObjectForGeneration DownEnumerator__5B_ForInstructio
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_ForInstructionEnumeratedObjectForGeneration_5D_
+// Up Enumerator for _5B_ForInstructionEnumeratedObjectForGeneration_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_ForInstructionEnumeratedObjectForGeneration_5D_::UpEnumerator__5B_ForInstructionEnumeratedObjectForGeneration_5D_ (const GGS__5B_ForInstructionEnumeratedObjectForGeneration_5D_ & inOperand) :
@@ -10393,13 +10393,13 @@ GGS_String GGS_ForInstructionEnumeratedObjectForGeneration::getter_description (
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ForInstructionEnumeratedObjectForGeneration" ;
+    s = "ForInstructionEnumeratedObjectForGeneration" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @ForInstructionForGeneration reference class
+// ForInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_ForInstructionForGeneration::objectCompare (const GGS_ForInstructionForGeneration & inOperand) const {
@@ -10570,7 +10570,7 @@ GGS__5B_SemanticInstructionForGeneration_5D_ GGS_ForInstructionForGeneration::re
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @ForInstructionForGeneration class
+//Pointer class for ForInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_ForInstructionForGeneration::cPtr_ForInstructionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -10625,7 +10625,7 @@ AbstractStrongPtrClass * cPtr_ForInstructionForGeneration::duplicate (Compiler *
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_SwitchBranchAST_5D_' array
+//Class for element of '_5B_SwitchBranchAST_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_SwitchBranchAST_5D_::GGS__5B_SwitchBranchAST_5D_ (void) :
@@ -11002,7 +11002,7 @@ void GGS__5B_SwitchBranchAST_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inInd
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_SwitchBranchAST_5D_
+// Down Enumerator for _5B_SwitchBranchAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_SwitchBranchAST_5D_::DownEnumerator__5B_SwitchBranchAST_5D_ (const GGS__5B_SwitchBranchAST_5D_ & inOperand) :
@@ -11017,7 +11017,7 @@ GGS_SwitchBranchAST DownEnumerator__5B_SwitchBranchAST_5D_::current (LOCATION_AR
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_SwitchBranchAST_5D_
+// Up Enumerator for _5B_SwitchBranchAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_SwitchBranchAST_5D_::UpEnumerator__5B_SwitchBranchAST_5D_ (const GGS__5B_SwitchBranchAST_5D_ & inOperand) :
@@ -11032,7 +11032,7 @@ GGS_SwitchBranchAST UpEnumerator__5B_SwitchBranchAST_5D_::current (LOCATION_ARGS
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_SwitchExtractedValuesAST_5D_' array
+//Class for element of '_5B_SwitchExtractedValuesAST_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_SwitchExtractedValuesAST_5D_::GGS__5B_SwitchExtractedValuesAST_5D_ (void) :
@@ -11409,7 +11409,7 @@ void GGS__5B_SwitchExtractedValuesAST_5D_::writeSubscript__3F_ (const GGS_U_33__
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_SwitchExtractedValuesAST_5D_
+// Down Enumerator for _5B_SwitchExtractedValuesAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_SwitchExtractedValuesAST_5D_::DownEnumerator__5B_SwitchExtractedValuesAST_5D_ (const GGS__5B_SwitchExtractedValuesAST_5D_ & inOperand) :
@@ -11424,7 +11424,7 @@ GGS_SwitchExtractedValuesAST DownEnumerator__5B_SwitchExtractedValuesAST_5D_::cu
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_SwitchExtractedValuesAST_5D_
+// Up Enumerator for _5B_SwitchExtractedValuesAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_SwitchExtractedValuesAST_5D_::UpEnumerator__5B_SwitchExtractedValuesAST_5D_ (const GGS__5B_SwitchExtractedValuesAST_5D_ & inOperand) :
@@ -11514,13 +11514,13 @@ GGS_String GGS_SwitchExtractedValuesAST::getter_description (UNUSED_LOCATION_ARG
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@SwitchExtractedValuesAST" ;
+    s = "SwitchExtractedValuesAST" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_SwitchBranchForGeneration_5D_' array
+//Class for element of '_5B_SwitchBranchForGeneration_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_SwitchBranchForGeneration_5D_::GGS__5B_SwitchBranchForGeneration_5D_ (void) :
@@ -11897,7 +11897,7 @@ void GGS__5B_SwitchBranchForGeneration_5D_::writeSubscript__3F_ (const GGS_U_33_
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_SwitchBranchForGeneration_5D_
+// Down Enumerator for _5B_SwitchBranchForGeneration_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_SwitchBranchForGeneration_5D_::DownEnumerator__5B_SwitchBranchForGeneration_5D_ (const GGS__5B_SwitchBranchForGeneration_5D_ & inOperand) :
@@ -11912,7 +11912,7 @@ GGS_SwitchBranchForGeneration DownEnumerator__5B_SwitchBranchForGeneration_5D_::
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_SwitchBranchForGeneration_5D_
+// Up Enumerator for _5B_SwitchBranchForGeneration_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_SwitchBranchForGeneration_5D_::UpEnumerator__5B_SwitchBranchForGeneration_5D_ (const GGS__5B_SwitchBranchForGeneration_5D_ & inOperand) :
@@ -11927,7 +11927,7 @@ GGS_SwitchBranchForGeneration UpEnumerator__5B_SwitchBranchForGeneration_5D_::cu
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_ExtractedAssociatedValueForGeneration_5D_' array
+//Class for element of '_5B_ExtractedAssociatedValueForGeneration_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_ExtractedAssociatedValueForGeneration_5D_::GGS__5B_ExtractedAssociatedValueForGeneration_5D_ (void) :
@@ -12304,7 +12304,7 @@ void GGS__5B_ExtractedAssociatedValueForGeneration_5D_::writeSubscript__3F_ (con
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_ExtractedAssociatedValueForGeneration_5D_
+// Down Enumerator for _5B_ExtractedAssociatedValueForGeneration_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_ExtractedAssociatedValueForGeneration_5D_::DownEnumerator__5B_ExtractedAssociatedValueForGeneration_5D_ (const GGS__5B_ExtractedAssociatedValueForGeneration_5D_ & inOperand) :
@@ -12319,7 +12319,7 @@ GGS_ExtractedAssociatedValueForGeneration DownEnumerator__5B_ExtractedAssociated
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_ExtractedAssociatedValueForGeneration_5D_
+// Up Enumerator for _5B_ExtractedAssociatedValueForGeneration_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_ExtractedAssociatedValueForGeneration_5D_::UpEnumerator__5B_ExtractedAssociatedValueForGeneration_5D_ (const GGS__5B_ExtractedAssociatedValueForGeneration_5D_ & inOperand) :
@@ -12409,13 +12409,13 @@ GGS_String GGS_ExtractedAssociatedValueForGeneration::getter_description (UNUSED
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ExtractedAssociatedValueForGeneration" ;
+    s = "ExtractedAssociatedValueForGeneration" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @SwitchInstructionForGeneration reference class
+// SwitchInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_SwitchInstructionForGeneration::objectCompare (const GGS_SwitchInstructionForGeneration & inOperand) const {
@@ -12511,7 +12511,7 @@ GGS__5B_SwitchBranchForGeneration_5D_ GGS_SwitchInstructionForGeneration::readPr
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @SwitchInstructionForGeneration class
+//Pointer class for SwitchInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_SwitchInstructionForGeneration::cPtr_SwitchInstructionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -12546,7 +12546,7 @@ AbstractStrongPtrClass * cPtr_SwitchInstructionForGeneration::duplicate (Compile
 }
 
 //--------------------------------------------------------------------------------------------------
-// @SetterCallInstructionForGeneration reference class
+// SetterCallInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_SetterCallInstructionForGeneration::objectCompare (const GGS_SetterCallInstructionForGeneration & inOperand) const {
@@ -12747,7 +12747,7 @@ GGS_UnifiedTypeMapEntry GGS_SetterCallInstructionForGeneration::readProperty_mMe
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @SetterCallInstructionForGeneration class
+//Pointer class for SetterCallInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_SetterCallInstructionForGeneration::cPtr_SetterCallInstructionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -12810,7 +12810,7 @@ AbstractStrongPtrClass * cPtr_SetterCallInstructionForGeneration::duplicate (Com
 }
 
 //--------------------------------------------------------------------------------------------------
-// @SelfSetterCallInstructionForGeneration reference class
+// SelfSetterCallInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_SelfSetterCallInstructionForGeneration::objectCompare (const GGS_SelfSetterCallInstructionForGeneration & inOperand) const {
@@ -12951,7 +12951,7 @@ GGS_Bool GGS_SelfSetterCallInstructionForGeneration::readProperty_mHasCompilerAr
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @SelfSetterCallInstructionForGeneration class
+//Pointer class for SelfSetterCallInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_SelfSetterCallInstructionForGeneration::cPtr_SelfSetterCallInstructionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -12998,7 +12998,7 @@ AbstractStrongPtrClass * cPtr_SelfSetterCallInstructionForGeneration::duplicate 
 }
 
 //--------------------------------------------------------------------------------------------------
-// @UndefinedLocalConstantDeclarationForGeneration reference class
+// UndefinedLocalConstantDeclarationForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_UndefinedLocalConstantDeclarationForGeneration::objectCompare (const GGS_UndefinedLocalConstantDeclarationForGeneration & inOperand) const {
@@ -13079,7 +13079,7 @@ GGS_String GGS_UndefinedLocalConstantDeclarationForGeneration::readProperty_mCpp
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @UndefinedLocalConstantDeclarationForGeneration class
+//Pointer class for UndefinedLocalConstantDeclarationForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_UndefinedLocalConstantDeclarationForGeneration::cPtr_UndefinedLocalConstantDeclarationForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -13110,7 +13110,7 @@ AbstractStrongPtrClass * cPtr_UndefinedLocalConstantDeclarationForGeneration::du
 }
 
 //--------------------------------------------------------------------------------------------------
-// @LocalVariableOrConstantDeclarationWithSourceExpressionForGeneration reference class
+// LocalVariableOrConstantDeclarationWithSourceExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_LocalVariableOrConstantDeclarationWithSourceExpressionForGeneration::objectCompare (const GGS_LocalVariableOrConstantDeclarationWithSourceExpressionForGeneration & inOperand) const {
@@ -13221,7 +13221,7 @@ GGS_SemanticExpressionForGeneration GGS_LocalVariableOrConstantDeclarationWithSo
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @LocalVariableOrConstantDeclarationWithSourceExpressionForGeneration class
+//Pointer class for LocalVariableOrConstantDeclarationWithSourceExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_LocalVariableOrConstantDeclarationWithSourceExpressionForGeneration::cPtr_LocalVariableOrConstantDeclarationWithSourceExpressionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -13260,7 +13260,7 @@ AbstractStrongPtrClass * cPtr_LocalVariableOrConstantDeclarationWithSourceExpres
 }
 
 //--------------------------------------------------------------------------------------------------
-// @LocalVariableDeclarationForGeneration reference class
+// LocalVariableDeclarationForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_LocalVariableDeclarationForGeneration::objectCompare (const GGS_LocalVariableDeclarationForGeneration & inOperand) const {
@@ -13341,7 +13341,7 @@ GGS_String GGS_LocalVariableDeclarationForGeneration::readProperty_mCppVariableN
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @LocalVariableDeclarationForGeneration class
+//Pointer class for LocalVariableDeclarationForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_LocalVariableDeclarationForGeneration::cPtr_LocalVariableDeclarationForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -13372,7 +13372,7 @@ AbstractStrongPtrClass * cPtr_LocalVariableDeclarationForGeneration::duplicate (
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Enum @AssignmentSupplementAST  (with associated values)
+//  Enum AssignmentSupplementAST  (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 class AssociatedValues_AssignmentSupplementAST_property final : public SharedObject {
@@ -13537,7 +13537,7 @@ GGS_String GGS_AssignmentSupplementAST::getter_description (UNUSED_LOCATION_ARGS
 
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_ActualOutputArgumentAST_5D_' array
+//Class for element of '_5B_ActualOutputArgumentAST_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_ActualOutputArgumentAST_5D_::GGS__5B_ActualOutputArgumentAST_5D_ (void) :
@@ -13914,7 +13914,7 @@ void GGS__5B_ActualOutputArgumentAST_5D_::writeSubscript__3F_ (const GGS_U_33__3
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_ActualOutputArgumentAST_5D_
+// Down Enumerator for _5B_ActualOutputArgumentAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_ActualOutputArgumentAST_5D_::DownEnumerator__5B_ActualOutputArgumentAST_5D_ (const GGS__5B_ActualOutputArgumentAST_5D_ & inOperand) :
@@ -13929,7 +13929,7 @@ GGS_ActualOutputArgumentAST DownEnumerator__5B_ActualOutputArgumentAST_5D_::curr
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_ActualOutputArgumentAST_5D_
+// Up Enumerator for _5B_ActualOutputArgumentAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_ActualOutputArgumentAST_5D_::UpEnumerator__5B_ActualOutputArgumentAST_5D_ (const GGS__5B_ActualOutputArgumentAST_5D_ & inOperand) :
@@ -14019,13 +14019,13 @@ GGS_String GGS_ActualOutputArgumentAST::getter_description (UNUSED_LOCATION_ARGS
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ActualOutputArgumentAST" ;
+    s = "ActualOutputArgumentAST" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_CollectionValueElementForGeneration_5D_' array
+//Class for element of '_5B_CollectionValueElementForGeneration_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_CollectionValueElementForGeneration_5D_::GGS__5B_CollectionValueElementForGeneration_5D_ (void) :
@@ -14402,7 +14402,7 @@ void GGS__5B_CollectionValueElementForGeneration_5D_::writeSubscript__3F_ (const
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_CollectionValueElementForGeneration_5D_
+// Down Enumerator for _5B_CollectionValueElementForGeneration_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_CollectionValueElementForGeneration_5D_::DownEnumerator__5B_CollectionValueElementForGeneration_5D_ (const GGS__5B_CollectionValueElementForGeneration_5D_ & inOperand) :
@@ -14417,7 +14417,7 @@ GGS_CollectionValueElementForGeneration DownEnumerator__5B_CollectionValueElemen
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_CollectionValueElementForGeneration_5D_
+// Up Enumerator for _5B_CollectionValueElementForGeneration_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_CollectionValueElementForGeneration_5D_::UpEnumerator__5B_CollectionValueElementForGeneration_5D_ (const GGS__5B_CollectionValueElementForGeneration_5D_ & inOperand) :
@@ -14499,13 +14499,13 @@ GGS_String GGS_CollectionValueElementForGeneration::getter_description (UNUSED_L
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@CollectionValueElementForGeneration" ;
+    s = "CollectionValueElementForGeneration" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_SemanticExpressionForGeneration_5D_' array
+//Class for element of '_5B_SemanticExpressionForGeneration_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_SemanticExpressionForGeneration_5D_::GGS__5B_SemanticExpressionForGeneration_5D_ (void) :
@@ -14882,7 +14882,7 @@ void GGS__5B_SemanticExpressionForGeneration_5D_::writeSubscript__3F_ (const GGS
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_SemanticExpressionForGeneration_5D_
+// Down Enumerator for _5B_SemanticExpressionForGeneration_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_SemanticExpressionForGeneration_5D_::DownEnumerator__5B_SemanticExpressionForGeneration_5D_ (const GGS__5B_SemanticExpressionForGeneration_5D_ & inOperand) :
@@ -14897,7 +14897,7 @@ GGS_SemanticExpressionForGeneration DownEnumerator__5B_SemanticExpressionForGene
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_SemanticExpressionForGeneration_5D_
+// Up Enumerator for _5B_SemanticExpressionForGeneration_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_SemanticExpressionForGeneration_5D_::UpEnumerator__5B_SemanticExpressionForGeneration_5D_ (const GGS__5B_SemanticExpressionForGeneration_5D_ & inOperand) :
@@ -14912,7 +14912,7 @@ GGS_SemanticExpressionForGeneration UpEnumerator__5B_SemanticExpressionForGenera
 }
 
 //--------------------------------------------------------------------------------------------------
-// @SuperInitInstructionForGeneration reference class
+// SuperInitInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_SuperInitInstructionForGeneration::objectCompare (const GGS_SuperInitInstructionForGeneration & inOperand) const {
@@ -15023,7 +15023,7 @@ GGS_String GGS_SuperInitInstructionForGeneration::readProperty_mSuperTypeName (v
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @SuperInitInstructionForGeneration class
+//Pointer class for SuperInitInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_SuperInitInstructionForGeneration::cPtr_SuperInitInstructionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -15062,7 +15062,7 @@ AbstractStrongPtrClass * cPtr_SuperInitInstructionForGeneration::duplicate (Comp
 }
 
 //--------------------------------------------------------------------------------------------------
-// @TypeMethodCallInstructionForGeneration reference class
+// TypeMethodCallInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_TypeMethodCallInstructionForGeneration::objectCompare (const GGS_TypeMethodCallInstructionForGeneration & inOperand) const {
@@ -15173,7 +15173,7 @@ GGS_Bool GGS_TypeMethodCallInstructionForGeneration::readProperty_mHasCompilerAr
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @TypeMethodCallInstructionForGeneration class
+//Pointer class for TypeMethodCallInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_TypeMethodCallInstructionForGeneration::cPtr_TypeMethodCallInstructionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -15212,7 +15212,7 @@ AbstractStrongPtrClass * cPtr_TypeMethodCallInstructionForGeneration::duplicate 
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Enum @AssignmentSupplementIR  (with associated values)
+//  Enum AssignmentSupplementIR  (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 class AssociatedValues_AssignmentSupplementIR_property final : public SharedObject {
@@ -15377,7 +15377,7 @@ GGS_String GGS_AssignmentSupplementIR::getter_description (UNUSED_LOCATION_ARGS)
 
 
 //--------------------------------------------------------------------------------------------------
-// @AssignmentInstructionForGeneration reference class
+// AssignmentInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_AssignmentInstructionForGeneration::objectCompare (const GGS_AssignmentInstructionForGeneration & inOperand) const {
@@ -15533,7 +15533,7 @@ GGS_Location GGS_AssignmentInstructionForGeneration::readProperty_mSourceLocatio
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @AssignmentInstructionForGeneration class
+//Pointer class for AssignmentInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_AssignmentInstructionForGeneration::cPtr_AssignmentInstructionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -15584,7 +15584,7 @@ AbstractStrongPtrClass * cPtr_AssignmentInstructionForGeneration::duplicate (Com
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_LexicalAttributeAST_5D_' array
+//Class for element of '_5B_LexicalAttributeAST_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_LexicalAttributeAST_5D_::GGS__5B_LexicalAttributeAST_5D_ (void) :
@@ -15961,7 +15961,7 @@ void GGS__5B_LexicalAttributeAST_5D_::writeSubscript__3F_ (const GGS_U_33__32_ i
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_LexicalAttributeAST_5D_
+// Down Enumerator for _5B_LexicalAttributeAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_LexicalAttributeAST_5D_::DownEnumerator__5B_LexicalAttributeAST_5D_ (const GGS__5B_LexicalAttributeAST_5D_ & inOperand) :
@@ -15976,7 +15976,7 @@ GGS_LexicalAttributeAST DownEnumerator__5B_LexicalAttributeAST_5D_::current (LOC
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_LexicalAttributeAST_5D_
+// Up Enumerator for _5B_LexicalAttributeAST_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_LexicalAttributeAST_5D_::UpEnumerator__5B_LexicalAttributeAST_5D_ (const GGS__5B_LexicalAttributeAST_5D_ & inOperand) :

@@ -130,7 +130,7 @@ override proc OverridingExtensionGetterAST.enterDeclarationInGraph (
 //--------------------------------------------------------------------------------------------------
 
 override func OverridingExtensionGetterAST.keyRepresentation () -> String {
-  result = "overriding extension func @" + self.mTypeName + " " + self.mOverridingExtensionGetterName
+  result = "overriding extension func " + self.mTypeName + " " + self.mOverridingExtensionGetterName
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -168,7 +168,7 @@ override proc OverridingExtensionGetterAST.semanticAnalysis (
   let selfType : UnifiedTypeMapEntry = ioTypeMap.typeMapEntryForLKey (self.mTypeName)
 //--- Check self type is a class
   if not (selfType.definition.typeKind is classType) then
-    error self.mOverridingExtensionGetterName: "cannot declare a extension func: '@" + selfType.definition.typeName.string + "' is not a class"
+    error self.mOverridingExtensionGetterName: "cannot declare a extension func: '" + selfType.definition.typeName.string + "' is not a class"
   end
 //--- Find base type name
   var baseTypeName : String = ""
@@ -320,7 +320,7 @@ private func overridingExtensionGetterImplementation (String class_name,
                                                       String getter_implementation) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
-//   Overriding extension func @#(!class_name)#.#(!getter_name)#
+//   Overriding extension func #(!class_name)#.#(!getter_name)#
 //--------------------------------------------------------------------------------------------------
 
 #(!getter_implementation)#

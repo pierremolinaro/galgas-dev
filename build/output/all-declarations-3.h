@@ -183,7 +183,7 @@ class GGS__5B_TerminalLabelAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @GuiLabelAST struct
+// Phase 1: GuiLabelAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_GuiLabelAST final {
@@ -784,7 +784,7 @@ class GGS__5B_GuiCompoundAttributeAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @WithLexiqueAST struct
+// Phase 1: WithLexiqueAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_WithLexiqueAST final {
@@ -877,7 +877,7 @@ class GGS_WithLexiqueAST final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ExtensionMap map
+// Phase 1: ExtensionMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -1043,7 +1043,7 @@ class GGS_ExtensionMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ExtensionMap_element struct
+// Phase 1: ExtensionMap_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ExtensionMap_5F_element final {
@@ -1186,7 +1186,7 @@ class GGS_ExtensionMap_5F_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TextMacroAST struct
+// Phase 1: TextMacroAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TextMacroAST final {
@@ -1430,7 +1430,7 @@ class GGS__5B_TextMacroAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ImportedLexiqueAST struct
+// Phase 1: ImportedLexiqueAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ImportedLexiqueAST final {
@@ -1545,7 +1545,7 @@ class GGS_ImportedLexiqueAST final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ProjectIndexingDescriptorAST struct
+// Phase 1: ProjectIndexingDescriptorAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ProjectIndexingDescriptorAST final {
@@ -1962,7 +1962,7 @@ class GGS__5B_ProjectIndexingDescriptorAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @GalgasGUIComponentAST struct
+// Phase 1: GalgasGUIComponentAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_GalgasGUIComponentAST final {
@@ -2228,7 +2228,7 @@ class GGS__5B_ImportedLexiqueAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @GuiAnalysisContext struct
+// Phase 1: GuiAnalysisContext struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_GuiAnalysisContext final {
@@ -2337,7 +2337,7 @@ class GGS_GuiAnalysisContext final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @OptionComponentMapForGeneration map
+// Phase 1: OptionComponentMapForGeneration map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -2494,7 +2494,7 @@ class GGS_OptionComponentMapForGeneration final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @OptionComponentMapForGeneration_element struct
+// Phase 1: OptionComponentMapForGeneration_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_OptionComponentMapForGeneration_5F_element final {
@@ -2799,7 +2799,7 @@ class GGS__5B_GalgasGUIComponentAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @NonterminalCallInstruction reference class
+// Phase 1: NonterminalCallInstruction reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_NonterminalCallInstruction : public GGS_SyntaxInstructionAST {
@@ -2846,7 +2846,7 @@ class GGS_NonterminalCallInstruction : public GGS_SyntaxInstructionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @NonterminalCallInstruction class
+// Phase 2: pointer class for NonterminalCallInstruction class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_NonterminalCallInstruction : public cPtr_SyntaxInstructionAST {
@@ -2904,7 +2904,7 @@ class cPtr_NonterminalCallInstruction : public cPtr_SyntaxInstructionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@NonterminalCallInstruction" ; }
+  public: virtual const char * internalDescription (void) const override { return "NonterminalCallInstruction" ; }
 
 
 
@@ -2912,7 +2912,7 @@ class cPtr_NonterminalCallInstruction : public cPtr_SyntaxInstructionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @NonterminalInstructionForGeneration reference class
+// Phase 1: NonterminalInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_NonterminalInstructionForGeneration : public GGS_SyntaxInstructionForGeneration {
@@ -2962,7 +2962,7 @@ class GGS_NonterminalInstructionForGeneration : public GGS_SyntaxInstructionForG
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @NonterminalInstructionForGeneration class
+// Phase 2: pointer class for NonterminalInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_NonterminalInstructionForGeneration : public cPtr_SyntaxInstructionForGeneration {
@@ -3017,7 +3017,7 @@ class cPtr_NonterminalInstructionForGeneration : public cPtr_SyntaxInstructionFo
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@NonterminalInstructionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "NonterminalInstructionForGeneration" ; }
 
 
 
@@ -3198,7 +3198,7 @@ class GGS__5B_LStringLString_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LStringLString struct
+// Phase 1: LStringLString struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LStringLString final {
@@ -3442,7 +3442,7 @@ class GGS__5B_TerminalCheckAssignement_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TerminalCheckAssignement struct
+// Phase 1: TerminalCheckAssignement struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TerminalCheckAssignement final {
@@ -3524,7 +3524,7 @@ class GGS_TerminalCheckAssignement final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TerminalCheckInstructionAST reference class
+// Phase 1: TerminalCheckInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TerminalCheckInstructionAST : public GGS_SyntaxInstructionAST {
@@ -3577,7 +3577,7 @@ class GGS_TerminalCheckInstructionAST : public GGS_SyntaxInstructionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @TerminalCheckInstructionAST class
+// Phase 2: pointer class for TerminalCheckInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_TerminalCheckInstructionAST : public cPtr_SyntaxInstructionAST {
@@ -3641,7 +3641,7 @@ class cPtr_TerminalCheckInstructionAST : public cPtr_SyntaxInstructionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@TerminalCheckInstructionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "TerminalCheckInstructionAST" ; }
 
 
 
@@ -3649,7 +3649,7 @@ class cPtr_TerminalCheckInstructionAST : public cPtr_SyntaxInstructionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TerminalInstructionForGrammarAnalysis reference class
+// Phase 1: TerminalInstructionForGrammarAnalysis reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TerminalInstructionForGrammarAnalysis : public GGS_AbstractSyntaxInstructionForGrammarAnalysis {
@@ -3695,7 +3695,7 @@ class GGS_TerminalInstructionForGrammarAnalysis : public GGS_AbstractSyntaxInstr
 #include "separateHeaderFor_TerminalInstructionForGrammarAnalysis.h"
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TerminalCheckInstructionForGeneration reference class
+// Phase 1: TerminalCheckInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TerminalCheckInstructionForGeneration : public GGS_SyntaxInstructionForGeneration {
@@ -3751,7 +3751,7 @@ class GGS_TerminalCheckInstructionForGeneration : public GGS_SyntaxInstructionFo
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @TerminalCheckInstructionForGeneration class
+// Phase 2: pointer class for TerminalCheckInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_TerminalCheckInstructionForGeneration : public cPtr_SyntaxInstructionForGeneration {
@@ -3812,7 +3812,7 @@ class cPtr_TerminalCheckInstructionForGeneration : public cPtr_SyntaxInstruction
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@TerminalCheckInstructionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "TerminalCheckInstructionForGeneration" ; }
 
 
 
@@ -3993,7 +3993,7 @@ class GGS__5B_SyntaxInstructionListAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SyntaxInstructionListAST struct
+// Phase 1: SyntaxInstructionListAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SyntaxInstructionListAST final {
@@ -4064,7 +4064,7 @@ class GGS_SyntaxInstructionListAST final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SelectInstruction reference class
+// Phase 1: SelectInstruction reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SelectInstruction : public GGS_SyntaxInstructionAST {
@@ -4108,7 +4108,7 @@ class GGS_SelectInstruction : public GGS_SyntaxInstructionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @SelectInstruction class
+// Phase 2: pointer class for SelectInstruction class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_SelectInstruction : public cPtr_SyntaxInstructionAST {
@@ -4163,7 +4163,7 @@ class cPtr_SelectInstruction : public cPtr_SyntaxInstructionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@SelectInstruction" ; }
+  public: virtual const char * internalDescription (void) const override { return "SelectInstruction" ; }
 
 
 
@@ -4517,7 +4517,7 @@ class GGS__5B_SemanticInstructionListForGeneration_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SemanticInstructionListForGeneration struct
+// Phase 1: SemanticInstructionListForGeneration struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SemanticInstructionListForGeneration final {
@@ -4588,7 +4588,7 @@ class GGS_SemanticInstructionListForGeneration final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SelectInstructionForGeneration reference class
+// Phase 1: SelectInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SelectInstructionForGeneration : public GGS_SyntaxInstructionForGeneration {
@@ -4635,7 +4635,7 @@ class GGS_SelectInstructionForGeneration : public GGS_SyntaxInstructionForGenera
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @SelectInstructionForGeneration class
+// Phase 2: pointer class for SelectInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_SelectInstructionForGeneration : public cPtr_SyntaxInstructionForGeneration {
@@ -4687,7 +4687,7 @@ class cPtr_SelectInstructionForGeneration : public cPtr_SyntaxInstructionForGene
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@SelectInstructionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "SelectInstructionForGeneration" ; }
 
 
 
@@ -4695,7 +4695,7 @@ class cPtr_SelectInstructionForGeneration : public cPtr_SyntaxInstructionForGene
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @RepeatInstruction reference class
+// Phase 1: RepeatInstruction reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_RepeatInstruction : public GGS_SyntaxInstructionAST {
@@ -4745,7 +4745,7 @@ class GGS_RepeatInstruction : public GGS_SyntaxInstructionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @RepeatInstruction class
+// Phase 2: pointer class for RepeatInstruction class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_RepeatInstruction : public cPtr_SyntaxInstructionAST {
@@ -4806,7 +4806,7 @@ class cPtr_RepeatInstruction : public cPtr_SyntaxInstructionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@RepeatInstruction" ; }
+  public: virtual const char * internalDescription (void) const override { return "RepeatInstruction" ; }
 
 
 
@@ -4814,7 +4814,7 @@ class cPtr_RepeatInstruction : public cPtr_SyntaxInstructionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @RepeatInstructionForGeneration reference class
+// Phase 1: RepeatInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_RepeatInstructionForGeneration : public GGS_SyntaxInstructionForGeneration {
@@ -4867,7 +4867,7 @@ class GGS_RepeatInstructionForGeneration : public GGS_SyntaxInstructionForGenera
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @RepeatInstructionForGeneration class
+// Phase 2: pointer class for RepeatInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_RepeatInstructionForGeneration : public cPtr_SyntaxInstructionForGeneration {
@@ -4925,7 +4925,7 @@ class cPtr_RepeatInstructionForGeneration : public cPtr_SyntaxInstructionForGene
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@RepeatInstructionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "RepeatInstructionForGeneration" ; }
 
 
 
@@ -4996,7 +4996,7 @@ class GGS_String_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension func @SemanticDeclarationAST.associatedDeclaration
+//   Extension func SemanticDeclarationAST.associatedDeclaration
 //--------------------------------------------------------------------------------------------------
 
 class GGS_String_3F_ callExtensionGetter_associatedDeclaration (const cPtr_SemanticDeclarationAST * inObject,
@@ -5004,7 +5004,7 @@ class GGS_String_3F_ callExtensionGetter_associatedDeclaration (const cPtr_Seman
                                                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @SemanticDeclarationAST.declareType
+//   Extension proc SemanticDeclarationAST.declareType
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_declareType (class cPtr_SemanticDeclarationAST * inObject,
@@ -5013,7 +5013,7 @@ void callExtensionMethod_declareType (class cPtr_SemanticDeclarationAST * inObje
                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension proc @SemanticDeclarationAST.enterDeclarationInGraph
+//   Abstract extension proc SemanticDeclarationAST.enterDeclarationInGraph
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_enterDeclarationInGraph (class cPtr_SemanticDeclarationAST * inObject,
@@ -5028,7 +5028,7 @@ void callExtensionMethod_enterDeclarationInGraph (class cPtr_SemanticDeclaration
                                                   COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SemanticTypePrecedenceGraph graph
+// Phase 1: SemanticTypePrecedenceGraph graph
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SemanticTypePrecedenceGraph final {
@@ -5219,7 +5219,7 @@ class GGS_SemanticTypePrecedenceGraph final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @EquatableExtensionMap map
+// Phase 1: EquatableExtensionMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -5381,7 +5381,7 @@ class GGS_EquatableExtensionMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ExtensionGetterMapForBuildingContext map
+// Phase 1: ExtensionGetterMapForBuildingContext map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -5551,7 +5551,7 @@ class GGS_ExtensionGetterMapForBuildingContext final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ExtensionInitializerForBuildingContext map
+// Phase 1: ExtensionInitializerForBuildingContext map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -5721,7 +5721,7 @@ class GGS_ExtensionInitializerForBuildingContext final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ExtensionMethodMapForBuildingContext map
+// Phase 1: ExtensionMethodMapForBuildingContext map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -5891,7 +5891,7 @@ class GGS_ExtensionMethodMapForBuildingContext final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ExtensionSetterMapForBuildingContext map
+// Phase 1: ExtensionSetterMapForBuildingContext map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -6061,7 +6061,7 @@ class GGS_ExtensionSetterMapForBuildingContext final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension proc @SemanticDeclarationAST.enterDeclarationInSemanticContext
+//   Abstract extension proc SemanticDeclarationAST.enterDeclarationInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_enterDeclarationInSemanticContext (class cPtr_SemanticDeclarationAST * inObject,
@@ -6076,7 +6076,7 @@ void callExtensionMethod_enterDeclarationInSemanticContext (class cPtr_SemanticD
                                                             COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension proc @SemanticDeclarationAST.semanticAnalysis
+//   Abstract extension proc SemanticDeclarationAST.semanticAnalysis
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_semanticAnalysis (class cPtr_SemanticDeclarationAST * inObject,
@@ -6091,7 +6091,7 @@ void callExtensionMethod_semanticAnalysis (class cPtr_SemanticDeclarationAST * i
                                            COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @S_33__32_TypeDeclarationAST reference class
+// Phase 1: S_33__32_TypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_S_33__32_TypeDeclarationAST : public GGS_SemanticDeclarationAST {
@@ -6129,7 +6129,7 @@ class GGS_S_33__32_TypeDeclarationAST : public GGS_SemanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @S32TypeDeclarationAST class
+// Phase 2: pointer class for S32TypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_S_33__32_TypeDeclarationAST : public cPtr_SemanticDeclarationAST {
@@ -6192,7 +6192,7 @@ class cPtr_S_33__32_TypeDeclarationAST : public cPtr_SemanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@S32TypeDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "S32TypeDeclarationAST" ; }
 
 
 
@@ -6200,7 +6200,7 @@ class cPtr_S_33__32_TypeDeclarationAST : public cPtr_SemanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @U_38_TypeDeclarationAST reference class
+// Phase 1: U_38_TypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_U_38_TypeDeclarationAST : public GGS_SemanticDeclarationAST {
@@ -6238,7 +6238,7 @@ class GGS_U_38_TypeDeclarationAST : public GGS_SemanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @U8TypeDeclarationAST class
+// Phase 2: pointer class for U8TypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_U_38_TypeDeclarationAST : public cPtr_SemanticDeclarationAST {
@@ -6301,7 +6301,7 @@ class cPtr_U_38_TypeDeclarationAST : public cPtr_SemanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@U8TypeDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "U8TypeDeclarationAST" ; }
 
 
 
@@ -6309,7 +6309,7 @@ class cPtr_U_38_TypeDeclarationAST : public cPtr_SemanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @BinarySetTypeDeclarationAST reference class
+// Phase 1: BinarySetTypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_BinarySetTypeDeclarationAST : public GGS_SemanticDeclarationAST {
@@ -6347,7 +6347,7 @@ class GGS_BinarySetTypeDeclarationAST : public GGS_SemanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @BinarySetTypeDeclarationAST class
+// Phase 2: pointer class for BinarySetTypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_BinarySetTypeDeclarationAST : public cPtr_SemanticDeclarationAST {
@@ -6410,7 +6410,7 @@ class cPtr_BinarySetTypeDeclarationAST : public cPtr_SemanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@BinarySetTypeDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "BinarySetTypeDeclarationAST" ; }
 
 
 
@@ -6418,7 +6418,7 @@ class cPtr_BinarySetTypeDeclarationAST : public cPtr_SemanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TimerTypeDeclarationAST reference class
+// Phase 1: TimerTypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TimerTypeDeclarationAST : public GGS_SemanticDeclarationAST {
@@ -6456,7 +6456,7 @@ class GGS_TimerTypeDeclarationAST : public GGS_SemanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @TimerTypeDeclarationAST class
+// Phase 2: pointer class for TimerTypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_TimerTypeDeclarationAST : public cPtr_SemanticDeclarationAST {
@@ -6519,7 +6519,7 @@ class cPtr_TimerTypeDeclarationAST : public cPtr_SemanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@TimerTypeDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "TimerTypeDeclarationAST" ; }
 
 
 
@@ -6527,7 +6527,7 @@ class cPtr_TimerTypeDeclarationAST : public cPtr_SemanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @StringTypeDeclarationAST reference class
+// Phase 1: StringTypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_StringTypeDeclarationAST : public GGS_SemanticDeclarationAST {
@@ -6565,7 +6565,7 @@ class GGS_StringTypeDeclarationAST : public GGS_SemanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @StringTypeDeclarationAST class
+// Phase 2: pointer class for StringTypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_StringTypeDeclarationAST : public cPtr_SemanticDeclarationAST {
@@ -6632,7 +6632,7 @@ class cPtr_StringTypeDeclarationAST : public cPtr_SemanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@StringTypeDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "StringTypeDeclarationAST" ; }
 
 
 
@@ -6640,7 +6640,7 @@ class cPtr_StringTypeDeclarationAST : public cPtr_SemanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @U_33__32_TypeDeclarationAST reference class
+// Phase 1: U_33__32_TypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_U_33__32_TypeDeclarationAST : public GGS_SemanticDeclarationAST {
@@ -6678,7 +6678,7 @@ class GGS_U_33__32_TypeDeclarationAST : public GGS_SemanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @U32TypeDeclarationAST class
+// Phase 2: pointer class for U32TypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_U_33__32_TypeDeclarationAST : public cPtr_SemanticDeclarationAST {
@@ -6741,7 +6741,7 @@ class cPtr_U_33__32_TypeDeclarationAST : public cPtr_SemanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@U32TypeDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "U32TypeDeclarationAST" ; }
 
 
 
@@ -6749,7 +6749,7 @@ class cPtr_U_33__32_TypeDeclarationAST : public cPtr_SemanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @FilewrapperTypeDeclarationAST reference class
+// Phase 1: FilewrapperTypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_FilewrapperTypeDeclarationAST : public GGS_SemanticDeclarationAST {
@@ -6787,7 +6787,7 @@ class GGS_FilewrapperTypeDeclarationAST : public GGS_SemanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @FilewrapperTypeDeclarationAST class
+// Phase 2: pointer class for FilewrapperTypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_FilewrapperTypeDeclarationAST : public cPtr_SemanticDeclarationAST {
@@ -6850,7 +6850,7 @@ class cPtr_FilewrapperTypeDeclarationAST : public cPtr_SemanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@FilewrapperTypeDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "FilewrapperTypeDeclarationAST" ; }
 
 
 
@@ -6858,7 +6858,7 @@ class cPtr_FilewrapperTypeDeclarationAST : public cPtr_SemanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @BigIntTypeDeclarationAST reference class
+// Phase 1: BigIntTypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_BigIntTypeDeclarationAST : public GGS_SemanticDeclarationAST {
@@ -6896,7 +6896,7 @@ class GGS_BigIntTypeDeclarationAST : public GGS_SemanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @BigIntTypeDeclarationAST class
+// Phase 2: pointer class for BigIntTypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_BigIntTypeDeclarationAST : public cPtr_SemanticDeclarationAST {
@@ -6959,7 +6959,7 @@ class cPtr_BigIntTypeDeclarationAST : public cPtr_SemanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@BigIntTypeDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "BigIntTypeDeclarationAST" ; }
 
 
 
@@ -6967,7 +6967,7 @@ class cPtr_BigIntTypeDeclarationAST : public cPtr_SemanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LocationTypeDeclarationAST reference class
+// Phase 1: LocationTypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LocationTypeDeclarationAST : public GGS_SemanticDeclarationAST {
@@ -7005,7 +7005,7 @@ class GGS_LocationTypeDeclarationAST : public GGS_SemanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @LocationTypeDeclarationAST class
+// Phase 2: pointer class for LocationTypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_LocationTypeDeclarationAST : public cPtr_SemanticDeclarationAST {
@@ -7068,7 +7068,7 @@ class cPtr_LocationTypeDeclarationAST : public cPtr_SemanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@LocationTypeDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "LocationTypeDeclarationAST" ; }
 
 
 
@@ -7076,7 +7076,7 @@ class cPtr_LocationTypeDeclarationAST : public cPtr_SemanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @BuildOptionValueDeclarationAST reference class
+// Phase 1: BuildOptionValueDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_BuildOptionValueDeclarationAST : public GGS_SemanticDeclarationAST {
@@ -7117,7 +7117,7 @@ class GGS_BuildOptionValueDeclarationAST : public GGS_SemanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @BuildOptionValueDeclarationAST class
+// Phase 2: pointer class for BuildOptionValueDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_BuildOptionValueDeclarationAST : public cPtr_SemanticDeclarationAST {
@@ -7179,7 +7179,7 @@ class cPtr_BuildOptionValueDeclarationAST : public cPtr_SemanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@BuildOptionValueDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "BuildOptionValueDeclarationAST" ; }
 
 
 
@@ -7187,7 +7187,7 @@ class cPtr_BuildOptionValueDeclarationAST : public cPtr_SemanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @BuildOptionTypeForGeneration reference class
+// Phase 1: BuildOptionTypeForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_BuildOptionTypeForGeneration : public GGS_SemanticTypeForGeneration {
@@ -7235,7 +7235,7 @@ class GGS_BuildOptionTypeForGeneration : public GGS_SemanticTypeForGeneration {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @BuildOptionTypeForGeneration class
+// Phase 2: pointer class for BuildOptionTypeForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_BuildOptionTypeForGeneration : public cPtr_SemanticTypeForGeneration {
@@ -7289,7 +7289,7 @@ class cPtr_BuildOptionTypeForGeneration : public cPtr_SemanticTypeForGeneration 
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@BuildOptionTypeForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "BuildOptionTypeForGeneration" ; }
 
 
 
@@ -7297,7 +7297,7 @@ class cPtr_BuildOptionTypeForGeneration : public cPtr_SemanticTypeForGeneration 
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @U_31__36_TypeDeclarationAST reference class
+// Phase 1: U_31__36_TypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_U_31__36_TypeDeclarationAST : public GGS_SemanticDeclarationAST {
@@ -7335,7 +7335,7 @@ class GGS_U_31__36_TypeDeclarationAST : public GGS_SemanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @U16TypeDeclarationAST class
+// Phase 2: pointer class for U16TypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_U_31__36_TypeDeclarationAST : public cPtr_SemanticDeclarationAST {
@@ -7398,7 +7398,7 @@ class cPtr_U_31__36_TypeDeclarationAST : public cPtr_SemanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@U16TypeDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "U16TypeDeclarationAST" ; }
 
 
 
@@ -7406,7 +7406,7 @@ class cPtr_U_31__36_TypeDeclarationAST : public cPtr_SemanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @BuildOptionInvocationStringDeclarationAST reference class
+// Phase 1: BuildOptionInvocationStringDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_BuildOptionInvocationStringDeclarationAST : public GGS_SemanticDeclarationAST {
@@ -7419,7 +7419,7 @@ class GGS_BuildOptionInvocationStringDeclarationAST : public GGS_SemanticDeclara
 //--------------------------------- Property access
   public: class GGS_LocatedString readProperty_buildOptionStringName (void) const ;
 
-  public: class GGS_String readProperty_buildOptionValueName (void) const ;
+  public: class GGS_LocatedString readProperty_buildOptionValueName (void) const ;
 
 
 
@@ -7428,7 +7428,7 @@ class GGS_BuildOptionInvocationStringDeclarationAST : public GGS_SemanticDeclara
 //--------------------------------- Initializers
   public: static GGS_BuildOptionInvocationStringDeclarationAST init_21_isPredefined_21_buildOptionStringName_21_buildOptionValueName (const class GGS_Bool & inOperand0,
                                                                                                                                       const class GGS_LocatedString & inOperand1,
-                                                                                                                                      const class GGS_String & inOperand2,
+                                                                                                                                      const class GGS_LocatedString & inOperand2,
                                                                                                                                       Compiler * inCompiler
                                                                                                                                       COMMA_LOCATION_ARGS) ;
 
@@ -7450,7 +7450,7 @@ class GGS_BuildOptionInvocationStringDeclarationAST : public GGS_SemanticDeclara
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @BuildOptionInvocationStringDeclarationAST class
+// Phase 2: pointer class for BuildOptionInvocationStringDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_BuildOptionInvocationStringDeclarationAST : public cPtr_SemanticDeclarationAST {
@@ -7458,7 +7458,7 @@ class cPtr_BuildOptionInvocationStringDeclarationAST : public cPtr_SemanticDecla
 //--------------------------------- Initializers
   public: void BuildOptionInvocationStringDeclarationAST_init_21_isPredefined_21_buildOptionStringName_21_buildOptionValueName (const class GGS_Bool & inOperand0,
                                                                                                                                 const class GGS_LocatedString & inOperand1,
-                                                                                                                                const class GGS_String & inOperand2,
+                                                                                                                                const class GGS_LocatedString & inOperand2,
                                                                                                                                 Compiler * inCompiler) ;
 
 
@@ -7498,7 +7498,7 @@ class cPtr_BuildOptionInvocationStringDeclarationAST : public cPtr_SemanticDecla
 
 //--- Properties
   public: GGS_LocatedString mProperty_buildOptionStringName ;
-  public: GGS_String mProperty_buildOptionValueName ;
+  public: GGS_LocatedString mProperty_buildOptionValueName ;
 
 
 //--- Default constructor
@@ -7507,7 +7507,7 @@ class cPtr_BuildOptionInvocationStringDeclarationAST : public cPtr_SemanticDecla
 //--- Constructor
   public: cPtr_BuildOptionInvocationStringDeclarationAST (const GGS_Bool & in_isPredefined,
                                                           const GGS_LocatedString & in_buildOptionStringName,
-                                                          const GGS_String & in_buildOptionValueName,
+                                                          const GGS_LocatedString & in_buildOptionValueName,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) ;
 
@@ -7515,7 +7515,7 @@ class cPtr_BuildOptionInvocationStringDeclarationAST : public cPtr_SemanticDecla
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@BuildOptionInvocationStringDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "BuildOptionInvocationStringDeclarationAST" ; }
 
 
 
@@ -7523,7 +7523,7 @@ class cPtr_BuildOptionInvocationStringDeclarationAST : public cPtr_SemanticDecla
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @BuildOptionStringTypeForGeneration reference class
+// Phase 1: BuildOptionStringTypeForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_BuildOptionStringTypeForGeneration : public GGS_SemanticTypeForGeneration {
@@ -7571,7 +7571,7 @@ class GGS_BuildOptionStringTypeForGeneration : public GGS_SemanticTypeForGenerat
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @BuildOptionStringTypeForGeneration class
+// Phase 2: pointer class for BuildOptionStringTypeForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_BuildOptionStringTypeForGeneration : public cPtr_SemanticTypeForGeneration {
@@ -7619,7 +7619,7 @@ class cPtr_BuildOptionStringTypeForGeneration : public cPtr_SemanticTypeForGener
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@BuildOptionStringTypeForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "BuildOptionStringTypeForGeneration" ; }
 
 
 
@@ -7627,7 +7627,7 @@ class cPtr_BuildOptionStringTypeForGeneration : public cPtr_SemanticTypeForGener
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @U_36__34_TypeDeclarationAST reference class
+// Phase 1: U_36__34_TypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_U_36__34_TypeDeclarationAST : public GGS_SemanticDeclarationAST {
@@ -7665,7 +7665,7 @@ class GGS_U_36__34_TypeDeclarationAST : public GGS_SemanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @U64TypeDeclarationAST class
+// Phase 2: pointer class for U64TypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_U_36__34_TypeDeclarationAST : public cPtr_SemanticDeclarationAST {
@@ -7728,7 +7728,7 @@ class cPtr_U_36__34_TypeDeclarationAST : public cPtr_SemanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@U64TypeDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "U64TypeDeclarationAST" ; }
 
 
 
@@ -7909,7 +7909,7 @@ class GGS__5B_PropertyInCollectionAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum @AccessControlAST (with associated values)
+//   enum AccessControlAST (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_AccessControlAST final {
@@ -7996,7 +7996,7 @@ class GGS_AccessControlAST final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum @PropertyMutability (no associated value)
+//   enum PropertyMutability (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_PropertyMutability final {
@@ -8056,7 +8056,7 @@ class GGS_PropertyMutability final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @PropertyInCollectionAST struct
+// Phase 1: PropertyInCollectionAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_PropertyInCollectionAST final {
@@ -8171,7 +8171,7 @@ class GGS_PropertyInCollectionAST final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @F_36__34_TypeDeclarationAST reference class
+// Phase 1: F_36__34_TypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_F_36__34_TypeDeclarationAST : public GGS_SemanticDeclarationAST {
@@ -8209,7 +8209,7 @@ class GGS_F_36__34_TypeDeclarationAST : public GGS_SemanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @F64TypeDeclarationAST class
+// Phase 2: pointer class for F64TypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_F_36__34_TypeDeclarationAST : public cPtr_SemanticDeclarationAST {
@@ -8272,7 +8272,7 @@ class cPtr_F_36__34_TypeDeclarationAST : public cPtr_SemanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@F64TypeDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "F64TypeDeclarationAST" ; }
 
 
 
@@ -8280,7 +8280,7 @@ class cPtr_F_36__34_TypeDeclarationAST : public cPtr_SemanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @S_36__34_TypeDeclarationAST reference class
+// Phase 1: S_36__34_TypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_S_36__34_TypeDeclarationAST : public GGS_SemanticDeclarationAST {
@@ -8318,7 +8318,7 @@ class GGS_S_36__34_TypeDeclarationAST : public GGS_SemanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @S64TypeDeclarationAST class
+// Phase 2: pointer class for S64TypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_S_36__34_TypeDeclarationAST : public cPtr_SemanticDeclarationAST {
@@ -8381,7 +8381,7 @@ class cPtr_S_36__34_TypeDeclarationAST : public cPtr_SemanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@S64TypeDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "S64TypeDeclarationAST" ; }
 
 
 
@@ -8389,7 +8389,7 @@ class cPtr_S_36__34_TypeDeclarationAST : public cPtr_SemanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @CharTypeDeclarationAST reference class
+// Phase 1: CharTypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_CharTypeDeclarationAST : public GGS_SemanticDeclarationAST {
@@ -8427,7 +8427,7 @@ class GGS_CharTypeDeclarationAST : public GGS_SemanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @CharTypeDeclarationAST class
+// Phase 2: pointer class for CharTypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_CharTypeDeclarationAST : public cPtr_SemanticDeclarationAST {
@@ -8490,7 +8490,7 @@ class cPtr_CharTypeDeclarationAST : public cPtr_SemanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@CharTypeDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "CharTypeDeclarationAST" ; }
 
 
 
@@ -8498,7 +8498,7 @@ class cPtr_CharTypeDeclarationAST : public cPtr_SemanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ApplicationTypeDeclarationAST reference class
+// Phase 1: ApplicationTypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ApplicationTypeDeclarationAST : public GGS_SemanticDeclarationAST {
@@ -8536,7 +8536,7 @@ class GGS_ApplicationTypeDeclarationAST : public GGS_SemanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @ApplicationTypeDeclarationAST class
+// Phase 2: pointer class for ApplicationTypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_ApplicationTypeDeclarationAST : public cPtr_SemanticDeclarationAST {
@@ -8599,7 +8599,7 @@ class cPtr_ApplicationTypeDeclarationAST : public cPtr_SemanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@ApplicationTypeDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "ApplicationTypeDeclarationAST" ; }
 
 
 
@@ -8607,7 +8607,7 @@ class cPtr_ApplicationTypeDeclarationAST : public cPtr_SemanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @BoolTypeDeclarationAST reference class
+// Phase 1: BoolTypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_BoolTypeDeclarationAST : public GGS_SemanticDeclarationAST {
@@ -8645,7 +8645,7 @@ class GGS_BoolTypeDeclarationAST : public GGS_SemanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @BoolTypeDeclarationAST class
+// Phase 2: pointer class for BoolTypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_BoolTypeDeclarationAST : public cPtr_SemanticDeclarationAST {
@@ -8708,7 +8708,7 @@ class cPtr_BoolTypeDeclarationAST : public cPtr_SemanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@BoolTypeDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "BoolTypeDeclarationAST" ; }
 
 
 
@@ -8716,7 +8716,7 @@ class cPtr_BoolTypeDeclarationAST : public cPtr_SemanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @DataTypeDeclarationAST reference class
+// Phase 1: DataTypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_DataTypeDeclarationAST : public GGS_SemanticDeclarationAST {
@@ -8754,7 +8754,7 @@ class GGS_DataTypeDeclarationAST : public GGS_SemanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @DataTypeDeclarationAST class
+// Phase 2: pointer class for DataTypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_DataTypeDeclarationAST : public cPtr_SemanticDeclarationAST {
@@ -8817,7 +8817,7 @@ class cPtr_DataTypeDeclarationAST : public cPtr_SemanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@DataTypeDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "DataTypeDeclarationAST" ; }
 
 
 
@@ -8825,7 +8825,7 @@ class cPtr_DataTypeDeclarationAST : public cPtr_SemanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @StringSetTypeDeclarationAST reference class
+// Phase 1: StringSetTypeDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_StringSetTypeDeclarationAST : public GGS_SemanticDeclarationAST {
@@ -8863,7 +8863,7 @@ class GGS_StringSetTypeDeclarationAST : public GGS_SemanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @StringSetTypeDeclarationAST class
+// Phase 2: pointer class for StringSetTypeDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_StringSetTypeDeclarationAST : public cPtr_SemanticDeclarationAST {
@@ -8926,7 +8926,7 @@ class cPtr_StringSetTypeDeclarationAST : public cPtr_SemanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@StringSetTypeDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "StringSetTypeDeclarationAST" ; }
 
 
 
@@ -9107,7 +9107,7 @@ class GGS__5B_NonterminalDeclarationAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @NonterminalDeclarationAST struct
+// Phase 1: NonterminalDeclarationAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_NonterminalDeclarationAST final {
@@ -9524,7 +9524,7 @@ class GGS__5B_SyntaxRuleLabelAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SyntaxRuleAST struct
+// Phase 1: SyntaxRuleAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SyntaxRuleAST final {
@@ -9768,7 +9768,7 @@ class GGS__5B_PrologueEpilogueAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @PrologueEpilogueAST struct
+// Phase 1: PrologueEpilogueAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_PrologueEpilogueAST final {
@@ -9839,7 +9839,7 @@ class GGS_PrologueEpilogueAST final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @BuildRuleGeneration struct
+// Phase 1: BuildRuleGeneration struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_BuildRuleGeneration final {
@@ -10127,7 +10127,7 @@ class GGS__5B_BuildRuleGeneration_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension func @LexicalRoutineOrFunctionFormalInputArgumentAST.generateRoutineOrFunctionArgument
+//   Abstract extension func LexicalRoutineOrFunctionFormalInputArgumentAST.generateRoutineOrFunctionArgument
 //--------------------------------------------------------------------------------------------------
 
 class GGS_String callExtensionGetter_generateRoutineOrFunctionArgument (const class cPtr_LexicalRoutineOrFunctionFormalInputArgumentAST * inObject,
@@ -10135,7 +10135,7 @@ class GGS_String callExtensionGetter_generateRoutineOrFunctionArgument (const cl
                                                                         COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalSendDefaultActionAST reference class
+// Phase 1: LexicalSendDefaultActionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalSendDefaultActionAST : public AC_GALGAS_reference_class {
@@ -10172,7 +10172,7 @@ class GGS_LexicalSendDefaultActionAST : public AC_GALGAS_reference_class {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @LexicalSendDefaultActionAST class
+// Phase 2: pointer class for LexicalSendDefaultActionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_LexicalSendDefaultActionAST : public AbstractStrongPtrClass {
@@ -10208,7 +10208,7 @@ class cPtr_LexicalSendDefaultActionAST : public AbstractStrongPtrClass {
 
 
 //--------------------------------------------------------------------------------------------------
-//   enum @SelfMutability (no associated value)
+//   enum SelfMutability (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SelfMutability final {
@@ -10276,7 +10276,7 @@ class GGS_SelfMutability final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//  Extension func @SelfMutability.selfIsMutable (as function)
+//  Extension func SelfMutability.selfIsMutable (as function)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_Bool extensionGetter_selfIsMutable (const class GGS_SelfMutability & inObject,
@@ -10284,7 +10284,7 @@ class GGS_Bool extensionGetter_selfIsMutable (const class GGS_SelfMutability & i
                                               COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SelfAvailability_available struct
+// Phase 1: SelfAvailability_available struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SelfAvailability_5F_available final {
@@ -10593,7 +10593,7 @@ class GGS__5B_NonTerminalToAdd_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @NonTerminalToAdd struct
+// Phase 1: NonTerminalToAdd struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_NonTerminalToAdd final {
@@ -10664,7 +10664,7 @@ class GGS_NonTerminalToAdd final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @Galgas_33_GrammarComponentAST reference class
+// Phase 1: Galgas_33_GrammarComponentAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_Galgas_33_GrammarComponentAST : public GGS_SemanticDeclarationAST {
@@ -10726,7 +10726,7 @@ class GGS_Galgas_33_GrammarComponentAST : public GGS_SemanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @Galgas3GrammarComponentAST class
+// Phase 2: pointer class for Galgas3GrammarComponentAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_Galgas_33_GrammarComponentAST : public cPtr_SemanticDeclarationAST {
@@ -10809,7 +10809,7 @@ class cPtr_Galgas_33_GrammarComponentAST : public cPtr_SemanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@Galgas3GrammarComponentAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "Galgas3GrammarComponentAST" ; }
 
 
 
@@ -10817,7 +10817,7 @@ class cPtr_Galgas_33_GrammarComponentAST : public cPtr_SemanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-//  Extension func @LexicalArgumentModeAST.lexicalFormalModeName (as function)
+//  Extension func LexicalArgumentModeAST.lexicalFormalModeName (as function)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_String extensionGetter_lexicalFormalModeName (const class GGS_LexicalArgumentModeAST & inObject,
@@ -10825,7 +10825,7 @@ class GGS_String extensionGetter_lexicalFormalModeName (const class GGS_LexicalA
                                                         COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Extension func @LexicalArgumentModeAST.cppConstInFormalArgument (as function)
+//  Extension func LexicalArgumentModeAST.cppConstInFormalArgument (as function)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_String extensionGetter_cppConstInFormalArgument (const class GGS_LexicalArgumentModeAST & inObject,
@@ -10833,7 +10833,7 @@ class GGS_String extensionGetter_cppConstInFormalArgument (const class GGS_Lexic
                                                            COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Extension func @LexicalArgumentModeAST.cppReferenceInFormalArgument (as function)
+//  Extension func LexicalArgumentModeAST.cppReferenceInFormalArgument (as function)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_String extensionGetter_cppReferenceInFormalArgument (const class GGS_LexicalArgumentModeAST & inObject,
@@ -10841,7 +10841,7 @@ class GGS_String extensionGetter_cppReferenceInFormalArgument (const class GGS_L
                                                                COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Extension func @LexicalArgumentModeAST.cocoaPointerInFormalArgument (as function)
+//  Extension func LexicalArgumentModeAST.cocoaPointerInFormalArgument (as function)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_String extensionGetter_cocoaPointerInFormalArgument (const class GGS_LexicalArgumentModeAST & inObject,
@@ -10849,7 +10849,7 @@ class GGS_String extensionGetter_cocoaPointerInFormalArgument (const class GGS_L
                                                                COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalExpressionAST reference class
+// Phase 1: LexicalExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalExpressionAST : public AC_GALGAS_reference_class {
@@ -10886,7 +10886,7 @@ class GGS_LexicalExpressionAST : public AC_GALGAS_reference_class {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @LexicalExpressionAST class
+// Phase 2: pointer class for LexicalExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_LexicalExpressionAST : public AbstractStrongPtrClass {
@@ -10922,7 +10922,7 @@ class cPtr_LexicalExpressionAST : public AbstractStrongPtrClass {
 
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension func @LexicalExpressionAST.generateSwiftConditionCode
+//   Abstract extension func LexicalExpressionAST.generateSwiftConditionCode
 //--------------------------------------------------------------------------------------------------
 
 class GGS_String callExtensionGetter_generateSwiftConditionCode (const class cPtr_LexicalExpressionAST * inObject,
@@ -10931,7 +10931,7 @@ class GGS_String callExtensionGetter_generateSwiftConditionCode (const class cPt
                                                                  COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension func @LexicalExpressionAST.generateCppConditionCode
+//   Abstract extension func LexicalExpressionAST.generateCppConditionCode
 //--------------------------------------------------------------------------------------------------
 
 class GGS_String callExtensionGetter_generateCppConditionCode (const class cPtr_LexicalExpressionAST * inObject,
@@ -10940,7 +10940,7 @@ class GGS_String callExtensionGetter_generateCppConditionCode (const class cPtr_
                                                                COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalOrExpressionAST reference class
+// Phase 1: LexicalOrExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalOrExpressionAST : public GGS_LexicalExpressionAST {
@@ -10983,7 +10983,7 @@ class GGS_LexicalOrExpressionAST : public GGS_LexicalExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @LexicalOrExpressionAST class
+// Phase 2: pointer class for LexicalOrExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_LexicalOrExpressionAST : public cPtr_LexicalExpressionAST {
@@ -11025,7 +11025,7 @@ class cPtr_LexicalOrExpressionAST : public cPtr_LexicalExpressionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@LexicalOrExpressionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "LexicalOrExpressionAST" ; }
 
 
 
@@ -11033,7 +11033,7 @@ class cPtr_LexicalOrExpressionAST : public cPtr_LexicalExpressionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalCharacterSetMatchAST reference class
+// Phase 1: LexicalCharacterSetMatchAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalCharacterSetMatchAST : public GGS_LexicalExpressionAST {
@@ -11073,7 +11073,7 @@ class GGS_LexicalCharacterSetMatchAST : public GGS_LexicalExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @LexicalCharacterSetMatchAST class
+// Phase 2: pointer class for LexicalCharacterSetMatchAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_LexicalCharacterSetMatchAST : public cPtr_LexicalExpressionAST {
@@ -11112,7 +11112,7 @@ class cPtr_LexicalCharacterSetMatchAST : public cPtr_LexicalExpressionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@LexicalCharacterSetMatchAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "LexicalCharacterSetMatchAST" ; }
 
 
 
@@ -11120,7 +11120,7 @@ class cPtr_LexicalCharacterSetMatchAST : public cPtr_LexicalExpressionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalCharacterMatchAST reference class
+// Phase 1: LexicalCharacterMatchAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalCharacterMatchAST : public GGS_LexicalExpressionAST {
@@ -11160,7 +11160,7 @@ class GGS_LexicalCharacterMatchAST : public GGS_LexicalExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @LexicalCharacterMatchAST class
+// Phase 2: pointer class for LexicalCharacterMatchAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_LexicalCharacterMatchAST : public cPtr_LexicalExpressionAST {
@@ -11199,7 +11199,7 @@ class cPtr_LexicalCharacterMatchAST : public cPtr_LexicalExpressionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@LexicalCharacterMatchAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "LexicalCharacterMatchAST" ; }
 
 
 
@@ -11207,7 +11207,7 @@ class cPtr_LexicalCharacterMatchAST : public cPtr_LexicalExpressionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalCharacterIntervalMatchAST reference class
+// Phase 1: LexicalCharacterIntervalMatchAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalCharacterIntervalMatchAST : public GGS_LexicalExpressionAST {
@@ -11250,7 +11250,7 @@ class GGS_LexicalCharacterIntervalMatchAST : public GGS_LexicalExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @LexicalCharacterIntervalMatchAST class
+// Phase 2: pointer class for LexicalCharacterIntervalMatchAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_LexicalCharacterIntervalMatchAST : public cPtr_LexicalExpressionAST {
@@ -11292,7 +11292,7 @@ class cPtr_LexicalCharacterIntervalMatchAST : public cPtr_LexicalExpressionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@LexicalCharacterIntervalMatchAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "LexicalCharacterIntervalMatchAST" ; }
 
 
 
@@ -11300,7 +11300,7 @@ class cPtr_LexicalCharacterIntervalMatchAST : public cPtr_LexicalExpressionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalStringMatchAST reference class
+// Phase 1: LexicalStringMatchAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalStringMatchAST : public GGS_LexicalExpressionAST {
@@ -11340,7 +11340,7 @@ class GGS_LexicalStringMatchAST : public GGS_LexicalExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @LexicalStringMatchAST class
+// Phase 2: pointer class for LexicalStringMatchAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_LexicalStringMatchAST : public cPtr_LexicalExpressionAST {
@@ -11379,7 +11379,7 @@ class cPtr_LexicalStringMatchAST : public cPtr_LexicalExpressionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@LexicalStringMatchAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "LexicalStringMatchAST" ; }
 
 
 
@@ -11387,7 +11387,7 @@ class cPtr_LexicalStringMatchAST : public cPtr_LexicalExpressionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalStringNotMatchAST reference class
+// Phase 1: LexicalStringNotMatchAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalStringNotMatchAST : public GGS_LexicalExpressionAST {
@@ -11433,7 +11433,7 @@ class GGS_LexicalStringNotMatchAST : public GGS_LexicalExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @LexicalStringNotMatchAST class
+// Phase 2: pointer class for LexicalStringNotMatchAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_LexicalStringNotMatchAST : public cPtr_LexicalExpressionAST {
@@ -11478,7 +11478,7 @@ class cPtr_LexicalStringNotMatchAST : public cPtr_LexicalExpressionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@LexicalStringNotMatchAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "LexicalStringNotMatchAST" ; }
 
 
 
@@ -11659,7 +11659,7 @@ class GGS__5B_TemplateStringAbstractInstructionAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TemplateStringAbstractInstructionAST reference class
+// Phase 1: TemplateStringAbstractInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TemplateStringAbstractInstructionAST : public AC_GALGAS_reference_class {
@@ -11696,7 +11696,7 @@ class GGS_TemplateStringAbstractInstructionAST : public AC_GALGAS_reference_clas
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @TemplateStringAbstractInstructionAST class
+// Phase 2: pointer class for TemplateStringAbstractInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_TemplateStringAbstractInstructionAST : public AbstractStrongPtrClass {
@@ -11906,7 +11906,7 @@ class GGS__5B_TemplateStringInstructionForGeneration_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TemplateStringInstructionForGeneration reference class
+// Phase 1: TemplateStringInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TemplateStringInstructionForGeneration : public AC_GALGAS_reference_class {
@@ -11943,7 +11943,7 @@ class GGS_TemplateStringInstructionForGeneration : public AC_GALGAS_reference_cl
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @TemplateStringInstructionForGeneration class
+// Phase 2: pointer class for TemplateStringInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_TemplateStringInstructionForGeneration : public AbstractStrongPtrClass {
@@ -11977,7 +11977,7 @@ class cPtr_TemplateStringInstructionForGeneration : public AbstractStrongPtrClas
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TemplateStringBlockInstructionAST reference class
+// Phase 1: TemplateStringBlockInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TemplateStringBlockInstructionAST : public GGS_TemplateStringAbstractInstructionAST {
@@ -12023,7 +12023,7 @@ class GGS_TemplateStringBlockInstructionAST : public GGS_TemplateStringAbstractI
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @TemplateStringBlockInstructionAST class
+// Phase 2: pointer class for TemplateStringBlockInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_TemplateStringBlockInstructionAST : public cPtr_TemplateStringAbstractInstructionAST {
@@ -12069,7 +12069,7 @@ class cPtr_TemplateStringBlockInstructionAST : public cPtr_TemplateStringAbstrac
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@TemplateStringBlockInstructionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "TemplateStringBlockInstructionAST" ; }
 
 
 
@@ -12077,7 +12077,7 @@ class cPtr_TemplateStringBlockInstructionAST : public cPtr_TemplateStringAbstrac
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TemplateStringBlockInstructionForGeneration reference class
+// Phase 1: TemplateStringBlockInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TemplateStringBlockInstructionForGeneration : public GGS_TemplateStringInstructionForGeneration {
@@ -12123,7 +12123,7 @@ class GGS_TemplateStringBlockInstructionForGeneration : public GGS_TemplateStrin
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @TemplateStringBlockInstructionForGeneration class
+// Phase 2: pointer class for TemplateStringBlockInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_TemplateStringBlockInstructionForGeneration : public cPtr_TemplateStringInstructionForGeneration {
@@ -12166,7 +12166,7 @@ class cPtr_TemplateStringBlockInstructionForGeneration : public cPtr_TemplateStr
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@TemplateStringBlockInstructionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "TemplateStringBlockInstructionForGeneration" ; }
 
 
 

@@ -67,13 +67,13 @@ GGS_String GGS_FixitElementAST_5F_fixItReplace::getter_description (UNUSED_LOCAT
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@FixitElementAST_fixItReplace" ;
+    s = "FixitElementAST_fixItReplace" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @FixitElementAST_fixItReplace?
+//Optional FixitElementAST_fixItReplace?
 //--------------------------------------------------------------------------------------------------
 
 GGS_FixitElementAST_5F_fixItReplace_3F_::GGS_FixitElementAST_5F_fixItReplace_3F_ (void) :
@@ -212,13 +212,13 @@ GGS_String GGS_FixitElementAST_5F_fixItInsertAfter::getter_description (UNUSED_L
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@FixitElementAST_fixItInsertAfter" ;
+    s = "FixitElementAST_fixItInsertAfter" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @FixitElementAST_fixItInsertAfter?
+//Optional FixitElementAST_fixItInsertAfter?
 //--------------------------------------------------------------------------------------------------
 
 GGS_FixitElementAST_5F_fixItInsertAfter_3F_::GGS_FixitElementAST_5F_fixItInsertAfter_3F_ (void) :
@@ -357,13 +357,13 @@ GGS_String GGS_FixitElementAST_5F_fixItInsertBefore::getter_description (UNUSED_
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@FixitElementAST_fixItInsertBefore" ;
+    s = "FixitElementAST_fixItInsertBefore" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @FixitElementAST_fixItInsertBefore?
+//Optional FixitElementAST_fixItInsertBefore?
 //--------------------------------------------------------------------------------------------------
 
 GGS_FixitElementAST_5F_fixItInsertBefore_3F_::GGS_FixitElementAST_5F_fixItInsertBefore_3F_ (void) :
@@ -494,13 +494,13 @@ GGS_String GGS_FixitElementForGeneration_5F_fixItReplace::getter_description (UN
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@FixitElementForGeneration_fixItReplace" ;
+    s = "FixitElementForGeneration_fixItReplace" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @FixitElementForGeneration_fixItReplace?
+//Optional FixitElementForGeneration_fixItReplace?
 //--------------------------------------------------------------------------------------------------
 
 GGS_FixitElementForGeneration_5F_fixItReplace_3F_::GGS_FixitElementForGeneration_5F_fixItReplace_3F_ (void) :
@@ -631,13 +631,13 @@ GGS_String GGS_FixitElementForGeneration_5F_fixItInsertBefore::getter_descriptio
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@FixitElementForGeneration_fixItInsertBefore" ;
+    s = "FixitElementForGeneration_fixItInsertBefore" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @FixitElementForGeneration_fixItInsertBefore?
+//Optional FixitElementForGeneration_fixItInsertBefore?
 //--------------------------------------------------------------------------------------------------
 
 GGS_FixitElementForGeneration_5F_fixItInsertBefore_3F_::GGS_FixitElementForGeneration_5F_fixItInsertBefore_3F_ (void) :
@@ -768,13 +768,13 @@ GGS_String GGS_FixitElementForGeneration_5F_fixItInsertAfter::getter_description
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@FixitElementForGeneration_fixItInsertAfter" ;
+    s = "FixitElementForGeneration_fixItInsertAfter" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @FixitElementForGeneration_fixItInsertAfter?
+//Optional FixitElementForGeneration_fixItInsertAfter?
 //--------------------------------------------------------------------------------------------------
 
 GGS_FixitElementForGeneration_5F_fixItInsertAfter_3F_::GGS_FixitElementForGeneration_5F_fixItInsertAfter_3F_ (void) :
@@ -905,13 +905,13 @@ GGS_String GGS_AssignmentSupplementAST_5F_property::getter_description (UNUSED_L
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@AssignmentSupplementAST_property" ;
+    s = "AssignmentSupplementAST_property" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @AssignmentSupplementAST_property?
+//Optional AssignmentSupplementAST_property?
 //--------------------------------------------------------------------------------------------------
 
 GGS_AssignmentSupplementAST_5F_property_3F_::GGS_AssignmentSupplementAST_5F_property_3F_ (void) :
@@ -1050,13 +1050,13 @@ GGS_String GGS_AssignmentSupplementAST_5F_subcript::getter_description (UNUSED_L
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@AssignmentSupplementAST_subcript" ;
+    s = "AssignmentSupplementAST_subcript" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @AssignmentSupplementAST_subcript?
+//Optional AssignmentSupplementAST_subcript?
 //--------------------------------------------------------------------------------------------------
 
 GGS_AssignmentSupplementAST_5F_subcript_3F_::GGS_AssignmentSupplementAST_5F_subcript_3F_ (void) :
@@ -1187,13 +1187,13 @@ GGS_String GGS_AssignmentSupplementIR_5F_property::getter_description (UNUSED_LO
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@AssignmentSupplementIR_property" ;
+    s = "AssignmentSupplementIR_property" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @AssignmentSupplementIR_property?
+//Optional AssignmentSupplementIR_property?
 //--------------------------------------------------------------------------------------------------
 
 GGS_AssignmentSupplementIR_5F_property_3F_::GGS_AssignmentSupplementIR_5F_property_3F_ (void) :
@@ -1332,13 +1332,13 @@ GGS_String GGS_AssignmentSupplementIR_5F_subcript::getter_description (UNUSED_LO
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@AssignmentSupplementIR_subcript" ;
+    s = "AssignmentSupplementIR_subcript" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @AssignmentSupplementIR_subcript?
+//Optional AssignmentSupplementIR_subcript?
 //--------------------------------------------------------------------------------------------------
 
 GGS_AssignmentSupplementIR_5F_subcript_3F_::GGS_AssignmentSupplementIR_5F_subcript_3F_ (void) :
@@ -1485,13 +1485,13 @@ GGS_String GGS_LexicalStyleMap_5F_element::getter_description (UNUSED_LOCATION_A
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@LexicalStyleMap_element" ;
+    s = "LexicalStyleMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @LexicalStyleMap_element?
+//Optional LexicalStyleMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_LexicalStyleMap_5F_element_3F_::GGS_LexicalStyleMap_5F_element_3F_ (void) :
@@ -1638,13 +1638,13 @@ GGS_String GGS_ReadSubscriptMap_5F_element::getter_description (UNUSED_LOCATION_
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ReadSubscriptMap_element" ;
+    s = "ReadSubscriptMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @ReadSubscriptMap_element?
+//Optional ReadSubscriptMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_ReadSubscriptMap_5F_element_3F_::GGS_ReadSubscriptMap_5F_element_3F_ (void) :
@@ -1791,13 +1791,13 @@ GGS_String GGS_WriteSubscriptMap_5F_element::getter_description (UNUSED_LOCATION
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@WriteSubscriptMap_element" ;
+    s = "WriteSubscriptMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @WriteSubscriptMap_element?
+//Optional WriteSubscriptMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_WriteSubscriptMap_5F_element_3F_::GGS_WriteSubscriptMap_5F_element_3F_ (void) :
@@ -1944,13 +1944,13 @@ GGS_String GGS_UselessEntityLocationMap_5F_element::getter_description (UNUSED_L
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@UselessEntityLocationMap_element" ;
+    s = "UselessEntityLocationMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @UselessEntityLocationMap_element?
+//Optional UselessEntityLocationMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_UselessEntityLocationMap_5F_element_3F_::GGS_UselessEntityLocationMap_5F_element_3F_ (void) :
@@ -2097,13 +2097,13 @@ GGS_String GGS_HeaderCompositionMap_5F_element::getter_description (UNUSED_LOCAT
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@HeaderCompositionMap_element" ;
+    s = "HeaderCompositionMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @HeaderCompositionMap_element?
+//Optional HeaderCompositionMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_HeaderCompositionMap_5F_element_3F_::GGS_HeaderCompositionMap_5F_element_3F_ (void) :
@@ -2242,13 +2242,13 @@ GGS_String GGS_HeaderRepartitionMap_5F_element::getter_description (UNUSED_LOCAT
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@HeaderRepartitionMap_element" ;
+    s = "HeaderRepartitionMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @HeaderRepartitionMap_element?
+//Optional HeaderRepartitionMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_HeaderRepartitionMap_5F_element_3F_::GGS_HeaderRepartitionMap_5F_element_3F_ (void) :
@@ -2395,13 +2395,13 @@ GGS_String GGS_LexicalExplicitTokenListMap_5F_element::getter_description (UNUSE
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@LexicalExplicitTokenListMap_element" ;
+    s = "LexicalExplicitTokenListMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @LexicalExplicitTokenListMap_element?
+//Optional LexicalExplicitTokenListMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_LexicalExplicitTokenListMap_5F_element_3F_::GGS_LexicalExplicitTokenListMap_5F_element_3F_ (void) :
@@ -2556,13 +2556,13 @@ GGS_String GGS_LexicalExplicitTokenListMapMap_5F_element::getter_description (UN
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@LexicalExplicitTokenListMapMap_element" ;
+    s = "LexicalExplicitTokenListMapMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @LexicalExplicitTokenListMapMap_element?
+//Optional LexicalExplicitTokenListMapMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_LexicalExplicitTokenListMapMap_5F_element_3F_::GGS_LexicalExplicitTokenListMapMap_5F_element_3F_ (void) :
@@ -2709,13 +2709,13 @@ GGS_String GGS_LexicalMessageMap_5F_element::getter_description (UNUSED_LOCATION
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@LexicalMessageMap_element" ;
+    s = "LexicalMessageMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @LexicalMessageMap_element?
+//Optional LexicalMessageMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_LexicalMessageMap_5F_element_3F_::GGS_LexicalMessageMap_5F_element_3F_ (void) :
@@ -2862,13 +2862,13 @@ GGS_String GGS_LexicalFunctionMap_5F_element::getter_description (UNUSED_LOCATIO
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@LexicalFunctionMap_element" ;
+    s = "LexicalFunctionMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @LexicalFunctionMap_element?
+//Optional LexicalFunctionMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_LexicalFunctionMap_5F_element_3F_::GGS_LexicalFunctionMap_5F_element_3F_ (void) :
@@ -2999,13 +2999,13 @@ GGS_String GGS_LexicalTagMap_5F_element::getter_description (UNUSED_LOCATION_ARG
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@LexicalTagMap_element" ;
+    s = "LexicalTagMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @LexicalTagMap_element?
+//Optional LexicalTagMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_LexicalTagMap_5F_element_3F_::GGS_LexicalTagMap_5F_element_3F_ (void) :
@@ -3152,13 +3152,13 @@ GGS_String GGS_ExtensionMap_5F_element::getter_description (UNUSED_LOCATION_ARGS
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ExtensionMap_element" ;
+    s = "ExtensionMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @ExtensionMap_element?
+//Optional ExtensionMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_ExtensionMap_5F_element_3F_::GGS_ExtensionMap_5F_element_3F_ (void) :
@@ -3297,13 +3297,13 @@ GGS_String GGS_OptionComponentMapForGeneration_5F_element::getter_description (U
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@OptionComponentMapForGeneration_element" ;
+    s = "OptionComponentMapForGeneration_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @OptionComponentMapForGeneration_element?
+//Optional OptionComponentMapForGeneration_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_OptionComponentMapForGeneration_5F_element_3F_::GGS_OptionComponentMapForGeneration_5F_element_3F_ (void) :
@@ -3455,13 +3455,13 @@ GGS_String GGS_SelfAvailability_5F_available::getter_description (UNUSED_LOCATIO
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@SelfAvailability_available" ;
+    s = "SelfAvailability_available" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @SelfAvailability_available?
+//Optional SelfAvailability_available?
 //--------------------------------------------------------------------------------------------------
 
 GGS_SelfAvailability_5F_available_3F_::GGS_SelfAvailability_5F_available_3F_ (void) :
@@ -3633,13 +3633,13 @@ GGS_String GGS_ClassFunctionMap_5F_element::getter_description (UNUSED_LOCATION_
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ClassFunctionMap_element" ;
+    s = "ClassFunctionMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @ClassFunctionMap_element?
+//Optional ClassFunctionMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_ClassFunctionMap_5F_element_3F_::GGS_ClassFunctionMap_5F_element_3F_ (void) :
@@ -3786,13 +3786,13 @@ GGS_String GGS_InitializerMap_5F_element::getter_description (UNUSED_LOCATION_AR
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@InitializerMap_element" ;
+    s = "InitializerMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @InitializerMap_element?
+//Optional InitializerMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_InitializerMap_5F_element_3F_::GGS_InitializerMap_5F_element_3F_ (void) :
@@ -3971,13 +3971,13 @@ GGS_String GGS_GetterMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) c
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@GetterMap_element" ;
+    s = "GetterMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @GetterMap_element?
+//Optional GetterMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_GetterMap_5F_element_3F_::GGS_GetterMap_5F_element_3F_ (void) :
@@ -4140,13 +4140,13 @@ GGS_String GGS_SetterMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) c
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@SetterMap_element" ;
+    s = "SetterMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @SetterMap_element?
+//Optional SetterMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_SetterMap_5F_element_3F_::GGS_SetterMap_5F_element_3F_ (void) :
@@ -4317,13 +4317,13 @@ GGS_String GGS_InstanceMethodMap_5F_element::getter_description (UNUSED_LOCATION
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@InstanceMethodMap_element" ;
+    s = "InstanceMethodMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @InstanceMethodMap_element?
+//Optional InstanceMethodMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_InstanceMethodMap_5F_element_3F_::GGS_InstanceMethodMap_5F_element_3F_ (void) :
@@ -4470,13 +4470,13 @@ GGS_String GGS_ClassMethodMap_5F_element::getter_description (UNUSED_LOCATION_AR
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ClassMethodMap_element" ;
+    s = "ClassMethodMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @ClassMethodMap_element?
+//Optional ClassMethodMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_ClassMethodMap_5F_element_3F_::GGS_ClassMethodMap_5F_element_3F_ (void) :
@@ -4631,13 +4631,13 @@ GGS_String GGS_PropertyMap_5F_element::getter_description (UNUSED_LOCATION_ARGS)
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@PropertyMap_element" ;
+    s = "PropertyMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @PropertyMap_element?
+//Optional PropertyMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_PropertyMap_5F_element_3F_::GGS_PropertyMap_5F_element_3F_ (void) :
@@ -4800,13 +4800,13 @@ GGS_String GGS_ConstantIndexMap_5F_element::getter_description (UNUSED_LOCATION_
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ConstantIndexMap_element" ;
+    s = "ConstantIndexMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @ConstantIndexMap_element?
+//Optional ConstantIndexMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_ConstantIndexMap_5F_element_3F_::GGS_ConstantIndexMap_5F_element_3F_ (void) :
@@ -4962,13 +4962,13 @@ GGS_String GGS_TerminalMap_5F_element::getter_description (UNUSED_LOCATION_ARGS)
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@TerminalMap_element" ;
+    s = "TerminalMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @TerminalMap_element?
+//Optional TerminalMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_TerminalMap_5F_element_3F_::GGS_TerminalMap_5F_element_3F_ (void) :
@@ -5107,13 +5107,13 @@ GGS_String GGS_LexicalTypeMap_5F_element::getter_description (UNUSED_LOCATION_AR
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@LexicalTypeMap_element" ;
+    s = "LexicalTypeMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @LexicalTypeMap_element?
+//Optional LexicalTypeMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_LexicalTypeMap_5F_element_3F_::GGS_LexicalTypeMap_5F_element_3F_ (void) :
@@ -5252,13 +5252,13 @@ GGS_String GGS_LexicalAttributeMap_5F_element::getter_description (UNUSED_LOCATI
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@LexicalAttributeMap_element" ;
+    s = "LexicalAttributeMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @LexicalAttributeMap_element?
+//Optional LexicalAttributeMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_LexicalAttributeMap_5F_element_3F_::GGS_LexicalAttributeMap_5F_element_3F_ (void) :
@@ -5397,13 +5397,13 @@ GGS_String GGS_GrammarLabelMap_5F_element::getter_description (UNUSED_LOCATION_A
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@GrammarLabelMap_element" ;
+    s = "GrammarLabelMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @GrammarLabelMap_element?
+//Optional GrammarLabelMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_GrammarLabelMap_5F_element_3F_::GGS_GrammarLabelMap_5F_element_3F_ (void) :
@@ -5558,13 +5558,13 @@ GGS_String GGS_GrammarMap_5F_element::getter_description (UNUSED_LOCATION_ARGS) 
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@GrammarMap_element" ;
+    s = "GrammarMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @GrammarMap_element?
+//Optional GrammarMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_GrammarMap_5F_element_3F_::GGS_GrammarMap_5F_element_3F_ (void) :
@@ -5719,13 +5719,13 @@ GGS_String GGS_FunctionMap_5F_element::getter_description (UNUSED_LOCATION_ARGS)
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@FunctionMap_element" ;
+    s = "FunctionMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @FunctionMap_element?
+//Optional FunctionMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_FunctionMap_5F_element_3F_::GGS_FunctionMap_5F_element_3F_ (void) :
@@ -5896,13 +5896,13 @@ GGS_String GGS_LexiqueComponentMapForSemanticAnalysis_5F_element::getter_descrip
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@LexiqueComponentMapForSemanticAnalysis_element" ;
+    s = "LexiqueComponentMapForSemanticAnalysis_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @LexiqueComponentMapForSemanticAnalysis_element?
+//Optional LexiqueComponentMapForSemanticAnalysis_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_LexiqueComponentMapForSemanticAnalysis_5F_element_3F_::GGS_LexiqueComponentMapForSemanticAnalysis_5F_element_3F_ (void) :
@@ -6065,13 +6065,13 @@ GGS_String GGS_SyntaxComponentMap_5F_element::getter_description (UNUSED_LOCATIO
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@SyntaxComponentMap_element" ;
+    s = "SyntaxComponentMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @SyntaxComponentMap_element?
+//Optional SyntaxComponentMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_SyntaxComponentMap_5F_element_3F_::GGS_SyntaxComponentMap_5F_element_3F_ (void) :
@@ -6218,13 +6218,13 @@ GGS_String GGS_GlobalConstantMap_5F_element::getter_description (UNUSED_LOCATION
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@GlobalConstantMap_element" ;
+    s = "GlobalConstantMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @GlobalConstantMap_element?
+//Optional GlobalConstantMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_GlobalConstantMap_5F_element_3F_::GGS_GlobalConstantMap_5F_element_3F_ (void) :
@@ -6363,13 +6363,13 @@ GGS_String GGS_ExtensionInitializerMapForType_5F_element::getter_description (UN
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ExtensionInitializerMapForType_element" ;
+    s = "ExtensionInitializerMapForType_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @ExtensionInitializerMapForType_element?
+//Optional ExtensionInitializerMapForType_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_ExtensionInitializerMapForType_5F_element_3F_::GGS_ExtensionInitializerMapForType_5F_element_3F_ (void) :
@@ -6508,13 +6508,13 @@ GGS_String GGS_ExtensionInitializerForBuildingContext_5F_element::getter_descrip
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ExtensionInitializerForBuildingContext_element" ;
+    s = "ExtensionInitializerForBuildingContext_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @ExtensionInitializerForBuildingContext_element?
+//Optional ExtensionInitializerForBuildingContext_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_ExtensionInitializerForBuildingContext_5F_element_3F_::GGS_ExtensionInitializerForBuildingContext_5F_element_3F_ (void) :
@@ -6661,13 +6661,13 @@ GGS_String GGS_ExtensionMethodMapForType_5F_element::getter_description (UNUSED_
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ExtensionMethodMapForType_element" ;
+    s = "ExtensionMethodMapForType_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @ExtensionMethodMapForType_element?
+//Optional ExtensionMethodMapForType_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_ExtensionMethodMapForType_5F_element_3F_::GGS_ExtensionMethodMapForType_5F_element_3F_ (void) :
@@ -6806,13 +6806,13 @@ GGS_String GGS_ExtensionMethodMapForBuildingContext_5F_element::getter_descripti
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ExtensionMethodMapForBuildingContext_element" ;
+    s = "ExtensionMethodMapForBuildingContext_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @ExtensionMethodMapForBuildingContext_element?
+//Optional ExtensionMethodMapForBuildingContext_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_ExtensionMethodMapForBuildingContext_5F_element_3F_::GGS_ExtensionMethodMapForBuildingContext_5F_element_3F_ (void) :
@@ -6951,13 +6951,13 @@ GGS_String GGS_ExtensionSetterMapForType_5F_element::getter_description (UNUSED_
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ExtensionSetterMapForType_element" ;
+    s = "ExtensionSetterMapForType_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @ExtensionSetterMapForType_element?
+//Optional ExtensionSetterMapForType_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_ExtensionSetterMapForType_5F_element_3F_::GGS_ExtensionSetterMapForType_5F_element_3F_ (void) :
@@ -7096,13 +7096,13 @@ GGS_String GGS_ExtensionSetterMapForBuildingContext_5F_element::getter_descripti
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ExtensionSetterMapForBuildingContext_element" ;
+    s = "ExtensionSetterMapForBuildingContext_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @ExtensionSetterMapForBuildingContext_element?
+//Optional ExtensionSetterMapForBuildingContext_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_ExtensionSetterMapForBuildingContext_5F_element_3F_::GGS_ExtensionSetterMapForBuildingContext_5F_element_3F_ (void) :
@@ -7257,13 +7257,13 @@ GGS_String GGS_ExtensionGetterMapForType_5F_element::getter_description (UNUSED_
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ExtensionGetterMapForType_element" ;
+    s = "ExtensionGetterMapForType_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @ExtensionGetterMapForType_element?
+//Optional ExtensionGetterMapForType_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_ExtensionGetterMapForType_5F_element_3F_::GGS_ExtensionGetterMapForType_5F_element_3F_ (void) :
@@ -7402,13 +7402,13 @@ GGS_String GGS_ExtensionGetterMapForBuildingContext_5F_element::getter_descripti
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ExtensionGetterMapForBuildingContext_element" ;
+    s = "ExtensionGetterMapForBuildingContext_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @ExtensionGetterMapForBuildingContext_element?
+//Optional ExtensionGetterMapForBuildingContext_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_ExtensionGetterMapForBuildingContext_5F_element_3F_::GGS_ExtensionGetterMapForBuildingContext_5F_element_3F_ (void) :
@@ -7549,13 +7549,13 @@ GGS_String GGS_LocalVarValuation_5F_declared::getter_description (UNUSED_LOCATIO
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@LocalVarValuation_declared" ;
+    s = "LocalVarValuation_declared" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @LocalVarValuation_declared?
+//Optional LocalVarValuation_declared?
 //--------------------------------------------------------------------------------------------------
 
 GGS_LocalVarValuation_5F_declared_3F_::GGS_LocalVarValuation_5F_declared_3F_ (void) :
@@ -7743,13 +7743,13 @@ GGS_String GGS_ScopeLocalVarMap_5F_element::getter_description (UNUSED_LOCATION_
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ScopeLocalVarMap_element" ;
+    s = "ScopeLocalVarMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @ScopeLocalVarMap_element?
+//Optional ScopeLocalVarMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_ScopeLocalVarMap_5F_element_3F_::GGS_ScopeLocalVarMap_5F_element_3F_ (void) :
@@ -7880,13 +7880,13 @@ GGS_String GGS_TypeDefinition_5F_solved::getter_description (UNUSED_LOCATION_ARG
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@TypeDefinition_solved" ;
+    s = "TypeDefinition_solved" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @TypeDefinition_solved?
+//Optional TypeDefinition_solved?
 //--------------------------------------------------------------------------------------------------
 
 GGS_TypeDefinition_5F_solved_3F_::GGS_TypeDefinition_5F_solved_3F_ (void) :
@@ -8025,13 +8025,13 @@ GGS_String GGS_InternalRoutineMap_5F_element::getter_description (UNUSED_LOCATIO
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@InternalRoutineMap_element" ;
+    s = "InternalRoutineMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @InternalRoutineMap_element?
+//Optional InternalRoutineMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_InternalRoutineMap_5F_element_3F_::GGS_InternalRoutineMap_5F_element_3F_ (void) :
@@ -8178,13 +8178,13 @@ GGS_String GGS_RoutineArgumentMap_5F_element::getter_description (UNUSED_LOCATIO
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@RoutineArgumentMap_element" ;
+    s = "RoutineArgumentMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @RoutineArgumentMap_element?
+//Optional RoutineArgumentMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_RoutineArgumentMap_5F_element_3F_::GGS_RoutineArgumentMap_5F_element_3F_ (void) :
@@ -8256,7 +8256,7 @@ GGS_String GGS_RoutineArgumentMap_5F_element_3F_::getter_description (UNUSED_LOC
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @[Galgas3SyntaxExtensionAST]?
+//Optional [Galgas3SyntaxExtensionAST]?
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_Galgas_33_SyntaxExtensionAST_5D__3F_::GGS__5B_Galgas_33_SyntaxExtensionAST_5D__3F_ (void) :
@@ -8411,13 +8411,13 @@ GGS_String GGS_LexicalRoutineMap_5F_element::getter_description (UNUSED_LOCATION
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@LexicalRoutineMap_element" ;
+    s = "LexicalRoutineMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @LexicalRoutineMap_element?
+//Optional LexicalRoutineMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_LexicalRoutineMap_5F_element_3F_::GGS_LexicalRoutineMap_5F_element_3F_ (void) :
@@ -8556,13 +8556,13 @@ GGS_String GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_5F_element::getter_d
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@UnusedNonTerminalSymbolMapForGrammarAnalysis_element" ;
+    s = "UnusedNonTerminalSymbolMapForGrammarAnalysis_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @UnusedNonTerminalSymbolMapForGrammarAnalysis_element?
+//Optional UnusedNonTerminalSymbolMapForGrammarAnalysis_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_5F_element_3F_::GGS_UnusedNonTerminalSymbolMapForGrammarAnalysis_5F_element_3F_ (void) :
@@ -8701,13 +8701,13 @@ GGS_String GGS_TerminalSymbolsMapForGrammarAnalysis_5F_element::getter_descripti
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@TerminalSymbolsMapForGrammarAnalysis_element" ;
+    s = "TerminalSymbolsMapForGrammarAnalysis_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @TerminalSymbolsMapForGrammarAnalysis_element?
+//Optional TerminalSymbolsMapForGrammarAnalysis_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_TerminalSymbolsMapForGrammarAnalysis_5F_element_3F_::GGS_TerminalSymbolsMapForGrammarAnalysis_5F_element_3F_ (void) :
@@ -8846,13 +8846,13 @@ GGS_String GGS_CommaSeparatedExpressionElement_5F_regularExpression::getter_desc
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@CommaSeparatedExpressionElement_regularExpression" ;
+    s = "CommaSeparatedExpressionElement_regularExpression" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @CommaSeparatedExpressionElement_regularExpression?
+//Optional CommaSeparatedExpressionElement_regularExpression?
 //--------------------------------------------------------------------------------------------------
 
 GGS_CommaSeparatedExpressionElement_5F_regularExpression_3F_::GGS_CommaSeparatedExpressionElement_5F_regularExpression_3F_ (void) :
@@ -9015,13 +9015,13 @@ GGS_String GGS_CommaSeparatedExpressionElement_5F_letVarExpClassCast::getter_des
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@CommaSeparatedExpressionElement_letVarExpClassCast" ;
+    s = "CommaSeparatedExpressionElement_letVarExpClassCast" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @CommaSeparatedExpressionElement_letVarExpClassCast?
+//Optional CommaSeparatedExpressionElement_letVarExpClassCast?
 //--------------------------------------------------------------------------------------------------
 
 GGS_CommaSeparatedExpressionElement_5F_letVarExpClassCast_3F_::GGS_CommaSeparatedExpressionElement_5F_letVarExpClassCast_3F_ (void) :
@@ -9184,13 +9184,13 @@ GGS_String GGS_CommaSeparatedExpressionElement_5F_letVarExpEnumCast::getter_desc
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@CommaSeparatedExpressionElement_letVarExpEnumCast" ;
+    s = "CommaSeparatedExpressionElement_letVarExpEnumCast" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @CommaSeparatedExpressionElement_letVarExpEnumCast?
+//Optional CommaSeparatedExpressionElement_letVarExpEnumCast?
 //--------------------------------------------------------------------------------------------------
 
 GGS_CommaSeparatedExpressionElement_5F_letVarExpEnumCast_3F_::GGS_CommaSeparatedExpressionElement_5F_letVarExpEnumCast_3F_ (void) :
@@ -9321,13 +9321,13 @@ GGS_String GGS_CommaSeparatedExpressionElementForGeneration_5F_regular::getter_d
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@CommaSeparatedExpressionElementForGeneration_regular" ;
+    s = "CommaSeparatedExpressionElementForGeneration_regular" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @CommaSeparatedExpressionElementForGeneration_regular?
+//Optional CommaSeparatedExpressionElementForGeneration_regular?
 //--------------------------------------------------------------------------------------------------
 
 GGS_CommaSeparatedExpressionElementForGeneration_5F_regular_3F_::GGS_CommaSeparatedExpressionElementForGeneration_5F_regular_3F_ (void) :
@@ -9482,13 +9482,13 @@ GGS_String GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpClassCas
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@CommaSeparatedExpressionElementForGeneration_letVarExpClassCast" ;
+    s = "CommaSeparatedExpressionElementForGeneration_letVarExpClassCast" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @CommaSeparatedExpressionElementForGeneration_letVarExpClassCast?
+//Optional CommaSeparatedExpressionElementForGeneration_letVarExpClassCast?
 //--------------------------------------------------------------------------------------------------
 
 GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpClassCast_3F_::GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpClassCast_3F_ (void) :
@@ -9643,13 +9643,13 @@ GGS_String GGS_CommaSeparatedExpressionElementForGeneration_5F_optionalExp::gett
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@CommaSeparatedExpressionElementForGeneration_optionalExp" ;
+    s = "CommaSeparatedExpressionElementForGeneration_optionalExp" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @CommaSeparatedExpressionElementForGeneration_optionalExp?
+//Optional CommaSeparatedExpressionElementForGeneration_optionalExp?
 //--------------------------------------------------------------------------------------------------
 
 GGS_CommaSeparatedExpressionElementForGeneration_5F_optionalExp_3F_::GGS_CommaSeparatedExpressionElementForGeneration_5F_optionalExp_3F_ (void) :
@@ -9828,13 +9828,13 @@ GGS_String GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpEnumCast
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@CommaSeparatedExpressionElementForGeneration_letVarExpEnumCast" ;
+    s = "CommaSeparatedExpressionElementForGeneration_letVarExpEnumCast" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @CommaSeparatedExpressionElementForGeneration_letVarExpEnumCast?
+//Optional CommaSeparatedExpressionElementForGeneration_letVarExpEnumCast?
 //--------------------------------------------------------------------------------------------------
 
 GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpEnumCast_3F_::GGS_CommaSeparatedExpressionElementForGeneration_5F_letVarExpEnumCast_3F_ (void) :
@@ -9973,13 +9973,13 @@ GGS_String GGS_EquatableExtensionMap_5F_element::getter_description (UNUSED_LOCA
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@EquatableExtensionMap_element" ;
+    s = "EquatableExtensionMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @EquatableExtensionMap_element?
+//Optional EquatableExtensionMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_EquatableExtensionMap_5F_element_3F_::GGS_EquatableExtensionMap_5F_element_3F_ (void) :
@@ -10110,13 +10110,13 @@ GGS_String GGS_AccessControlAST_5F_fileprivateAccess::getter_description (UNUSED
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@AccessControlAST_fileprivateAccess" ;
+    s = "AccessControlAST_fileprivateAccess" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @AccessControlAST_fileprivateAccess?
+//Optional AccessControlAST_fileprivateAccess?
 //--------------------------------------------------------------------------------------------------
 
 GGS_AccessControlAST_5F_fileprivateAccess_3F_::GGS_AccessControlAST_5F_fileprivateAccess_3F_ (void) :
@@ -10247,13 +10247,13 @@ GGS_String GGS_AccessControlAST_5F_fileprivateSetAccess::getter_description (UNU
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@AccessControlAST_fileprivateSetAccess" ;
+    s = "AccessControlAST_fileprivateSetAccess" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @AccessControlAST_fileprivateSetAccess?
+//Optional AccessControlAST_fileprivateSetAccess?
 //--------------------------------------------------------------------------------------------------
 
 GGS_AccessControlAST_5F_fileprivateSetAccess_3F_::GGS_AccessControlAST_5F_fileprivateSetAccess_3F_ (void) :
@@ -10384,13 +10384,13 @@ GGS_String GGS_AccessControl_5F_protectedAccess::getter_description (UNUSED_LOCA
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@AccessControl_protectedAccess" ;
+    s = "AccessControl_protectedAccess" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @AccessControl_protectedAccess?
+//Optional AccessControl_protectedAccess?
 //--------------------------------------------------------------------------------------------------
 
 GGS_AccessControl_5F_protectedAccess_3F_::GGS_AccessControl_5F_protectedAccess_3F_ (void) :
@@ -10521,13 +10521,13 @@ GGS_String GGS_AccessControl_5F_protectedSetAccess::getter_description (UNUSED_L
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@AccessControl_protectedSetAccess" ;
+    s = "AccessControl_protectedSetAccess" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @AccessControl_protectedSetAccess?
+//Optional AccessControl_protectedSetAccess?
 //--------------------------------------------------------------------------------------------------
 
 GGS_AccessControl_5F_protectedSetAccess_3F_::GGS_AccessControl_5F_protectedSetAccess_3F_ (void) :
@@ -10658,13 +10658,13 @@ GGS_String GGS_AccessControl_5F_privateAccess::getter_description (UNUSED_LOCATI
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@AccessControl_privateAccess" ;
+    s = "AccessControl_privateAccess" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @AccessControl_privateAccess?
+//Optional AccessControl_privateAccess?
 //--------------------------------------------------------------------------------------------------
 
 GGS_AccessControl_5F_privateAccess_3F_::GGS_AccessControl_5F_privateAccess_3F_ (void) :
@@ -10795,13 +10795,13 @@ GGS_String GGS_AccessControl_5F_privateSetAccess::getter_description (UNUSED_LOC
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@AccessControl_privateSetAccess" ;
+    s = "AccessControl_privateSetAccess" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @AccessControl_privateSetAccess?
+//Optional AccessControl_privateSetAccess?
 //--------------------------------------------------------------------------------------------------
 
 GGS_AccessControl_5F_privateSetAccess_3F_::GGS_AccessControl_5F_privateSetAccess_3F_ (void) :
@@ -10932,13 +10932,13 @@ GGS_String GGS_AccessControl_5F_fileprivateAccess::getter_description (UNUSED_LO
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@AccessControl_fileprivateAccess" ;
+    s = "AccessControl_fileprivateAccess" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @AccessControl_fileprivateAccess?
+//Optional AccessControl_fileprivateAccess?
 //--------------------------------------------------------------------------------------------------
 
 GGS_AccessControl_5F_fileprivateAccess_3F_::GGS_AccessControl_5F_fileprivateAccess_3F_ (void) :
@@ -11069,13 +11069,13 @@ GGS_String GGS_AccessControl_5F_fileprivateSetAccess::getter_description (UNUSED
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@AccessControl_fileprivateSetAccess" ;
+    s = "AccessControl_fileprivateSetAccess" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @AccessControl_fileprivateSetAccess?
+//Optional AccessControl_fileprivateSetAccess?
 //--------------------------------------------------------------------------------------------------
 
 GGS_AccessControl_5F_fileprivateSetAccess_3F_::GGS_AccessControl_5F_fileprivateSetAccess_3F_ (void) :
@@ -11214,13 +11214,13 @@ GGS_String GGS_PropertyIndexMap_5F_element::getter_description (UNUSED_LOCATION_
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@PropertyIndexMap_element" ;
+    s = "PropertyIndexMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @PropertyIndexMap_element?
+//Optional PropertyIndexMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_PropertyIndexMap_5F_element_3F_::GGS_PropertyIndexMap_5F_element_3F_ (void) :
@@ -11375,13 +11375,13 @@ GGS_String GGS_NonterminalLabelMap_5F_element::getter_description (UNUSED_LOCATI
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@NonterminalLabelMap_element" ;
+    s = "NonterminalLabelMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @NonterminalLabelMap_element?
+//Optional NonterminalLabelMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_NonterminalLabelMap_5F_element_3F_::GGS_NonterminalLabelMap_5F_element_3F_ (void) :
@@ -11520,13 +11520,13 @@ GGS_String GGS_NonterminalMap_5F_element::getter_description (UNUSED_LOCATION_AR
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@NonterminalMap_element" ;
+    s = "NonterminalMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @NonterminalMap_element?
+//Optional NonterminalMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_NonterminalMap_5F_element_3F_::GGS_NonterminalMap_5F_element_3F_ (void) :
@@ -11667,13 +11667,13 @@ GGS_String GGS_PropertyInCollectionInitializationAST_5F_some::getter_description
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@PropertyInCollectionInitializationAST_some" ;
+    s = "PropertyInCollectionInitializationAST_some" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @PropertyInCollectionInitializationAST_some?
+//Optional PropertyInCollectionInitializationAST_some?
 //--------------------------------------------------------------------------------------------------
 
 GGS_PropertyInCollectionInitializationAST_5F_some_3F_::GGS_PropertyInCollectionInitializationAST_5F_some_3F_ (void) :
@@ -11821,13 +11821,13 @@ GGS_String GGS_InsertMethodMap_5F_element::getter_description (UNUSED_LOCATION_A
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@InsertMethodMap_element" ;
+    s = "InsertMethodMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @InsertMethodMap_element?
+//Optional InsertMethodMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_InsertMethodMap_5F_element_3F_::GGS_InsertMethodMap_5F_element_3F_ (void) :
@@ -11958,13 +11958,13 @@ GGS_String GGS_SearchMethodMap_5F_element::getter_description (UNUSED_LOCATION_A
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@SearchMethodMap_element" ;
+    s = "SearchMethodMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @SearchMethodMap_element?
+//Optional SearchMethodMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_SearchMethodMap_5F_element_3F_::GGS_SearchMethodMap_5F_element_3F_ (void) :
@@ -12135,13 +12135,13 @@ GGS_String GGS_FilewrapperMap_5F_element::getter_description (UNUSED_LOCATION_AR
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@FilewrapperMap_element" ;
+    s = "FilewrapperMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @FilewrapperMap_element?
+//Optional FilewrapperMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_FilewrapperMap_5F_element_3F_::GGS_FilewrapperMap_5F_element_3F_ (void) :
@@ -12272,13 +12272,13 @@ GGS_String GGS_WrapperExtensionMap_5F_element::getter_description (UNUSED_LOCATI
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@WrapperExtensionMap_element" ;
+    s = "WrapperExtensionMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @WrapperExtensionMap_element?
+//Optional WrapperExtensionMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_WrapperExtensionMap_5F_element_3F_::GGS_WrapperExtensionMap_5F_element_3F_ (void) :
@@ -12441,13 +12441,13 @@ GGS_String GGS_WrapperFileMap_5F_element::getter_description (UNUSED_LOCATION_AR
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@WrapperFileMap_element" ;
+    s = "WrapperFileMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @WrapperFileMap_element?
+//Optional WrapperFileMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_WrapperFileMap_5F_element_3F_::GGS_WrapperFileMap_5F_element_3F_ (void) :
@@ -12602,13 +12602,13 @@ GGS_String GGS_WrapperDirectoryMap_5F_element::getter_description (UNUSED_LOCATI
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@WrapperDirectoryMap_element" ;
+    s = "WrapperDirectoryMap_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @WrapperDirectoryMap_element?
+//Optional WrapperDirectoryMap_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_WrapperDirectoryMap_5F_element_3F_::GGS_WrapperDirectoryMap_5F_element_3F_ (void) :
@@ -12680,7 +12680,7 @@ GGS_String GGS_WrapperDirectoryMap_5F_element_3F_::getter_description (UNUSED_LO
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @[LocatedString]?
+//Optional [LocatedString]?
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_LocatedString_5D__3F_::GGS__5B_LocatedString_5D__3F_ (void) :
@@ -12752,7 +12752,7 @@ GGS_String GGS__5B_LocatedString_5D__3F_::getter_description (UNUSED_LOCATION_AR
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @[UnifiedTypeMapEntry]?
+//Optional [UnifiedTypeMapEntry]?
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_UnifiedTypeMapEntry_5D__3F_::GGS__5B_UnifiedTypeMapEntry_5D__3F_ (void) :
@@ -12883,13 +12883,13 @@ GGS_String GGS_ExtensionMethodMapForGlobalCheckings_5F_element::getter_descripti
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ExtensionMethodMapForGlobalCheckings_element" ;
+    s = "ExtensionMethodMapForGlobalCheckings_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @ExtensionMethodMapForGlobalCheckings_element?
+//Optional ExtensionMethodMapForGlobalCheckings_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_ExtensionMethodMapForGlobalCheckings_5F_element_3F_::GGS_ExtensionMethodMapForGlobalCheckings_5F_element_3F_ (void) :
@@ -13020,13 +13020,13 @@ GGS_String GGS_ExtensionSetterMapForGlobalCheckings_5F_element::getter_descripti
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ExtensionSetterMapForGlobalCheckings_element" ;
+    s = "ExtensionSetterMapForGlobalCheckings_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @ExtensionSetterMapForGlobalCheckings_element?
+//Optional ExtensionSetterMapForGlobalCheckings_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_ExtensionSetterMapForGlobalCheckings_5F_element_3F_::GGS_ExtensionSetterMapForGlobalCheckings_5F_element_3F_ (void) :
@@ -13157,13 +13157,13 @@ GGS_String GGS_ExtensionGetterMapForGlobalCheckings_5F_element::getter_descripti
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ExtensionGetterMapForGlobalCheckings_element" ;
+    s = "ExtensionGetterMapForGlobalCheckings_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @ExtensionGetterMapForGlobalCheckings_element?
+//Optional ExtensionGetterMapForGlobalCheckings_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_ExtensionGetterMapForGlobalCheckings_5F_element_3F_::GGS_ExtensionGetterMapForGlobalCheckings_5F_element_3F_ (void) :
@@ -13302,13 +13302,13 @@ GGS_String GGS_NonterminalSymbolLabelMapForGrammarAnalysis_5F_element::getter_de
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@NonterminalSymbolLabelMapForGrammarAnalysis_element" ;
+    s = "NonterminalSymbolLabelMapForGrammarAnalysis_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @NonterminalSymbolLabelMapForGrammarAnalysis_element?
+//Optional NonterminalSymbolLabelMapForGrammarAnalysis_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_NonterminalSymbolLabelMapForGrammarAnalysis_5F_element_3F_::GGS_NonterminalSymbolLabelMapForGrammarAnalysis_5F_element_3F_ (void) :
@@ -13455,13 +13455,13 @@ GGS_String GGS_NonTerminalSymbolMapForGrammarAnalysis_5F_element::getter_descrip
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@NonTerminalSymbolMapForGrammarAnalysis_element" ;
+    s = "NonTerminalSymbolMapForGrammarAnalysis_element" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Optional @NonTerminalSymbolMapForGrammarAnalysis_element?
+//Optional NonTerminalSymbolMapForGrammarAnalysis_element?
 //--------------------------------------------------------------------------------------------------
 
 GGS_NonTerminalSymbolMapForGrammarAnalysis_5F_element_3F_::GGS_NonTerminalSymbolMapForGrammarAnalysis_5F_element_3F_ (void) :
@@ -13533,7 +13533,7 @@ GGS_String GGS_NonTerminalSymbolMapForGrammarAnalysis_5F_element_3F_::getter_des
 }
 
 //--------------------------------------------------------------------------------------------------
-// @ActualParameterForGeneration reference class
+// ActualParameterForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_ActualParameterForGeneration::objectCompare (const GGS_ActualParameterForGeneration & inOperand) const {
@@ -13584,7 +13584,7 @@ GGS_UnifiedTypeMapEntry GGS_ActualParameterForGeneration::readProperty_mFormalAr
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @ActualParameterForGeneration class
+//Pointer class for ActualParameterForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_ActualParameterForGeneration::cPtr_ActualParameterForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -13604,7 +13604,7 @@ mProperty_mFormalArgumentType () {
 
 
 //--------------------------------------------------------------------------------------------------
-// @SemanticInstructionAST reference class
+// SemanticInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_SemanticInstructionAST::objectCompare (const GGS_SemanticInstructionAST & inOperand) const {
@@ -13643,7 +13643,7 @@ GGS_SyntaxInstructionAST (inSourcePtr) {
   macroNullOrValidSharedObject (inSourcePtr, cPtr_SemanticInstructionAST) ;
 }
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @SemanticInstructionAST class
+//Pointer class for SemanticInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_SemanticInstructionAST::cPtr_SemanticInstructionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -13661,7 +13661,7 @@ cPtr_SyntaxInstructionAST (in_mInstructionLocation, inCompiler COMMA_THERE) {
 
 
 //--------------------------------------------------------------------------------------------------
-// @SuperMethodCallInstructionForGeneration reference class
+// SuperMethodCallInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_SuperMethodCallInstructionForGeneration::objectCompare (const GGS_SuperMethodCallInstructionForGeneration & inOperand) const {
@@ -13787,7 +13787,7 @@ GGS_UnifiedTypeMapEntry GGS_SuperMethodCallInstructionForGeneration::readPropert
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @SuperMethodCallInstructionForGeneration class
+//Pointer class for SuperMethodCallInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_SuperMethodCallInstructionForGeneration::cPtr_SuperMethodCallInstructionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -13830,7 +13830,7 @@ AbstractStrongPtrClass * cPtr_SuperMethodCallInstructionForGeneration::duplicate
 }
 
 //--------------------------------------------------------------------------------------------------
-// @SyntaxSendInstructionAST reference class
+// SyntaxSendInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_SyntaxSendInstructionAST::objectCompare (const GGS_SyntaxSendInstructionAST & inOperand) const {
@@ -13899,7 +13899,7 @@ GGS_SemanticExpressionAST GGS_SyntaxSendInstructionAST::readProperty_mExpression
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @SyntaxSendInstructionAST class
+//Pointer class for SyntaxSendInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_SyntaxSendInstructionAST::cPtr_SyntaxSendInstructionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -13928,7 +13928,7 @@ AbstractStrongPtrClass * cPtr_SyntaxSendInstructionAST::duplicate (Compiler * in
 }
 
 //--------------------------------------------------------------------------------------------------
-// @SyntaxSendInstructionForGeneration reference class
+// SyntaxSendInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_SyntaxSendInstructionForGeneration::objectCompare (const GGS_SyntaxSendInstructionForGeneration & inOperand) const {
@@ -13997,7 +13997,7 @@ GGS_SemanticExpressionForGeneration GGS_SyntaxSendInstructionForGeneration::read
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @SyntaxSendInstructionForGeneration class
+//Pointer class for SyntaxSendInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_SyntaxSendInstructionForGeneration::cPtr_SyntaxSendInstructionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -14026,7 +14026,7 @@ AbstractStrongPtrClass * cPtr_SyntaxSendInstructionForGeneration::duplicate (Com
 }
 
 //--------------------------------------------------------------------------------------------------
-// @ErrorInstructionAST reference class
+// ErrorInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_ErrorInstructionAST::objectCompare (const GGS_ErrorInstructionAST & inOperand) const {
@@ -14140,7 +14140,7 @@ GGS__5B_FixitElementAST_5D_ GGS_ErrorInstructionAST::readProperty_mFixitListAST 
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @ErrorInstructionAST class
+//Pointer class for ErrorInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_ErrorInstructionAST::cPtr_ErrorInstructionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -14264,13 +14264,13 @@ GGS_String GGS_FormalParameterSignatureElement::getter_description (UNUSED_LOCAT
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@FormalParameterSignatureElement" ;
+    s = "FormalParameterSignatureElement" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @ProcCallInstructionAST reference class
+// ProcCallInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_ProcCallInstructionAST::objectCompare (const GGS_ProcCallInstructionAST & inOperand) const {
@@ -14354,7 +14354,7 @@ GGS__5B_ActualParameterAST_5D_ GGS_ProcCallInstructionAST::readProperty_mActualP
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @ProcCallInstructionAST class
+//Pointer class for ProcCallInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_ProcCallInstructionAST::cPtr_ProcCallInstructionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -14387,7 +14387,7 @@ AbstractStrongPtrClass * cPtr_ProcCallInstructionAST::duplicate (Compiler * inCo
 }
 
 //--------------------------------------------------------------------------------------------------
-// @SelfDivEqualExpressionInstructionAST reference class
+// SelfDivEqualExpressionInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_SelfDivEqualExpressionInstructionAST::objectCompare (const GGS_SelfDivEqualExpressionInstructionAST & inOperand) const {
@@ -14456,7 +14456,7 @@ GGS_SemanticExpressionAST GGS_SelfDivEqualExpressionInstructionAST::readProperty
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @SelfDivEqualExpressionInstructionAST class
+//Pointer class for SelfDivEqualExpressionInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_SelfDivEqualExpressionInstructionAST::cPtr_SelfDivEqualExpressionInstructionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -14485,7 +14485,7 @@ AbstractStrongPtrClass * cPtr_SelfDivEqualExpressionInstructionAST::duplicate (C
 }
 
 //--------------------------------------------------------------------------------------------------
-// @SelfPlusEqualExpressionInstructionAST reference class
+// SelfPlusEqualExpressionInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_SelfPlusEqualExpressionInstructionAST::objectCompare (const GGS_SelfPlusEqualExpressionInstructionAST & inOperand) const {
@@ -14554,7 +14554,7 @@ GGS_SemanticExpressionAST GGS_SelfPlusEqualExpressionInstructionAST::readPropert
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @SelfPlusEqualExpressionInstructionAST class
+//Pointer class for SelfPlusEqualExpressionInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_SelfPlusEqualExpressionInstructionAST::cPtr_SelfPlusEqualExpressionInstructionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -14583,7 +14583,7 @@ AbstractStrongPtrClass * cPtr_SelfPlusEqualExpressionInstructionAST::duplicate (
 }
 
 //--------------------------------------------------------------------------------------------------
-// @SelfPlusPlusEqualExpressionInstructionAST reference class
+// SelfPlusPlusEqualExpressionInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_SelfPlusPlusEqualExpressionInstructionAST::objectCompare (const GGS_SelfPlusPlusEqualExpressionInstructionAST & inOperand) const {
@@ -14652,7 +14652,7 @@ GGS_SemanticExpressionAST GGS_SelfPlusPlusEqualExpressionInstructionAST::readPro
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @SelfPlusPlusEqualExpressionInstructionAST class
+//Pointer class for SelfPlusPlusEqualExpressionInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_SelfPlusPlusEqualExpressionInstructionAST::cPtr_SelfPlusPlusEqualExpressionInstructionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -14681,7 +14681,7 @@ AbstractStrongPtrClass * cPtr_SelfPlusPlusEqualExpressionInstructionAST::duplica
 }
 
 //--------------------------------------------------------------------------------------------------
-// @SelfMinusEqualExpressionInstructionAST reference class
+// SelfMinusEqualExpressionInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_SelfMinusEqualExpressionInstructionAST::objectCompare (const GGS_SelfMinusEqualExpressionInstructionAST & inOperand) const {
@@ -14750,7 +14750,7 @@ GGS_SemanticExpressionAST GGS_SelfMinusEqualExpressionInstructionAST::readProper
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @SelfMinusEqualExpressionInstructionAST class
+//Pointer class for SelfMinusEqualExpressionInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_SelfMinusEqualExpressionInstructionAST::cPtr_SelfMinusEqualExpressionInstructionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -14779,7 +14779,7 @@ AbstractStrongPtrClass * cPtr_SelfMinusEqualExpressionInstructionAST::duplicate 
 }
 
 //--------------------------------------------------------------------------------------------------
-// @SelfMulEqualExpressionInstructionAST reference class
+// SelfMulEqualExpressionInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_SelfMulEqualExpressionInstructionAST::objectCompare (const GGS_SelfMulEqualExpressionInstructionAST & inOperand) const {
@@ -14848,7 +14848,7 @@ GGS_SemanticExpressionAST GGS_SelfMulEqualExpressionInstructionAST::readProperty
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @SelfMulEqualExpressionInstructionAST class
+//Pointer class for SelfMulEqualExpressionInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_SelfMulEqualExpressionInstructionAST::cPtr_SelfMulEqualExpressionInstructionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -14877,7 +14877,7 @@ AbstractStrongPtrClass * cPtr_SelfMulEqualExpressionInstructionAST::duplicate (C
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Extension Getter @OpAssignmentOperator.features
+//  Extension Getter OpAssignmentOperator.features
 //--------------------------------------------------------------------------------------------------
 
 GGS_TypeFeatures extensionGetter_features (const GGS_OpAssignmentOperator & inObject,
@@ -14931,7 +14931,7 @@ GGS_TypeFeatures extensionGetter_features (const GGS_OpAssignmentOperator & inOb
 
 
 //--------------------------------------------------------------------------------------------------
-// @OpAssignExpressionInstructionAST reference class
+// OpAssignExpressionInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_OpAssignExpressionInstructionAST::objectCompare (const GGS_OpAssignExpressionInstructionAST & inOperand) const {
@@ -15060,7 +15060,7 @@ GGS_SemanticExpressionAST GGS_OpAssignExpressionInstructionAST::readProperty_mEx
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @OpAssignExpressionInstructionAST class
+//Pointer class for OpAssignExpressionInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_OpAssignExpressionInstructionAST::cPtr_OpAssignExpressionInstructionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -15105,7 +15105,7 @@ AbstractStrongPtrClass * cPtr_OpAssignExpressionInstructionAST::duplicate (Compi
 }
 
 //--------------------------------------------------------------------------------------------------
-// @PlusPlusEqualElementInstructionAST reference class
+// PlusPlusEqualElementInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_PlusPlusEqualElementInstructionAST::objectCompare (const GGS_PlusPlusEqualElementInstructionAST & inOperand) const {
@@ -15219,7 +15219,7 @@ GGS_SemanticExpressionAST GGS_PlusPlusEqualElementInstructionAST::readProperty_m
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @PlusPlusEqualElementInstructionAST class
+//Pointer class for PlusPlusEqualElementInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_PlusPlusEqualElementInstructionAST::cPtr_PlusPlusEqualElementInstructionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -15260,7 +15260,7 @@ AbstractStrongPtrClass * cPtr_PlusPlusEqualElementInstructionAST::duplicate (Com
 }
 
 //--------------------------------------------------------------------------------------------------
-// @WarningInstructionAST reference class
+// WarningInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_WarningInstructionAST::objectCompare (const GGS_WarningInstructionAST & inOperand) const {
@@ -15359,7 +15359,7 @@ GGS__5B_FixitElementAST_5D_ GGS_WarningInstructionAST::readProperty_mFixitListAS
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @WarningInstructionAST class
+//Pointer class for WarningInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_WarningInstructionAST::cPtr_WarningInstructionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -15396,7 +15396,7 @@ AbstractStrongPtrClass * cPtr_WarningInstructionAST::duplicate (Compiler * inCom
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Abstract extension proc @AbstractGrammarInstructionSyntaxDirectedTranslationResult.generateCode
+//  Abstract extension proc AbstractGrammarInstructionSyntaxDirectedTranslationResult.generateCode
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_generateCode (cPtr_AbstractGrammarInstructionSyntaxDirectedTranslationResult * inObject,
@@ -15415,7 +15415,7 @@ void callExtensionMethod_generateCode (cPtr_AbstractGrammarInstructionSyntaxDire
 }
 
 //--------------------------------------------------------------------------------------------------
-// @GrammarInFileInstructionAST reference class
+// GrammarInFileInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_GrammarInFileInstructionAST::objectCompare (const GGS_GrammarInFileInstructionAST & inOperand) const {
@@ -15559,7 +15559,7 @@ GGS_AbstractGrammarInstructionSyntaxDirectedTranslationResult GGS_GrammarInFileI
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @GrammarInFileInstructionAST class
+//Pointer class for GrammarInFileInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_GrammarInFileInstructionAST::cPtr_GrammarInFileInstructionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -15608,7 +15608,7 @@ AbstractStrongPtrClass * cPtr_GrammarInFileInstructionAST::duplicate (Compiler *
 }
 
 //--------------------------------------------------------------------------------------------------
-// @GrammarInStringInstructionAST reference class
+// GrammarInStringInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_GrammarInStringInstructionAST::objectCompare (const GGS_GrammarInStringInstructionAST & inOperand) const {
@@ -15782,7 +15782,7 @@ GGS_AbstractGrammarInstructionSyntaxDirectedTranslationResult GGS_GrammarInStrin
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @GrammarInStringInstructionAST class
+//Pointer class for GrammarInStringInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_GrammarInStringInstructionAST::cPtr_GrammarInStringInstructionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -15839,7 +15839,7 @@ AbstractStrongPtrClass * cPtr_GrammarInStringInstructionAST::duplicate (Compiler
 }
 
 //--------------------------------------------------------------------------------------------------
-// @MethodCallInstructionAST reference class
+// MethodCallInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_MethodCallInstructionAST::objectCompare (const GGS_MethodCallInstructionAST & inOperand) const {
@@ -15938,7 +15938,7 @@ GGS__5B_ActualParameterAST_5D_ GGS_MethodCallInstructionAST::readProperty_mActua
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @MethodCallInstructionAST class
+//Pointer class for MethodCallInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_MethodCallInstructionAST::cPtr_MethodCallInstructionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -15975,7 +15975,7 @@ AbstractStrongPtrClass * cPtr_MethodCallInstructionAST::duplicate (Compiler * in
 }
 
 //--------------------------------------------------------------------------------------------------
-// @MethodCallInstructionForGeneration reference class
+// MethodCallInstructionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_MethodCallInstructionForGeneration::objectCompare (const GGS_MethodCallInstructionForGeneration & inOperand) const {
@@ -16146,7 +16146,7 @@ GGS_UnifiedTypeMapEntry GGS_MethodCallInstructionForGeneration::readProperty_mMe
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @MethodCallInstructionForGeneration class
+//Pointer class for MethodCallInstructionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_MethodCallInstructionForGeneration::cPtr_MethodCallInstructionForGeneration (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -16201,7 +16201,7 @@ AbstractStrongPtrClass * cPtr_MethodCallInstructionForGeneration::duplicate (Com
 }
 
 //--------------------------------------------------------------------------------------------------
-// @IfInstructionAST reference class
+// IfInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_IfInstructionAST::objectCompare (const GGS_IfInstructionAST & inOperand) const {
@@ -16330,7 +16330,7 @@ GGS_Location GGS_IfInstructionAST::readProperty_mEndOf_5F_if_5F_instruction (voi
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @IfInstructionAST class
+//Pointer class for IfInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_IfInstructionAST::cPtr_IfInstructionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -16375,7 +16375,7 @@ AbstractStrongPtrClass * cPtr_IfInstructionAST::duplicate (Compiler * inCompiler
 }
 
 //--------------------------------------------------------------------------------------------------
-// @LoopInstructionWithoutVariantAST reference class
+// LoopInstructionWithoutVariantAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_LoopInstructionWithoutVariantAST::objectCompare (const GGS_LoopInstructionWithoutVariantAST & inOperand) const {
@@ -16534,7 +16534,7 @@ GGS_Location GGS_LoopInstructionWithoutVariantAST::readProperty_mEndOfLoopInstru
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @LoopInstructionWithoutVariantAST class
+//Pointer class for LoopInstructionWithoutVariantAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_LoopInstructionWithoutVariantAST::cPtr_LoopInstructionWithoutVariantAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -16654,13 +16654,13 @@ GGS_String GGS_ForInstructionEnumeratedObjectAST::getter_description (UNUSED_LOC
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@ForInstructionEnumeratedObjectAST" ;
+    s = "ForInstructionEnumeratedObjectAST" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Abstract extension proc @AbstractEnumeratedCollectionAST.enterInSemanticContext
+//  Abstract extension proc AbstractEnumeratedCollectionAST.enterInSemanticContext
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_enterInSemanticContext (cPtr_AbstractEnumeratedCollectionAST * inObject,
@@ -16676,7 +16676,7 @@ void callExtensionMethod_enterInSemanticContext (cPtr_AbstractEnumeratedCollecti
 }
 
 //--------------------------------------------------------------------------------------------------
-// @ForInstructionAST reference class
+// ForInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_ForInstructionAST::objectCompare (const GGS_ForInstructionAST & inOperand) const {
@@ -16925,7 +16925,7 @@ GGS_Location GGS_ForInstructionAST::readProperty_mEndOf_5F_foreach_5F_instructio
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @ForInstructionAST class
+//Pointer class for ForInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_ForInstructionAST::cPtr_ForInstructionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -17085,7 +17085,7 @@ GGS_String GGS_SwitchBranchAST::getter_description (UNUSED_LOCATION_ARGS) const 
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@SwitchBranchAST" ;
+    s = "SwitchBranchAST" ;
   }
   return GGS_String (s) ;
 }
@@ -17174,13 +17174,13 @@ GGS_String GGS_SwitchBranchForGeneration::getter_description (UNUSED_LOCATION_AR
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@SwitchBranchForGeneration" ;
+    s = "SwitchBranchForGeneration" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @SwitchInstructionAST reference class
+// SwitchInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_SwitchInstructionAST::objectCompare (const GGS_SwitchInstructionAST & inOperand) const {
@@ -17294,7 +17294,7 @@ GGS_Location GGS_SwitchInstructionAST::readProperty_mEndOf_5F_switch_5F_instruct
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @SwitchInstructionAST class
+//Pointer class for SwitchInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_SwitchInstructionAST::cPtr_SwitchInstructionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -17335,7 +17335,7 @@ AbstractStrongPtrClass * cPtr_SwitchInstructionAST::duplicate (Compiler * inComp
 }
 
 //--------------------------------------------------------------------------------------------------
-// @SetterCallInstructionAST reference class
+// SetterCallInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_SetterCallInstructionAST::objectCompare (const GGS_SetterCallInstructionAST & inOperand) const {
@@ -17464,7 +17464,7 @@ GGS__5B_ActualParameterAST_5D_ GGS_SetterCallInstructionAST::readProperty_mActua
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @SetterCallInstructionAST class
+//Pointer class for SetterCallInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_SetterCallInstructionAST::cPtr_SetterCallInstructionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -17509,7 +17509,7 @@ AbstractStrongPtrClass * cPtr_SetterCallInstructionAST::duplicate (Compiler * in
 }
 
 //--------------------------------------------------------------------------------------------------
-// @SelfSetterCallInstructionAST reference class
+// SelfSetterCallInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_SelfSetterCallInstructionAST::objectCompare (const GGS_SelfSetterCallInstructionAST & inOperand) const {
@@ -17593,7 +17593,7 @@ GGS__5B_ActualParameterAST_5D_ GGS_SelfSetterCallInstructionAST::readProperty_mA
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @SelfSetterCallInstructionAST class
+//Pointer class for SelfSetterCallInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_SelfSetterCallInstructionAST::cPtr_SelfSetterCallInstructionAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -17626,7 +17626,7 @@ AbstractStrongPtrClass * cPtr_SelfSetterCallInstructionAST::duplicate (Compiler 
 }
 
 //--------------------------------------------------------------------------------------------------
-// @LocalVariableOrConstantDeclarationWithAssignmentAST reference class
+// LocalVariableOrConstantDeclarationWithAssignmentAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_LocalVariableOrConstantDeclarationWithAssignmentAST::objectCompare (const GGS_LocalVariableOrConstantDeclarationWithAssignmentAST & inOperand) const {
@@ -17740,7 +17740,7 @@ GGS_SemanticExpressionAST GGS_LocalVariableOrConstantDeclarationWithAssignmentAS
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @LocalVariableOrConstantDeclarationWithAssignmentAST class
+//Pointer class for LocalVariableOrConstantDeclarationWithAssignmentAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_LocalVariableOrConstantDeclarationWithAssignmentAST::cPtr_LocalVariableOrConstantDeclarationWithAssignmentAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :
@@ -17781,7 +17781,7 @@ AbstractStrongPtrClass * cPtr_LocalVariableOrConstantDeclarationWithAssignmentAS
 }
 
 //--------------------------------------------------------------------------------------------------
-// @UndefinedLocalConstantDeclarationAST reference class
+// UndefinedLocalConstantDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
 ComparisonResult GGS_UndefinedLocalConstantDeclarationAST::objectCompare (const GGS_UndefinedLocalConstantDeclarationAST & inOperand) const {
@@ -17865,7 +17865,7 @@ GGS_LocatedString GGS_UndefinedLocalConstantDeclarationAST::readProperty_mConsta
 }
 
 //--------------------------------------------------------------------------------------------------
-//Pointer class for @UndefinedLocalConstantDeclarationAST class
+//Pointer class for UndefinedLocalConstantDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
 cPtr_UndefinedLocalConstantDeclarationAST::cPtr_UndefinedLocalConstantDeclarationAST (Compiler * inCompiler COMMA_LOCATION_ARGS) :

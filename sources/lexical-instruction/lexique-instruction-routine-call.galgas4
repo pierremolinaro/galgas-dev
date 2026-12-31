@@ -114,9 +114,9 @@ final class LexicalAttributeInputOutputArgumentAST : AbstractLexicalRoutineActua
     )
   //--- Type check
     if attributeLexicalType != inLexicalRoutineFormalArgumentType then
-      error self.mAttributeName:"type error, attribute type is @"
+      error self.mAttributeName:"type error, attribute type is "
       + attributeLexicalType.lexicalTypeBaseName
-      + " type, but lexical routine prototype requires @"
+      + " type, but lexical routine prototype requires "
       + inLexicalRoutineFormalArgumentType.lexicalTypeBaseName
       + " type"
       

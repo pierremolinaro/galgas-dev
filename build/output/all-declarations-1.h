@@ -356,7 +356,7 @@ class GGS__5B_SentLexicalAttributeAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TerminalDeclarationAST struct
+// Phase 1: TerminalDeclarationAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TerminalDeclarationAST final {
@@ -633,7 +633,7 @@ class GGS__5B_LexicalMessageDeclarationAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalMessageDeclarationAST struct
+// Phase 1: LexicalMessageDeclarationAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalMessageDeclarationAST final {
@@ -1050,7 +1050,7 @@ class GGS__5B_LexicalListEntryAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalListDeclarationAST struct
+// Phase 1: LexicalListDeclarationAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalListDeclarationAST final {
@@ -1327,7 +1327,7 @@ class GGS__5B_AbstractLexicalRuleAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @AbstractLexicalRuleAST reference class
+// Phase 1: AbstractLexicalRuleAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_AbstractLexicalRuleAST : public AC_GALGAS_reference_class {
@@ -1364,7 +1364,7 @@ class GGS_AbstractLexicalRuleAST : public AC_GALGAS_reference_class {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @AbstractLexicalRuleAST class
+// Phase 2: pointer class for AbstractLexicalRuleAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_AbstractLexicalRuleAST : public AbstractStrongPtrClass {
@@ -1578,7 +1578,7 @@ class GGS__5B_IndexingAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @IndexingAST struct
+// Phase 1: IndexingAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_IndexingAST final {
@@ -1995,7 +1995,7 @@ class GGS__5B_LexicalInstructionAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalRoutineAST struct
+// Phase 1: LexicalRoutineAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalRoutineAST final {
@@ -2066,7 +2066,7 @@ class GGS_LexicalRoutineAST final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalInstructionAST reference class
+// Phase 1: LexicalInstructionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalInstructionAST : public AC_GALGAS_reference_class {
@@ -2103,7 +2103,7 @@ class GGS_LexicalInstructionAST : public AC_GALGAS_reference_class {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @LexicalInstructionAST class
+// Phase 2: pointer class for LexicalInstructionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_LexicalInstructionAST : public AbstractStrongPtrClass {
@@ -2318,7 +2318,7 @@ class GGS__5B_LexicalRoutineOrFunctionFormalInputArgumentAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalRoutineOrFunctionFormalInputArgumentAST reference class
+// Phase 1: LexicalRoutineOrFunctionFormalInputArgumentAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalRoutineOrFunctionFormalInputArgumentAST : public AC_GALGAS_reference_class {
@@ -2355,7 +2355,7 @@ class GGS_LexicalRoutineOrFunctionFormalInputArgumentAST : public AC_GALGAS_refe
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @LexicalRoutineOrFunctionFormalInputArgumentAST class
+// Phase 2: pointer class for LexicalRoutineOrFunctionFormalInputArgumentAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_LexicalRoutineOrFunctionFormalInputArgumentAST : public AbstractStrongPtrClass {
@@ -2395,7 +2395,7 @@ class cPtr_LexicalRoutineOrFunctionFormalInputArgumentAST : public AbstractStron
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SentLexicalAttributeAST struct
+// Phase 1: SentLexicalAttributeAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SentLexicalAttributeAST final {
@@ -2466,7 +2466,7 @@ class GGS_SentLexicalAttributeAST final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalListEntryAST struct
+// Phase 1: LexicalListEntryAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalListEntryAST final {
@@ -2721,7 +2721,7 @@ class GGS__5B_SemanticDeclarationAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SemanticDeclarationAST reference class
+// Phase 1: SemanticDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SemanticDeclarationAST : public AC_GALGAS_reference_class {
@@ -2761,7 +2761,7 @@ class GGS_SemanticDeclarationAST : public AC_GALGAS_reference_class {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @SemanticDeclarationAST class
+// Phase 2: pointer class for SemanticDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_SemanticDeclarationAST : public AbstractStrongPtrClass {
@@ -3022,7 +3022,7 @@ class GGS__5B_LexicalSentValue_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum @LexicalTypeEnum (no associated value)
+//   enum LexicalTypeEnum (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalTypeEnum final {
@@ -3102,7 +3102,7 @@ class GGS_LexicalTypeEnum final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalSentValue struct
+// Phase 1: LexicalSentValue struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalSentValue final {
@@ -3357,7 +3357,7 @@ class GGS__5B_SemanticDeclarationForGeneration_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SemanticDeclarationForGeneration reference class
+// Phase 1: SemanticDeclarationForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SemanticDeclarationForGeneration : public AC_GALGAS_reference_class {
@@ -3397,7 +3397,7 @@ class GGS_SemanticDeclarationForGeneration : public AC_GALGAS_reference_class {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @SemanticDeclarationForGeneration class
+// Phase 2: pointer class for SemanticDeclarationForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_SemanticDeclarationForGeneration : public AbstractStrongPtrClass {
@@ -3640,7 +3640,7 @@ class GGS__5B_TerminalAST_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TerminalAST struct
+// Phase 1: TerminalAST struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TerminalAST final {
@@ -3744,7 +3744,7 @@ class GGS_TerminalAST final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexiqueComponentAST reference class
+// Phase 1: LexiqueComponentAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexiqueComponentAST : public GGS_SemanticDeclarationAST {
@@ -3806,7 +3806,7 @@ class GGS_LexiqueComponentAST : public GGS_SemanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @LexiqueComponentAST class
+// Phase 2: pointer class for LexiqueComponentAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_LexiqueComponentAST : public cPtr_SemanticDeclarationAST {
@@ -3889,7 +3889,7 @@ class cPtr_LexiqueComponentAST : public cPtr_SemanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@LexiqueComponentAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "LexiqueComponentAST" ; }
 
 
 
@@ -3897,7 +3897,7 @@ class cPtr_LexiqueComponentAST : public cPtr_SemanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-//   enum @XcodeProject (no associated value)
+//   enum XcodeProject (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_XcodeProject final {
@@ -3959,7 +3959,7 @@ class GGS_XcodeProject final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SortedLexicalStyle struct
+// Phase 1: SortedLexicalStyle struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SortedLexicalStyle final {
@@ -4324,7 +4324,7 @@ class Lexique_projectComponentScanner : public Lexique {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ProjectBuildOption struct
+// Phase 1: ProjectBuildOption struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ProjectBuildOption final {
@@ -4417,7 +4417,7 @@ class GGS_ProjectBuildOption final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ProjectBuildSource struct
+// Phase 1: ProjectBuildSource struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ProjectBuildSource final {
@@ -4510,7 +4510,7 @@ class GGS_ProjectBuildSource final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LexicalStyleMap_element struct
+// Phase 1: LexicalStyleMap_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LexicalStyleMap_5F_element final {
@@ -4871,7 +4871,7 @@ class GGS__5B_TypedProperty_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum @PropertyInCollectionInitializationAST (with associated values)
+//   enum PropertyInCollectionInitializationAST (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_PropertyInCollectionInitializationAST final {
@@ -4941,7 +4941,7 @@ class GGS_PropertyInCollectionInitializationAST final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TypedProperty struct
+// Phase 1: TypedProperty struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TypedProperty final {
@@ -5218,7 +5218,7 @@ class GGS__5B_EnumerationDescriptor_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @EnumerationDescriptor struct
+// Phase 1: EnumerationDescriptor struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_EnumerationDescriptor final {
@@ -5289,7 +5289,7 @@ class GGS_EnumerationDescriptor final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum @TypeKindEnum (no associated value)
+//   enum TypeKindEnum (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TypeKindEnum final {
@@ -5358,7 +5358,7 @@ class GGS_TypeKindEnum final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ConstantIndexMap map
+// Phase 1: ConstantIndexMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -5708,7 +5708,7 @@ class GGS__5B_AssociatedValueDescriptor_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ConstantIndexMap_element struct
+// Phase 1: ConstantIndexMap_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ConstantIndexMap_5F_element final {
@@ -5855,7 +5855,7 @@ class GGS_ConstantIndexMap_5F_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @PropertyMap map
+// Phase 1: PropertyMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -6037,7 +6037,7 @@ class GGS_PropertyMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum @AccessControl (with associated values)
+//   enum AccessControl (with associated values)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_AccessControl final {
@@ -6140,7 +6140,7 @@ class GGS_AccessControl final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @PropertyMap_element struct
+// Phase 1: PropertyMap_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_PropertyMap_5F_element final {
@@ -6294,7 +6294,7 @@ class GGS_PropertyMap_5F_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @InitializerMap map
+// Phase 1: InitializerMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -6639,7 +6639,7 @@ class GGS__5B_FunctionSignatureElement_5D_ final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @InitializerMap_element struct
+// Phase 1: InitializerMap_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_InitializerMap_5F_element final {
@@ -6782,7 +6782,7 @@ class GGS_InitializerMap_5F_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ClassFunctionMap map
+// Phase 1: ClassFunctionMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -6970,7 +6970,7 @@ class GGS_ClassFunctionMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ClassFunctionMap_element struct
+// Phase 1: ClassFunctionMap_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ClassFunctionMap_5F_element final {
@@ -7124,7 +7124,7 @@ class GGS_ClassFunctionMap_5F_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @GetterMap map
+// Phase 1: GetterMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -7345,7 +7345,7 @@ class GGS_GetterMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum @MethodQualifier (no associated value)
+//   enum MethodQualifier (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_MethodQualifier final {
@@ -7422,7 +7422,7 @@ class GGS_MethodQualifier final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @GetterMap_element struct
+// Phase 1: GetterMap_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_GetterMap_5F_element final {
@@ -7609,7 +7609,7 @@ class GGS_GetterMap_5F_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SetterMap map
+// Phase 1: SetterMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -7808,7 +7808,7 @@ class GGS_SetterMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SetterMap_element struct
+// Phase 1: SetterMap_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SetterMap_5F_element final {
@@ -7973,7 +7973,7 @@ class GGS_SetterMap_5F_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @InstanceMethodMap map
+// Phase 1: InstanceMethodMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -8184,7 +8184,7 @@ class GGS_InstanceMethodMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @InstanceMethodMap_element struct
+// Phase 1: InstanceMethodMap_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_InstanceMethodMap_5F_element final {
@@ -8360,7 +8360,7 @@ class GGS_InstanceMethodMap_5F_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ClassMethodMap map
+// Phase 1: ClassMethodMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -8537,7 +8537,7 @@ class GGS_ClassMethodMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ClassMethodMap_element struct
+// Phase 1: ClassMethodMap_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ClassMethodMap_5F_element final {
@@ -8680,7 +8680,7 @@ class GGS_ClassMethodMap_5F_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ReadSubscriptMap map
+// Phase 1: ReadSubscriptMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -8852,7 +8852,7 @@ class GGS_ReadSubscriptMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ReadSubscriptMap_element struct
+// Phase 1: ReadSubscriptMap_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ReadSubscriptMap_5F_element final {
@@ -8995,7 +8995,7 @@ class GGS_ReadSubscriptMap_5F_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @WriteSubscriptMap map
+// Phase 1: WriteSubscriptMap map
 //--------------------------------------------------------------------------------------------------
 
 template <typename INFO> class GenericMapRoot ;
@@ -9167,7 +9167,7 @@ class GGS_WriteSubscriptMap final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @WriteSubscriptMap_element struct
+// Phase 1: WriteSubscriptMap_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_WriteSubscriptMap_5F_element final {
@@ -9310,7 +9310,7 @@ class GGS_WriteSubscriptMap_5F_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: optionset @TypeFeatures
+// Phase 1: optionset TypeFeatures
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TypeFeatures final {
@@ -9460,7 +9460,7 @@ class GGS_TypeFeatures final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   enum @HeaderKind (no associated value)
+//   enum HeaderKind (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_HeaderKind final {
@@ -9523,7 +9523,7 @@ class GGS_HeaderKind final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @UnifiedTypeDefinition struct
+// Phase 1: UnifiedTypeDefinition struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_UnifiedTypeDefinition final {

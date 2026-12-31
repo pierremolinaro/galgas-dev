@@ -18,7 +18,7 @@
 
 #lexical-style keywordsStyle    : "Keywords"
 #lexical-style attributeStyle   : "Attributes (#...)"
-#lexical-style typeNameStyle    : "Type Names (@...)"
+#lexical-style typeNameStyle    : "Type Names (names beginning with an uppercase letter)"
 #lexical-style delimitersStyle  : "Delimiters"
 #lexical-style argLabelStyle    : "Argument Labels"
 #lexical-style terminalStyle    : "Terminal Symbols"

@@ -54,7 +54,7 @@ final class ArrayTypeDeclarationAST : SemanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func keyRepresentation () ->String {
-    result = "array [@" + self.arrayTypeName + "]"
+    result = "array [" + self.arrayTypeName + "]"
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -67,9 +67,9 @@ final class ArrayTypeDeclarationAST : SemanticDeclarationAST {
                     ?!_ioExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
                     ?!_ioExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
                     ?!_ioExtensionOverrideDefinitionList : [SemanticDeclarationAST]) {
-    let key = LocatedString ("@" + self.arrayTypeName, self.arrayTypeName.location)
+    let key = self.arrayTypeName
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
-    !?ioSemanticTypePrecedenceGraph.noteNode (LocatedString ("@" + self.elementTypeName, self.elementTypeName))
+    !?ioSemanticTypePrecedenceGraph.noteNode (self.elementTypeName)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -464,7 +464,7 @@ private func arrayTypeSpecificImplementation (String type_identifier,
                                               Bool generate_comparison) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
-//#(!"Class for element of '@" + type_identifier + "' array")#
+//#(!"Class for element of '" + type_identifier + "' array")#
 //--------------------------------------------------------------------------------------------------
 
 GGS_#(!type_identifier)#::GGS_#(!type_identifier)# (void) :
@@ -863,7 +863,7 @@ ComparisonResult GGS_#(!type_identifier)#::objectCompare (const GGS_#(!type_iden
 
 #(end)#
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @#(!type_identifier)#
+// Down Enumerator for #(!type_identifier)#
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator_#(!type_identifier)#::DownEnumerator_#(!type_identifier)# (const GGS_#(!type_identifier)# & inOperand) :
@@ -878,7 +878,7 @@ GGS_#(!element_type_identifier)# DownEnumerator_#(!type_identifier)#::current (L
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @#(!type_identifier)#
+// Up Enumerator for #(!type_identifier)#
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator_#(!type_identifier)#::UpEnumerator_#(!type_identifier)# (#(?^)#const GGS_#(!type_identifier)# & inOperand) :

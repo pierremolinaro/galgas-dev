@@ -93,7 +93,7 @@ final class OverridingExtensionMethodAST : SemanticDeclarationAST {
 //--------------------------------------------------------------------------------------------------
 
 override func OverridingExtensionMethodAST.keyRepresentation () -> String {
-  result = "overriding extension proc @" + self.mTypeName + " " + self.mOverridingExtensionMethodName
+  result = "overriding extension proc " + self.mTypeName + " " + self.mOverridingExtensionMethodName
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -160,7 +160,7 @@ override proc OverridingExtensionMethodAST.semanticAnalysis (
   let selfType : UnifiedTypeMapEntry = ioTypeMap.typeMapEntryForLKey (self.mTypeName)
 //--- Check self type is a class
   if not (selfType.definition.typeKind is classType) then
-    error self.mOverridingExtensionMethodName: "cannot declare a extension proc: '@" + selfType.definition.typeName.string + "' is not a class"
+    error self.mOverridingExtensionMethodName: "cannot declare a extension proc: '" + selfType.definition.typeName.string + "' is not a class"
   end
 //--- Find base type name
   var baseTypeName : String = ""
@@ -305,7 +305,7 @@ private func overridingExtensionMethodImplementation (String class_name,
                                                       String method_implementation) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @#(!class_name)#.#(!method_name)#
+//   Overriding extension proc #(!class_name)#.#(!method_name)#
 //--------------------------------------------------------------------------------------------------
 
 #(!method_implementation)#

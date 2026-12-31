@@ -25,7 +25,7 @@ syntax extension galgas4Syntax {
 
   rule <declaration> (?!ioDeclarations : GalgasDeclarationAST) {
     $graph$
-    $@type$ (?let graphTypeName : LocatedString) indexing (graphDefinition)
+    $TypeName$ (?let graphTypeName : LocatedString) indexing (graphDefinition)
     $:$
     <type_definition> (!?ioDeclarations, ?let elementTypeName)
     let arrayTypeName = makeArrayTypeLName (elementTypeName)
@@ -38,7 +38,7 @@ syntax extension galgas4Syntax {
         !isUsefull: false
       )
     end
-  //--- Add [@LocatedString] type, if needed
+  //--- Add [LocatedString] type, if needed
     let lstringArrayTypeName = makeArrayTypeName ("LocatedString")
     if not ioDeclarations.implicitTypeDeclarationSet.contains (lstringArrayTypeName) then
       ioDeclarations.implicitTypeDeclarationSet ++= lstringArrayTypeName
@@ -108,7 +108,7 @@ final class GraphDeclarationAST : SemanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func keyRepresentation () ->String {
-    result = "graph @" + self.mGraphTypeName
+    result = "graph " + self.mGraphTypeName
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -121,12 +121,12 @@ final class GraphDeclarationAST : SemanticDeclarationAST {
     ?!_ioExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
     ?!_ioExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
     ?!_ioExtensionOverrideDefinitionList : [SemanticDeclarationAST]) {
-    let key = LocatedString ("@" + self.mGraphTypeName, self.mGraphTypeName.location)
+    let key = self.mGraphTypeName
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
-    let arrayTypeKey = LocatedString ("@" + self.mAssociatedArrayTypeName, self.mAssociatedArrayTypeName.location)
+    let arrayTypeKey = self.mAssociatedArrayTypeName
     !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: arrayTypeKey)
     let lstringArrayTypeName = makeArrayTypeLName ("LocatedString".nowhere)
-    let lstringArrayTypeKey = LocatedString ("@" + lstringArrayTypeName, lstringArrayTypeName.location)
+    let lstringArrayTypeKey = lstringArrayTypeName
     !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: lstringArrayTypeKey)
   }
 
@@ -149,7 +149,7 @@ final class GraphDeclarationAST : SemanticDeclarationAST {
     !?ioTypeMap.makeEntry (self.mAssociatedArrayTypeName, ?let UnifiedTypeMapEntry associatedArrayType)
   //--- Associated element type Entry
     !?ioTypeMap.makeEntry (self.mAssociatedElementTypeName, ?let UnifiedTypeMapEntry associatedElementType)
-  //--- [@LocatedString] type Entry
+  //--- [LocatedString] type Entry
     !?ioTypeMap.makeEntryFromString (makeArrayTypeLName ("LocatedString".nowhere), ?let UnifiedTypeMapEntry lstringArrayTypeEntry)
   //---
     commonGetterMapForAllTypes (!?ioTypeMap, ?var GetterMap getterMap )
@@ -620,7 +620,7 @@ private func graphTypeHeader1 (String type_name,
   result =
  """
 //--------------------------------------------------------------------------------------------------
-//#(!" Phase 1: @" + type_name + " graph")#
+//#(!" Phase 1: " + type_name + " graph")#
 //--------------------------------------------------------------------------------------------------
 
 class GGS_#(!type_identifier)# final {
@@ -755,7 +755,7 @@ private func graphTypeSpecificImplementation (?String type_identifier,
                                               ?UnifiedTypeMapEntry string_array_type) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
-//#(!"'@" + type_identifier + "' graph")#
+//#(!"'" + type_identifier + "' graph")#
 //--------------------------------------------------------------------------------------------------
 
 class GraphNode_#(!type_identifier)# final {

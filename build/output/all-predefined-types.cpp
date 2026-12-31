@@ -32,7 +32,7 @@ String styleNameForIndex (const uint32_t inStyleIndex) {
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_U_36__34__5D_' array
+//Class for element of '_5B_U_36__34__5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_U_36__34__5D_::GGS__5B_U_36__34__5D_ (void) :
@@ -409,7 +409,7 @@ void GGS__5B_U_36__34__5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_U_36__34__5D_
+// Down Enumerator for _5B_U_36__34__5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_U_36__34__5D_::DownEnumerator__5B_U_36__34__5D_ (const GGS__5B_U_36__34__5D_ & inOperand) :
@@ -424,7 +424,7 @@ GGS_U_36__34_ DownEnumerator__5B_U_36__34__5D_::current (LOCATION_ARGS) const {
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_U_36__34__5D_
+// Up Enumerator for _5B_U_36__34__5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_U_36__34__5D_::UpEnumerator__5B_U_36__34__5D_ (const GGS__5B_U_36__34__5D_ & inOperand) :
@@ -439,7 +439,7 @@ GGS_U_36__34_ UpEnumerator__5B_U_36__34__5D_::current (LOCATION_ARGS) const {
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_StringString_5D_' array
+//Class for element of '_5B_StringString_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_StringString_5D_::GGS__5B_StringString_5D_ (void) :
@@ -816,7 +816,7 @@ void GGS__5B_StringString_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_StringString_5D_
+// Down Enumerator for _5B_StringString_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_StringString_5D_::DownEnumerator__5B_StringString_5D_ (const GGS__5B_StringString_5D_ & inOperand) :
@@ -831,7 +831,7 @@ GGS_StringString DownEnumerator__5B_StringString_5D_::current (LOCATION_ARGS) co
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_StringString_5D_
+// Up Enumerator for _5B_StringString_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_StringString_5D_::UpEnumerator__5B_StringString_5D_ (const GGS__5B_StringString_5D_ & inOperand) :
@@ -846,7 +846,7 @@ GGS_StringString UpEnumerator__5B_StringString_5D_::current (LOCATION_ARGS) cons
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_String_5D_' array
+//Class for element of '_5B_String_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_String_5D_::GGS__5B_String_5D_ (void) :
@@ -1223,7 +1223,7 @@ void GGS__5B_String_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_String_5D_
+// Down Enumerator for _5B_String_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_String_5D_::DownEnumerator__5B_String_5D_ (const GGS__5B_String_5D_ & inOperand) :
@@ -1238,7 +1238,7 @@ GGS_String DownEnumerator__5B_String_5D_::current (LOCATION_ARGS) const {
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_String_5D_
+// Up Enumerator for _5B_String_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_String_5D_::UpEnumerator__5B_String_5D_ (const GGS__5B_String_5D_ & inOperand) :
@@ -1333,13 +1333,13 @@ GGS_String GGS_LocatedString::getter_description (UNUSED_LOCATION_ARGS) const {
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@LocatedString" ;
+    s = "LocatedString" ;
   }
   return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_LocatedString_5D_' array
+//Class for element of '_5B_LocatedString_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_LocatedString_5D_::GGS__5B_LocatedString_5D_ (void) :
@@ -1716,7 +1716,7 @@ void GGS__5B_LocatedString_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_LocatedString_5D_
+// Down Enumerator for _5B_LocatedString_5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_LocatedString_5D_::DownEnumerator__5B_LocatedString_5D_ (const GGS__5B_LocatedString_5D_ & inOperand) :
@@ -1731,7 +1731,7 @@ GGS_LocatedString DownEnumerator__5B_LocatedString_5D_::current (LOCATION_ARGS) 
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_LocatedString_5D_
+// Up Enumerator for _5B_LocatedString_5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_LocatedString_5D_::UpEnumerator__5B_LocatedString_5D_ (const GGS__5B_LocatedString_5D_ & inOperand) :
@@ -1746,7 +1746,7 @@ GGS_LocatedString UpEnumerator__5B_LocatedString_5D_::current (LOCATION_ARGS) co
 }
 
 //--------------------------------------------------------------------------------------------------
-//Class for element of '@_5B_U_33__32__5D_' array
+//Class for element of '_5B_U_33__32__5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_U_33__32__5D_::GGS__5B_U_33__32__5D_ (void) :
@@ -2123,7 +2123,7 @@ void GGS__5B_U_33__32__5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
 
 
 //--------------------------------------------------------------------------------------------------
-// Down Enumerator for @_5B_U_33__32__5D_
+// Down Enumerator for _5B_U_33__32__5D_
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator__5B_U_33__32__5D_::DownEnumerator__5B_U_33__32__5D_ (const GGS__5B_U_33__32__5D_ & inOperand) :
@@ -2138,7 +2138,7 @@ GGS_U_33__32_ DownEnumerator__5B_U_33__32__5D_::current (LOCATION_ARGS) const {
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @_5B_U_33__32__5D_
+// Up Enumerator for _5B_U_33__32__5D_
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator__5B_U_33__32__5D_::UpEnumerator__5B_U_33__32__5D_ (const GGS__5B_U_33__32__5D_ & inOperand) :
@@ -2233,7 +2233,7 @@ GGS_String GGS_LocatedBool::getter_description (UNUSED_LOCATION_ARGS) const {
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@LocatedBool" ;
+    s = "LocatedBool" ;
   }
   return GGS_String (s) ;
 }
@@ -2319,7 +2319,7 @@ GGS_String GGS_LocatedBigInt::getter_description (UNUSED_LOCATION_ARGS) const {
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@LocatedBigInt" ;
+    s = "LocatedBigInt" ;
   }
   return GGS_String (s) ;
 }
@@ -2405,7 +2405,7 @@ GGS_String GGS_LocatedChar::getter_description (UNUSED_LOCATION_ARGS) const {
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@LocatedChar" ;
+    s = "LocatedChar" ;
   }
   return GGS_String (s) ;
 }
@@ -2491,7 +2491,7 @@ GGS_String GGS_LocatedF_36__34_::getter_description (UNUSED_LOCATION_ARGS) const
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@LocatedF64" ;
+    s = "LocatedF64" ;
   }
   return GGS_String (s) ;
 }
@@ -2577,7 +2577,7 @@ GGS_String GGS_LocatedS_33__32_::getter_description (UNUSED_LOCATION_ARGS) const
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@LocatedS32" ;
+    s = "LocatedS32" ;
   }
   return GGS_String (s) ;
 }
@@ -2663,7 +2663,7 @@ GGS_String GGS_LocatedS_36__34_::getter_description (UNUSED_LOCATION_ARGS) const
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@LocatedS64" ;
+    s = "LocatedS64" ;
   }
   return GGS_String (s) ;
 }
@@ -2749,7 +2749,7 @@ GGS_String GGS_LocatedU_33__32_::getter_description (UNUSED_LOCATION_ARGS) const
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@LocatedU32" ;
+    s = "LocatedU32" ;
   }
   return GGS_String (s) ;
 }
@@ -2835,7 +2835,7 @@ GGS_String GGS_LocatedU_36__34_::getter_description (UNUSED_LOCATION_ARGS) const
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@LocatedU64" ;
+    s = "LocatedU64" ;
   }
   return GGS_String (s) ;
 }
@@ -2921,7 +2921,7 @@ GGS_String GGS_Range::getter_description (UNUSED_LOCATION_ARGS) const {
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@Range" ;
+    s = "Range" ;
   }
   return GGS_String (s) ;
 }
@@ -3513,7 +3513,7 @@ GGS_String GGS_BuildOptionInvocationString::class_func_create_5F_project (UNUSED
 
 
 //--------------------------------------------------------------------------------------------------
-//Optional @BigInt?
+//Optional BigInt?
 //--------------------------------------------------------------------------------------------------
 
 GGS_BigInt_3F_::GGS_BigInt_3F_ (void) :
@@ -3682,7 +3682,7 @@ GGS_String GGS_StringString::getter_description (UNUSED_LOCATION_ARGS) const {
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@StringString" ;
+    s = "StringString" ;
   }
   return GGS_String (s) ;
 }

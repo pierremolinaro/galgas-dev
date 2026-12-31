@@ -84,32 +84,32 @@ proc checkUsefulEntities (let inUsefulEntitiesGraph : UsefulEntitiesGraph,
 //--------------------------------------------------------------------------------------------------
 
 func getterNameForUsefulEntitiesGraph (?let String inTypeName, ?let LocatedString inGetterName) -> LocatedString {
-  result = .("func @" + inTypeName + " " + inGetterName, inGetterName.location)
+  result = .("func " + inTypeName + " " + inGetterName, inGetterName.location)
 }
 
 //--------------------------------------------------------------------------------------------------
 
 func setterNameForUsefulEntitiesGraph (?let String inTypeName, ?let LocatedString inSetterName) -> LocatedString {
-  result = .("mutatingproc  @" + inTypeName + " " + inSetterName, inSetterName.location)
+  result = .("mutatingproc " + inTypeName + " " + inSetterName, inSetterName.location)
 }
 
 //--------------------------------------------------------------------------------------------------
 
 func methodNameForUsefulEntitiesGraph (?let String inTypeName, ?let LocatedString inMethodName) -> LocatedString {
-  result = .("proc @" + inTypeName + " " + inMethodName, inMethodName.location)
+  result = .("proc " + inTypeName + " " + inMethodName, inMethodName.location)
 }
 
 //--------------------------------------------------------------------------------------------------
 
 func initializerNameForUsefulEntitiesGraph (?let LocatedString inTypeName,
                                ?let String inParameterSignature) -> LocatedString {
-  result = .("@" + inTypeName + "." + inParameterSignature, inTypeName.location)
+  result = .(inTypeName.string + "." + inParameterSignature, inTypeName.location)
 }
 
 //--------------------------------------------------------------------------------------------------
 
 func equatableNameForUsefulEntitiesGraph (?let LocatedString inTypeName) -> LocatedString {
-  result = .("@" + inTypeName + " equatable", inTypeName.location)
+  result = .(inTypeName.string + " equatable", inTypeName.location)
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -145,7 +145,7 @@ func procedureNameForUsefulEntitiesGraph (?let LocatedString inProcName) -> Loca
 //--------------------------------------------------------------------------------------------------
 
 func typeNameForUsefulEntitiesGraph (?let LocatedString inTypeName) -> LocatedString {
-  result = .("type @" + inTypeName, inTypeName.location)
+  result = .("type " + inTypeName, inTypeName.location)
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -153,11 +153,5 @@ func typeNameForUsefulEntitiesGraph (?let LocatedString inTypeName) -> LocatedSt
 func beforeNameForUsefulEntitiesGraph (?let Location inLocation) -> LocatedString {
   result = .("before", inLocation)
 }
-
-//--------------------------------------------------------------------------------------------------
-
-//func rootRuleNameForUsefulEntitiesGraph (?let @LocatedString inFileExtension) -> @LocatedString {
-//  result = @("rule ." + inFileExtension, inFileExtension)
-//}
 
 //--------------------------------------------------------------------------------------------------

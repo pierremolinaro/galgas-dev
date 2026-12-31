@@ -226,7 +226,7 @@ private proc analyzeInitializerInvocation (let inUsefulnessCallerEntityName : Lo
       if initializerMap.contains (outInitializerName) then
         initializerMap.searchKey (outInitializerName, ?formalSignature, ?hasCompilerArgument: outHasCompilerArgument)
       else
-        var s = "@" + instanciedTypeDefinition.typeName + " ("
+        var s = instanciedTypeDefinition.typeName.string + " ("
         for formalArg in inInvocationArguments
         do
           s += "?"

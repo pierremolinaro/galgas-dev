@@ -256,8 +256,8 @@ final class OutputInputActualParameterAST : ActualParameterAST {
   //--- Check type
     if inFormalArgumentType != parameterType then
       error self.mOutputInputActualParameterName
-      :"the parameter object has the '@" + parameterType.definition.typeName.string
-      + "', it should be the same as the corresponding formal argument: '@"
+      :"the parameter object has the '" + parameterType.definition.typeName.string
+      + "', it should be the same as the corresponding formal argument: '"
       + inFormalArgumentType.definition.typeName.string + "'"
     end
   //--- Check for exclusive access
@@ -424,8 +424,8 @@ final class OutputInputSelfParameterAST : ActualParameterAST {
     //--- Check type
       if inFormalArgumentType != selfAvailable.type then
         error self.mActualSelector
-        :"the parameter object has the '@" + selfAvailable.type.definition.typeName.string
-        + "', it should be the same as the corresponding formal argument: '@"
+        :"the parameter object has the '" + selfAvailable.type.definition.typeName.string
+        + "', it should be the same as the corresponding formal argument: '"
         + inFormalArgumentType.definition.typeName.string + "'"
     end
       ioActualParameterListForGeneration ++= OutputInputActualParameterForGeneration (
@@ -502,8 +502,8 @@ final class InputActualExistingVariableParameterAST : ActualParameterAST {
   //--- Check type
     if inFormalArgumentType != parameterType then
       error self.mInputActualParameterName
-      :"the parameter object has the '@" + parameterType.definition.typeName.string
-      + "', it should be the same as the corresponding formal argument: '@" + inFormalArgumentType.definition.typeName.string + "'"
+      :"the parameter object has the '" + parameterType.definition.typeName.string
+      + "', it should be the same as the corresponding formal argument: '" + inFormalArgumentType.definition.typeName.string + "'"
     end
   //--- Check for exclusive access
     if ioExclusiveVariableSet.contains (self.mInputActualParameterName.string) then
@@ -596,8 +596,8 @@ final class InputActualSelfPropertyParameterAST : ActualParameterAST {
     //--- Check type
       if inFormalArgumentType != parameterType then
         error self.mInputActualSelfPropertyName
-        :"the parameter object has the '@" + parameterType.definition.typeName.string
-        + "', it should be the same as the corresponding formal argument: '@" + inFormalArgumentType.definition.typeName.string + "'"
+        :"the parameter object has the '" + parameterType.definition.typeName.string
+        + "', it should be the same as the corresponding formal argument: '" + inFormalArgumentType.definition.typeName.string + "'"
       end
     //--- Generate actual parameter
       var poisonedVarCppNameList : [StringString] = .()
@@ -683,8 +683,8 @@ final class InputActualSelfParameterAST : ActualParameterAST {
     //--- Check type
       if inFormalArgumentType != selfAvailable.type then
         error self.mSelfLocation
-        :"the parameter object has the '@" + selfAvailable.type.definition.typeName.string
-        + "', it should be the same as the corresponding formal argument: '@"
+        :"the parameter object has the '" + selfAvailable.type.definition.typeName.string
+        + "', it should be the same as the corresponding formal argument: '"
         + inFormalArgumentType.definition.typeName.string + "'"
       end
     //--- Generate actual parameter
@@ -770,8 +770,8 @@ final class InputActualNewVariableParameterAST : ActualParameterAST {
       let parameterType = ioTypeMap.typeMapEntryForLKey (self.mInputOptionalActualTypeName)
       if inFormalArgumentType != parameterType then
         error self.mInputActualParameterName
-        :"the parameter object has the '@" + parameterType.definition.typeName.string
-        + "', it should be the same as the corresponding formal argument: '@"
+        :"the parameter object has the '" + parameterType.definition.typeName.string
+        + "', it should be the same as the corresponding formal argument: '"
         + inFormalArgumentType.definition.typeName.string + "'"
       end
     end
@@ -876,8 +876,8 @@ final class InputActualNewConstantParameterAST : ActualParameterAST {
       let parameterType = ioTypeMap.typeMapEntryForLKey (self.mInputOptionalActualTypeName)
       if inFormalArgumentType != parameterType then
         error self.mInputActualParameterName
-        :"the parameter object has the '@" + parameterType.definition.typeName.string
-        + "', it should be the same as the corresponding formal argument: '@" + inFormalArgumentType.definition.typeName.string + "'"
+        :"the parameter object has the '" + parameterType.definition.typeName.string
+        + "', it should be the same as the corresponding formal argument: '" + inFormalArgumentType.definition.typeName.string + "'"
       end
     end
   //--- Declare local constant

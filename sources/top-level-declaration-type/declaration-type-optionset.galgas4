@@ -25,7 +25,7 @@ syntax extension galgas4Syntax {
 
   rule <declaration> (?!ioDeclarations : GalgasDeclarationAST) {
     $optionset$
-    $@type$ (?let optionSetTypeName : LocatedString) indexing (structDefinition)
+    $TypeName$ (?let optionSetTypeName : LocatedString) indexing (structDefinition)
     let isEquatable : Bool
     select
       isEquatable = false
@@ -93,14 +93,14 @@ final class OptionSetDeclarationAST : SemanticDeclarationAST {
     ?!_ioExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
     ?!_ioExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
     ?!_ioExtensionOverrideDefinitionList : [SemanticDeclarationAST]) {
-    let key = LocatedString ("@" + self.mOptionSetTypeName, self.mOptionSetTypeName.location)
+    let key = self.mOptionSetTypeName
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func keyRepresentation () -> String {
-    result = "optionset @" + self.mOptionSetTypeName
+    result = "optionset " + self.mOptionSetTypeName
   }
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -325,7 +325,7 @@ private func optionSetTypeHeader1 (String type_name,
                                    ?String type_identifier) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
-//#(!" Phase 1: optionset @" + type_name)#
+//#(!" Phase 1: optionset " + type_name)#
 //--------------------------------------------------------------------------------------------------
 
 class GGS_#(!type_identifier)# final {

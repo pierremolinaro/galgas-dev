@@ -81,10 +81,10 @@ final class DictionaryDeclarationAST : SemanticDeclarationAST {
     ?!_ioExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
     ?!_ioExtensionOverrideDefinitionList : [SemanticDeclarationAST]
    ) {
-    let key = LocatedString ("@" + self.dictionaryTypeName, self.dictionaryTypeName.location)
+    let key = self.dictionaryTypeName
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
-    !?ioSemanticTypePrecedenceGraph.noteNode (LocatedString ("@" + self.keyTypeName, self.keyTypeName))
-    !?ioSemanticTypePrecedenceGraph.noteNode (LocatedString ("@" + self.valueTypeName, self.valueTypeName))
+    !?ioSemanticTypePrecedenceGraph.noteNode (self.keyTypeName)
+    !?ioSemanticTypePrecedenceGraph.noteNode (self.valueTypeName)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -254,7 +254,7 @@ final class DictionaryDeclarationAST : SemanticDeclarationAST {
   //--- Check key is comparable
     let keyType = ioTypeMap.typeMapEntryForLKey (self.keyTypeName)
     if not keyType.definition.features.contains (.comparable) then
-      error self.keyTypeName : "the @" + self.keyTypeName + " type is not comparable"
+      error self.keyTypeName : "the " + self.keyTypeName + " type is not comparable"
     end
   //--- Useful entities graph
     let nameForUsefulness = typeNameForUsefulEntitiesGraph (self.dictionaryTypeName)
@@ -365,7 +365,7 @@ private func dictTypeHeader1 (String type_identifier,
                               ?String element_type_identifier) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
-//#(!" Phase 1: @" + type_identifier + " dictionary")#
+//#(!" Phase 1: " + type_identifier + " dictionary")#
 //--------------------------------------------------------------------------------------------------
 
 class Node_#(!type_identifier)# final {
@@ -626,7 +626,7 @@ void GGS_#(!type_identifier)#::setter_remove (#(?^)#GGS_#(!key_type_identifier)#
 }
 
 //--------------------------------------------------------------------------------------------------
-// Up Enumerator for @#(!type_identifier)#
+// Up Enumerator for #(!type_identifier)#
 //--------------------------------------------------------------------------------------------------
 
 UpEnumerator_#(!type_identifier)#::UpEnumerator_#(!type_identifier)# (const GGS_#(!type_identifier)# & inOperand) :
@@ -645,7 +645,7 @@ GGS_#(!entry.mEnumeratedType.identifierRepresentation)# UpEnumerator_#(!type_ide
 #(
   end
 )#//--------------------------------------------------------------------------------------------------
-// Down Enumerator for @#(!type_identifier)#
+// Down Enumerator for #(!type_identifier)#
 //--------------------------------------------------------------------------------------------------
 
 DownEnumerator_#(!type_identifier)#::DownEnumerator_#(!type_identifier)# (const GGS_#(!type_identifier)# & inOperand) :

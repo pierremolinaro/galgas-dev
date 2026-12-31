@@ -65,7 +65,7 @@ final class GetterCallExpressionAST : SemanticExpressionAST {
     //--- Analysis arguments
       if self.mActualArgumentList.count != aGetter.mArgumentTypeList.count then
         error self.mGetterName
-        : "calling the '" + self.mGetterName + "' func of '@" + receiverType.definition.typeName.string + "' requires "
+        : "calling the '" + self.mGetterName + "' func of '" + receiverType.definition.typeName.string + "' requires "
         + aGetter.mArgumentTypeList.count + " parameter(s), while this call has "
         + self.mActualArgumentList.count + " parameter(s)" spoil outExpression
       else
@@ -134,7 +134,7 @@ final class GetterCallExpressionAST : SemanticExpressionAST {
         end
         if matchingReaderCount == 0 then
           error self.mGetterName
-          : "the '@"+ receiverType.definition.typeName.string + "' struct type does not define the '" + self.mGetterName.string
+          : "the '"+ receiverType.definition.typeName.string + "' struct type does not define the '" + self.mGetterName.string
           + "' func, and none of its fields defines it"
           spoil getterFormalArgumentTypeList, hasCompilerArgument, returnedType, kind
         elsif matchingReaderCount > 1 then
@@ -144,14 +144,14 @@ final class GetterCallExpressionAST : SemanticExpressionAST {
             between s += ", "
           end
           error self.mGetterName
-          : "the '@"+ receiverType.definition.typeName.string + "' struct type does not define the '" + self.mGetterName.string
+          : "the '"+ receiverType.definition.typeName.string + "' struct type does not define the '" + self.mGetterName.string
           + "' func, and several of its fields defines it:" + s + " (exactly one field should define it)"
           spoil getterFormalArgumentTypeList, hasCompilerArgument, returnedType, kind
         end
       //--- Analysis arguments
         if self.mActualArgumentList.count != getterFormalArgumentTypeList.count then
           error self.mGetterName
-          : "calling the '" + self.mGetterName + "' func of '@" + receiverType.definition.typeName.string + "' requires "
+          : "calling the '" + self.mGetterName + "' func of '" + receiverType.definition.typeName.string + "' requires "
           + getterFormalArgumentTypeList.count.string + " parameter(s), while this call has "
           + self.mActualArgumentList.count.string + " parameter(s)" spoil outExpression
         else
@@ -186,11 +186,11 @@ final class GetterCallExpressionAST : SemanticExpressionAST {
         end
       elsif receiverType.definition.getterMap.count == 0 then
         error self.mGetterName
-        : "the '@"+ receiverType.definition.typeName.string + "' type does not define any func"
+        : "the '"+ receiverType.definition.typeName.string + "' type does not define any func"
         spoil outExpression
       else
         error self.mGetterName
-        : "the '@"+ receiverType.definition.typeName.string + "' type does not define the '" + self.mGetterName + "' func "
+        : "the '"+ receiverType.definition.typeName.string + "' type does not define the '" + self.mGetterName + "' func "
         spoil outExpression
         fixit #replaceBy receiverType.definition.getterMap.keyList
       end

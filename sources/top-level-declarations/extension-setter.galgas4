@@ -93,7 +93,7 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 override func ExtensionSetterAST.keyRepresentation () -> String {
-  result = "extension mutating proc @" + self.mTypeName + " " + self.mExtensionSetterName
+  result = "extension mutating proc " + self.mTypeName + " " + self.mExtensionSetterName
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -109,11 +109,11 @@ override proc ExtensionSetterAST.enterDeclarationInGraph (
   ?!ioExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
   ?!_ioExtensionOverrideDefinitionList : [SemanticDeclarationAST]) {
   let key = LocatedString (
-    "extension mutating proc @" + self.mTypeName + " " + self.mExtensionSetterName,
+    "extension mutating proc " + self.mTypeName + " " + self.mExtensionSetterName,
     self.mExtensionSetterName.location
   )
   !?ioSemanticTypePrecedenceGraph.addNode (key, self)
-  !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: .("@" + self.mTypeName, self.mTypeName.location))
+  !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: self.mTypeName)
 //---
   if not ioExtensionSetterMapForBuildingContext.contains (self.mTypeName.string) then
     !?ioExtensionSetterMapForBuildingContext.insertKey
@@ -127,12 +127,6 @@ override proc ExtensionSetterAST.enterDeclarationInGraph (
     self.mExtensionSetterFormalParameterList
   )
   !?ioExtensionSetterMapForBuildingContext.replaceKey (!with: entry)
-//  with %aliasOf ioExtensionSetterMapForBuildingContext [!searchKey: self.mTypeName] do
-//    !?mExtensionSetterMapForType insertKey
-//      !self.mExtensionSetterName
-//      !self.mExtensionSetterFormalParameterList
-//    ]
-//  end
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -303,7 +297,7 @@ private func extensionSetterAsFunctionDeclaration (String type_name,
                                                    [FormalParameterForGeneration] formal_argument_list) -> String {
   result = """
 //--------------------------------------------------------------------------------------------------
-//   Extension mutating proc @#(!type_name)#.#(!modifier_name)#
+//   Extension mutating proc #(!type_name)#.#(!modifier_name)#
 //--------------------------------------------------------------------------------------------------
 
 void extensionSetter_#(!modifier_name.identifierRepresentation)# (#(?^)#class GGS_#(!type_name.identifierRepresentation)# & ioObject#(

@@ -214,8 +214,8 @@ proc analyzeErrorOrWarningInstruction (let inUsefulnessCallerEntityName : Locate
        && (expression.mResultType != inAnalysisContext.predefinedTypes.mLStringArrayType)
        && (expression.mResultType != inAnalysisContext.predefinedTypes.mStringSetType)
        && (expression.mResultType != inAnalysisContext.predefinedTypes.mStringType) then
-        error errorLocation : "expression type is @" + expression.mResultType.definition.typeName.string
-         + ", it should be an @String, @StringSet, [@String] or [@LocatedString]"
+        error errorLocation : "expression type is " + expression.mResultType.definition.typeName.string
+         + ", it should be an String, StringSet, [String] or [LocatedString]"
         
       end
       outFixitListForGeneration ++= .fixItReplace (!exp:expression)
@@ -233,8 +233,8 @@ proc analyzeErrorOrWarningInstruction (let inUsefulnessCallerEntityName : Locate
        && (expression.mResultType != inAnalysisContext.predefinedTypes.mLStringArrayType)
        && (expression.mResultType != inAnalysisContext.predefinedTypes.mStringSetType)
        && (expression.mResultType != inAnalysisContext.predefinedTypes.mStringType) then
-        error errorLocation : "expression type is @" + expression.mResultType.definition.typeName.string
-         + ", it should be an @String, @StringSet, [@String] or [@LocatedString]"
+        error errorLocation : "expression type is " + expression.mResultType.definition.typeName.string
+         + ", it should be an String, StringSet, [String] or [LocatedString]"
         
       end
       outFixitListForGeneration ++= .fixItInsertBefore (!exp:expression)
@@ -252,18 +252,18 @@ proc analyzeErrorOrWarningInstruction (let inUsefulnessCallerEntityName : Locate
        && (expression.mResultType != inAnalysisContext.predefinedTypes.mLStringArrayType)
        && (expression.mResultType != inAnalysisContext.predefinedTypes.mStringSetType)
        && (expression.mResultType != inAnalysisContext.predefinedTypes.mStringType) then
-        error errorLocation : "expression type is @" + expression.mResultType.definition.typeName.string
-         + ", it should be an @String, @StringSet, [@String] or [@LocatedString]"
+        error errorLocation : "expression type is " + expression.mResultType.definition.typeName.string
+         + ", it should be an String, StringSet, [String] or [LocatedString]"
         
       end
       outFixitListForGeneration ++= .fixItInsertAfter (!exp:expression)
     end
   end
-//--- Check message expression type is @String
+//--- Check message expression type is String
   if outMessageExpression.mResultType != inAnalysisContext.predefinedTypes.mStringType then
     error inErrorLocation
-    :"the " + inErrorOrWarningString + " message expression type is '@" + outMessageExpression.mResultType.definition.typeName.string
-     + "'; it should be of the '@String' type"
+    :"the " + inErrorOrWarningString + " message expression type is '" + outMessageExpression.mResultType.definition.typeName.string
+     + "'; it should be of the 'String' type"
     
   end
 }

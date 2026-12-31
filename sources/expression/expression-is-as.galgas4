@@ -31,7 +31,7 @@ syntax extension galgas4Syntax {
       let endOfReceiverExpression = Location.here
       $is$
       select
-        $@type$ (?let typeName)
+        $TypeName$ (?let typeName)
         outExpression = IsInstanceOfClassInExpressionAST (
           outExpression,
           endOfReceiverExpression,
@@ -52,7 +52,7 @@ syntax extension galgas4Syntax {
         error .here : "no separator allowed between 'as' and '!'"
       end
       $!$
-      $@type$ (?let typeName)
+      $TypeName$ (?let typeName)
       outExpression = AsClassCastingInExpressionAST (
         outExpression,
         endOfReceiverExpression,
@@ -66,7 +66,7 @@ syntax extension galgas4Syntax {
 }
 
 //--------------------------------------------------------------------------------------------------
-//!   @asClassCastingInExpressionAST
+//!   asClassCastingInExpressionAST
 //--------------------------------------------------------------------------------------------------
 
 final class AsClassCastingInExpressionAST : SemanticExpressionAST {
@@ -113,12 +113,12 @@ final class AsClassCastingInExpressionAST : SemanticExpressionAST {
       end
       if not found then
         error self.mTypeName
-        :"the '@" + self.mTypeName + "' is not a descendant of the '@"
+        :"the '" + self.mTypeName + "' is not a descendant of the '"
         + expression.mResultType.definition.typeName.string + "' type of the cast expression"
       end
     else
       error expression.mLocation:
-        "cast expression should be a class instance: it is an @"
+        "cast expression should be a class instance: it is an "
        + expression.mResultType.definition.typeName.string + " instance"
     end
   //--- Generate expression
@@ -136,7 +136,7 @@ final class AsClassCastingInExpressionAST : SemanticExpressionAST {
 }
 
 //--------------------------------------------------------------------------------------------------
-//!   @isInstanceOfClassInExpressionAST
+//!   isInstanceOfClassInExpressionAST
 //--------------------------------------------------------------------------------------------------
 
 final class IsInstanceOfClassInExpressionAST : SemanticExpressionAST {
@@ -182,10 +182,10 @@ final class IsInstanceOfClassInExpressionAST : SemanticExpressionAST {
       end
       if not found then
         error self.mTypeName
-        :"the '@" + self.mTypeName + "' is not a descendant of the '@" + expression.mResultType.definition.typeName.string + "' type of the cast expression"
+        :"the '" + self.mTypeName + "' is not a descendant of the '" + expression.mResultType.definition.typeName.string + "' type of the cast expression"
       end
     else
-      error expression.mLocation: "expression should be a class instance: it is an @"
+      error expression.mLocation: "expression should be a class instance: it is an "
        + expression.mResultType.definition.typeName.string + " instance"
     end
   //--- Generate expression
@@ -202,7 +202,7 @@ final class IsInstanceOfClassInExpressionAST : SemanticExpressionAST {
 }
 
 //--------------------------------------------------------------------------------------------------
-//!   @isInstanceOfEnumInExpressionAST
+//!   isInstanceOfEnumInExpressionAST
 //--------------------------------------------------------------------------------------------------
 
 final class IsInstanceOfEnumInExpressionAST : SemanticExpressionAST {
@@ -240,7 +240,7 @@ final class IsInstanceOfEnumInExpressionAST : SemanticExpressionAST {
       let enumConstantMap = expression.mResultType.definition.enumConstantMap
     //--- Check named constant is defined by this enum
       if not enumConstantMap.contains (self.mEnumConstantName.string) then
-        var s = "the @" + expression.mResultType.typeName + " enumeration type does not define the '"
+        var s = "the " + expression.mResultType.typeName + " enumeration type does not define the '"
         + self.mEnumConstantName + "' constant ; defined constants:"
         for (lkey, _, _) in enumConstantMap do
           s += "\n  - " + lkey
@@ -256,7 +256,7 @@ final class IsInstanceOfEnumInExpressionAST : SemanticExpressionAST {
       self.mEnumConstantName.string
     )
     else
-      error expression.mLocation: "expression should be an enum instance: it is an @"
+      error expression.mLocation: "expression should be an enum instance: it is an "
        + expression.mResultType.definition.typeName.string + " instance"
       spoil outExpression
     end
@@ -369,7 +369,7 @@ final class AsClassCastingInExpressionForGeneration : SemanticExpressionForGener
       + receiverExpression + ".ptr () ;\n"
       + "}else{\n"
     !?ioGeneratedCode.incIndentation (2)
-    ioGeneratedCode += gCompilerCppName + "->castError (\"@"
+    ioGeneratedCode += gCompilerCppName + "->castError (\""
       + self.mTypeName.identifierRepresentation
       + "\", " + receiverExpression + ".ptr ()->internalDescription ()"
       + self.mLocation.commaSourceFile + ") ;\n"

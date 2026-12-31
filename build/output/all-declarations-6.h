@@ -10,7 +10,7 @@
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @InitializerCallForGeneration reference class
+// Phase 1: InitializerCallForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_InitializerCallForGeneration : public GGS_SemanticExpressionForGeneration {
@@ -58,7 +58,7 @@ class GGS_InitializerCallForGeneration : public GGS_SemanticExpressionForGenerat
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @InitializerCallForGeneration class
+// Phase 2: pointer class for InitializerCallForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_InitializerCallForGeneration : public cPtr_SemanticExpressionForGeneration {
@@ -103,7 +103,7 @@ class cPtr_InitializerCallForGeneration : public cPtr_SemanticExpressionForGener
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@InitializerCallForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "InitializerCallForGeneration" ; }
 
 
 
@@ -111,7 +111,7 @@ class cPtr_InitializerCallForGeneration : public cPtr_SemanticExpressionForGener
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @MultiplicationExpressionAST reference class
+// Phase 1: MultiplicationExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_MultiplicationExpressionAST : public GGS_SemanticExpressionAST {
@@ -157,7 +157,7 @@ class GGS_MultiplicationExpressionAST : public GGS_SemanticExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @MultiplicationExpressionAST class
+// Phase 2: pointer class for MultiplicationExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_MultiplicationExpressionAST : public cPtr_SemanticExpressionAST {
@@ -204,7 +204,7 @@ class cPtr_MultiplicationExpressionAST : public cPtr_SemanticExpressionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@MultiplicationExpressionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "MultiplicationExpressionAST" ; }
 
 
 
@@ -212,7 +212,7 @@ class cPtr_MultiplicationExpressionAST : public cPtr_SemanticExpressionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @MultiplicationExpressionNoOverflowAST reference class
+// Phase 1: MultiplicationExpressionNoOverflowAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_MultiplicationExpressionNoOverflowAST : public GGS_SemanticExpressionAST {
@@ -258,7 +258,7 @@ class GGS_MultiplicationExpressionNoOverflowAST : public GGS_SemanticExpressionA
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @MultiplicationExpressionNoOverflowAST class
+// Phase 2: pointer class for MultiplicationExpressionNoOverflowAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_MultiplicationExpressionNoOverflowAST : public cPtr_SemanticExpressionAST {
@@ -305,7 +305,7 @@ class cPtr_MultiplicationExpressionNoOverflowAST : public cPtr_SemanticExpressio
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@MultiplicationExpressionNoOverflowAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "MultiplicationExpressionNoOverflowAST" ; }
 
 
 
@@ -313,7 +313,7 @@ class cPtr_MultiplicationExpressionNoOverflowAST : public cPtr_SemanticExpressio
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @DivisionExpressionAST reference class
+// Phase 1: DivisionExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_DivisionExpressionAST : public GGS_SemanticExpressionAST {
@@ -359,7 +359,7 @@ class GGS_DivisionExpressionAST : public GGS_SemanticExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @DivisionExpressionAST class
+// Phase 2: pointer class for DivisionExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_DivisionExpressionAST : public cPtr_SemanticExpressionAST {
@@ -406,7 +406,7 @@ class cPtr_DivisionExpressionAST : public cPtr_SemanticExpressionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@DivisionExpressionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "DivisionExpressionAST" ; }
 
 
 
@@ -414,7 +414,7 @@ class cPtr_DivisionExpressionAST : public cPtr_SemanticExpressionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @DivisionExpressionNoOverflowAST reference class
+// Phase 1: DivisionExpressionNoOverflowAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_DivisionExpressionNoOverflowAST : public GGS_SemanticExpressionAST {
@@ -460,7 +460,7 @@ class GGS_DivisionExpressionNoOverflowAST : public GGS_SemanticExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @DivisionExpressionNoOverflowAST class
+// Phase 2: pointer class for DivisionExpressionNoOverflowAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_DivisionExpressionNoOverflowAST : public cPtr_SemanticExpressionAST {
@@ -507,7 +507,7 @@ class cPtr_DivisionExpressionNoOverflowAST : public cPtr_SemanticExpressionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@DivisionExpressionNoOverflowAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "DivisionExpressionNoOverflowAST" ; }
 
 
 
@@ -515,7 +515,7 @@ class cPtr_DivisionExpressionNoOverflowAST : public cPtr_SemanticExpressionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ModuloExpressionAST reference class
+// Phase 1: ModuloExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ModuloExpressionAST : public GGS_SemanticExpressionAST {
@@ -561,7 +561,7 @@ class GGS_ModuloExpressionAST : public GGS_SemanticExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @ModuloExpressionAST class
+// Phase 2: pointer class for ModuloExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_ModuloExpressionAST : public cPtr_SemanticExpressionAST {
@@ -608,7 +608,7 @@ class cPtr_ModuloExpressionAST : public cPtr_SemanticExpressionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@ModuloExpressionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "ModuloExpressionAST" ; }
 
 
 
@@ -616,7 +616,7 @@ class cPtr_ModuloExpressionAST : public cPtr_SemanticExpressionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SelfInExpressionAST reference class
+// Phase 1: SelfInExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SelfInExpressionAST : public GGS_SemanticExpressionAST {
@@ -656,7 +656,7 @@ class GGS_SelfInExpressionAST : public GGS_SemanticExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @SelfInExpressionAST class
+// Phase 2: pointer class for SelfInExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_SelfInExpressionAST : public cPtr_SemanticExpressionAST {
@@ -697,7 +697,7 @@ class cPtr_SelfInExpressionAST : public cPtr_SemanticExpressionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@SelfInExpressionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "SelfInExpressionAST" ; }
 
 
 
@@ -705,7 +705,7 @@ class cPtr_SelfInExpressionAST : public cPtr_SemanticExpressionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SelfInExpressionForGeneration reference class
+// Phase 1: SelfInExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SelfInExpressionForGeneration : public GGS_SemanticExpressionForGeneration {
@@ -747,7 +747,7 @@ class GGS_SelfInExpressionForGeneration : public GGS_SemanticExpressionForGenera
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @SelfInExpressionForGeneration class
+// Phase 2: pointer class for SelfInExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_SelfInExpressionForGeneration : public cPtr_SemanticExpressionForGeneration {
@@ -786,7 +786,7 @@ class cPtr_SelfInExpressionForGeneration : public cPtr_SemanticExpressionForGene
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@SelfInExpressionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "SelfInExpressionForGeneration" ; }
 
 
 
@@ -794,7 +794,7 @@ class cPtr_SelfInExpressionForGeneration : public cPtr_SemanticExpressionForGene
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TrueExpressionAST reference class
+// Phase 1: TrueExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TrueExpressionAST : public GGS_SemanticExpressionAST {
@@ -834,7 +834,7 @@ class GGS_TrueExpressionAST : public GGS_SemanticExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @TrueExpressionAST class
+// Phase 2: pointer class for TrueExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_TrueExpressionAST : public cPtr_SemanticExpressionAST {
@@ -875,7 +875,7 @@ class cPtr_TrueExpressionAST : public cPtr_SemanticExpressionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@TrueExpressionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "TrueExpressionAST" ; }
 
 
 
@@ -883,7 +883,7 @@ class cPtr_TrueExpressionAST : public cPtr_SemanticExpressionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @FalseExpressionAST reference class
+// Phase 1: FalseExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_FalseExpressionAST : public GGS_SemanticExpressionAST {
@@ -923,7 +923,7 @@ class GGS_FalseExpressionAST : public GGS_SemanticExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @FalseExpressionAST class
+// Phase 2: pointer class for FalseExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_FalseExpressionAST : public cPtr_SemanticExpressionAST {
@@ -964,7 +964,7 @@ class cPtr_FalseExpressionAST : public cPtr_SemanticExpressionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@FalseExpressionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "FalseExpressionAST" ; }
 
 
 
@@ -972,7 +972,7 @@ class cPtr_FalseExpressionAST : public cPtr_SemanticExpressionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TrueExpressionForGeneration reference class
+// Phase 1: TrueExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TrueExpressionForGeneration : public GGS_SemanticExpressionForGeneration {
@@ -1011,7 +1011,7 @@ class GGS_TrueExpressionForGeneration : public GGS_SemanticExpressionForGenerati
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @TrueExpressionForGeneration class
+// Phase 2: pointer class for TrueExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_TrueExpressionForGeneration : public cPtr_SemanticExpressionForGeneration {
@@ -1050,7 +1050,7 @@ class cPtr_TrueExpressionForGeneration : public cPtr_SemanticExpressionForGenera
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@TrueExpressionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "TrueExpressionForGeneration" ; }
 
 
 
@@ -1058,7 +1058,7 @@ class cPtr_TrueExpressionForGeneration : public cPtr_SemanticExpressionForGenera
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @FalseExpressionForGeneration reference class
+// Phase 1: FalseExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_FalseExpressionForGeneration : public GGS_SemanticExpressionForGeneration {
@@ -1097,7 +1097,7 @@ class GGS_FalseExpressionForGeneration : public GGS_SemanticExpressionForGenerat
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @FalseExpressionForGeneration class
+// Phase 2: pointer class for FalseExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_FalseExpressionForGeneration : public cPtr_SemanticExpressionForGeneration {
@@ -1133,7 +1133,7 @@ class cPtr_FalseExpressionForGeneration : public cPtr_SemanticExpressionForGener
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@FalseExpressionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "FalseExpressionForGeneration" ; }
 
 
 
@@ -1141,7 +1141,7 @@ class cPtr_FalseExpressionForGeneration : public cPtr_SemanticExpressionForGener
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension func @SemanticExpressionForGeneration.isTrueExpression
+//   Extension func SemanticExpressionForGeneration.isTrueExpression
 //--------------------------------------------------------------------------------------------------
 
 class GGS_Bool callExtensionGetter_isTrueExpression (const cPtr_SemanticExpressionForGeneration * inObject,
@@ -1149,7 +1149,7 @@ class GGS_Bool callExtensionGetter_isTrueExpression (const cPtr_SemanticExpressi
                                                      COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @UnaryPlusExpressionAST reference class
+// Phase 1: UnaryPlusExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_UnaryPlusExpressionAST : public GGS_SemanticExpressionAST {
@@ -1192,7 +1192,7 @@ class GGS_UnaryPlusExpressionAST : public GGS_SemanticExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @UnaryPlusExpressionAST class
+// Phase 2: pointer class for UnaryPlusExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_UnaryPlusExpressionAST : public cPtr_SemanticExpressionAST {
@@ -1236,7 +1236,7 @@ class cPtr_UnaryPlusExpressionAST : public cPtr_SemanticExpressionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@UnaryPlusExpressionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "UnaryPlusExpressionAST" ; }
 
 
 
@@ -1244,7 +1244,7 @@ class cPtr_UnaryPlusExpressionAST : public cPtr_SemanticExpressionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @AsClassCastingInExpressionAST reference class
+// Phase 1: AsClassCastingInExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_AsClassCastingInExpressionAST : public GGS_SemanticExpressionAST {
@@ -1290,7 +1290,7 @@ class GGS_AsClassCastingInExpressionAST : public GGS_SemanticExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @AsClassCastingInExpressionAST class
+// Phase 2: pointer class for AsClassCastingInExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_AsClassCastingInExpressionAST : public cPtr_SemanticExpressionAST {
@@ -1337,7 +1337,7 @@ class cPtr_AsClassCastingInExpressionAST : public cPtr_SemanticExpressionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@AsClassCastingInExpressionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "AsClassCastingInExpressionAST" ; }
 
 
 
@@ -1345,7 +1345,7 @@ class cPtr_AsClassCastingInExpressionAST : public cPtr_SemanticExpressionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @IsInstanceOfClassInExpressionAST reference class
+// Phase 1: IsInstanceOfClassInExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_IsInstanceOfClassInExpressionAST : public GGS_SemanticExpressionAST {
@@ -1391,7 +1391,7 @@ class GGS_IsInstanceOfClassInExpressionAST : public GGS_SemanticExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @IsInstanceOfClassInExpressionAST class
+// Phase 2: pointer class for IsInstanceOfClassInExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_IsInstanceOfClassInExpressionAST : public cPtr_SemanticExpressionAST {
@@ -1438,7 +1438,7 @@ class cPtr_IsInstanceOfClassInExpressionAST : public cPtr_SemanticExpressionAST 
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@IsInstanceOfClassInExpressionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "IsInstanceOfClassInExpressionAST" ; }
 
 
 
@@ -1446,7 +1446,7 @@ class cPtr_IsInstanceOfClassInExpressionAST : public cPtr_SemanticExpressionAST 
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @IsInstanceOfEnumInExpressionAST reference class
+// Phase 1: IsInstanceOfEnumInExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_IsInstanceOfEnumInExpressionAST : public GGS_SemanticExpressionAST {
@@ -1492,7 +1492,7 @@ class GGS_IsInstanceOfEnumInExpressionAST : public GGS_SemanticExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @IsInstanceOfEnumInExpressionAST class
+// Phase 2: pointer class for IsInstanceOfEnumInExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_IsInstanceOfEnumInExpressionAST : public cPtr_SemanticExpressionAST {
@@ -1539,7 +1539,7 @@ class cPtr_IsInstanceOfEnumInExpressionAST : public cPtr_SemanticExpressionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@IsInstanceOfEnumInExpressionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "IsInstanceOfEnumInExpressionAST" ; }
 
 
 
@@ -1547,7 +1547,7 @@ class cPtr_IsInstanceOfEnumInExpressionAST : public cPtr_SemanticExpressionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @IsInstanceOfClassInExpressionForGeneration reference class
+// Phase 1: IsInstanceOfClassInExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_IsInstanceOfClassInExpressionForGeneration : public GGS_SemanticExpressionForGeneration {
@@ -1592,7 +1592,7 @@ class GGS_IsInstanceOfClassInExpressionForGeneration : public GGS_SemanticExpres
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @IsInstanceOfClassInExpressionForGeneration class
+// Phase 2: pointer class for IsInstanceOfClassInExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_IsInstanceOfClassInExpressionForGeneration : public cPtr_SemanticExpressionForGeneration {
@@ -1634,7 +1634,7 @@ class cPtr_IsInstanceOfClassInExpressionForGeneration : public cPtr_SemanticExpr
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@IsInstanceOfClassInExpressionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "IsInstanceOfClassInExpressionForGeneration" ; }
 
 
 
@@ -1642,7 +1642,7 @@ class cPtr_IsInstanceOfClassInExpressionForGeneration : public cPtr_SemanticExpr
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @IsInstanceOfEnumInExpressionForGeneration reference class
+// Phase 1: IsInstanceOfEnumInExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_IsInstanceOfEnumInExpressionForGeneration : public GGS_SemanticExpressionForGeneration {
@@ -1690,7 +1690,7 @@ class GGS_IsInstanceOfEnumInExpressionForGeneration : public GGS_SemanticExpress
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @IsInstanceOfEnumInExpressionForGeneration class
+// Phase 2: pointer class for IsInstanceOfEnumInExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_IsInstanceOfEnumInExpressionForGeneration : public cPtr_SemanticExpressionForGeneration {
@@ -1735,7 +1735,7 @@ class cPtr_IsInstanceOfEnumInExpressionForGeneration : public cPtr_SemanticExpre
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@IsInstanceOfEnumInExpressionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "IsInstanceOfEnumInExpressionForGeneration" ; }
 
 
 
@@ -1743,7 +1743,7 @@ class cPtr_IsInstanceOfEnumInExpressionForGeneration : public cPtr_SemanticExpre
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @AsClassCastingInExpressionForGeneration reference class
+// Phase 1: AsClassCastingInExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_AsClassCastingInExpressionForGeneration : public GGS_SemanticExpressionForGeneration {
@@ -1791,7 +1791,7 @@ class GGS_AsClassCastingInExpressionForGeneration : public GGS_SemanticExpressio
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @AsClassCastingInExpressionForGeneration class
+// Phase 2: pointer class for AsClassCastingInExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_AsClassCastingInExpressionForGeneration : public cPtr_SemanticExpressionForGeneration {
@@ -1836,7 +1836,7 @@ class cPtr_AsClassCastingInExpressionForGeneration : public cPtr_SemanticExpress
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@AsClassCastingInExpressionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "AsClassCastingInExpressionForGeneration" ; }
 
 
 
@@ -1844,7 +1844,7 @@ class cPtr_AsClassCastingInExpressionForGeneration : public cPtr_SemanticExpress
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @RightShiftExpressionAST reference class
+// Phase 1: RightShiftExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_RightShiftExpressionAST : public GGS_SemanticExpressionAST {
@@ -1890,7 +1890,7 @@ class GGS_RightShiftExpressionAST : public GGS_SemanticExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @RightShiftExpressionAST class
+// Phase 2: pointer class for RightShiftExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_RightShiftExpressionAST : public cPtr_SemanticExpressionAST {
@@ -1937,7 +1937,7 @@ class cPtr_RightShiftExpressionAST : public cPtr_SemanticExpressionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@RightShiftExpressionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "RightShiftExpressionAST" ; }
 
 
 
@@ -1945,7 +1945,7 @@ class cPtr_RightShiftExpressionAST : public cPtr_SemanticExpressionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LeftShiftExpressionAST reference class
+// Phase 1: LeftShiftExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LeftShiftExpressionAST : public GGS_SemanticExpressionAST {
@@ -1991,7 +1991,7 @@ class GGS_LeftShiftExpressionAST : public GGS_SemanticExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @LeftShiftExpressionAST class
+// Phase 2: pointer class for LeftShiftExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_LeftShiftExpressionAST : public cPtr_SemanticExpressionAST {
@@ -2038,7 +2038,7 @@ class cPtr_LeftShiftExpressionAST : public cPtr_SemanticExpressionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@LeftShiftExpressionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "LeftShiftExpressionAST" ; }
 
 
 
@@ -2046,7 +2046,7 @@ class cPtr_LeftShiftExpressionAST : public cPtr_SemanticExpressionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @AddExpressionAST reference class
+// Phase 1: AddExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_AddExpressionAST : public GGS_SemanticExpressionAST {
@@ -2092,7 +2092,7 @@ class GGS_AddExpressionAST : public GGS_SemanticExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @AddExpressionAST class
+// Phase 2: pointer class for AddExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_AddExpressionAST : public cPtr_SemanticExpressionAST {
@@ -2139,7 +2139,7 @@ class cPtr_AddExpressionAST : public cPtr_SemanticExpressionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@AddExpressionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "AddExpressionAST" ; }
 
 
 
@@ -2147,7 +2147,7 @@ class cPtr_AddExpressionAST : public cPtr_SemanticExpressionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @AddExpressionNoOverflowAST reference class
+// Phase 1: AddExpressionNoOverflowAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_AddExpressionNoOverflowAST : public GGS_SemanticExpressionAST {
@@ -2193,7 +2193,7 @@ class GGS_AddExpressionNoOverflowAST : public GGS_SemanticExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @AddExpressionNoOverflowAST class
+// Phase 2: pointer class for AddExpressionNoOverflowAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_AddExpressionNoOverflowAST : public cPtr_SemanticExpressionAST {
@@ -2240,7 +2240,7 @@ class cPtr_AddExpressionNoOverflowAST : public cPtr_SemanticExpressionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@AddExpressionNoOverflowAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "AddExpressionNoOverflowAST" ; }
 
 
 
@@ -2248,7 +2248,7 @@ class cPtr_AddExpressionNoOverflowAST : public cPtr_SemanticExpressionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SubExpressionAST reference class
+// Phase 1: SubExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SubExpressionAST : public GGS_SemanticExpressionAST {
@@ -2294,7 +2294,7 @@ class GGS_SubExpressionAST : public GGS_SemanticExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @SubExpressionAST class
+// Phase 2: pointer class for SubExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_SubExpressionAST : public cPtr_SemanticExpressionAST {
@@ -2341,7 +2341,7 @@ class cPtr_SubExpressionAST : public cPtr_SemanticExpressionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@SubExpressionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "SubExpressionAST" ; }
 
 
 
@@ -2349,7 +2349,7 @@ class cPtr_SubExpressionAST : public cPtr_SemanticExpressionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SubExpressionNoOverflowAST reference class
+// Phase 1: SubExpressionNoOverflowAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SubExpressionNoOverflowAST : public GGS_SemanticExpressionAST {
@@ -2395,7 +2395,7 @@ class GGS_SubExpressionNoOverflowAST : public GGS_SemanticExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @SubExpressionNoOverflowAST class
+// Phase 2: pointer class for SubExpressionNoOverflowAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_SubExpressionNoOverflowAST : public cPtr_SemanticExpressionAST {
@@ -2442,7 +2442,7 @@ class cPtr_SubExpressionNoOverflowAST : public cPtr_SemanticExpressionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@SubExpressionNoOverflowAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "SubExpressionNoOverflowAST" ; }
 
 
 
@@ -2450,7 +2450,7 @@ class cPtr_SubExpressionNoOverflowAST : public cPtr_SemanticExpressionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-//   enum @BinaryOperator (no associated value)
+//   enum BinaryOperator (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_BinaryOperator final {
@@ -2546,7 +2546,7 @@ class GGS_BinaryOperator final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @BinaryOperatorExpressionForGeneration reference class
+// Phase 1: BinaryOperatorExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_BinaryOperatorExpressionForGeneration : public GGS_SemanticExpressionForGeneration {
@@ -2594,7 +2594,7 @@ class GGS_BinaryOperatorExpressionForGeneration : public GGS_SemanticExpressionF
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @BinaryOperatorExpressionForGeneration class
+// Phase 2: pointer class for BinaryOperatorExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_BinaryOperatorExpressionForGeneration : public cPtr_SemanticExpressionForGeneration {
@@ -2639,7 +2639,7 @@ class cPtr_BinaryOperatorExpressionForGeneration : public cPtr_SemanticExpressio
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@BinaryOperatorExpressionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "BinaryOperatorExpressionForGeneration" ; }
 
 
 
@@ -2647,7 +2647,7 @@ class cPtr_BinaryOperatorExpressionForGeneration : public cPtr_SemanticExpressio
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @OrExpressionAST reference class
+// Phase 1: OrExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_OrExpressionAST : public GGS_SemanticExpressionAST {
@@ -2693,7 +2693,7 @@ class GGS_OrExpressionAST : public GGS_SemanticExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @OrExpressionAST class
+// Phase 2: pointer class for OrExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_OrExpressionAST : public cPtr_SemanticExpressionAST {
@@ -2740,7 +2740,7 @@ class cPtr_OrExpressionAST : public cPtr_SemanticExpressionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@OrExpressionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "OrExpressionAST" ; }
 
 
 
@@ -2748,7 +2748,7 @@ class cPtr_OrExpressionAST : public cPtr_SemanticExpressionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @OrShortExpressionAST reference class
+// Phase 1: OrShortExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_OrShortExpressionAST : public GGS_SemanticExpressionAST {
@@ -2794,7 +2794,7 @@ class GGS_OrShortExpressionAST : public GGS_SemanticExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @OrShortExpressionAST class
+// Phase 2: pointer class for OrShortExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_OrShortExpressionAST : public cPtr_SemanticExpressionAST {
@@ -2841,7 +2841,7 @@ class cPtr_OrShortExpressionAST : public cPtr_SemanticExpressionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@OrShortExpressionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "OrShortExpressionAST" ; }
 
 
 
@@ -2849,7 +2849,7 @@ class cPtr_OrShortExpressionAST : public cPtr_SemanticExpressionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @XorExpressionAST reference class
+// Phase 1: XorExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_XorExpressionAST : public GGS_SemanticExpressionAST {
@@ -2895,7 +2895,7 @@ class GGS_XorExpressionAST : public GGS_SemanticExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @XorExpressionAST class
+// Phase 2: pointer class for XorExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_XorExpressionAST : public cPtr_SemanticExpressionAST {
@@ -2942,7 +2942,7 @@ class cPtr_XorExpressionAST : public cPtr_SemanticExpressionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@XorExpressionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "XorExpressionAST" ; }
 
 
 
@@ -2950,7 +2950,7 @@ class cPtr_XorExpressionAST : public cPtr_SemanticExpressionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ClosedSliceExpressionAST reference class
+// Phase 1: ClosedSliceExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ClosedSliceExpressionAST : public GGS_SemanticExpressionAST {
@@ -2996,7 +2996,7 @@ class GGS_ClosedSliceExpressionAST : public GGS_SemanticExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @ClosedSliceExpressionAST class
+// Phase 2: pointer class for ClosedSliceExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_ClosedSliceExpressionAST : public cPtr_SemanticExpressionAST {
@@ -3043,7 +3043,7 @@ class cPtr_ClosedSliceExpressionAST : public cPtr_SemanticExpressionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@ClosedSliceExpressionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "ClosedSliceExpressionAST" ; }
 
 
 
@@ -3051,7 +3051,7 @@ class cPtr_ClosedSliceExpressionAST : public cPtr_SemanticExpressionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @OpenedSliceExpressionAST reference class
+// Phase 1: OpenedSliceExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_OpenedSliceExpressionAST : public GGS_SemanticExpressionAST {
@@ -3097,7 +3097,7 @@ class GGS_OpenedSliceExpressionAST : public GGS_SemanticExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @OpenedSliceExpressionAST class
+// Phase 2: pointer class for OpenedSliceExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_OpenedSliceExpressionAST : public cPtr_SemanticExpressionAST {
@@ -3144,7 +3144,7 @@ class cPtr_OpenedSliceExpressionAST : public cPtr_SemanticExpressionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@OpenedSliceExpressionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "OpenedSliceExpressionAST" ; }
 
 
 
@@ -3152,7 +3152,7 @@ class cPtr_OpenedSliceExpressionAST : public cPtr_SemanticExpressionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @OrShortExpressionForGeneration reference class
+// Phase 1: OrShortExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_OrShortExpressionForGeneration : public GGS_SemanticExpressionForGeneration {
@@ -3197,7 +3197,7 @@ class GGS_OrShortExpressionForGeneration : public GGS_SemanticExpressionForGener
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @OrShortExpressionForGeneration class
+// Phase 2: pointer class for OrShortExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_OrShortExpressionForGeneration : public cPtr_SemanticExpressionForGeneration {
@@ -3239,7 +3239,7 @@ class cPtr_OrShortExpressionForGeneration : public cPtr_SemanticExpressionForGen
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@OrShortExpressionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "OrShortExpressionForGeneration" ; }
 
 
 
@@ -3247,7 +3247,7 @@ class cPtr_OrShortExpressionForGeneration : public cPtr_SemanticExpressionForGen
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @OpenedSliceExpressionForGeneration reference class
+// Phase 1: OpenedSliceExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_OpenedSliceExpressionForGeneration : public GGS_SemanticExpressionForGeneration {
@@ -3292,7 +3292,7 @@ class GGS_OpenedSliceExpressionForGeneration : public GGS_SemanticExpressionForG
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @OpenedSliceExpressionForGeneration class
+// Phase 2: pointer class for OpenedSliceExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_OpenedSliceExpressionForGeneration : public cPtr_SemanticExpressionForGeneration {
@@ -3334,7 +3334,7 @@ class cPtr_OpenedSliceExpressionForGeneration : public cPtr_SemanticExpressionFo
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@OpenedSliceExpressionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "OpenedSliceExpressionForGeneration" ; }
 
 
 
@@ -3342,7 +3342,7 @@ class cPtr_OpenedSliceExpressionForGeneration : public cPtr_SemanticExpressionFo
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ClosedSliceExpressionForGeneration reference class
+// Phase 1: ClosedSliceExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ClosedSliceExpressionForGeneration : public GGS_SemanticExpressionForGeneration {
@@ -3387,7 +3387,7 @@ class GGS_ClosedSliceExpressionForGeneration : public GGS_SemanticExpressionForG
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @ClosedSliceExpressionForGeneration class
+// Phase 2: pointer class for ClosedSliceExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_ClosedSliceExpressionForGeneration : public cPtr_SemanticExpressionForGeneration {
@@ -3429,7 +3429,7 @@ class cPtr_ClosedSliceExpressionForGeneration : public cPtr_SemanticExpressionFo
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@ClosedSliceExpressionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "ClosedSliceExpressionForGeneration" ; }
 
 
 
@@ -3437,7 +3437,7 @@ class cPtr_ClosedSliceExpressionForGeneration : public cPtr_SemanticExpressionFo
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @StructPropertyAccessExpressionAST reference class
+// Phase 1: StructPropertyAccessExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_StructPropertyAccessExpressionAST : public GGS_SemanticExpressionAST {
@@ -3483,7 +3483,7 @@ class GGS_StructPropertyAccessExpressionAST : public GGS_SemanticExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @StructPropertyAccessExpressionAST class
+// Phase 2: pointer class for StructPropertyAccessExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_StructPropertyAccessExpressionAST : public cPtr_SemanticExpressionAST {
@@ -3530,7 +3530,7 @@ class cPtr_StructPropertyAccessExpressionAST : public cPtr_SemanticExpressionAST
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@StructPropertyAccessExpressionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "StructPropertyAccessExpressionAST" ; }
 
 
 
@@ -3538,7 +3538,7 @@ class cPtr_StructPropertyAccessExpressionAST : public cPtr_SemanticExpressionAST
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @PropertyAccessExpressionForGeneration reference class
+// Phase 1: PropertyAccessExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_PropertyAccessExpressionForGeneration : public GGS_SemanticExpressionForGeneration {
@@ -3583,7 +3583,7 @@ class GGS_PropertyAccessExpressionForGeneration : public GGS_SemanticExpressionF
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @PropertyAccessExpressionForGeneration class
+// Phase 2: pointer class for PropertyAccessExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_PropertyAccessExpressionForGeneration : public cPtr_SemanticExpressionForGeneration {
@@ -3625,7 +3625,7 @@ class cPtr_PropertyAccessExpressionForGeneration : public cPtr_SemanticExpressio
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@PropertyAccessExpressionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "PropertyAccessExpressionForGeneration" ; }
 
 
 
@@ -3633,7 +3633,7 @@ class cPtr_PropertyAccessExpressionForGeneration : public cPtr_SemanticExpressio
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SubcriptReadAccessExpressionAST reference class
+// Phase 1: SubcriptReadAccessExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SubcriptReadAccessExpressionAST : public GGS_SemanticExpressionAST {
@@ -3679,7 +3679,7 @@ class GGS_SubcriptReadAccessExpressionAST : public GGS_SemanticExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @SubcriptReadAccessExpressionAST class
+// Phase 2: pointer class for SubcriptReadAccessExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_SubcriptReadAccessExpressionAST : public cPtr_SemanticExpressionAST {
@@ -3726,7 +3726,7 @@ class cPtr_SubcriptReadAccessExpressionAST : public cPtr_SemanticExpressionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@SubcriptReadAccessExpressionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "SubcriptReadAccessExpressionAST" ; }
 
 
 
@@ -3734,7 +3734,7 @@ class cPtr_SubcriptReadAccessExpressionAST : public cPtr_SemanticExpressionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @SubcriptReadAccessExpressionForGeneration reference class
+// Phase 1: SubcriptReadAccessExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_SubcriptReadAccessExpressionForGeneration : public GGS_SemanticExpressionForGeneration {
@@ -3782,7 +3782,7 @@ class GGS_SubcriptReadAccessExpressionForGeneration : public GGS_SemanticExpress
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @SubcriptReadAccessExpressionForGeneration class
+// Phase 2: pointer class for SubcriptReadAccessExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_SubcriptReadAccessExpressionForGeneration : public cPtr_SemanticExpressionForGeneration {
@@ -3827,7 +3827,7 @@ class cPtr_SubcriptReadAccessExpressionForGeneration : public cPtr_SemanticExpre
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@SubcriptReadAccessExpressionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "SubcriptReadAccessExpressionForGeneration" ; }
 
 
 
@@ -3835,7 +3835,7 @@ class cPtr_SubcriptReadAccessExpressionForGeneration : public cPtr_SemanticExpre
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TildeExpressionAST reference class
+// Phase 1: TildeExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TildeExpressionAST : public GGS_SemanticExpressionAST {
@@ -3878,7 +3878,7 @@ class GGS_TildeExpressionAST : public GGS_SemanticExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @TildeExpressionAST class
+// Phase 2: pointer class for TildeExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_TildeExpressionAST : public cPtr_SemanticExpressionAST {
@@ -3922,7 +3922,7 @@ class cPtr_TildeExpressionAST : public cPtr_SemanticExpressionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@TildeExpressionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "TildeExpressionAST" ; }
 
 
 
@@ -3930,7 +3930,7 @@ class cPtr_TildeExpressionAST : public cPtr_SemanticExpressionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @TildeExpressionForGeneration reference class
+// Phase 1: TildeExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_TildeExpressionForGeneration : public GGS_SemanticExpressionForGeneration {
@@ -3972,7 +3972,7 @@ class GGS_TildeExpressionForGeneration : public GGS_SemanticExpressionForGenerat
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @TildeExpressionForGeneration class
+// Phase 2: pointer class for TildeExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_TildeExpressionForGeneration : public cPtr_SemanticExpressionForGeneration {
@@ -4011,7 +4011,7 @@ class cPtr_TildeExpressionForGeneration : public cPtr_SemanticExpressionForGener
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@TildeExpressionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "TildeExpressionForGeneration" ; }
 
 
 
@@ -4019,7 +4019,7 @@ class cPtr_TildeExpressionForGeneration : public cPtr_SemanticExpressionForGener
 
 
 //--------------------------------------------------------------------------------------------------
-//   enum @Comparison (no associated value)
+//   enum Comparison (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_Comparison final {
@@ -4097,7 +4097,7 @@ class GGS_Comparison final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ComparisonExpressionAST reference class
+// Phase 1: ComparisonExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ComparisonExpressionAST : public GGS_SemanticExpressionAST {
@@ -4146,7 +4146,7 @@ class GGS_ComparisonExpressionAST : public GGS_SemanticExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @ComparisonExpressionAST class
+// Phase 2: pointer class for ComparisonExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_ComparisonExpressionAST : public cPtr_SemanticExpressionAST {
@@ -4196,7 +4196,7 @@ class cPtr_ComparisonExpressionAST : public cPtr_SemanticExpressionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@ComparisonExpressionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "ComparisonExpressionAST" ; }
 
 
 
@@ -4204,7 +4204,7 @@ class cPtr_ComparisonExpressionAST : public cPtr_SemanticExpressionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ComparisonExpressionForGeneration reference class
+// Phase 1: ComparisonExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ComparisonExpressionForGeneration : public GGS_SemanticExpressionForGeneration {
@@ -4252,7 +4252,7 @@ class GGS_ComparisonExpressionForGeneration : public GGS_SemanticExpressionForGe
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @ComparisonExpressionForGeneration class
+// Phase 2: pointer class for ComparisonExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_ComparisonExpressionForGeneration : public cPtr_SemanticExpressionForGeneration {
@@ -4297,7 +4297,7 @@ class cPtr_ComparisonExpressionForGeneration : public cPtr_SemanticExpressionFor
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@ComparisonExpressionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "ComparisonExpressionForGeneration" ; }
 
 
 
@@ -4305,7 +4305,7 @@ class cPtr_ComparisonExpressionForGeneration : public cPtr_SemanticExpressionFor
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LiteralDoubleExpressionAST reference class
+// Phase 1: LiteralDoubleExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LiteralDoubleExpressionAST : public GGS_SemanticExpressionAST {
@@ -4345,7 +4345,7 @@ class GGS_LiteralDoubleExpressionAST : public GGS_SemanticExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @LiteralDoubleExpressionAST class
+// Phase 2: pointer class for LiteralDoubleExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_LiteralDoubleExpressionAST : public cPtr_SemanticExpressionAST {
@@ -4386,7 +4386,7 @@ class cPtr_LiteralDoubleExpressionAST : public cPtr_SemanticExpressionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@LiteralDoubleExpressionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "LiteralDoubleExpressionAST" ; }
 
 
 
@@ -4394,7 +4394,7 @@ class cPtr_LiteralDoubleExpressionAST : public cPtr_SemanticExpressionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @LiteralDoubleExpressionForGeneration reference class
+// Phase 1: LiteralDoubleExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_LiteralDoubleExpressionForGeneration : public GGS_SemanticExpressionForGeneration {
@@ -4436,7 +4436,7 @@ class GGS_LiteralDoubleExpressionForGeneration : public GGS_SemanticExpressionFo
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @LiteralDoubleExpressionForGeneration class
+// Phase 2: pointer class for LiteralDoubleExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_LiteralDoubleExpressionForGeneration : public cPtr_SemanticExpressionForGeneration {
@@ -4475,7 +4475,7 @@ class cPtr_LiteralDoubleExpressionForGeneration : public cPtr_SemanticExpression
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@LiteralDoubleExpressionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "LiteralDoubleExpressionForGeneration" ; }
 
 
 
@@ -4483,7 +4483,7 @@ class cPtr_LiteralDoubleExpressionForGeneration : public cPtr_SemanticExpression
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @FunctionCallExpressionAST reference class
+// Phase 1: FunctionCallExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_FunctionCallExpressionAST : public GGS_SemanticExpressionAST {
@@ -4526,7 +4526,7 @@ class GGS_FunctionCallExpressionAST : public GGS_SemanticExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @FunctionCallExpressionAST class
+// Phase 2: pointer class for FunctionCallExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_FunctionCallExpressionAST : public cPtr_SemanticExpressionAST {
@@ -4570,7 +4570,7 @@ class cPtr_FunctionCallExpressionAST : public cPtr_SemanticExpressionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@FunctionCallExpressionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "FunctionCallExpressionAST" ; }
 
 
 
@@ -4578,7 +4578,7 @@ class cPtr_FunctionCallExpressionAST : public cPtr_SemanticExpressionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @FunctionCallExpressionForGeneration reference class
+// Phase 1: FunctionCallExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_FunctionCallExpressionForGeneration : public GGS_SemanticExpressionForGeneration {
@@ -4623,7 +4623,7 @@ class GGS_FunctionCallExpressionForGeneration : public GGS_SemanticExpressionFor
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @FunctionCallExpressionForGeneration class
+// Phase 2: pointer class for FunctionCallExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_FunctionCallExpressionForGeneration : public cPtr_SemanticExpressionForGeneration {
@@ -4665,7 +4665,7 @@ class cPtr_FunctionCallExpressionForGeneration : public cPtr_SemanticExpressionF
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@FunctionCallExpressionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "FunctionCallExpressionForGeneration" ; }
 
 
 
@@ -4673,7 +4673,7 @@ class cPtr_FunctionCallExpressionForGeneration : public cPtr_SemanticExpressionF
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @AndShortExpressionAST reference class
+// Phase 1: AndShortExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_AndShortExpressionAST : public GGS_SemanticExpressionAST {
@@ -4719,7 +4719,7 @@ class GGS_AndShortExpressionAST : public GGS_SemanticExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @AndShortExpressionAST class
+// Phase 2: pointer class for AndShortExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_AndShortExpressionAST : public cPtr_SemanticExpressionAST {
@@ -4766,7 +4766,7 @@ class cPtr_AndShortExpressionAST : public cPtr_SemanticExpressionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@AndShortExpressionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "AndShortExpressionAST" ; }
 
 
 
@@ -4774,7 +4774,7 @@ class cPtr_AndShortExpressionAST : public cPtr_SemanticExpressionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @AndExpressionAST reference class
+// Phase 1: AndExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_AndExpressionAST : public GGS_SemanticExpressionAST {
@@ -4820,7 +4820,7 @@ class GGS_AndExpressionAST : public GGS_SemanticExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @AndExpressionAST class
+// Phase 2: pointer class for AndExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_AndExpressionAST : public cPtr_SemanticExpressionAST {
@@ -4867,7 +4867,7 @@ class cPtr_AndExpressionAST : public cPtr_SemanticExpressionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@AndExpressionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "AndExpressionAST" ; }
 
 
 
@@ -4875,7 +4875,7 @@ class cPtr_AndExpressionAST : public cPtr_SemanticExpressionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @AndShortExpressionForGeneration reference class
+// Phase 1: AndShortExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_AndShortExpressionForGeneration : public GGS_SemanticExpressionForGeneration {
@@ -4920,7 +4920,7 @@ class GGS_AndShortExpressionForGeneration : public GGS_SemanticExpressionForGene
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @AndShortExpressionForGeneration class
+// Phase 2: pointer class for AndShortExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_AndShortExpressionForGeneration : public cPtr_SemanticExpressionForGeneration {
@@ -4962,7 +4962,7 @@ class cPtr_AndShortExpressionForGeneration : public cPtr_SemanticExpressionForGe
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@AndShortExpressionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "AndShortExpressionForGeneration" ; }
 
 
 
@@ -4970,7 +4970,7 @@ class cPtr_AndShortExpressionForGeneration : public cPtr_SemanticExpressionForGe
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @IfExpressionAST reference class
+// Phase 1: IfExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_IfExpressionAST : public GGS_SemanticExpressionAST {
@@ -5019,7 +5019,7 @@ class GGS_IfExpressionAST : public GGS_SemanticExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @IfExpressionAST class
+// Phase 2: pointer class for IfExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_IfExpressionAST : public cPtr_SemanticExpressionAST {
@@ -5069,7 +5069,7 @@ class cPtr_IfExpressionAST : public cPtr_SemanticExpressionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@IfExpressionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "IfExpressionAST" ; }
 
 
 
@@ -5077,7 +5077,7 @@ class cPtr_IfExpressionAST : public cPtr_SemanticExpressionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @IfExpressionForGeneration reference class
+// Phase 1: IfExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_IfExpressionForGeneration : public GGS_SemanticExpressionForGeneration {
@@ -5125,7 +5125,7 @@ class GGS_IfExpressionForGeneration : public GGS_SemanticExpressionForGeneration
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @IfExpressionForGeneration class
+// Phase 2: pointer class for IfExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_IfExpressionForGeneration : public cPtr_SemanticExpressionForGeneration {
@@ -5170,7 +5170,7 @@ class cPtr_IfExpressionForGeneration : public cPtr_SemanticExpressionForGenerati
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@IfExpressionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "IfExpressionForGeneration" ; }
 
 
 
@@ -5178,7 +5178,7 @@ class cPtr_IfExpressionForGeneration : public cPtr_SemanticExpressionForGenerati
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @NilExpressionAST reference class
+// Phase 1: NilExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_NilExpressionAST : public GGS_SemanticExpressionAST {
@@ -5218,7 +5218,7 @@ class GGS_NilExpressionAST : public GGS_SemanticExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @NilExpressionAST class
+// Phase 2: pointer class for NilExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_NilExpressionAST : public cPtr_SemanticExpressionAST {
@@ -5259,7 +5259,7 @@ class cPtr_NilExpressionAST : public cPtr_SemanticExpressionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@NilExpressionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "NilExpressionAST" ; }
 
 
 
@@ -5267,7 +5267,7 @@ class cPtr_NilExpressionAST : public cPtr_SemanticExpressionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @NilExpressionForGeneration reference class
+// Phase 1: NilExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_NilExpressionForGeneration : public GGS_SemanticExpressionForGeneration {
@@ -5306,7 +5306,7 @@ class GGS_NilExpressionForGeneration : public GGS_SemanticExpressionForGeneratio
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @NilExpressionForGeneration class
+// Phase 2: pointer class for NilExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_NilExpressionForGeneration : public cPtr_SemanticExpressionForGeneration {
@@ -5342,7 +5342,7 @@ class cPtr_NilExpressionForGeneration : public cPtr_SemanticExpressionForGenerat
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@NilExpressionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "NilExpressionForGeneration" ; }
 
 
 
@@ -5350,7 +5350,7 @@ class cPtr_NilExpressionForGeneration : public cPtr_SemanticExpressionForGenerat
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @GetterCallExpressionAST reference class
+// Phase 1: GetterCallExpressionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_GetterCallExpressionAST : public GGS_SemanticExpressionAST {
@@ -5399,7 +5399,7 @@ class GGS_GetterCallExpressionAST : public GGS_SemanticExpressionAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @GetterCallExpressionAST class
+// Phase 2: pointer class for GetterCallExpressionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_GetterCallExpressionAST : public cPtr_SemanticExpressionAST {
@@ -5449,7 +5449,7 @@ class cPtr_GetterCallExpressionAST : public cPtr_SemanticExpressionAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@GetterCallExpressionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "GetterCallExpressionAST" ; }
 
 
 
@@ -5457,7 +5457,7 @@ class cPtr_GetterCallExpressionAST : public cPtr_SemanticExpressionAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @GetterCallExpressionForGeneration reference class
+// Phase 1: GetterCallExpressionForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_GetterCallExpressionForGeneration : public GGS_SemanticExpressionForGeneration {
@@ -5514,7 +5514,7 @@ class GGS_GetterCallExpressionForGeneration : public GGS_SemanticExpressionForGe
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @GetterCallExpressionForGeneration class
+// Phase 2: pointer class for GetterCallExpressionForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_GetterCallExpressionForGeneration : public cPtr_SemanticExpressionForGeneration {
@@ -5568,7 +5568,7 @@ class cPtr_GetterCallExpressionForGeneration : public cPtr_SemanticExpressionFor
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@GetterCallExpressionForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "GetterCallExpressionForGeneration" ; }
 
 
 
@@ -5576,7 +5576,7 @@ class cPtr_GetterCallExpressionForGeneration : public cPtr_SemanticExpressionFor
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ExternFunctionDeclarationAST reference class
+// Phase 1: ExternFunctionDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ExternFunctionDeclarationAST : public GGS_SemanticDeclarationAST {
@@ -5629,7 +5629,7 @@ class GGS_ExternFunctionDeclarationAST : public GGS_SemanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @ExternFunctionDeclarationAST class
+// Phase 2: pointer class for ExternFunctionDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_ExternFunctionDeclarationAST : public cPtr_SemanticDeclarationAST {
@@ -5703,7 +5703,7 @@ class cPtr_ExternFunctionDeclarationAST : public cPtr_SemanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@ExternFunctionDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "ExternFunctionDeclarationAST" ; }
 
 
 
@@ -5711,7 +5711,7 @@ class cPtr_ExternFunctionDeclarationAST : public cPtr_SemanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @FunctionPrototypeDeclarationForGeneration reference class
+// Phase 1: FunctionPrototypeDeclarationForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_FunctionPrototypeDeclarationForGeneration : public GGS_SemanticDeclarationWithHeaderForGeneration {
@@ -5760,7 +5760,7 @@ class GGS_FunctionPrototypeDeclarationForGeneration : public GGS_SemanticDeclara
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @FunctionPrototypeDeclarationForGeneration class
+// Phase 2: pointer class for FunctionPrototypeDeclarationForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_FunctionPrototypeDeclarationForGeneration : public cPtr_SemanticDeclarationWithHeaderForGeneration {
@@ -5807,7 +5807,7 @@ class cPtr_FunctionPrototypeDeclarationForGeneration : public cPtr_SemanticDecla
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@FunctionPrototypeDeclarationForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "FunctionPrototypeDeclarationForGeneration" ; }
 
 
 
@@ -5815,7 +5815,7 @@ class cPtr_FunctionPrototypeDeclarationForGeneration : public cPtr_SemanticDecla
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @OverridingExtensionGetterAST reference class
+// Phase 1: OverridingExtensionGetterAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_OverridingExtensionGetterAST : public GGS_SemanticDeclarationAST {
@@ -5871,7 +5871,7 @@ class GGS_OverridingExtensionGetterAST : public GGS_SemanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @OverridingExtensionGetterAST class
+// Phase 2: pointer class for OverridingExtensionGetterAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_OverridingExtensionGetterAST : public cPtr_SemanticDeclarationAST {
@@ -5963,7 +5963,7 @@ class cPtr_OverridingExtensionGetterAST : public cPtr_SemanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@OverridingExtensionGetterAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "OverridingExtensionGetterAST" ; }
 
 
 
@@ -5971,7 +5971,7 @@ class cPtr_OverridingExtensionGetterAST : public cPtr_SemanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @OverrideExtensionGetterForGeneration reference class
+// Phase 1: OverrideExtensionGetterForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_OverrideExtensionGetterForGeneration : public GGS_SemanticDeclarationWithHeaderForGeneration {
@@ -6035,7 +6035,7 @@ class GGS_OverrideExtensionGetterForGeneration : public GGS_SemanticDeclarationW
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @OverrideExtensionGetterForGeneration class
+// Phase 2: pointer class for OverrideExtensionGetterForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_OverrideExtensionGetterForGeneration : public cPtr_SemanticDeclarationWithHeaderForGeneration {
@@ -6098,7 +6098,7 @@ class cPtr_OverrideExtensionGetterForGeneration : public cPtr_SemanticDeclaratio
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@OverrideExtensionGetterForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "OverrideExtensionGetterForGeneration" ; }
 
 
 
@@ -6106,7 +6106,7 @@ class cPtr_OverrideExtensionGetterForGeneration : public cPtr_SemanticDeclaratio
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @GlobalConstantDeclarationAST reference class
+// Phase 1: GlobalConstantDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_GlobalConstantDeclarationAST : public GGS_SemanticDeclarationAST {
@@ -6162,7 +6162,7 @@ class GGS_GlobalConstantDeclarationAST : public GGS_SemanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @GlobalConstantDeclarationAST class
+// Phase 2: pointer class for GlobalConstantDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_GlobalConstantDeclarationAST : public cPtr_SemanticDeclarationAST {
@@ -6239,7 +6239,7 @@ class cPtr_GlobalConstantDeclarationAST : public cPtr_SemanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@GlobalConstantDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "GlobalConstantDeclarationAST" ; }
 
 
 
@@ -6247,7 +6247,7 @@ class cPtr_GlobalConstantDeclarationAST : public cPtr_SemanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @GlobalConstantDeclarationForGeneration reference class
+// Phase 1: GlobalConstantDeclarationForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_GlobalConstantDeclarationForGeneration : public GGS_SemanticDeclarationWithHeaderForGeneration {
@@ -6299,7 +6299,7 @@ class GGS_GlobalConstantDeclarationForGeneration : public GGS_SemanticDeclaratio
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @GlobalConstantDeclarationForGeneration class
+// Phase 2: pointer class for GlobalConstantDeclarationForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_GlobalConstantDeclarationForGeneration : public cPtr_SemanticDeclarationWithHeaderForGeneration {
@@ -6355,7 +6355,7 @@ class cPtr_GlobalConstantDeclarationForGeneration : public cPtr_SemanticDeclarat
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@GlobalConstantDeclarationForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "GlobalConstantDeclarationForGeneration" ; }
 
 
 
@@ -6363,7 +6363,7 @@ class cPtr_GlobalConstantDeclarationForGeneration : public cPtr_SemanticDeclarat
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @AbstractExtensionMethodAST reference class
+// Phase 1: AbstractExtensionMethodAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_AbstractExtensionMethodAST : public GGS_SemanticDeclarationAST {
@@ -6410,7 +6410,7 @@ class GGS_AbstractExtensionMethodAST : public GGS_SemanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @AbstractExtensionMethodAST class
+// Phase 2: pointer class for AbstractExtensionMethodAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_AbstractExtensionMethodAST : public cPtr_SemanticDeclarationAST {
@@ -6493,7 +6493,7 @@ class cPtr_AbstractExtensionMethodAST : public cPtr_SemanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@AbstractExtensionMethodAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "AbstractExtensionMethodAST" ; }
 
 
 
@@ -6501,7 +6501,7 @@ class cPtr_AbstractExtensionMethodAST : public cPtr_SemanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @AbstractExtensionMethodForGeneration reference class
+// Phase 1: AbstractExtensionMethodForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_AbstractExtensionMethodForGeneration : public GGS_SemanticDeclarationWithHeaderForGeneration {
@@ -6550,7 +6550,7 @@ class GGS_AbstractExtensionMethodForGeneration : public GGS_SemanticDeclarationW
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @AbstractExtensionMethodForGeneration class
+// Phase 2: pointer class for AbstractExtensionMethodForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_AbstractExtensionMethodForGeneration : public cPtr_SemanticDeclarationWithHeaderForGeneration {
@@ -6603,7 +6603,7 @@ class cPtr_AbstractExtensionMethodForGeneration : public cPtr_SemanticDeclaratio
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@AbstractExtensionMethodForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "AbstractExtensionMethodForGeneration" ; }
 
 
 
@@ -6611,7 +6611,7 @@ class cPtr_AbstractExtensionMethodForGeneration : public cPtr_SemanticDeclaratio
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @OverridingAbstractExtensionMethodAST reference class
+// Phase 1: OverridingAbstractExtensionMethodAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_OverridingAbstractExtensionMethodAST : public GGS_SemanticDeclarationAST {
@@ -6658,7 +6658,7 @@ class GGS_OverridingAbstractExtensionMethodAST : public GGS_SemanticDeclarationA
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @OverridingAbstractExtensionMethodAST class
+// Phase 2: pointer class for OverridingAbstractExtensionMethodAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_OverridingAbstractExtensionMethodAST : public cPtr_SemanticDeclarationAST {
@@ -6741,7 +6741,7 @@ class cPtr_OverridingAbstractExtensionMethodAST : public cPtr_SemanticDeclaratio
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@OverridingAbstractExtensionMethodAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "OverridingAbstractExtensionMethodAST" ; }
 
 
 
@@ -6749,7 +6749,7 @@ class cPtr_OverridingAbstractExtensionMethodAST : public cPtr_SemanticDeclaratio
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ExtensionSetterAST reference class
+// Phase 1: ExtensionSetterAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ExtensionSetterAST : public GGS_SemanticDeclarationAST {
@@ -6802,7 +6802,7 @@ class GGS_ExtensionSetterAST : public GGS_SemanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @ExtensionSetterAST class
+// Phase 2: pointer class for ExtensionSetterAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_ExtensionSetterAST : public cPtr_SemanticDeclarationAST {
@@ -6891,7 +6891,7 @@ class cPtr_ExtensionSetterAST : public cPtr_SemanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@ExtensionSetterAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "ExtensionSetterAST" ; }
 
 
 
@@ -6899,7 +6899,7 @@ class cPtr_ExtensionSetterAST : public cPtr_SemanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ExtensionSetterForGeneration reference class
+// Phase 1: ExtensionSetterForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ExtensionSetterForGeneration : public GGS_SemanticDeclarationWithHeaderForGeneration {
@@ -6954,7 +6954,7 @@ class GGS_ExtensionSetterForGeneration : public GGS_SemanticDeclarationWithHeade
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @ExtensionSetterForGeneration class
+// Phase 2: pointer class for ExtensionSetterForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_ExtensionSetterForGeneration : public cPtr_SemanticDeclarationWithHeaderForGeneration {
@@ -7013,7 +7013,7 @@ class cPtr_ExtensionSetterForGeneration : public cPtr_SemanticDeclarationWithHea
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@ExtensionSetterForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "ExtensionSetterForGeneration" ; }
 
 
 
@@ -7021,7 +7021,7 @@ class cPtr_ExtensionSetterForGeneration : public cPtr_SemanticDeclarationWithHea
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ExternProcedureDeclarationAST reference class
+// Phase 1: ExternProcedureDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ExternProcedureDeclarationAST : public GGS_SemanticDeclarationAST {
@@ -7071,7 +7071,7 @@ class GGS_ExternProcedureDeclarationAST : public GGS_SemanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @ExternProcedureDeclarationAST class
+// Phase 2: pointer class for ExternProcedureDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_ExternProcedureDeclarationAST : public cPtr_SemanticDeclarationAST {
@@ -7142,7 +7142,7 @@ class cPtr_ExternProcedureDeclarationAST : public cPtr_SemanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@ExternProcedureDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "ExternProcedureDeclarationAST" ; }
 
 
 
@@ -7150,7 +7150,7 @@ class cPtr_ExternProcedureDeclarationAST : public cPtr_SemanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @RoutinePrototypeDeclarationForGeneration reference class
+// Phase 1: RoutinePrototypeDeclarationForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_RoutinePrototypeDeclarationForGeneration : public GGS_SemanticDeclarationWithHeaderForGeneration {
@@ -7196,7 +7196,7 @@ class GGS_RoutinePrototypeDeclarationForGeneration : public GGS_SemanticDeclarat
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @RoutinePrototypeDeclarationForGeneration class
+// Phase 2: pointer class for RoutinePrototypeDeclarationForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_RoutinePrototypeDeclarationForGeneration : public cPtr_SemanticDeclarationWithHeaderForGeneration {
@@ -7240,7 +7240,7 @@ class cPtr_RoutinePrototypeDeclarationForGeneration : public cPtr_SemanticDeclar
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@RoutinePrototypeDeclarationForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "RoutinePrototypeDeclarationForGeneration" ; }
 
 
 
@@ -7248,7 +7248,7 @@ class cPtr_RoutinePrototypeDeclarationForGeneration : public cPtr_SemanticDeclar
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @FunctionDeclarationAST reference class
+// Phase 1: FunctionDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_FunctionDeclarationAST : public GGS_ExternFunctionDeclarationAST {
@@ -7297,7 +7297,7 @@ class GGS_FunctionDeclarationAST : public GGS_ExternFunctionDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @FunctionDeclarationAST class
+// Phase 2: pointer class for FunctionDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_FunctionDeclarationAST : public cPtr_ExternFunctionDeclarationAST {
@@ -7349,7 +7349,7 @@ class cPtr_FunctionDeclarationAST : public cPtr_ExternFunctionDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@FunctionDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "FunctionDeclarationAST" ; }
 
 
 
@@ -7357,7 +7357,7 @@ class cPtr_FunctionDeclarationAST : public cPtr_ExternFunctionDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @FunctionImplementationForGeneration reference class
+// Phase 1: FunctionImplementationForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_FunctionImplementationForGeneration : public GGS_FunctionPrototypeDeclarationForGeneration {
@@ -7406,7 +7406,7 @@ class GGS_FunctionImplementationForGeneration : public GGS_FunctionPrototypeDecl
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @FunctionImplementationForGeneration class
+// Phase 2: pointer class for FunctionImplementationForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_FunctionImplementationForGeneration : public cPtr_FunctionPrototypeDeclarationForGeneration {
@@ -7454,7 +7454,7 @@ class cPtr_FunctionImplementationForGeneration : public cPtr_FunctionPrototypeDe
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@FunctionImplementationForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "FunctionImplementationForGeneration" ; }
 
 
 
@@ -7462,7 +7462,7 @@ class cPtr_FunctionImplementationForGeneration : public cPtr_FunctionPrototypeDe
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @InitializerAST reference class
+// Phase 1: InitializerAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_InitializerAST : public GGS_SemanticDeclarationAST {
@@ -7512,7 +7512,7 @@ class GGS_InitializerAST : public GGS_SemanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @InitializerAST class
+// Phase 2: pointer class for InitializerAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_InitializerAST : public cPtr_SemanticDeclarationAST {
@@ -7583,7 +7583,7 @@ class cPtr_InitializerAST : public cPtr_SemanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@InitializerAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "InitializerAST" ; }
 
 
 
@@ -7591,7 +7591,7 @@ class cPtr_InitializerAST : public cPtr_SemanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ExtensionInitializerForGeneration reference class
+// Phase 1: ExtensionInitializerForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ExtensionInitializerForGeneration : public GGS_SemanticDeclarationWithHeaderForGeneration {
@@ -7646,7 +7646,7 @@ class GGS_ExtensionInitializerForGeneration : public GGS_SemanticDeclarationWith
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @ExtensionInitializerForGeneration class
+// Phase 2: pointer class for ExtensionInitializerForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_ExtensionInitializerForGeneration : public cPtr_SemanticDeclarationWithHeaderForGeneration {
@@ -7700,7 +7700,7 @@ class cPtr_ExtensionInitializerForGeneration : public cPtr_SemanticDeclarationWi
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@ExtensionInitializerForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "ExtensionInitializerForGeneration" ; }
 
 
 
@@ -7708,7 +7708,7 @@ class cPtr_ExtensionInitializerForGeneration : public cPtr_SemanticDeclarationWi
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ExtensionGetterAST reference class
+// Phase 1: ExtensionGetterAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ExtensionGetterAST : public GGS_SemanticDeclarationAST {
@@ -7764,7 +7764,7 @@ class GGS_ExtensionGetterAST : public GGS_SemanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @ExtensionGetterAST class
+// Phase 2: pointer class for ExtensionGetterAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_ExtensionGetterAST : public cPtr_SemanticDeclarationAST {
@@ -7856,7 +7856,7 @@ class cPtr_ExtensionGetterAST : public cPtr_SemanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@ExtensionGetterAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "ExtensionGetterAST" ; }
 
 
 
@@ -7864,7 +7864,7 @@ class cPtr_ExtensionGetterAST : public cPtr_SemanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ExtensionGetterForGeneration reference class
+// Phase 1: ExtensionGetterForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ExtensionGetterForGeneration : public GGS_SemanticDeclarationWithHeaderForGeneration {
@@ -7928,7 +7928,7 @@ class GGS_ExtensionGetterForGeneration : public GGS_SemanticDeclarationWithHeade
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @ExtensionGetterForGeneration class
+// Phase 2: pointer class for ExtensionGetterForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_ExtensionGetterForGeneration : public cPtr_SemanticDeclarationWithHeaderForGeneration {
@@ -7996,7 +7996,7 @@ class cPtr_ExtensionGetterForGeneration : public cPtr_SemanticDeclarationWithHea
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@ExtensionGetterForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "ExtensionGetterForGeneration" ; }
 
 
 
@@ -8004,7 +8004,7 @@ class cPtr_ExtensionGetterForGeneration : public cPtr_SemanticDeclarationWithHea
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @OverridingExtensionMethodAST reference class
+// Phase 1: OverridingExtensionMethodAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_OverridingExtensionMethodAST : public GGS_SemanticDeclarationAST {
@@ -8057,7 +8057,7 @@ class GGS_OverridingExtensionMethodAST : public GGS_SemanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @OverridingExtensionMethodAST class
+// Phase 2: pointer class for OverridingExtensionMethodAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_OverridingExtensionMethodAST : public cPtr_SemanticDeclarationAST {
@@ -8146,7 +8146,7 @@ class cPtr_OverridingExtensionMethodAST : public cPtr_SemanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@OverridingExtensionMethodAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "OverridingExtensionMethodAST" ; }
 
 
 
@@ -8154,7 +8154,7 @@ class cPtr_OverridingExtensionMethodAST : public cPtr_SemanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @OverridingExtensionMethodForGeneration reference class
+// Phase 1: OverridingExtensionMethodForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_OverridingExtensionMethodForGeneration : public GGS_SemanticDeclarationWithHeaderForGeneration {
@@ -8212,7 +8212,7 @@ class GGS_OverridingExtensionMethodForGeneration : public GGS_SemanticDeclaratio
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @OverridingExtensionMethodForGeneration class
+// Phase 2: pointer class for OverridingExtensionMethodForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_OverridingExtensionMethodForGeneration : public cPtr_SemanticDeclarationWithHeaderForGeneration {
@@ -8269,7 +8269,7 @@ class cPtr_OverridingExtensionMethodForGeneration : public cPtr_SemanticDeclarat
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@OverridingExtensionMethodForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "OverridingExtensionMethodForGeneration" ; }
 
 
 
@@ -8277,7 +8277,7 @@ class cPtr_OverridingExtensionMethodForGeneration : public cPtr_SemanticDeclarat
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @AbstractExtensionGetterAST reference class
+// Phase 1: AbstractExtensionGetterAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_AbstractExtensionGetterAST : public GGS_SemanticDeclarationAST {
@@ -8327,7 +8327,7 @@ class GGS_AbstractExtensionGetterAST : public GGS_SemanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @AbstractExtensionGetterAST class
+// Phase 2: pointer class for AbstractExtensionGetterAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_AbstractExtensionGetterAST : public cPtr_SemanticDeclarationAST {
@@ -8413,7 +8413,7 @@ class cPtr_AbstractExtensionGetterAST : public cPtr_SemanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@AbstractExtensionGetterAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "AbstractExtensionGetterAST" ; }
 
 
 
@@ -8421,7 +8421,7 @@ class cPtr_AbstractExtensionGetterAST : public cPtr_SemanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @AbstractExtensionGetterForGeneration reference class
+// Phase 1: AbstractExtensionGetterForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_AbstractExtensionGetterForGeneration : public GGS_SemanticDeclarationWithHeaderForGeneration {
@@ -8473,7 +8473,7 @@ class GGS_AbstractExtensionGetterForGeneration : public GGS_SemanticDeclarationW
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @AbstractExtensionGetterForGeneration class
+// Phase 2: pointer class for AbstractExtensionGetterForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_AbstractExtensionGetterForGeneration : public cPtr_SemanticDeclarationWithHeaderForGeneration {
@@ -8529,7 +8529,7 @@ class cPtr_AbstractExtensionGetterForGeneration : public cPtr_SemanticDeclaratio
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@AbstractExtensionGetterForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "AbstractExtensionGetterForGeneration" ; }
 
 
 
@@ -8537,7 +8537,7 @@ class cPtr_AbstractExtensionGetterForGeneration : public cPtr_SemanticDeclaratio
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @OverridingAbstractExtensionGetterAST reference class
+// Phase 1: OverridingAbstractExtensionGetterAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_OverridingAbstractExtensionGetterAST : public GGS_SemanticDeclarationAST {
@@ -8587,7 +8587,7 @@ class GGS_OverridingAbstractExtensionGetterAST : public GGS_SemanticDeclarationA
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @OverridingAbstractExtensionGetterAST class
+// Phase 2: pointer class for OverridingAbstractExtensionGetterAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_OverridingAbstractExtensionGetterAST : public cPtr_SemanticDeclarationAST {
@@ -8673,7 +8673,7 @@ class cPtr_OverridingAbstractExtensionGetterAST : public cPtr_SemanticDeclaratio
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@OverridingAbstractExtensionGetterAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "OverridingAbstractExtensionGetterAST" ; }
 
 
 
@@ -8681,7 +8681,7 @@ class cPtr_OverridingAbstractExtensionGetterAST : public cPtr_SemanticDeclaratio
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ProcDeclarationAST reference class
+// Phase 1: ProcDeclarationAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ProcDeclarationAST : public GGS_ExternProcedureDeclarationAST {
@@ -8729,7 +8729,7 @@ class GGS_ProcDeclarationAST : public GGS_ExternProcedureDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @ProcDeclarationAST class
+// Phase 2: pointer class for ProcDeclarationAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_ProcDeclarationAST : public cPtr_ExternProcedureDeclarationAST {
@@ -8789,7 +8789,7 @@ class cPtr_ProcDeclarationAST : public cPtr_ExternProcedureDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@ProcDeclarationAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "ProcDeclarationAST" ; }
 
 
 
@@ -8797,7 +8797,7 @@ class cPtr_ProcDeclarationAST : public cPtr_ExternProcedureDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @RoutineImplementationForGeneration reference class
+// Phase 1: RoutineImplementationForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_RoutineImplementationForGeneration : public GGS_RoutinePrototypeDeclarationForGeneration {
@@ -8845,7 +8845,7 @@ class GGS_RoutineImplementationForGeneration : public GGS_RoutinePrototypeDeclar
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @RoutineImplementationForGeneration class
+// Phase 2: pointer class for RoutineImplementationForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_RoutineImplementationForGeneration : public cPtr_RoutinePrototypeDeclarationForGeneration {
@@ -8891,7 +8891,7 @@ class cPtr_RoutineImplementationForGeneration : public cPtr_RoutinePrototypeDecl
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@RoutineImplementationForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "RoutineImplementationForGeneration" ; }
 
 
 
@@ -8899,7 +8899,7 @@ class cPtr_RoutineImplementationForGeneration : public cPtr_RoutinePrototypeDecl
 
 
 //--------------------------------------------------------------------------------------------------
-//   enum @EquatableComparableExtension (no associated value)
+//   enum EquatableComparableExtension (no associated value)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_EquatableComparableExtension final {
@@ -8959,7 +8959,7 @@ class GGS_EquatableComparableExtension final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @EquatableExtensionMap_element struct
+// Phase 1: EquatableExtensionMap_element struct
 //--------------------------------------------------------------------------------------------------
 
 class GGS_EquatableExtensionMap_5F_element final {
@@ -9091,7 +9091,7 @@ class GGS_EquatableExtensionMap_5F_element_3F_ {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @EquatableExtensionAST reference class
+// Phase 1: EquatableExtensionAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_EquatableExtensionAST : public GGS_SemanticDeclarationAST {
@@ -9135,7 +9135,7 @@ class GGS_EquatableExtensionAST : public GGS_SemanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @EquatableExtensionAST class
+// Phase 2: pointer class for EquatableExtensionAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_EquatableExtensionAST : public cPtr_SemanticDeclarationAST {
@@ -9200,7 +9200,7 @@ class cPtr_EquatableExtensionAST : public cPtr_SemanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@EquatableExtensionAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "EquatableExtensionAST" ; }
 
 
 
@@ -9208,7 +9208,7 @@ class cPtr_EquatableExtensionAST : public cPtr_SemanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ExtensionMethodAST reference class
+// Phase 1: ExtensionMethodAST reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ExtensionMethodAST : public GGS_SemanticDeclarationAST {
@@ -9261,7 +9261,7 @@ class GGS_ExtensionMethodAST : public GGS_SemanticDeclarationAST {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @ExtensionMethodAST class
+// Phase 2: pointer class for ExtensionMethodAST class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_ExtensionMethodAST : public cPtr_SemanticDeclarationAST {
@@ -9350,7 +9350,7 @@ class cPtr_ExtensionMethodAST : public cPtr_SemanticDeclarationAST {
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@ExtensionMethodAST" ; }
+  public: virtual const char * internalDescription (void) const override { return "ExtensionMethodAST" ; }
 
 
 
@@ -9358,7 +9358,7 @@ class cPtr_ExtensionMethodAST : public cPtr_SemanticDeclarationAST {
 
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @ExtensionMethodForGeneration reference class
+// Phase 1: ExtensionMethodForGeneration reference class
 //--------------------------------------------------------------------------------------------------
 
 class GGS_ExtensionMethodForGeneration : public GGS_SemanticDeclarationWithHeaderForGeneration {
@@ -9416,7 +9416,7 @@ class GGS_ExtensionMethodForGeneration : public GGS_SemanticDeclarationWithHeade
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @ExtensionMethodForGeneration class
+// Phase 2: pointer class for ExtensionMethodForGeneration class
 //--------------------------------------------------------------------------------------------------
 
 class cPtr_ExtensionMethodForGeneration : public cPtr_SemanticDeclarationWithHeaderForGeneration {
@@ -9478,7 +9478,7 @@ class cPtr_ExtensionMethodForGeneration : public cPtr_SemanticDeclarationWithHea
   public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
 //--- Description
-  public: virtual const char * internalDescription (void) const override { return "@ExtensionMethodForGeneration" ; }
+  public: virtual const char * internalDescription (void) const override { return "ExtensionMethodForGeneration" ; }
 
 
 

@@ -53,14 +53,14 @@ final class StringSetTypeDeclarationAST : SemanticDeclarationAST {
     ?!_ioExtensionGetterMapForBuildingContext : ExtensionGetterMapForBuildingContext,
     ?!_ioExtensionSetterMapForBuildingContext : ExtensionSetterMapForBuildingContext,
     ?!_ioExtensionOverrideDefinitionList : [SemanticDeclarationAST]) {
-    let key = LocatedString ("@" + string_set_type_name.string, .nowhere)
+    let key = string_set_type_name
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func keyRepresentation () ->String {
-    result = "@" + string_set_type_name
+    result = string_set_type_name
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -243,7 +243,7 @@ final class StringSetTypeDeclarationAST : SemanticDeclarationAST {
 private func stringsetCppDeclarationString () -> String {
     result = """
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @StringSet
+// Phase 1: StringSet
 //--------------------------------------------------------------------------------------------------
 //  SharedStringMapNode
 //--------------------------------------------------------------------------------------------------
@@ -388,7 +388,7 @@ class DownEnumerator_StringSet final {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-//   @StringSet type
+//   StringSet type
 //--------------------------------------------------------------------------------------------------
 
 class GGS_StringSet final {

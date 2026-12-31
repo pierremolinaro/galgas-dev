@@ -56,7 +56,7 @@ final class NilExpressionAST : SemanticExpressionAST {
     else
       let unwrappedType = inType.definition.unwrappedType
       if unwrappedType == .null then
-        error self.mLocation : "the inferred type @" + unwrappedType.typeName
+        error self.mLocation : "the inferred type " + unwrappedType.typeName
          + " is not an optional type" spoil outExpression
       else
         outExpression = NilExpressionForGeneration (inType, self.mLocation)

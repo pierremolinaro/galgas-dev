@@ -132,12 +132,12 @@ proc checkExpressionIsBoolean
         )
       else
         error inErrorLocation
-        : "the '@"+ expressionType.definition.typeName.string + "' struct type defines an attribute named 'bool', but its type is not '@Bool'"
+        : "the '"+ expressionType.definition.typeName.string + "' struct type defines an attribute named 'bool', but its type is not 'Bool'"
         spoil outExpression
       end
     else
       error inErrorLocation
-      : "the '@"+ expressionType.definition.typeName.string + "' struct type does not define an attribute named 'bool'"
+      : "the '"+ expressionType.definition.typeName.string + "' struct type does not define an attribute named 'bool'"
       spoil outExpression
     end
   else
@@ -146,7 +146,7 @@ proc checkExpressionIsBoolean
         error inErrorLocation
         : "the expression type is not Bool, it handles a 'bool' func, but it does not return a 'Bool' value" spoil outExpression
       elsif entry.mArgumentTypeList.count > 0 then
-        error inErrorLocation: "the expression type is not @Bool, it handles a 'bool' func that requires argument(s)" spoil outExpression
+        error inErrorLocation: "the expression type is not Bool, it handles a 'bool' func that requires argument(s)" spoil outExpression
       else
         outExpression = GetterCallExpressionForGeneration (
           boolType,
@@ -162,11 +162,11 @@ proc checkExpressionIsBoolean
     else
       if expressionType.definition.getterMap.count == 0 then
         error inErrorLocation
-        : "the expression type is not '@Bool', but '@"+ expressionType.definition.typeName.string + "', and this type does not define the 'bool' func"
+        : "the expression type is not 'Bool', but '"+ expressionType.definition.typeName.string + "', and this type does not define the 'bool' func"
         spoil outExpression
       else
         error inErrorLocation
-        : "the expression type is not '@Bool', but '@"+ expressionType.definition.typeName.string + "', and this type does not define the 'bool' func "
+        : "the expression type is not 'Bool', but '"+ expressionType.definition.typeName.string + "', and this type does not define the 'bool' func "
         spoil outExpression
         fixit #replaceBy expressionType.definition.getterMap.keyList
       end
@@ -215,8 +215,8 @@ override proc GrammarInstructionSyntaxDirectedTranslationResultInVar.analyzeGram
   let expectedType = inAnalysisContext.predefinedTypes.mStringType
   if expectedType != type then
     error self.mActualParameterName
-    : "the '" + self.mActualParameterName + "' parameter has the '@" + type.identifierRepresentation
-    + ", bit an '@" + expectedType.identifierRepresentation + "' parameter is required here"
+    : "the '" + self.mActualParameterName + "' parameter has the '" + type.identifierRepresentation
+    + ", bit an '" + expectedType.identifierRepresentation + "' parameter is required here"
   end
   ioAssignementList ++= cppName + " = GGS_String (" + inSyntaxDirectedTranslationResultVarName + ") ;"
 }
@@ -239,8 +239,8 @@ override proc GrammarInstructionSyntaxDirectedTranslationResultInDeclaredVar.ana
   let expectedType = inAnalysisContext.predefinedTypes.mStringType
   if expectedType != type then
     error self.mActualParameterName
-    : "the '" + self.mActualParameterName + "' parameter has the '@" + type.identifierRepresentation
-    + ", bit an '@" + expectedType.identifierRepresentation + "' parameter is required here"
+    : "the '" + self.mActualParameterName + "' parameter has the '" + type.identifierRepresentation
+    + ", bit an '" + expectedType.identifierRepresentation + "' parameter is required here"
   end
   ioAssignementList ++= "GGS_String " + cppName + " (" + inSyntaxDirectedTranslationResultVarName + ") ;"
 }
@@ -263,8 +263,8 @@ override proc GrammarInstructionSyntaxDirectedTranslationResultInDeclaredConst.a
   let expectedType = inAnalysisContext.predefinedTypes.mStringType
   if expectedType != type then
     error self.mActualParameterName
-    : "the '" + self.mActualParameterName + "' parameter has the '@" + type.identifierRepresentation
-    + ", bit an '@" + expectedType.identifierRepresentation + "' parameter is required here"
+    : "the '" + self.mActualParameterName + "' parameter has the '" + type.identifierRepresentation
+    + ", bit an '" + expectedType.identifierRepresentation + "' parameter is required here"
   end
   ioAssignementList ++= "const GGS_String " + cppName + " (" + inSyntaxDirectedTranslationResultVarName + ") ;"
 }
