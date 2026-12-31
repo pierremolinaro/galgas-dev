@@ -112,7 +112,7 @@ proc enterBaseGetterWithArgument (
 
 //--------------------------------------------------------------------------------------------------
 
-proc enterBaseGetterWith2Arguments ( // §§
+proc enterBaseGetterWith2Arguments (
   ?!ioGetterMap : GetterMap,
   ?!ioUnifiedTypeMap : UnifiedTypeMap,
   let inGetterName : String,

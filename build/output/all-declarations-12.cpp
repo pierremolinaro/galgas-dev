@@ -2808,12 +2808,12 @@ GGS_String function_escapeForTex (const GGS_String & constinArgument_inString,
                                   COMMA_UNUSED_LOCATION_ARGS) {
   GGS_String result ; // Returned variable
   result = GGS_String::makeEmptyString () ;
-  UpEnumerator_Range enumerator_3940 (GGS_Range (GGS_U_33__32_ (uint32_t (0U)), constinArgument_inString.getter_count (SOURCE_FILE ("production-rules-in-tex.galgas4", 111)).subtract_operation (GGS_U_33__32_ (uint32_t (0U)), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 111)))) ;
-  while (enumerator_3940.hasCurrentObject ()) {
-    GGS_Char var_c_3957 = constinArgument_inString.getter_characterAtIndex (enumerator_3940.current (HERE), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 112)) ;
+  UpEnumerator_Range enumerator_3942 (GGS_Range (GGS_U_33__32_ (uint32_t (0U)), constinArgument_inString.getter_count (SOURCE_FILE ("production-rules-in-tex.galgas4", 111)).subtract_operation (GGS_U_33__32_ (uint32_t (0U)), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 111)))) ;
+  while (enumerator_3942.hasCurrentObject ()) {
+    GGS_Char var_c_3959 = constinArgument_inString.getter_characterAtIndex (enumerator_3942.current (HERE), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 112)) ;
     GalgasBool test_0 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_0) {
-      test_0 = GGS_Bool (ComparisonKind::equal, var_c_3957.objectCompare (GGS_Char (utf32 (95)))).boolEnum () ;
+      test_0 = GGS_Bool (ComparisonKind::equal, var_c_3959.objectCompare (GGS_Char (utf32 (95)))).boolEnum () ;
       if (GalgasBool::boolTrue == test_0) {
         result.plusAssignOperation(GGS_String ("\\_"), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 114)) ;
       }
@@ -2821,7 +2821,7 @@ GGS_String function_escapeForTex (const GGS_String & constinArgument_inString,
     if (GalgasBool::boolFalse == test_0) {
       GalgasBool test_1 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_1) {
-        test_1 = GGS_Bool (ComparisonKind::equal, var_c_3957.objectCompare (GGS_Char (utf32 (123)))).boolEnum () ;
+        test_1 = GGS_Bool (ComparisonKind::equal, var_c_3959.objectCompare (GGS_Char (utf32 (123)))).boolEnum () ;
         if (GalgasBool::boolTrue == test_1) {
           result.plusAssignOperation(GGS_String ("\\{"), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 116)) ;
         }
@@ -2829,7 +2829,7 @@ GGS_String function_escapeForTex (const GGS_String & constinArgument_inString,
       if (GalgasBool::boolFalse == test_1) {
         GalgasBool test_2 = GalgasBool::boolTrue ;
         if (GalgasBool::boolTrue == test_2) {
-          test_2 = GGS_Bool (ComparisonKind::equal, var_c_3957.objectCompare (GGS_Char (utf32 (125)))).boolEnum () ;
+          test_2 = GGS_Bool (ComparisonKind::equal, var_c_3959.objectCompare (GGS_Char (utf32 (125)))).boolEnum () ;
           if (GalgasBool::boolTrue == test_2) {
             result.plusAssignOperation(GGS_String ("\\}"), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 118)) ;
           }
@@ -2837,7 +2837,7 @@ GGS_String function_escapeForTex (const GGS_String & constinArgument_inString,
         if (GalgasBool::boolFalse == test_2) {
           GalgasBool test_3 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_3) {
-            test_3 = GGS_Bool (ComparisonKind::equal, var_c_3957.objectCompare (GGS_Char (utf32 (38)))).boolEnum () ;
+            test_3 = GGS_Bool (ComparisonKind::equal, var_c_3959.objectCompare (GGS_Char (utf32 (38)))).boolEnum () ;
             if (GalgasBool::boolTrue == test_3) {
               result.plusAssignOperation(GGS_String ("\\&"), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 120)) ;
             }
@@ -2845,7 +2845,7 @@ GGS_String function_escapeForTex (const GGS_String & constinArgument_inString,
           if (GalgasBool::boolFalse == test_3) {
             GalgasBool test_4 = GalgasBool::boolTrue ;
             if (GalgasBool::boolTrue == test_4) {
-              test_4 = GGS_Bool (ComparisonKind::equal, var_c_3957.objectCompare (GGS_Char (utf32 (35)))).boolEnum () ;
+              test_4 = GGS_Bool (ComparisonKind::equal, var_c_3959.objectCompare (GGS_Char (utf32 (35)))).boolEnum () ;
               if (GalgasBool::boolTrue == test_4) {
                 result.plusAssignOperation(GGS_String ("\\#"), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 122)) ;
               }
@@ -2853,7 +2853,7 @@ GGS_String function_escapeForTex (const GGS_String & constinArgument_inString,
             if (GalgasBool::boolFalse == test_4) {
               GalgasBool test_5 = GalgasBool::boolTrue ;
               if (GalgasBool::boolTrue == test_5) {
-                test_5 = GGS_Bool (ComparisonKind::equal, var_c_3957.objectCompare (GGS_Char (utf32 (36)))).boolEnum () ;
+                test_5 = GGS_Bool (ComparisonKind::equal, var_c_3959.objectCompare (GGS_Char (utf32 (36)))).boolEnum () ;
                 if (GalgasBool::boolTrue == test_5) {
                   result.plusAssignOperation(GGS_String ("\\$"), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 124)) ;
                 }
@@ -2861,7 +2861,7 @@ GGS_String function_escapeForTex (const GGS_String & constinArgument_inString,
               if (GalgasBool::boolFalse == test_5) {
                 GalgasBool test_6 = GalgasBool::boolTrue ;
                 if (GalgasBool::boolTrue == test_6) {
-                  test_6 = GGS_Bool (ComparisonKind::equal, var_c_3957.objectCompare (GGS_Char (utf32 (94)))).boolEnum () ;
+                  test_6 = GGS_Bool (ComparisonKind::equal, var_c_3959.objectCompare (GGS_Char (utf32 (94)))).boolEnum () ;
                   if (GalgasBool::boolTrue == test_6) {
                     result.plusAssignOperation(GGS_String ("\\verb=^="), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 126)) ;
                   }
@@ -2869,7 +2869,7 @@ GGS_String function_escapeForTex (const GGS_String & constinArgument_inString,
                 if (GalgasBool::boolFalse == test_6) {
                   GalgasBool test_7 = GalgasBool::boolTrue ;
                   if (GalgasBool::boolTrue == test_7) {
-                    test_7 = GGS_Bool (ComparisonKind::equal, var_c_3957.objectCompare (GGS_Char (utf32 (37)))).boolEnum () ;
+                    test_7 = GGS_Bool (ComparisonKind::equal, var_c_3959.objectCompare (GGS_Char (utf32 (37)))).boolEnum () ;
                     if (GalgasBool::boolTrue == test_7) {
                       result.plusAssignOperation(GGS_String ("\\verb=%="), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 128)) ;
                     }
@@ -2877,7 +2877,7 @@ GGS_String function_escapeForTex (const GGS_String & constinArgument_inString,
                   if (GalgasBool::boolFalse == test_7) {
                     GalgasBool test_8 = GalgasBool::boolTrue ;
                     if (GalgasBool::boolTrue == test_8) {
-                      test_8 = GGS_Bool (ComparisonKind::equal, var_c_3957.objectCompare (GGS_Char (utf32 (126)))).boolEnum () ;
+                      test_8 = GGS_Bool (ComparisonKind::equal, var_c_3959.objectCompare (GGS_Char (utf32 (126)))).boolEnum () ;
                       if (GalgasBool::boolTrue == test_8) {
                         result.plusAssignOperation(GGS_String ("$\\sim$"), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 130)) ;
                       }
@@ -2885,13 +2885,13 @@ GGS_String function_escapeForTex (const GGS_String & constinArgument_inString,
                     if (GalgasBool::boolFalse == test_8) {
                       GalgasBool test_9 = GalgasBool::boolTrue ;
                       if (GalgasBool::boolTrue == test_9) {
-                        test_9 = GGS_Bool (ComparisonKind::equal, var_c_3957.objectCompare (GGS_Char (utf32 (94)))).boolEnum () ;
+                        test_9 = GGS_Bool (ComparisonKind::equal, var_c_3959.objectCompare (GGS_Char (utf32 (94)))).boolEnum () ;
                         if (GalgasBool::boolTrue == test_9) {
                           result.plusAssignOperation(GGS_String ("$\\wedge$"), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 132)) ;
                         }
                       }
                       if (GalgasBool::boolFalse == test_9) {
-                        result.plusAssignOperation(var_c_3957.getter_string (SOURCE_FILE ("production-rules-in-tex.galgas4", 134)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 134)) ;
+                        result.plusAssignOperation(var_c_3959.getter_string (SOURCE_FILE ("production-rules-in-tex.galgas4", 134)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 134)) ;
                       }
                     }
                   }
@@ -2902,7 +2902,7 @@ GGS_String function_escapeForTex (const GGS_String & constinArgument_inString,
         }
       }
     }
-    enumerator_3940.gotoNextObject () ;
+    enumerator_3942.gotoNextObject () ;
   }
 //---
   return result ;
@@ -2920,58 +2920,58 @@ void routine_emitProductionRulesInTexFile_3F__3F__3F__3F__3F_ (const GGS_String 
                                                                const GGS_LocatedString constinArgument_inStartSymbol,
                                                                Compiler * inCompiler
                                                                COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_String var_texDocumentFilePath_5041 = constinArgument_inProductDirectory.add_operation (GGS_String ("/../tex/"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 149)).add_operation (constinArgument_inGrammarComponentName, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 149)).add_operation (GGS_String (".document.tex"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 149)) ;
-  var_texDocumentFilePath_5041.getter_deletingLastPathComponent (SOURCE_FILE ("production-rules-in-tex.galgas4", 150)).method_makeDirectory (inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 150)) ;
-  GGS_String var_document_5209 = function_grammarRulesInTexDocumentTemplateDocument (constinArgument_inGrammarComponentName, function_escapeForTex (constinArgument_inGrammarComponentName, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 153)), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 151)) ;
-  GGS_Bool joker_5404 ; // Joker input parameter
-  var_document_5209.method_writeToFileWhenDifferentContents (var_texDocumentFilePath_5041, joker_5404, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 155)) ;
-  GGS_String var_texFilePath_5414 = constinArgument_inProductDirectory.add_operation (GGS_String ("/../tex/"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 156)).add_operation (constinArgument_inGrammarComponentName, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 156)).add_operation (GGS_String (".tex"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 156)) ;
-  GGS_String var_s_5500 = GGS_String::makeEmptyString () ;
-  GGS_U_33__32_ var_startSymbolIndex_5575 ;
-  GGS_NonterminalSymbolLabelMapForGrammarAnalysis joker_5593 ; // Joker input parameter
-  constinArgument_inNonTerminalMapForGrammarAnalysis.method_searchKey (constinArgument_inStartSymbol, var_startSymbolIndex_5575, joker_5593, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 158)) ;
-  var_s_5500.plusAssignOperation(GGS_String ("\\startSymbol{").add_operation (function_escapeForTex (constinArgument_inStartSymbol.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 159)), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 159)).add_operation (GGS_String ("}{"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 159)).add_operation (var_startSymbolIndex_5575.getter_string (SOURCE_FILE ("production-rules-in-tex.galgas4", 159)), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 159)).add_operation (GGS_String ("}\n\n"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 159)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 159)) ;
-  var_s_5500.plusAssignOperation(GGS_String ("\\nonTerminalSummaryStart "), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 160)) ;
-  UpEnumerator_NonTerminalSymbolMapForGrammarAnalysis enumerator_5745 (constinArgument_inNonTerminalMapForGrammarAnalysis) ;
-  while (enumerator_5745.hasCurrentObject ()) {
-    var_s_5500.plusAssignOperation(GGS_String ("\\nonTerminalSummary{").add_operation (function_escapeForTex (enumerator_5745.current (HERE).readProperty_lkey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 162)), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 162)).add_operation (GGS_String ("}{"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 162)).add_operation (enumerator_5745.current (HERE).readProperty_mNonTerminalIndex ().getter_string (SOURCE_FILE ("production-rules-in-tex.galgas4", 162)), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 162)).add_operation (GGS_String ("}"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 162)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 162)) ;
-    enumerator_5745.gotoNextObject () ;
-    if (enumerator_5745.hasCurrentObject ()) {
-      var_s_5500.plusAssignOperation(GGS_String ("\\nonTerminalSummarySeparator "), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 163)) ;
+  GGS_String var_texDocumentFilePath_5043 = constinArgument_inProductDirectory.add_operation (GGS_String ("/../tex/"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 149)).add_operation (constinArgument_inGrammarComponentName, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 149)).add_operation (GGS_String (".document.tex"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 149)) ;
+  var_texDocumentFilePath_5043.getter_deletingLastPathComponent (SOURCE_FILE ("production-rules-in-tex.galgas4", 150)).method_makeDirectory (inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 150)) ;
+  GGS_String var_document_5211 = function_grammarRulesInTexDocumentTemplateDocument (constinArgument_inGrammarComponentName, function_escapeForTex (constinArgument_inGrammarComponentName, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 153)), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 151)) ;
+  GGS_Bool joker_5406 ; // Joker input parameter
+  var_document_5211.method_writeToFileWhenDifferentContents (var_texDocumentFilePath_5043, joker_5406, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 155)) ;
+  GGS_String var_texFilePath_5416 = constinArgument_inProductDirectory.add_operation (GGS_String ("/../tex/"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 156)).add_operation (constinArgument_inGrammarComponentName, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 156)).add_operation (GGS_String (".tex"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 156)) ;
+  GGS_String var_s_5502 = GGS_String::makeEmptyString () ;
+  GGS_U_33__32_ var_startSymbolIndex_5577 ;
+  GGS_NonterminalSymbolLabelMapForGrammarAnalysis joker_5595 ; // Joker input parameter
+  constinArgument_inNonTerminalMapForGrammarAnalysis.method_searchKey (constinArgument_inStartSymbol, var_startSymbolIndex_5577, joker_5595, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 158)) ;
+  var_s_5502.plusAssignOperation(GGS_String ("\\startSymbol{").add_operation (function_escapeForTex (constinArgument_inStartSymbol.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 159)), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 159)).add_operation (GGS_String ("}{"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 159)).add_operation (var_startSymbolIndex_5577.getter_string (SOURCE_FILE ("production-rules-in-tex.galgas4", 159)), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 159)).add_operation (GGS_String ("}\n\n"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 159)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 159)) ;
+  var_s_5502.plusAssignOperation(GGS_String ("\\nonTerminalSummaryStart "), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 160)) ;
+  UpEnumerator_NonTerminalSymbolMapForGrammarAnalysis enumerator_5747 (constinArgument_inNonTerminalMapForGrammarAnalysis) ;
+  while (enumerator_5747.hasCurrentObject ()) {
+    var_s_5502.plusAssignOperation(GGS_String ("\\nonTerminalSummary{").add_operation (function_escapeForTex (enumerator_5747.current (HERE).readProperty_lkey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 162)), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 162)).add_operation (GGS_String ("}{"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 162)).add_operation (enumerator_5747.current (HERE).readProperty_mNonTerminalIndex ().getter_string (SOURCE_FILE ("production-rules-in-tex.galgas4", 162)), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 162)).add_operation (GGS_String ("}"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 162)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 162)) ;
+    enumerator_5747.gotoNextObject () ;
+    if (enumerator_5747.hasCurrentObject ()) {
+      var_s_5502.plusAssignOperation(GGS_String ("\\nonTerminalSummarySeparator "), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 163)) ;
     }
   }
-  var_s_5500.plusAssignOperation(GGS_String ("\\nonTerminalSummaryEnd "), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 165)) ;
-  UpEnumerator_NonTerminalSymbolMapForGrammarAnalysis enumerator_6006 (constinArgument_inNonTerminalMapForGrammarAnalysis) ;
-  while (enumerator_6006.hasCurrentObject ()) {
-    var_s_5500.plusAssignOperation(GGS_String ("\\nonTerminalSection{").add_operation (function_escapeForTex (enumerator_6006.current (HERE).readProperty_lkey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 167)), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 167)).add_operation (GGS_String ("}{"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 167)).add_operation (enumerator_6006.current (HERE).readProperty_mNonTerminalIndex ().getter_string (SOURCE_FILE ("production-rules-in-tex.galgas4", 167)), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 167)).add_operation (GGS_String ("}\n\n"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 167)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 167)) ;
-    UpEnumerator__5B_SyntaxComponentForGrammarAnalysis_5D_ enumerator_6187 (constinArgument_inSyntaxComponentListForGrammarAnalysis) ;
-    while (enumerator_6187.hasCurrentObject ()) {
-      UpEnumerator__5B_ProductionRuleForGrammarAnalysis_5D_ enumerator_6274 (enumerator_6187.current (HERE).readProperty_mProductionRulesList ()) ;
-      while (enumerator_6274.hasCurrentObject ()) {
+  var_s_5502.plusAssignOperation(GGS_String ("\\nonTerminalSummaryEnd "), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 165)) ;
+  UpEnumerator_NonTerminalSymbolMapForGrammarAnalysis enumerator_6008 (constinArgument_inNonTerminalMapForGrammarAnalysis) ;
+  while (enumerator_6008.hasCurrentObject ()) {
+    var_s_5502.plusAssignOperation(GGS_String ("\\nonTerminalSection{").add_operation (function_escapeForTex (enumerator_6008.current (HERE).readProperty_lkey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 167)), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 167)).add_operation (GGS_String ("}{"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 167)).add_operation (enumerator_6008.current (HERE).readProperty_mNonTerminalIndex ().getter_string (SOURCE_FILE ("production-rules-in-tex.galgas4", 167)), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 167)).add_operation (GGS_String ("}\n\n"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 167)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 167)) ;
+    UpEnumerator__5B_SyntaxComponentForGrammarAnalysis_5D_ enumerator_6189 (constinArgument_inSyntaxComponentListForGrammarAnalysis) ;
+    while (enumerator_6189.hasCurrentObject ()) {
+      UpEnumerator__5B_ProductionRuleForGrammarAnalysis_5D_ enumerator_6276 (enumerator_6189.current (HERE).readProperty_mProductionRulesList ()) ;
+      while (enumerator_6276.hasCurrentObject ()) {
         GalgasBool test_0 = GalgasBool::boolTrue ;
         if (GalgasBool::boolTrue == test_0) {
-          test_0 = GGS_Bool (ComparisonKind::equal, enumerator_6274.current (HERE).readProperty_mLeftNonterminalSymbol ().readProperty_string ().objectCompare (enumerator_6006.current (HERE).readProperty_lkey ().readProperty_string ())).boolEnum () ;
+          test_0 = GGS_Bool (ComparisonKind::equal, enumerator_6276.current (HERE).readProperty_mLeftNonterminalSymbol ().readProperty_string ().objectCompare (enumerator_6008.current (HERE).readProperty_lkey ().readProperty_string ())).boolEnum () ;
           if (GalgasBool::boolTrue == test_0) {
             GalgasBool test_1 = GalgasBool::boolTrue ;
             if (GalgasBool::boolTrue == test_1) {
-              test_1 = extensionGetter_displayVertically (enumerator_6274.current (HERE).readProperty_mInstructionList (), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 171)).boolEnum () ;
+              test_1 = extensionGetter_displayVertically (enumerator_6276.current (HERE).readProperty_mInstructionList (), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 171)).boolEnum () ;
               if (GalgasBool::boolTrue == test_1) {
-                extensionMethod_displayRuleVertically (enumerator_6274.current (HERE), enumerator_6187.current (HERE).readProperty_mSyntaxComponentName ().readProperty_string (), var_s_5500, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 172)) ;
+                extensionMethod_displayRuleVertically (enumerator_6276.current (HERE), enumerator_6189.current (HERE).readProperty_mSyntaxComponentName ().readProperty_string (), var_s_5502, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 172)) ;
               }
             }
             if (GalgasBool::boolFalse == test_1) {
-              extensionMethod_displayRule (enumerator_6274.current (HERE), enumerator_6187.current (HERE).readProperty_mSyntaxComponentName ().readProperty_string (), var_s_5500, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 174)) ;
+              extensionMethod_displayRule (enumerator_6276.current (HERE), enumerator_6189.current (HERE).readProperty_mSyntaxComponentName ().readProperty_string (), var_s_5502, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 174)) ;
             }
           }
         }
-        enumerator_6274.gotoNextObject () ;
+        enumerator_6276.gotoNextObject () ;
       }
-      enumerator_6187.gotoNextObject () ;
+      enumerator_6189.gotoNextObject () ;
     }
-    enumerator_6006.gotoNextObject () ;
+    enumerator_6008.gotoNextObject () ;
   }
-  GGS_Bool joker_6753 ; // Joker input parameter
-  var_s_5500.method_writeToFileWhenDifferentContents (var_texFilePath_5414, joker_6753, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 180)) ;
+  GGS_Bool joker_6755 ; // Joker input parameter
+  var_s_5502.method_writeToFileWhenDifferentContents (var_texFilePath_5416, joker_6755, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 180)) ;
 }
 
 
@@ -2991,13 +2991,13 @@ void cPtr_NonTerminalInstructionForGrammarAnalysis::method_tikzNodeForSyntaxInst
                                                                                          COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_NonTerminalInstructionForGrammarAnalysis temp_0 = this ;
   const GGS_NonTerminalInstructionForGrammarAnalysis temp_1 = this ;
-  GGS_String var_nodeDefinition_13250 = GGS_String ("[nonterminal] {\\nonTerminalSymbol{").add_operation (function_escapeForTex (temp_0.readProperty_mNonterminalSymbolName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 382)), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 382)).add_operation (GGS_String ("}{"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 382)).add_operation (temp_1.readProperty_mNonterminalSymbolIndex ().getter_string (SOURCE_FILE ("production-rules-in-tex.galgas4", 383)), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 383)).add_operation (GGS_String ("}}"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 383)) ;
-  GGS_String var_nodeName_13516 ;
+  GGS_String var_nodeDefinition_13252 = GGS_String ("[nonterminal] {\\nonTerminalSymbol{").add_operation (function_escapeForTex (temp_0.readProperty_mNonterminalSymbolName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 382)), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 382)).add_operation (GGS_String ("}{"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 382)).add_operation (temp_1.readProperty_mNonterminalSymbolIndex ().getter_string (SOURCE_FILE ("production-rules-in-tex.galgas4", 383)), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 383)).add_operation (GGS_String ("}}"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 383)) ;
+  GGS_String var_nodeName_13518 ;
   {
-  extensionSetter_appendRow (ioArgument_ioRowList, var_nodeDefinition_13250, constinArgument_inRow, ioArgument_ioColumn, var_nodeName_13516, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 384)) ;
+  extensionSetter_appendRow (ioArgument_ioRowList, var_nodeDefinition_13252, constinArgument_inRow, ioArgument_ioColumn, var_nodeName_13518, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 384)) ;
   }
-  ioArgument_ioArrows.plusAssignOperation(GGS_String ("  \\draw[->] (").add_operation (ioArgument_ioCurrentNode, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 390)).add_operation (GGS_String (") "), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 390)).add_operation (ioArgument_ioArrowShape, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 390)).add_operation (GGS_String (" ("), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 390)).add_operation (var_nodeName_13516, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 390)).add_operation (GGS_String (") ;\n"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 390)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 390)) ;
-  ioArgument_ioCurrentNode = var_nodeName_13516 ;
+  ioArgument_ioArrows.plusAssignOperation(GGS_String ("  \\draw[->] (").add_operation (ioArgument_ioCurrentNode, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 390)).add_operation (GGS_String (") "), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 390)).add_operation (ioArgument_ioArrowShape, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 390)).add_operation (GGS_String (" ("), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 390)).add_operation (var_nodeName_13518, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 390)).add_operation (GGS_String (") ;\n"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 390)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 390)) ;
+  ioArgument_ioCurrentNode = var_nodeName_13518 ;
   ioArgument_ioArrowShape = GGS_String ("--") ;
   ioArgument_ioColumn.plusAssignOperation(GGS_U_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 393)) ;
 }
@@ -3020,83 +3020,83 @@ void cPtr_SelectInstructionForGrammarAnalysis::method_tikzNodeForSyntaxInstructi
   if (GalgasBool::boolTrue == test_0) {
     test_0 = constinArgument_inDebug.boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
-      GGS_String var_markerStartNodeName_14319 ;
+      GGS_String var_markerStartNodeName_14321 ;
       {
       const GGS_SelectInstructionForGrammarAnalysis temp_1 = this ;
-      extensionSetter_appendRow (ioArgument_ioRowList, GGS_String ("[nonterminal] {SS").add_operation (temp_1.readProperty_mSelectBranchList ().getter_count (SOURCE_FILE ("production-rules-in-tex.galgas4", 411)).getter_string (SOURCE_FILE ("production-rules-in-tex.galgas4", 411)), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 411)).add_operation (GGS_String ("}"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 411)), constinArgument_inRow, ioArgument_ioColumn, var_markerStartNodeName_14319, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 410)) ;
+      extensionSetter_appendRow (ioArgument_ioRowList, GGS_String ("[nonterminal] {SS").add_operation (temp_1.readProperty_mSelectBranchList ().getter_count (SOURCE_FILE ("production-rules-in-tex.galgas4", 411)).getter_string (SOURCE_FILE ("production-rules-in-tex.galgas4", 411)), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 411)).add_operation (GGS_String ("}"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 411)), constinArgument_inRow, ioArgument_ioColumn, var_markerStartNodeName_14321, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 410)) ;
       }
-      ioArgument_ioArrows.plusAssignOperation(GGS_String ("  \\draw[->] (").add_operation (ioArgument_ioCurrentNode, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 416)).add_operation (GGS_String (") "), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 416)).add_operation (ioArgument_ioArrowShape, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 416)).add_operation (GGS_String (" ("), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 416)).add_operation (var_markerStartNodeName_14319, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 416)).add_operation (GGS_String (") ;\n"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 416)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 416)) ;
-      ioArgument_ioCurrentNode = var_markerStartNodeName_14319 ;
+      ioArgument_ioArrows.plusAssignOperation(GGS_String ("  \\draw[->] (").add_operation (ioArgument_ioCurrentNode, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 416)).add_operation (GGS_String (") "), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 416)).add_operation (ioArgument_ioArrowShape, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 416)).add_operation (GGS_String (" ("), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 416)).add_operation (var_markerStartNodeName_14321, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 416)).add_operation (GGS_String (") ;\n"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 416)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 416)) ;
+      ioArgument_ioCurrentNode = var_markerStartNodeName_14321 ;
       ioArgument_ioArrowShape = GGS_String ("--") ;
       ioArgument_ioColumn.plusAssignOperation(GGS_U_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 419)) ;
     }
   }
-  GGS_String var_startNodeName_14666 ;
+  GGS_String var_startNodeName_14668 ;
   {
-  extensionSetter_appendRow (ioArgument_ioRowList, GGS_String ("[point] ()"), constinArgument_inRow, ioArgument_ioColumn, var_startNodeName_14666, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 422)) ;
+  extensionSetter_appendRow (ioArgument_ioRowList, GGS_String ("[point] ()"), constinArgument_inRow, ioArgument_ioColumn, var_startNodeName_14668, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 422)) ;
   }
   ioArgument_ioColumn.plusAssignOperation(GGS_U_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 423)) ;
   const GGS_SelectInstructionForGrammarAnalysis temp_2 = this ;
-  GGS__5B__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D__5D_ var_branches_14727 = temp_2.readProperty_mSelectBranchList () ;
-  GGS__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_ var_brancheZero_14838 ;
+  GGS__5B__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D__5D_ var_branches_14729 = temp_2.readProperty_mSelectBranchList () ;
+  GGS__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_ var_brancheZero_14840 ;
   {
-  var_branches_14727.setter_removeFirst (var_brancheZero_14838, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 426)) ;
+  var_branches_14729.setter_removeFirst (var_brancheZero_14840, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 426)) ;
   }
-  GGS_U_33__32_ var_branchZeroColumn_14857 = ioArgument_ioColumn ;
-  GGS_U_33__32_ var_maxUsedRowIndex_14891 = constinArgument_inRow ;
-  extensionMethod_tikzNodeForSyntaxInstruction (var_brancheZero_14838, ioArgument_ioRowList, constinArgument_inRow, var_branchZeroColumn_14857, ioArgument_ioCurrentNode, ioArgument_ioArrowShape, ioArgument_ioArrows, var_maxUsedRowIndex_14891, constinArgument_inDebug, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 429)) ;
-  GGS_U_33__32_ var_endColumn_15159 = var_branchZeroColumn_14857 ;
-  GGS__5B_String_5D_ var_endingNodes_15225 = GGS__5B_String_5D_::init (HERE) ;
-  UpEnumerator__5B__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D__5D_ enumerator_15270 (var_branches_14727) ;
-  while (enumerator_15270.hasCurrentObject ()) {
-    var_maxUsedRowIndex_14891.plusAssignOperation(GGS_U_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 443)) ;
-    GGS_U_33__32_ var_branchColumn_15315 = ioArgument_ioColumn ;
-    GGS_String var_currentNode_15347 = var_startNodeName_14666 ;
-    GGS_String var_arrowStyle_15383 = GGS_String ("|-") ;
-    extensionMethod_tikzNodeForSyntaxInstruction (enumerator_15270.current (HERE), ioArgument_ioRowList, var_maxUsedRowIndex_14891, var_branchColumn_15315, var_currentNode_15347, var_arrowStyle_15383, ioArgument_ioArrows, var_maxUsedRowIndex_14891, constinArgument_inDebug, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 447)) ;
-    var_endingNodes_15225.plusPlusAssignOperation (var_currentNode_15347  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 457)) ;
+  GGS_U_33__32_ var_branchZeroColumn_14859 = ioArgument_ioColumn ;
+  GGS_U_33__32_ var_maxUsedRowIndex_14893 = constinArgument_inRow ;
+  extensionMethod_tikzNodeForSyntaxInstruction (var_brancheZero_14840, ioArgument_ioRowList, constinArgument_inRow, var_branchZeroColumn_14859, ioArgument_ioCurrentNode, ioArgument_ioArrowShape, ioArgument_ioArrows, var_maxUsedRowIndex_14893, constinArgument_inDebug, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 429)) ;
+  GGS_U_33__32_ var_endColumn_15161 = var_branchZeroColumn_14859 ;
+  GGS__5B_String_5D_ var_endingNodes_15227 = GGS__5B_String_5D_::init (HERE) ;
+  UpEnumerator__5B__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D__5D_ enumerator_15272 (var_branches_14729) ;
+  while (enumerator_15272.hasCurrentObject ()) {
+    var_maxUsedRowIndex_14893.plusAssignOperation(GGS_U_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 443)) ;
+    GGS_U_33__32_ var_branchColumn_15317 = ioArgument_ioColumn ;
+    GGS_String var_currentNode_15349 = var_startNodeName_14668 ;
+    GGS_String var_arrowStyle_15385 = GGS_String ("|-") ;
+    extensionMethod_tikzNodeForSyntaxInstruction (enumerator_15272.current (HERE), ioArgument_ioRowList, var_maxUsedRowIndex_14893, var_branchColumn_15317, var_currentNode_15349, var_arrowStyle_15385, ioArgument_ioArrows, var_maxUsedRowIndex_14893, constinArgument_inDebug, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 447)) ;
+    var_endingNodes_15227.plusPlusAssignOperation (var_currentNode_15349  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 457)) ;
     GalgasBool test_3 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_3) {
-      test_3 = GGS_Bool (ComparisonKind::lowerThan, var_endColumn_15159.objectCompare (var_branchColumn_15315)).boolEnum () ;
+      test_3 = GGS_Bool (ComparisonKind::lowerThan, var_endColumn_15161.objectCompare (var_branchColumn_15317)).boolEnum () ;
       if (GalgasBool::boolTrue == test_3) {
-        var_endColumn_15159 = var_branchColumn_15315 ;
+        var_endColumn_15161 = var_branchColumn_15317 ;
       }
     }
-    enumerator_15270.gotoNextObject () ;
+    enumerator_15272.gotoNextObject () ;
   }
-  ioArgument_ioColumn = var_endColumn_15159 ;
+  ioArgument_ioColumn = var_endColumn_15161 ;
   GalgasBool test_4 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_4) {
-    test_4 = GGS_Bool (ComparisonKind::lowerThan, ioArgument_ioMaxUsedRowIndex.objectCompare (var_maxUsedRowIndex_14891)).boolEnum () ;
+    test_4 = GGS_Bool (ComparisonKind::lowerThan, ioArgument_ioMaxUsedRowIndex.objectCompare (var_maxUsedRowIndex_14893)).boolEnum () ;
     if (GalgasBool::boolTrue == test_4) {
-      ioArgument_ioMaxUsedRowIndex = var_maxUsedRowIndex_14891 ;
+      ioArgument_ioMaxUsedRowIndex = var_maxUsedRowIndex_14893 ;
     }
   }
-  GGS_String var_endNodeName_16007 ;
+  GGS_String var_endNodeName_16009 ;
   {
-  extensionSetter_appendRow (ioArgument_ioRowList, GGS_String ("[point] ()"), constinArgument_inRow, ioArgument_ioColumn, var_endNodeName_16007, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 467)) ;
+  extensionSetter_appendRow (ioArgument_ioRowList, GGS_String ("[point] ()"), constinArgument_inRow, ioArgument_ioColumn, var_endNodeName_16009, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 467)) ;
   }
   ioArgument_ioColumn.plusAssignOperation(GGS_U_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 468)) ;
   ioArgument_ioArrowShape = GGS_String ("--") ;
-  ioArgument_ioArrows.plusAssignOperation(GGS_String ("  \\draw (").add_operation (ioArgument_ioCurrentNode, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 470)).add_operation (GGS_String (") "), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 470)).add_operation (ioArgument_ioArrowShape, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 470)).add_operation (GGS_String (" ("), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 470)).add_operation (var_endNodeName_16007, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 470)).add_operation (GGS_String (") ;\n"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 470)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 470)) ;
-  ioArgument_ioCurrentNode = var_endNodeName_16007 ;
-  UpEnumerator__5B_String_5D_ enumerator_16222 (var_endingNodes_15225) ;
-  while (enumerator_16222.hasCurrentObject ()) {
-    ioArgument_ioArrows.plusAssignOperation(GGS_String ("  \\draw[->] (").add_operation (enumerator_16222.current (HERE), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 474)).add_operation (GGS_String (") -| ("), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 474)).add_operation (var_endNodeName_16007, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 474)).add_operation (GGS_String (") ;\n"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 474)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 474)) ;
-    enumerator_16222.gotoNextObject () ;
+  ioArgument_ioArrows.plusAssignOperation(GGS_String ("  \\draw (").add_operation (ioArgument_ioCurrentNode, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 470)).add_operation (GGS_String (") "), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 470)).add_operation (ioArgument_ioArrowShape, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 470)).add_operation (GGS_String (" ("), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 470)).add_operation (var_endNodeName_16009, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 470)).add_operation (GGS_String (") ;\n"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 470)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 470)) ;
+  ioArgument_ioCurrentNode = var_endNodeName_16009 ;
+  UpEnumerator__5B_String_5D_ enumerator_16224 (var_endingNodes_15227) ;
+  while (enumerator_16224.hasCurrentObject ()) {
+    ioArgument_ioArrows.plusAssignOperation(GGS_String ("  \\draw[->] (").add_operation (enumerator_16224.current (HERE), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 474)).add_operation (GGS_String (") -| ("), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 474)).add_operation (var_endNodeName_16009, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 474)).add_operation (GGS_String (") ;\n"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 474)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 474)) ;
+    enumerator_16224.gotoNextObject () ;
   }
   GalgasBool test_5 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_5) {
     test_5 = constinArgument_inDebug.boolEnum () ;
     if (GalgasBool::boolTrue == test_5) {
-      GGS_String var_markerEndNodeName_16520 ;
+      GGS_String var_markerEndNodeName_16522 ;
       {
       const GGS_SelectInstructionForGrammarAnalysis temp_6 = this ;
-      extensionSetter_appendRow (ioArgument_ioRowList, GGS_String ("[nonterminal] {SE").add_operation (temp_6.readProperty_mSelectBranchList ().getter_count (SOURCE_FILE ("production-rules-in-tex.galgas4", 479)).getter_string (SOURCE_FILE ("production-rules-in-tex.galgas4", 479)), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 479)).add_operation (GGS_String ("}"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 479)), constinArgument_inRow, ioArgument_ioColumn, var_markerEndNodeName_16520, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 478)) ;
+      extensionSetter_appendRow (ioArgument_ioRowList, GGS_String ("[nonterminal] {SE").add_operation (temp_6.readProperty_mSelectBranchList ().getter_count (SOURCE_FILE ("production-rules-in-tex.galgas4", 479)).getter_string (SOURCE_FILE ("production-rules-in-tex.galgas4", 479)), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 479)).add_operation (GGS_String ("}"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 479)), constinArgument_inRow, ioArgument_ioColumn, var_markerEndNodeName_16522, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 478)) ;
       }
       ioArgument_ioColumn.plusAssignOperation(GGS_U_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 484)) ;
-      ioArgument_ioArrows.plusAssignOperation(GGS_String ("  \\draw[->] (").add_operation (ioArgument_ioCurrentNode, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 485)).add_operation (GGS_String (") "), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 485)).add_operation (ioArgument_ioArrowShape, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 485)).add_operation (GGS_String (" ("), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 485)).add_operation (var_markerEndNodeName_16520, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 485)).add_operation (GGS_String (") ;\n"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 485)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 485)) ;
-      ioArgument_ioCurrentNode = var_markerEndNodeName_16520 ;
+      ioArgument_ioArrows.plusAssignOperation(GGS_String ("  \\draw[->] (").add_operation (ioArgument_ioCurrentNode, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 485)).add_operation (GGS_String (") "), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 485)).add_operation (ioArgument_ioArrowShape, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 485)).add_operation (GGS_String (" ("), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 485)).add_operation (var_markerEndNodeName_16522, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 485)).add_operation (GGS_String (") ;\n"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 485)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 485)) ;
+      ioArgument_ioCurrentNode = var_markerEndNodeName_16522 ;
     }
   }
 }
@@ -3119,106 +3119,106 @@ void cPtr_RepeatInstructionForGrammarAnalysis::method_tikzNodeForSyntaxInstructi
   if (GalgasBool::boolTrue == test_0) {
     test_0 = constinArgument_inDebug.boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
-      GGS_String var_markerStartNodeName_17342 ;
+      GGS_String var_markerStartNodeName_17344 ;
       {
       const GGS_RepeatInstructionForGrammarAnalysis temp_1 = this ;
-      extensionSetter_appendRow (ioArgument_ioRowList, GGS_String ("[nonterminal] {RS").add_operation (temp_1.readProperty_mRepeatBranchList ().getter_count (SOURCE_FILE ("production-rules-in-tex.galgas4", 505)).getter_string (SOURCE_FILE ("production-rules-in-tex.galgas4", 505)), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 505)).add_operation (GGS_String ("}"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 505)), constinArgument_inRow, ioArgument_ioColumn, var_markerStartNodeName_17342, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 504)) ;
+      extensionSetter_appendRow (ioArgument_ioRowList, GGS_String ("[nonterminal] {RS").add_operation (temp_1.readProperty_mRepeatBranchList ().getter_count (SOURCE_FILE ("production-rules-in-tex.galgas4", 505)).getter_string (SOURCE_FILE ("production-rules-in-tex.galgas4", 505)), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 505)).add_operation (GGS_String ("}"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 505)), constinArgument_inRow, ioArgument_ioColumn, var_markerStartNodeName_17344, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 504)) ;
       }
-      ioArgument_ioArrows.plusAssignOperation(GGS_String ("  \\draw[->] (").add_operation (ioArgument_ioCurrentNode, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 510)).add_operation (GGS_String (") "), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 510)).add_operation (ioArgument_ioArrowShape, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 510)).add_operation (GGS_String (" ("), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 510)).add_operation (var_markerStartNodeName_17342, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 510)).add_operation (GGS_String (") ;\n"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 510)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 510)) ;
-      ioArgument_ioCurrentNode = var_markerStartNodeName_17342 ;
+      ioArgument_ioArrows.plusAssignOperation(GGS_String ("  \\draw[->] (").add_operation (ioArgument_ioCurrentNode, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 510)).add_operation (GGS_String (") "), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 510)).add_operation (ioArgument_ioArrowShape, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 510)).add_operation (GGS_String (" ("), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 510)).add_operation (var_markerStartNodeName_17344, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 510)).add_operation (GGS_String (") ;\n"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 510)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 510)) ;
+      ioArgument_ioCurrentNode = var_markerStartNodeName_17344 ;
       ioArgument_ioArrowShape = GGS_String ("--") ;
       ioArgument_ioColumn.plusAssignOperation(GGS_U_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 513)) ;
     }
   }
-  GGS_String var_returnNodeName_17690 ;
+  GGS_String var_returnNodeName_17692 ;
   {
-  extensionSetter_appendRow (ioArgument_ioRowList, GGS_String ("[point] ()"), constinArgument_inRow, ioArgument_ioColumn, var_returnNodeName_17690, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 516)) ;
+  extensionSetter_appendRow (ioArgument_ioRowList, GGS_String ("[point] ()"), constinArgument_inRow, ioArgument_ioColumn, var_returnNodeName_17692, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 516)) ;
   }
   ioArgument_ioColumn.plusAssignOperation(GGS_U_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 517)) ;
   const GGS_RepeatInstructionForGrammarAnalysis temp_2 = this ;
-  GGS__5B__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D__5D_ var_branches_17752 = temp_2.readProperty_mRepeatBranchList () ;
-  GGS__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_ var_brancheZero_17863 ;
+  GGS__5B__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D__5D_ var_branches_17754 = temp_2.readProperty_mRepeatBranchList () ;
+  GGS__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_ var_brancheZero_17865 ;
   {
-  var_branches_17752.setter_removeFirst (var_brancheZero_17863, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 520)) ;
+  var_branches_17754.setter_removeFirst (var_brancheZero_17865, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 520)) ;
   }
-  GGS_U_33__32_ var_maxUsedRowIndex_17882 = constinArgument_inRow ;
-  extensionMethod_tikzNodeForSyntaxInstruction (var_brancheZero_17863, ioArgument_ioRowList, constinArgument_inRow, ioArgument_ioColumn, ioArgument_ioCurrentNode, ioArgument_ioArrowShape, ioArgument_ioArrows, var_maxUsedRowIndex_17882, constinArgument_inDebug, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 522)) ;
-  GGS_U_33__32_ var_endColumn_18142 = ioArgument_ioColumn ;
-  GGS_String var_startNodeName_18286 ;
+  GGS_U_33__32_ var_maxUsedRowIndex_17884 = constinArgument_inRow ;
+  extensionMethod_tikzNodeForSyntaxInstruction (var_brancheZero_17865, ioArgument_ioRowList, constinArgument_inRow, ioArgument_ioColumn, ioArgument_ioCurrentNode, ioArgument_ioArrowShape, ioArgument_ioArrows, var_maxUsedRowIndex_17884, constinArgument_inDebug, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 522)) ;
+  GGS_U_33__32_ var_endColumn_18144 = ioArgument_ioColumn ;
+  GGS_String var_startNodeName_18288 ;
   {
-  extensionSetter_appendRow (ioArgument_ioRowList, GGS_String ("[point] ()"), constinArgument_inRow, ioArgument_ioColumn, var_startNodeName_18286, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 534)) ;
+  extensionSetter_appendRow (ioArgument_ioRowList, GGS_String ("[point] ()"), constinArgument_inRow, ioArgument_ioColumn, var_startNodeName_18288, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 534)) ;
   }
   ioArgument_ioColumn.plusAssignOperation(GGS_U_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 535)) ;
-  GGS_Bool var_oneEmptyBranch_18389 = GGS_Bool (ComparisonKind::equal, var_branches_17752.getter_count (SOURCE_FILE ("production-rules-in-tex.galgas4", 537)).objectCompare (GGS_U_33__32_ (uint32_t (1U)))) ;
+  GGS_Bool var_oneEmptyBranch_18391 = GGS_Bool (ComparisonKind::equal, var_branches_17754.getter_count (SOURCE_FILE ("production-rules-in-tex.galgas4", 537)).objectCompare (GGS_U_33__32_ (uint32_t (1U)))) ;
   GalgasBool test_3 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_3) {
-    test_3 = var_oneEmptyBranch_18389.boolEnum () ;
+    test_3 = var_oneEmptyBranch_18391.boolEnum () ;
     if (GalgasBool::boolTrue == test_3) {
-      GGS__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_ var_firstBranch_18459 = var_branches_17752.getter_first (inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 539)) ;
-      var_oneEmptyBranch_18389 = GGS_Bool (ComparisonKind::equal, var_firstBranch_18459.getter_count (SOURCE_FILE ("production-rules-in-tex.galgas4", 540)).objectCompare (GGS_U_33__32_ (uint32_t (0U)))) ;
+      GGS__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D_ var_firstBranch_18461 = var_branches_17754.getter_first (inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 539)) ;
+      var_oneEmptyBranch_18391 = GGS_Bool (ComparisonKind::equal, var_firstBranch_18461.getter_count (SOURCE_FILE ("production-rules-in-tex.galgas4", 540)).objectCompare (GGS_U_33__32_ (uint32_t (0U)))) ;
     }
   }
-  GGS__5B_String_5D_ var_endingNodes_18565 = GGS__5B_String_5D_::init (HERE) ;
+  GGS__5B_String_5D_ var_endingNodes_18567 = GGS__5B_String_5D_::init (HERE) ;
   GalgasBool test_4 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_4) {
-    test_4 = var_oneEmptyBranch_18389.boolEnum () ;
+    test_4 = var_oneEmptyBranch_18391.boolEnum () ;
     if (GalgasBool::boolTrue == test_4) {
-      var_endingNodes_18565.plusPlusAssignOperation (var_startNodeName_18286  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 545)) ;
+      var_endingNodes_18567.plusPlusAssignOperation (var_startNodeName_18288  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 545)) ;
     }
   }
   if (GalgasBool::boolFalse == test_4) {
-    GGS_U_33__32_ var_nextBranchUsedRowIndex_18668 = constinArgument_inRow ;
-    UpEnumerator__5B__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D__5D_ enumerator_18717 (var_branches_17752) ;
-    while (enumerator_18717.hasCurrentObject ()) {
-      var_nextBranchUsedRowIndex_18668.plusAssignOperation(GGS_U_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 549)) ;
-      GGS_U_33__32_ var_branchColumn_18773 = ioArgument_ioColumn ;
-      GGS_String var_currentNode_18807 = var_startNodeName_18286 ;
-      GGS_String var_arrowStyle_18845 = GGS_String ("|-") ;
-      extensionMethod_tikzNodeForSyntaxInstruction (enumerator_18717.current (HERE), ioArgument_ioRowList, var_nextBranchUsedRowIndex_18668, var_branchColumn_18773, var_currentNode_18807, var_arrowStyle_18845, ioArgument_ioArrows, var_nextBranchUsedRowIndex_18668, constinArgument_inDebug, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 553)) ;
-      var_endingNodes_18565.plusPlusAssignOperation (var_currentNode_18807  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 563)) ;
+    GGS_U_33__32_ var_nextBranchUsedRowIndex_18670 = constinArgument_inRow ;
+    UpEnumerator__5B__5B_AbstractSyntaxInstructionForGrammarAnalysis_5D__5D_ enumerator_18719 (var_branches_17754) ;
+    while (enumerator_18719.hasCurrentObject ()) {
+      var_nextBranchUsedRowIndex_18670.plusAssignOperation(GGS_U_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 549)) ;
+      GGS_U_33__32_ var_branchColumn_18775 = ioArgument_ioColumn ;
+      GGS_String var_currentNode_18809 = var_startNodeName_18288 ;
+      GGS_String var_arrowStyle_18847 = GGS_String ("|-") ;
+      extensionMethod_tikzNodeForSyntaxInstruction (enumerator_18719.current (HERE), ioArgument_ioRowList, var_nextBranchUsedRowIndex_18670, var_branchColumn_18775, var_currentNode_18809, var_arrowStyle_18847, ioArgument_ioArrows, var_nextBranchUsedRowIndex_18670, constinArgument_inDebug, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 553)) ;
+      var_endingNodes_18567.plusPlusAssignOperation (var_currentNode_18809  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 563)) ;
       GalgasBool test_5 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_5) {
-        test_5 = GGS_Bool (ComparisonKind::lowerThan, var_endColumn_18142.objectCompare (var_branchColumn_18773)).boolEnum () ;
+        test_5 = GGS_Bool (ComparisonKind::lowerThan, var_endColumn_18144.objectCompare (var_branchColumn_18775)).boolEnum () ;
         if (GalgasBool::boolTrue == test_5) {
-          var_endColumn_18142 = var_branchColumn_18773 ;
+          var_endColumn_18144 = var_branchColumn_18775 ;
         }
       }
-      enumerator_18717.gotoNextObject () ;
+      enumerator_18719.gotoNextObject () ;
     }
-    ioArgument_ioColumn = var_endColumn_18142 ;
-    ioArgument_ioMaxUsedRowIndex = var_nextBranchUsedRowIndex_18668 ;
+    ioArgument_ioColumn = var_endColumn_18144 ;
+    ioArgument_ioMaxUsedRowIndex = var_nextBranchUsedRowIndex_18670 ;
   }
   GalgasBool test_6 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_6) {
-    test_6 = GGS_Bool (ComparisonKind::lowerThan, ioArgument_ioMaxUsedRowIndex.objectCompare (var_maxUsedRowIndex_17882)).boolEnum () ;
+    test_6 = GGS_Bool (ComparisonKind::lowerThan, ioArgument_ioMaxUsedRowIndex.objectCompare (var_maxUsedRowIndex_17884)).boolEnum () ;
     if (GalgasBool::boolTrue == test_6) {
-      ioArgument_ioMaxUsedRowIndex = var_maxUsedRowIndex_17882 ;
+      ioArgument_ioMaxUsedRowIndex = var_maxUsedRowIndex_17884 ;
     }
   }
   ioArgument_ioMaxUsedRowIndex.plusAssignOperation(GGS_U_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 575)) ;
-  GGS_String var_returnUpperNodeName_19669 ;
+  GGS_String var_returnUpperNodeName_19671 ;
   {
-  extensionSetter_appendRow (ioArgument_ioRowList, GGS_String ("[point] ()"), ioArgument_ioMaxUsedRowIndex, ioArgument_ioColumn, var_returnUpperNodeName_19669, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 577)) ;
+  extensionSetter_appendRow (ioArgument_ioRowList, GGS_String ("[point] ()"), ioArgument_ioMaxUsedRowIndex, ioArgument_ioColumn, var_returnUpperNodeName_19671, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 577)) ;
   }
   ioArgument_ioColumn.plusAssignOperation(GGS_U_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 578)) ;
-  ioArgument_ioArrows.plusAssignOperation(GGS_String ("  \\draw[->] (").add_operation (var_returnUpperNodeName_19669, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 579)).add_operation (GGS_String (") -| ("), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 579)).add_operation (var_returnNodeName_17690, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 579)).add_operation (GGS_String (") ;\n"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 579)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 579)) ;
-  UpEnumerator__5B_String_5D_ enumerator_19836 (var_endingNodes_18565) ;
-  while (enumerator_19836.hasCurrentObject ()) {
-    ioArgument_ioArrows.plusAssignOperation(GGS_String ("  \\draw[->] (").add_operation (enumerator_19836.current (HERE), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 582)).add_operation (GGS_String (") -| ("), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 582)).add_operation (var_returnUpperNodeName_19669, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 582)).add_operation (GGS_String (") ;\n"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 582)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 582)) ;
-    enumerator_19836.gotoNextObject () ;
+  ioArgument_ioArrows.plusAssignOperation(GGS_String ("  \\draw[->] (").add_operation (var_returnUpperNodeName_19671, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 579)).add_operation (GGS_String (") -| ("), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 579)).add_operation (var_returnNodeName_17692, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 579)).add_operation (GGS_String (") ;\n"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 579)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 579)) ;
+  UpEnumerator__5B_String_5D_ enumerator_19838 (var_endingNodes_18567) ;
+  while (enumerator_19838.hasCurrentObject ()) {
+    ioArgument_ioArrows.plusAssignOperation(GGS_String ("  \\draw[->] (").add_operation (enumerator_19838.current (HERE), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 582)).add_operation (GGS_String (") -| ("), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 582)).add_operation (var_returnUpperNodeName_19671, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 582)).add_operation (GGS_String (") ;\n"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 582)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 582)) ;
+    enumerator_19838.gotoNextObject () ;
   }
   GalgasBool test_7 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_7) {
     test_7 = constinArgument_inDebug.boolEnum () ;
     if (GalgasBool::boolTrue == test_7) {
-      GGS_String var_markerEndNodeName_20142 ;
+      GGS_String var_markerEndNodeName_20144 ;
       {
       const GGS_RepeatInstructionForGrammarAnalysis temp_8 = this ;
-      extensionSetter_appendRow (ioArgument_ioRowList, GGS_String ("[nonterminal] {RE").add_operation (temp_8.readProperty_mRepeatBranchList ().getter_count (SOURCE_FILE ("production-rules-in-tex.galgas4", 587)).getter_string (SOURCE_FILE ("production-rules-in-tex.galgas4", 587)), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 587)).add_operation (GGS_String ("}"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 587)), constinArgument_inRow, ioArgument_ioColumn, var_markerEndNodeName_20142, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 586)) ;
+      extensionSetter_appendRow (ioArgument_ioRowList, GGS_String ("[nonterminal] {RE").add_operation (temp_8.readProperty_mRepeatBranchList ().getter_count (SOURCE_FILE ("production-rules-in-tex.galgas4", 587)).getter_string (SOURCE_FILE ("production-rules-in-tex.galgas4", 587)), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 587)).add_operation (GGS_String ("}"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 587)), constinArgument_inRow, ioArgument_ioColumn, var_markerEndNodeName_20144, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 586)) ;
       }
       ioArgument_ioColumn.plusAssignOperation(GGS_U_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 592)) ;
-      ioArgument_ioArrows.plusAssignOperation(GGS_String ("  \\draw[->] (").add_operation (ioArgument_ioCurrentNode, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 593)).add_operation (GGS_String (") "), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 593)).add_operation (ioArgument_ioArrowShape, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 593)).add_operation (GGS_String (" ("), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 593)).add_operation (var_markerEndNodeName_20142, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 593)).add_operation (GGS_String (") ;\n"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 593)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 593)) ;
-      ioArgument_ioCurrentNode = var_markerEndNodeName_20142 ;
+      ioArgument_ioArrows.plusAssignOperation(GGS_String ("  \\draw[->] (").add_operation (ioArgument_ioCurrentNode, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 593)).add_operation (GGS_String (") "), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 593)).add_operation (ioArgument_ioArrowShape, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 593)).add_operation (GGS_String (" ("), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 593)).add_operation (var_markerEndNodeName_20144, inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 593)).add_operation (GGS_String (") ;\n"), inCompiler COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 593)), inCompiler  COMMA_SOURCE_FILE ("production-rules-in-tex.galgas4", 593)) ;
+      ioArgument_ioCurrentNode = var_markerEndNodeName_20144 ;
     }
   }
 }

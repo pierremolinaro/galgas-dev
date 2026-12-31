@@ -25,19 +25,26 @@ syntax extension galgas4Syntax {
 
   rule <for_instruction_element> (?!ioDeclarations : GalgasDeclarationAST,
                                   ?!ioElementList : [ForInstructionEnumeratedObjectElementAST]) {
-    let typeName : LocatedString
     select
-      typeName = "".nowhere
-    or
-      <type_definition> (!?ioDeclarations, ?typeName)
-    end
-    select
-      $_$ // §§
-      ioElementList ++= @(typeName, true, "".here)
+      $_$
+      ioElementList ++= @("".here, true, "".here)
     or
       $identifier$ (?let constantName : LocatedString)
       let isUnused = constantName.string.hasPrefix ("_")
+      let typeName : LocatedString
+      select
+        typeName = "".nowhere
+      or
+        $:$
+        <type_definition> (!?ioDeclarations, ?typeName)
+      end
       ioElementList ++= @(typeName, isUnused, constantName)
+//    or
+//      <type_definition> (!?ioDeclarations, ?let typeName)
+//      $identifier$ (?let constantName : LocatedString)
+//      warning constantName.location.unioning (typeName.location) : "OLD STYLE"
+//      let isUnused = constantName.string.hasPrefix ("_")
+//      ioElementList ++= @(typeName, isUnused, constantName)
     end
   }
 
@@ -68,17 +75,19 @@ syntax extension galgas4Syntax {
   rule <for_instruction_enumerated_object> (?!ioDeclarations : GalgasDeclarationAST,
                                             !outEnumeratedObject : AbstractEnumeratedCollectionAST) {
     let typeName : LocatedString
-    select
-      typeName = "".nowhere
-    or
-      <type_definition> (!?ioDeclarations, ?typeName)
-    end
     let enumerationVariable : LocatedString
     select
       $_$
       enumerationVariable = "".here
+      typeName = "".nowhere
     or
       $identifier$ (?enumerationVariable)
+      select
+        typeName = "".nowhere
+      or
+        $:$
+        <type_definition> (!?ioDeclarations, ?typeName)
+      end
     end
     $in$
     <expression> (!?ioDeclarations, ?let SemanticExpressionAST enumeratedExpression)

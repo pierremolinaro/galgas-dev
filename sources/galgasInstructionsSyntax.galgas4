@@ -180,15 +180,6 @@ syntax extension galgas4Syntax {
             selector,
             InputParameterDeclaredConstant (actualParameterTypeName, actualParameterName)
           )
-//          or
-//            <type_definition> (!?ioDeclarations, ?let actualParameterTypeName)
-//            $identifier$ (?let actualParameterName)
-//            warning actualParameterName.location.unioning (actualParameterTypeName.location) : "OLD STYLE"
-//            outActualInputParameterList ++= @(
-//              selector,
-//              InputParameterDeclaredConstant (actualParameterTypeName, actualParameterName)
-//            )
-//          end
         or
           $?selector:$ (?let selector)
           $identifier$ (?let actualParameterName)

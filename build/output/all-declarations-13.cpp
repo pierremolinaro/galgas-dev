@@ -408,22 +408,22 @@ void routine_enterBaseGetterWith_32_Arguments_26__26__3F__3F__3F__3F__3F__3F_ret
                                                                                                                       const GGS_Bool constinArgument_inHasCompilerArgument,
                                                                                                                       Compiler * inCompiler
                                                                                                                       COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_UnifiedTypeMapEntry var_returnedTypeIndex_5383 ;
+  GGS_UnifiedTypeMapEntry var_returnedTypeIndex_5377 ;
   {
-  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inReturnedTypeName, var_returnedTypeIndex_5383, inCompiler COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 126)) ;
+  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inReturnedTypeName, var_returnedTypeIndex_5377, inCompiler COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 126)) ;
   }
-  GGS__5B_FunctionSignatureElement_5D_ var_argList_5408 = GGS__5B_FunctionSignatureElement_5D_::init (HERE) ;
-  GGS_UnifiedTypeMapEntry var_t_5535 ;
+  GGS__5B_FunctionSignatureElement_5D_ var_argList_5402 = GGS__5B_FunctionSignatureElement_5D_::init (HERE) ;
+  GGS_UnifiedTypeMapEntry var_t_5529 ;
   {
-  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inArgument_31_TypeName, var_t_5535, inCompiler COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 128)) ;
+  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inArgument_31_TypeName, var_t_5529, inCompiler COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 128)) ;
   }
-  var_argList_5408.plusPlusAssignOperation (GGS_FunctionSignatureElement::init_21__21__21__21_ (GGS_String::makeEmptyString ().getter_nowhere (SOURCE_FILE ("semanticsGetters.galgas4", 129)), var_t_5535, constinArgument_inArgument_31_Name, GGS_Bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 129)) ;
+  var_argList_5402.plusPlusAssignOperation (GGS_FunctionSignatureElement::init_21__21__21__21_ (GGS_String::makeEmptyString ().getter_nowhere (SOURCE_FILE ("semanticsGetters.galgas4", 129)), var_t_5529, constinArgument_inArgument_31_Name, GGS_Bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 129)) ;
   {
-  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inArgument_32_TypeName, var_t_5535, inCompiler COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 130)) ;
+  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inArgument_32_TypeName, var_t_5529, inCompiler COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 130)) ;
   }
-  var_argList_5408.plusPlusAssignOperation (GGS_FunctionSignatureElement::init_21__21__21__21_ (GGS_String::makeEmptyString ().getter_nowhere (SOURCE_FILE ("semanticsGetters.galgas4", 131)), var_t_5535, constinArgument_inArgument_32_Name, GGS_Bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 131)) ;
+  var_argList_5402.plusPlusAssignOperation (GGS_FunctionSignatureElement::init_21__21__21__21_ (GGS_String::makeEmptyString ().getter_nowhere (SOURCE_FILE ("semanticsGetters.galgas4", 131)), var_t_5529, constinArgument_inArgument_32_Name, GGS_Bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 131)) ;
   {
-  ioArgument_ioGetterMap.setter_insertOrReplace (GGS_LocatedString::init_21__21_ (constinArgument_inGetterName, GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 133)), inCompiler COMMA_HERE), GGS_MethodKind::class_func_definedAsMember (SOURCE_FILE ("semanticsGetters.galgas4", 134)), var_argList_5408, GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 136)), constinArgument_inHasCompilerArgument, var_returnedTypeIndex_5383, GGS_MethodQualifier::class_func_isBasicFinal (SOURCE_FILE ("semanticsGetters.galgas4", 139)) COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 132)) ;
+  ioArgument_ioGetterMap.setter_insertOrReplace (GGS_LocatedString::init_21__21_ (constinArgument_inGetterName, GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 133)), inCompiler COMMA_HERE), GGS_MethodKind::class_func_definedAsMember (SOURCE_FILE ("semanticsGetters.galgas4", 134)), var_argList_5402, GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 136)), constinArgument_inHasCompilerArgument, var_returnedTypeIndex_5377, GGS_MethodQualifier::class_func_isBasicFinal (SOURCE_FILE ("semanticsGetters.galgas4", 139)) COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 132)) ;
   }
 }
 
@@ -439,12 +439,12 @@ void routine_enterBaseGetterWithoutArgument_26__26__3F_getterName_3F_returnedTyp
                                                                                                               const GGS_Bool constinArgument_inHasCompilerArgument,
                                                                                                               Compiler * inCompiler
                                                                                                               COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_UnifiedTypeMapEntry var_returnedTypeIndex_6466 ;
+  GGS_UnifiedTypeMapEntry var_returnedTypeIndex_6460 ;
   {
-  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inReturnedTypeName, var_returnedTypeIndex_6466, inCompiler COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 150)) ;
+  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inReturnedTypeName, var_returnedTypeIndex_6460, inCompiler COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 150)) ;
   }
   {
-  ioArgument_ioGetterMap.setter_insertOrReplace (constinArgument_inGetterName.getter_nowhere (SOURCE_FILE ("semanticsGetters.galgas4", 152)), GGS_MethodKind::class_func_definedAsMember (SOURCE_FILE ("semanticsGetters.galgas4", 153)), GGS__5B_FunctionSignatureElement_5D_::init (HERE), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 155)), constinArgument_inHasCompilerArgument, var_returnedTypeIndex_6466, GGS_MethodQualifier::class_func_isBasic (SOURCE_FILE ("semanticsGetters.galgas4", 158)) COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 151)) ;
+  ioArgument_ioGetterMap.setter_insertOrReplace (constinArgument_inGetterName.getter_nowhere (SOURCE_FILE ("semanticsGetters.galgas4", 152)), GGS_MethodKind::class_func_definedAsMember (SOURCE_FILE ("semanticsGetters.galgas4", 153)), GGS__5B_FunctionSignatureElement_5D_::init (HERE), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 155)), constinArgument_inHasCompilerArgument, var_returnedTypeIndex_6460, GGS_MethodQualifier::class_func_isBasic (SOURCE_FILE ("semanticsGetters.galgas4", 158)) COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 151)) ;
   }
 }
 
@@ -463,18 +463,18 @@ void routine_enterBaseGetterWithArgument_26__26__3F_getterName_3F_argSelector_3F
                                                                                                                                                 const GGS_Bool constinArgument_inHasCompilerArgument,
                                                                                                                                                 Compiler * inCompiler
                                                                                                                                                 COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_UnifiedTypeMapEntry var_returnedTypeIndex_7495 ;
+  GGS_UnifiedTypeMapEntry var_returnedTypeIndex_7489 ;
   {
-  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inReturnedTypeName, var_returnedTypeIndex_7495, inCompiler COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 172)) ;
+  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inReturnedTypeName, var_returnedTypeIndex_7489, inCompiler COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 172)) ;
   }
-  GGS__5B_FunctionSignatureElement_5D_ var_argList_7520 = GGS__5B_FunctionSignatureElement_5D_::init (HERE) ;
-  GGS_UnifiedTypeMapEntry var_t_7631 ;
+  GGS__5B_FunctionSignatureElement_5D_ var_argList_7514 = GGS__5B_FunctionSignatureElement_5D_::init (HERE) ;
+  GGS_UnifiedTypeMapEntry var_t_7625 ;
   {
-  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inArgument_31_TypeName, var_t_7631, inCompiler COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 174)) ;
+  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inArgument_31_TypeName, var_t_7625, inCompiler COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 174)) ;
   }
-  var_argList_7520.plusPlusAssignOperation (GGS_FunctionSignatureElement::init_21__21__21__21_ (constinArgument_inArgument_31_Selector.getter_nowhere (SOURCE_FILE ("semanticsGetters.galgas4", 175)), var_t_7631, constinArgument_inArgument_31_Name, GGS_Bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 175)) ;
+  var_argList_7514.plusPlusAssignOperation (GGS_FunctionSignatureElement::init_21__21__21__21_ (constinArgument_inArgument_31_Selector.getter_nowhere (SOURCE_FILE ("semanticsGetters.galgas4", 175)), var_t_7625, constinArgument_inArgument_31_Name, GGS_Bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 175)) ;
   {
-  ioArgument_ioGetterMap.setter_insertOrReplace (constinArgument_inGetterName.getter_nowhere (SOURCE_FILE ("semanticsGetters.galgas4", 177)), GGS_MethodKind::class_func_definedAsMember (SOURCE_FILE ("semanticsGetters.galgas4", 178)), var_argList_7520, GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 180)), constinArgument_inHasCompilerArgument, var_returnedTypeIndex_7495, GGS_MethodQualifier::class_func_isBasic (SOURCE_FILE ("semanticsGetters.galgas4", 183)) COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 176)) ;
+  ioArgument_ioGetterMap.setter_insertOrReplace (constinArgument_inGetterName.getter_nowhere (SOURCE_FILE ("semanticsGetters.galgas4", 177)), GGS_MethodKind::class_func_definedAsMember (SOURCE_FILE ("semanticsGetters.galgas4", 178)), var_argList_7514, GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 180)), constinArgument_inHasCompilerArgument, var_returnedTypeIndex_7489, GGS_MethodQualifier::class_func_isBasic (SOURCE_FILE ("semanticsGetters.galgas4", 183)) COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 176)) ;
   }
 }
 
@@ -492,18 +492,18 @@ void routine_enterBaseFinalGetterWithArgument_26__26__3F_getterName_3F__3F__3F_r
                                                                                                                         const GGS_Bool constinArgument_inHasCompilerArgument,
                                                                                                                         Compiler * inCompiler
                                                                                                                         COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_UnifiedTypeMapEntry var_returnedTypeIndex_8414 ;
+  GGS_UnifiedTypeMapEntry var_returnedTypeIndex_8408 ;
   {
-  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inReturnedTypeName, var_returnedTypeIndex_8414, inCompiler COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 198)) ;
+  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inReturnedTypeName, var_returnedTypeIndex_8408, inCompiler COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 198)) ;
   }
-  GGS__5B_FunctionSignatureElement_5D_ var_argList_8439 = GGS__5B_FunctionSignatureElement_5D_::init (HERE) ;
-  GGS_UnifiedTypeMapEntry var_t_8550 ;
+  GGS__5B_FunctionSignatureElement_5D_ var_argList_8433 = GGS__5B_FunctionSignatureElement_5D_::init (HERE) ;
+  GGS_UnifiedTypeMapEntry var_t_8544 ;
   {
-  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inArgument_31_TypeName, var_t_8550, inCompiler COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 200)) ;
+  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inArgument_31_TypeName, var_t_8544, inCompiler COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 200)) ;
   }
-  var_argList_8439.plusPlusAssignOperation (GGS_FunctionSignatureElement::init_21__21__21__21_ (GGS_String::makeEmptyString ().getter_nowhere (SOURCE_FILE ("semanticsGetters.galgas4", 201)), var_t_8550, constinArgument_inArgument_31_Name, GGS_Bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 201)) ;
+  var_argList_8433.plusPlusAssignOperation (GGS_FunctionSignatureElement::init_21__21__21__21_ (GGS_String::makeEmptyString ().getter_nowhere (SOURCE_FILE ("semanticsGetters.galgas4", 201)), var_t_8544, constinArgument_inArgument_31_Name, GGS_Bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 201)) ;
   {
-  ioArgument_ioGetterMap.setter_insertOrReplace (constinArgument_inGetterName.getter_nowhere (SOURCE_FILE ("semanticsGetters.galgas4", 203)), GGS_MethodKind::class_func_definedAsMember (SOURCE_FILE ("semanticsGetters.galgas4", 204)), var_argList_8439, GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 206)), constinArgument_inHasCompilerArgument, var_returnedTypeIndex_8414, GGS_MethodQualifier::class_func_isBasicFinal (SOURCE_FILE ("semanticsGetters.galgas4", 209)) COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 202)) ;
+  ioArgument_ioGetterMap.setter_insertOrReplace (constinArgument_inGetterName.getter_nowhere (SOURCE_FILE ("semanticsGetters.galgas4", 203)), GGS_MethodKind::class_func_definedAsMember (SOURCE_FILE ("semanticsGetters.galgas4", 204)), var_argList_8433, GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 206)), constinArgument_inHasCompilerArgument, var_returnedTypeIndex_8408, GGS_MethodQualifier::class_func_isBasicFinal (SOURCE_FILE ("semanticsGetters.galgas4", 209)) COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 202)) ;
   }
 }
 
@@ -525,22 +525,22 @@ void routine_enterBaseGetterWith_32_Arguments_26__26__3F_getterName_3F_arg_31_Se
                                                                                                                                                                                                                           const GGS_Bool constinArgument_inHasCompilerArgument,
                                                                                                                                                                                                                           Compiler * inCompiler
                                                                                                                                                                                                                           COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_UnifiedTypeMapEntry var_returnedTypeIndex_9877 ;
+  GGS_UnifiedTypeMapEntry var_returnedTypeIndex_9871 ;
   {
-  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inReturnedTypeName, var_returnedTypeIndex_9877, inCompiler COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 226)) ;
+  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inReturnedTypeName, var_returnedTypeIndex_9871, inCompiler COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 226)) ;
   }
-  GGS__5B_FunctionSignatureElement_5D_ var_argList_9902 = GGS__5B_FunctionSignatureElement_5D_::init (HERE) ;
-  GGS_UnifiedTypeMapEntry var_t_10029 ;
+  GGS__5B_FunctionSignatureElement_5D_ var_argList_9896 = GGS__5B_FunctionSignatureElement_5D_::init (HERE) ;
+  GGS_UnifiedTypeMapEntry var_t_10023 ;
   {
-  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inArgument_31_TypeName, var_t_10029, inCompiler COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 228)) ;
+  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inArgument_31_TypeName, var_t_10023, inCompiler COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 228)) ;
   }
-  var_argList_9902.plusPlusAssignOperation (GGS_FunctionSignatureElement::init_21__21__21__21_ (constinArgument_inArgument_31_Selector.getter_nowhere (SOURCE_FILE ("semanticsGetters.galgas4", 229)), var_t_10029, constinArgument_inArgument_31_Name, GGS_Bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 229)) ;
+  var_argList_9896.plusPlusAssignOperation (GGS_FunctionSignatureElement::init_21__21__21__21_ (constinArgument_inArgument_31_Selector.getter_nowhere (SOURCE_FILE ("semanticsGetters.galgas4", 229)), var_t_10023, constinArgument_inArgument_31_Name, GGS_Bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 229)) ;
   {
-  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inArgument_32_TypeName, var_t_10029, inCompiler COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 230)) ;
+  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inArgument_32_TypeName, var_t_10023, inCompiler COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 230)) ;
   }
-  var_argList_9902.plusPlusAssignOperation (GGS_FunctionSignatureElement::init_21__21__21__21_ (constinArgument_inArgument_32_Selector.getter_nowhere (SOURCE_FILE ("semanticsGetters.galgas4", 231)), var_t_10029, constinArgument_inArgument_32_Name, GGS_Bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 231)) ;
+  var_argList_9896.plusPlusAssignOperation (GGS_FunctionSignatureElement::init_21__21__21__21_ (constinArgument_inArgument_32_Selector.getter_nowhere (SOURCE_FILE ("semanticsGetters.galgas4", 231)), var_t_10023, constinArgument_inArgument_32_Name, GGS_Bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 231)) ;
   {
-  ioArgument_ioGetterMap.setter_insertOrReplace (constinArgument_inGetterName.getter_nowhere (SOURCE_FILE ("semanticsGetters.galgas4", 233)), GGS_MethodKind::class_func_definedAsMember (SOURCE_FILE ("semanticsGetters.galgas4", 234)), var_argList_9902, GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 236)), constinArgument_inHasCompilerArgument, var_returnedTypeIndex_9877, GGS_MethodQualifier::class_func_isBasic (SOURCE_FILE ("semanticsGetters.galgas4", 239)) COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 232)) ;
+  ioArgument_ioGetterMap.setter_insertOrReplace (constinArgument_inGetterName.getter_nowhere (SOURCE_FILE ("semanticsGetters.galgas4", 233)), GGS_MethodKind::class_func_definedAsMember (SOURCE_FILE ("semanticsGetters.galgas4", 234)), var_argList_9896, GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 236)), constinArgument_inHasCompilerArgument, var_returnedTypeIndex_9871, GGS_MethodQualifier::class_func_isBasic (SOURCE_FILE ("semanticsGetters.galgas4", 239)) COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 232)) ;
   }
 }
 
@@ -560,22 +560,22 @@ void routine_enterBaseFinalGetterWith_32_Arguments_26__26__3F_getterName_3F__3F_
                                                                                                                                      const GGS_Bool constinArgument_inHasCompilerArgument,
                                                                                                                                      Compiler * inCompiler
                                                                                                                                      COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_UnifiedTypeMapEntry var_returnedTypeIndex_11019 ;
+  GGS_UnifiedTypeMapEntry var_returnedTypeIndex_11013 ;
   {
-  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inReturnedTypeName, var_returnedTypeIndex_11019, inCompiler COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 256)) ;
+  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inReturnedTypeName, var_returnedTypeIndex_11013, inCompiler COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 256)) ;
   }
-  GGS__5B_FunctionSignatureElement_5D_ var_argList_11044 = GGS__5B_FunctionSignatureElement_5D_::init (HERE) ;
-  GGS_UnifiedTypeMapEntry var_t_11171 ;
+  GGS__5B_FunctionSignatureElement_5D_ var_argList_11038 = GGS__5B_FunctionSignatureElement_5D_::init (HERE) ;
+  GGS_UnifiedTypeMapEntry var_t_11165 ;
   {
-  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inArgument_31_TypeName, var_t_11171, inCompiler COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 258)) ;
+  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inArgument_31_TypeName, var_t_11165, inCompiler COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 258)) ;
   }
-  var_argList_11044.plusPlusAssignOperation (GGS_FunctionSignatureElement::init_21__21__21__21_ (GGS_String::makeEmptyString ().getter_nowhere (SOURCE_FILE ("semanticsGetters.galgas4", 259)), var_t_11171, constinArgument_inArgument_31_Name, GGS_Bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 259)) ;
+  var_argList_11038.plusPlusAssignOperation (GGS_FunctionSignatureElement::init_21__21__21__21_ (GGS_String::makeEmptyString ().getter_nowhere (SOURCE_FILE ("semanticsGetters.galgas4", 259)), var_t_11165, constinArgument_inArgument_31_Name, GGS_Bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 259)) ;
   {
-  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inArgument_32_TypeName, var_t_11171, inCompiler COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 260)) ;
+  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inArgument_32_TypeName, var_t_11165, inCompiler COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 260)) ;
   }
-  var_argList_11044.plusPlusAssignOperation (GGS_FunctionSignatureElement::init_21__21__21__21_ (GGS_String::makeEmptyString ().getter_nowhere (SOURCE_FILE ("semanticsGetters.galgas4", 261)), var_t_11171, constinArgument_inArgument_32_Name, GGS_Bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 261)) ;
+  var_argList_11038.plusPlusAssignOperation (GGS_FunctionSignatureElement::init_21__21__21__21_ (GGS_String::makeEmptyString ().getter_nowhere (SOURCE_FILE ("semanticsGetters.galgas4", 261)), var_t_11165, constinArgument_inArgument_32_Name, GGS_Bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 261)) ;
   {
-  ioArgument_ioGetterMap.setter_insertOrReplace (constinArgument_inGetterName.getter_nowhere (SOURCE_FILE ("semanticsGetters.galgas4", 263)), GGS_MethodKind::class_func_definedAsMember (SOURCE_FILE ("semanticsGetters.galgas4", 264)), var_argList_11044, GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 266)), constinArgument_inHasCompilerArgument, var_returnedTypeIndex_11019, GGS_MethodQualifier::class_func_isBasicFinal (SOURCE_FILE ("semanticsGetters.galgas4", 269)) COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 262)) ;
+  ioArgument_ioGetterMap.setter_insertOrReplace (constinArgument_inGetterName.getter_nowhere (SOURCE_FILE ("semanticsGetters.galgas4", 263)), GGS_MethodKind::class_func_definedAsMember (SOURCE_FILE ("semanticsGetters.galgas4", 264)), var_argList_11038, GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 266)), constinArgument_inHasCompilerArgument, var_returnedTypeIndex_11013, GGS_MethodQualifier::class_func_isBasicFinal (SOURCE_FILE ("semanticsGetters.galgas4", 269)) COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 262)) ;
   }
 }
 
@@ -597,26 +597,26 @@ void routine_enterBaseFinalGetterWith_33_Arguments_26__26__3F__3F__3F__3F__3F__3
                                                                                                                                    const GGS_Bool constinArgument_inHasCompilerArgument,
                                                                                                                                    Compiler * inCompiler
                                                                                                                                    COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_UnifiedTypeMapEntry var_returnedTypeIndex_12188 ;
+  GGS_UnifiedTypeMapEntry var_returnedTypeIndex_12182 ;
   {
-  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inReturnedTypeName, var_returnedTypeIndex_12188, inCompiler COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 288)) ;
+  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inReturnedTypeName, var_returnedTypeIndex_12182, inCompiler COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 288)) ;
   }
-  GGS__5B_FunctionSignatureElement_5D_ var_argList_12213 = GGS__5B_FunctionSignatureElement_5D_::init (HERE) ;
-  GGS_UnifiedTypeMapEntry var_t_12340 ;
+  GGS__5B_FunctionSignatureElement_5D_ var_argList_12207 = GGS__5B_FunctionSignatureElement_5D_::init (HERE) ;
+  GGS_UnifiedTypeMapEntry var_t_12334 ;
   {
-  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inArgument_31_TypeName, var_t_12340, inCompiler COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 290)) ;
+  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inArgument_31_TypeName, var_t_12334, inCompiler COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 290)) ;
   }
-  var_argList_12213.plusPlusAssignOperation (GGS_FunctionSignatureElement::init_21__21__21__21_ (GGS_String::makeEmptyString ().getter_nowhere (SOURCE_FILE ("semanticsGetters.galgas4", 291)), var_t_12340, constinArgument_inArgument_31_Name, GGS_Bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 291)) ;
+  var_argList_12207.plusPlusAssignOperation (GGS_FunctionSignatureElement::init_21__21__21__21_ (GGS_String::makeEmptyString ().getter_nowhere (SOURCE_FILE ("semanticsGetters.galgas4", 291)), var_t_12334, constinArgument_inArgument_31_Name, GGS_Bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 291)) ;
   {
-  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inArgument_32_TypeName, var_t_12340, inCompiler COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 292)) ;
+  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inArgument_32_TypeName, var_t_12334, inCompiler COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 292)) ;
   }
-  var_argList_12213.plusPlusAssignOperation (GGS_FunctionSignatureElement::init_21__21__21__21_ (GGS_String::makeEmptyString ().getter_nowhere (SOURCE_FILE ("semanticsGetters.galgas4", 293)), var_t_12340, constinArgument_inArgument_32_Name, GGS_Bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 293)) ;
+  var_argList_12207.plusPlusAssignOperation (GGS_FunctionSignatureElement::init_21__21__21__21_ (GGS_String::makeEmptyString ().getter_nowhere (SOURCE_FILE ("semanticsGetters.galgas4", 293)), var_t_12334, constinArgument_inArgument_32_Name, GGS_Bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 293)) ;
   {
-  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inArgument_33_TypeName, var_t_12340, inCompiler COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 294)) ;
+  extensionSetter_makeEntryFromString (ioArgument_ioUnifiedTypeMap, constinArgument_inArgument_33_TypeName, var_t_12334, inCompiler COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 294)) ;
   }
-  var_argList_12213.plusPlusAssignOperation (GGS_FunctionSignatureElement::init_21__21__21__21_ (GGS_String::makeEmptyString ().getter_nowhere (SOURCE_FILE ("semanticsGetters.galgas4", 295)), var_t_12340, constinArgument_inArgument_33_Name, GGS_Bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 295)) ;
+  var_argList_12207.plusPlusAssignOperation (GGS_FunctionSignatureElement::init_21__21__21__21_ (GGS_String::makeEmptyString ().getter_nowhere (SOURCE_FILE ("semanticsGetters.galgas4", 295)), var_t_12334, constinArgument_inArgument_33_Name, GGS_Bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 295)) ;
   {
-  ioArgument_ioGetterMap.setter_insertOrReplace (constinArgument_inGetterName.getter_nowhere (SOURCE_FILE ("semanticsGetters.galgas4", 297)), GGS_MethodKind::class_func_definedAsMember (SOURCE_FILE ("semanticsGetters.galgas4", 298)), var_argList_12213, GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 300)), constinArgument_inHasCompilerArgument, var_returnedTypeIndex_12188, GGS_MethodQualifier::class_func_isBasicFinal (SOURCE_FILE ("semanticsGetters.galgas4", 303)) COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 296)) ;
+  ioArgument_ioGetterMap.setter_insertOrReplace (constinArgument_inGetterName.getter_nowhere (SOURCE_FILE ("semanticsGetters.galgas4", 297)), GGS_MethodKind::class_func_definedAsMember (SOURCE_FILE ("semanticsGetters.galgas4", 298)), var_argList_12207, GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 300)), constinArgument_inHasCompilerArgument, var_returnedTypeIndex_12182, GGS_MethodQualifier::class_func_isBasicFinal (SOURCE_FILE ("semanticsGetters.galgas4", 303)) COMMA_SOURCE_FILE ("semanticsGetters.galgas4", 296)) ;
   }
 }
 

@@ -108,7 +108,7 @@ private func grammarRulesInTexDocumentTemplateDocument (?String document_name,
 
 func escapeForTex (let String inString) -> String {
   result = ""
-  for U32 idx in 0 ..< inString.count do
+  for idx : U32 in 0 ..< inString.count do
     let c = inString.characterAtIndex (idx)
     if c == '_' then
       result += "\\_"
