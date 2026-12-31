@@ -67,7 +67,7 @@ final class SuperInitInstructionAST : SemanticInstructionAST {
         selfAvailable.selfMutability == .initializer,
         selfAvailable.type.definition.typeKind is classType then
       switch selfAvailable.type.definition.superType
-      case element (superType) :
+      case element (let superType) :
         let superTypeDefinition = superType.definition
       //--- Check super initializer is defined
         let superClassInitializerMap = superTypeDefinition.initializerMap

@@ -99,6 +99,7 @@ lexique galgasScanner4 {
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   case $identifier$ !tokenString #errorMessage "an identifier"
+  case $_$ style delimitersStyle #errorMessage "widcard pattern"
   
   list galgasKeyWordList style keywordsStyle #errorMessage "the '%K' keyword" {
     "abstract",
@@ -175,8 +176,26 @@ lexique galgasScanner4 {
     "while",
     "with"
   }
+
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
-  rule isLowerCaseUnicodeLetter | '_' {
+  rule '_' {
+    enterCharacterIntoString (!?tokenString !*)
+    select
+    case isUnicodeLetter | '_' | '0'->'9' :
+      repeat
+        enterCharacterIntoString (!?tokenString !*)
+      while isUnicodeLetter | '_' | '0'->'9' :
+      end
+      send $identifier$
+    default
+      send $_$
+    end
+  }
+
+  //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  
+  rule isLowerCaseUnicodeLetter {
     repeat
       enterCharacterIntoString (!?tokenString !*)
     while isUnicodeLetter | '_' | '0'->'9' :
@@ -529,24 +548,6 @@ lexique galgasScanner4 {
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   case $@type$ !tokenString style typeNameStyle #errorMessage "a type name (@...)"
-  
-//  #errorMessage incorrectTypeNameError : "in a type name, a letter, a digit or the underscore character should follow the '@' character"
-  
-//  rule '@' {
-//    select
-//    case 'A'->'Z' :
-//      repeat
-//        enterCharacterIntoString (!?tokenString !*)
-//      while 'a'->'z' | 'A'->'Z' | '-' | '_' | '0'->'9' :
-//      end
-//    default
-//      error incorrectTypeNameError
-//    end
-//    send $@type$
-//  }
-
-
-//  #errorMessage lowerCase : "Lower case !!!"
 
   rule isUpperCaseUnicodeLetter {
     repeat

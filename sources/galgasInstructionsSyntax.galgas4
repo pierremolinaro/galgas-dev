@@ -168,7 +168,7 @@ syntax extension galgas4Syntax {
           $?$
           let selector = "".here
           $let$
-            $identifier$ (?let actualParameterName)
+          $identifier$ (?let actualParameterName)
           let actualParameterTypeName : LocatedString
           select
             actualParameterTypeName = "".nowhere

@@ -129,7 +129,7 @@ final class AssignmentInstructionAST : SemanticInstructionAST {
     switch self.mSupplement
     case none :
       supplementIR = .none
-    case property (propertyName) :
+    case property (let propertyName) :
       supplementIR = .property (!name: propertyName.string)
       let propertyMap = targetType.definition.propertyMap
       propertyMap.searchKey (propertyName, ?let accessControl, ?let isConstant, ?targetType)
@@ -137,7 +137,7 @@ final class AssignmentInstructionAST : SemanticInstructionAST {
       if isConstant then
         error propertyName : "a constant property cannot be modified"
       end
-    case subcript (subcriptArgs, errorLocation) :
+    case subcript (let subcriptArgs, let errorLocation) :
       let writeSubcriptMap = targetType.definition.writeSubscriptMap
       let lkey = LocatedString (subcriptArgs.subcriptSignature, errorLocation)
       writeSubcriptMap.searchKey (lkey, ?let formalArgs, ?targetType)
@@ -267,7 +267,7 @@ final class SelfPropertyAssignmentInstructionAST : SemanticInstructionAST {
       switch self.mSupplement
       case none :
         supplementIR = .none
-      case property (propertyName) :
+      case property (let propertyName) :
         supplementIR = .property (!name: propertyName.string)
         let propertyMap = targetType.definition.propertyMap
         propertyMap.searchKey (propertyName, ?let accessControl, ?let isConstant, ?targetType)
@@ -275,7 +275,7 @@ final class SelfPropertyAssignmentInstructionAST : SemanticInstructionAST {
         if isConstant then
           error propertyName : "a constant property cannot be modified"
         end
-      case subcript (subcriptArgs, errorLocation) :
+      case subcript (let subcriptArgs, let errorLocation) :
         let writeSubcriptMap = targetType.definition.writeSubscriptMap
         let lkey = LocatedString (subcriptArgs.subcriptSignature, errorLocation)
         writeSubcriptMap.searchKey (lkey, ?let formalArgs, ?targetType)
@@ -382,7 +382,7 @@ class AssignmentInstructionForGeneration : SemanticInstructionForGeneration {
     switch self.mSupplement
     case none :
       ioGeneratedCode += self.mTargetCppName + " = " + sourceVar + " ;\n"
-    case property (propertyName) :
+    case property (let propertyName) :
       if self.mReceiverType.definition.typeKind is classType then
         ioGeneratedCode += self.mTargetCppName + ".setProperty_"
         ioGeneratedCode += propertyName.identifierRepresentation
@@ -392,7 +392,7 @@ class AssignmentInstructionForGeneration : SemanticInstructionForGeneration {
         ioGeneratedCode += propertyName.identifierRepresentation
         ioGeneratedCode += " = " + sourceVar + " ;\n"
       end
-    case subcript (expressions, subcriptSignature) :
+    case subcript (let expressions, let subcriptSignature) :
       var cppVarNameList : [String] = []
       for exp in expressions do
         exp.expression.generateExpression (

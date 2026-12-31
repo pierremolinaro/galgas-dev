@@ -219,7 +219,7 @@ final class TemplateStringIfInstructionForGeneration : TemplateStringInstruction
       !?ioUseColumnMarker
     )
     ioGeneratedCode += "}\n"
-    for * in self.mExpressions do
+    for _ in self.mExpressions do
       !?ioGeneratedCode.decIndentation (2)
       ioGeneratedCode += "}\n"
     end

@@ -89,7 +89,7 @@ override proc SelfAssignmentInstructionAST.analyzeSemanticInstruction (
     switch self.mSupplement
     case none :
       supplementIR = .none
-    case property (propertyName) :
+    case property (let propertyName) :
       supplementIR = .property (!name: propertyName.string)
       let propertyMap = targetType.definition.propertyMap
       propertyMap.searchKey (propertyName, ?let accessControl, ?let isConstant, ?targetType)
@@ -97,7 +97,7 @@ override proc SelfAssignmentInstructionAST.analyzeSemanticInstruction (
       if isConstant then
         error propertyName : "a constant property cannot be modified"
       end
-    case subcript (subcriptArgs, errorLocation) :
+    case subcript (let subcriptArgs, let errorLocation) :
       let writeSubcriptMap = targetType.definition.writeSubscriptMap
       let lkey = LocatedString (subcriptArgs.subcriptSignature, errorLocation)
       writeSubcriptMap.searchKey (lkey, ?let formalArgs, ?targetType)

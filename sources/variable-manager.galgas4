@@ -327,8 +327,8 @@ struct LocalVarManager {
     if self.mOverridenManagers.count > 0 then
       !?self.mOverridenManagers.removeLast (?let savedManager)
       switch savedManager
-      case selectOverrideFirstBranch (_savedManager : CurrentVarManager) :
-      case selectOverrideNextBranches (_savedManager : CurrentVarManager, referenceManager : CurrentVarManager) :
+      case selectOverrideFirstBranch (let _savedManager : CurrentVarManager) :
+      case selectOverrideNextBranches (let _savedManager : CurrentVarManager, let referenceManager : CurrentVarManager) :
         self.mCurrentManager = referenceManager
       case repeatOverride :
       end
@@ -349,10 +349,10 @@ struct LocalVarManager {
     if self.mOverridenManagers.count > 0 then
       !?self.mOverridenManagers.removeLast (?let savedManager)
       switch savedManager
-      case selectOverrideFirstBranch (savedManager : CurrentVarManager) :
+      case selectOverrideFirstBranch (let savedManager : CurrentVarManager) :
         self.mOverridenManagers ++= .selectOverrideNextBranches (!savedManager: savedManager, !referenceManager: self.mCurrentManager)
         self.mCurrentManager = savedManager
-      case selectOverrideNextBranches (savedManager : CurrentVarManager, referenceManager : CurrentVarManager) :
+      case selectOverrideNextBranches (let savedManager : CurrentVarManager, let referenceManager : CurrentVarManager) :
         var newReferenceManager = self.mCurrentManager
         !?newReferenceManager.combineManagerWith (!otherManager: referenceManager, !errorLocation: inEndOfBranchLocation)
         self.mOverridenManagers ++= .selectOverrideNextBranches (!savedManager: savedManager, !referenceManager: newReferenceManager)
@@ -831,7 +831,7 @@ mutating proc CurrentVarManager.insertKey (let inVarName : LocatedString,
 proc LocalVarValuation.checkFinalState (let inVarName : LocatedString ,let inAttributes : LocalVariableAttributes) {
   switch self
   case invalid :
-  case declared (usedInOtherBlock) : // The variable has no value
+  case declared (let usedInOtherBlock) : // The variable has no value
     if inAttributes.contains (.rejectDeclaredStateAsFinalState) then
       error inVarName : "variable '" + inVarName + "' should be initialized"
     elsif usedInOtherBlock then
@@ -884,11 +884,11 @@ proc LocalVarValuation.combineValuationWith (let inOther : LocalVarValuation,
   switch self
   case invalid :
     outResult = self
-  case declared (usedInSubscope) :
+  case declared (let usedInSubscope) :
     switch inOther
     case invalid :
       outResult = inOther
-    case declared (otherUsedInSubscope) :
+    case declared (let otherUsedInSubscope) :
       outResult = .declared (!usedInSubscope: usedInSubscope | otherUsedInSubscope)
     case initialized, read, mutated :
       outResult = .declared (!usedInSubscope: true)
@@ -897,7 +897,7 @@ proc LocalVarValuation.combineValuationWith (let inOther : LocalVarValuation,
     switch inOther
     case invalid :
       outResult = inOther
-    case declared (otherUsedInSubscope) :
+    case declared (let otherUsedInSubscope) :
       outResult = .declared (!usedInSubscope: otherUsedInSubscope)
     case initialized, read, mutated :
       outResult = inOther

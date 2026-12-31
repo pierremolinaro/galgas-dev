@@ -126,7 +126,7 @@ for mValue in syntax_components
 end
 )# {
 #(
-for (lkey, *, mNonterminalSymbolParametersMap) in non_terminal_map do
+for (lkey, _, mNonterminalSymbolParametersMap) in non_terminal_map do
   )#//------------------------------------- '#(!lkey.string)#' non terminal\n#(
   //--- indexing
     )#//--- indexing\n#(

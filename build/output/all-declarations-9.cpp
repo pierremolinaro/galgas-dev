@@ -4878,7 +4878,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_for_5F_instruction_5F_enume
   GGS_LocatedString var_enumerationVariable_3193 ;
   switch (select_galgas_34_Syntax_15 (inCompiler)) {
   case 1: {
-    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2A_ COMMA_SOURCE_FILE ("instruction-for.galgas4", 78)) ;
+    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__5F_ COMMA_SOURCE_FILE ("instruction-for.galgas4", 78)) ;
     var_enumerationVariable_3193 = GGS_String::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("instruction-for.galgas4", 79)) ;
   } break ;
   case 2: {
@@ -4908,7 +4908,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_for_5F_instruction_5F_enume
   }
   switch (select_galgas_34_Syntax_15 (inCompiler)) {
   case 1: {
-    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2A_ COMMA_SOURCE_FILE ("instruction-for.galgas4", 78)) ;
+    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__5F_ COMMA_SOURCE_FILE ("instruction-for.galgas4", 78)) ;
   } break ;
   case 2: {
     inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("instruction-for.galgas4", 81)) ;
@@ -5229,22 +5229,23 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_switch_5F_extracted_5F_valu
         outArgument_outAssociatedValuesExtraction.plusPlusAssignOperation (GGS_SwitchExtractedValuesAST::init_21__21__21_ (GGS_String::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 87)), GGS_String::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 87)), GGS_Bool (false), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 87)) ;
       } break ;
       case 3: {
-        GGS_LocatedString var_constantName_3692 = inCompiler->synthetizedAttribute_tokenString () ;
+        inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_let COMMA_SOURCE_FILE ("instruction-switch.galgas4", 89)) ;
+        GGS_LocatedString var_constantName_3690 = inCompiler->synthetizedAttribute_tokenString () ;
         inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("instruction-switch.galgas4", 90)) ;
-        GGS_LocatedString var_typeName_3736 ;
+        GGS_LocatedString var_typeName_3734 ;
         switch (select_galgas_34_Syntax_28 (inCompiler)) {
         case 1: {
           inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3A_ COMMA_SOURCE_FILE ("instruction-switch.galgas4", 93)) ;
-          nt_type_5F_definition_ (ioArgument_ioDeclarations, var_typeName_3736, inCompiler) ;
+          nt_type_5F_definition_ (ioArgument_ioDeclarations, var_typeName_3734, inCompiler) ;
         } break ;
         case 2: {
-          var_typeName_3736 = GGS_String::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 96)) ;
+          var_typeName_3734 = GGS_String::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("instruction-switch.galgas4", 96)) ;
         } break ;
         default:
           break ;
         }
-        GGS_Bool var_constantMarkedAsUnused_3926 = var_constantName_3692.readProperty_string ().getter_hasPrefix (GGS_String ("_") COMMA_SOURCE_FILE ("instruction-switch.galgas4", 98)) ;
-        outArgument_outAssociatedValuesExtraction.plusPlusAssignOperation (GGS_SwitchExtractedValuesAST::init_21__21__21_ (var_typeName_3736, var_constantName_3692, var_constantMarkedAsUnused_3926, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 99)) ;
+        GGS_Bool var_constantMarkedAsUnused_3924 = var_constantName_3690.readProperty_string ().getter_hasPrefix (GGS_String ("_") COMMA_SOURCE_FILE ("instruction-switch.galgas4", 98)) ;
+        outArgument_outAssociatedValuesExtraction.plusPlusAssignOperation (GGS_SwitchExtractedValuesAST::init_21__21__21_ (var_typeName_3734, var_constantName_3690, var_constantMarkedAsUnused_3924, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("instruction-switch.galgas4", 99)) ;
       } break ;
       default:
         break ;
@@ -5281,6 +5282,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_switch_5F_extracted_5F_valu
         inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2A_ COMMA_SOURCE_FILE ("instruction-switch.galgas4", 86)) ;
       } break ;
       case 3: {
+        inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_let COMMA_SOURCE_FILE ("instruction-switch.galgas4", 89)) ;
         inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("instruction-switch.galgas4", 90)) ;
         switch (select_galgas_34_Syntax_28 (inCompiler)) {
         case 1: {
@@ -6938,35 +6940,35 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_actual_5F_input_5F_paramete
         inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3F_ COMMA_SOURCE_FILE ("galgasInstructionsSyntax.galgas4", 168)) ;
         GGS_LocatedString var_selector_6912 = GGS_String::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("galgasInstructionsSyntax.galgas4", 169)) ;
         inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_let COMMA_SOURCE_FILE ("galgasInstructionsSyntax.galgas4", 170)) ;
-        GGS_LocatedString var_actualParameterName_6978 = inCompiler->synthetizedAttribute_tokenString () ;
+        GGS_LocatedString var_actualParameterName_6976 = inCompiler->synthetizedAttribute_tokenString () ;
         inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("galgasInstructionsSyntax.galgas4", 171)) ;
-        GGS_LocatedString var_actualParameterTypeName_7013 ;
+        GGS_LocatedString var_actualParameterTypeName_7011 ;
         switch (select_galgas_34_Syntax_66 (inCompiler)) {
         case 1: {
-          var_actualParameterTypeName_7013 = GGS_String::makeEmptyString ().getter_nowhere (SOURCE_FILE ("galgasInstructionsSyntax.galgas4", 174)) ;
+          var_actualParameterTypeName_7011 = GGS_String::makeEmptyString ().getter_nowhere (SOURCE_FILE ("galgasInstructionsSyntax.galgas4", 174)) ;
         } break ;
         case 2: {
           inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3A_ COMMA_SOURCE_FILE ("galgasInstructionsSyntax.galgas4", 176)) ;
-          nt_type_5F_definition_ (ioArgument_ioDeclarations, var_actualParameterTypeName_7013, inCompiler) ;
+          nt_type_5F_definition_ (ioArgument_ioDeclarations, var_actualParameterTypeName_7011, inCompiler) ;
         } break ;
         default:
           break ;
         }
-        outArgument_outActualInputParameterList.plusPlusAssignOperation (GGS_ActualInputParameterAST::init_21__21_ (var_selector_6912, GGS_InputParameterDeclaredConstant::init_21__21_ (var_actualParameterTypeName_7013, var_actualParameterName_6978, inCompiler COMMA_HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("galgasInstructionsSyntax.galgas4", 179)) ;
+        outArgument_outActualInputParameterList.plusPlusAssignOperation (GGS_ActualInputParameterAST::init_21__21_ (var_selector_6912, GGS_InputParameterDeclaredConstant::init_21__21_ (var_actualParameterTypeName_7011, var_actualParameterName_6976, inCompiler COMMA_HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("galgasInstructionsSyntax.galgas4", 179)) ;
       } break ;
       case 7: {
-        GGS_LocatedString var_selector_7906 = inCompiler->synthetizedAttribute_tokenString () ;
+        GGS_LocatedString var_selector_7904 = inCompiler->synthetizedAttribute_tokenString () ;
         inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3F_selector_3A_ COMMA_SOURCE_FILE ("galgasInstructionsSyntax.galgas4", 193)) ;
-        GGS_LocatedString var_actualParameterName_7945 = inCompiler->synthetizedAttribute_tokenString () ;
+        GGS_LocatedString var_actualParameterName_7943 = inCompiler->synthetizedAttribute_tokenString () ;
         inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("galgasInstructionsSyntax.galgas4", 194)) ;
-        outArgument_outActualInputParameterList.plusPlusAssignOperation (GGS_ActualInputParameterAST::init_21__21_ (var_selector_7906, GGS_InputParameterVariable::init_21_ (var_actualParameterName_7945, inCompiler COMMA_HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("galgasInstructionsSyntax.galgas4", 195)) ;
+        outArgument_outActualInputParameterList.plusPlusAssignOperation (GGS_ActualInputParameterAST::init_21__21_ (var_selector_7904, GGS_InputParameterVariable::init_21_ (var_actualParameterName_7943, inCompiler COMMA_HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("galgasInstructionsSyntax.galgas4", 195)) ;
       } break ;
       case 8: {
         inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3F_ COMMA_SOURCE_FILE ("galgasInstructionsSyntax.galgas4", 197)) ;
-        GGS_LocatedString var_selector_8105 = GGS_String::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("galgasInstructionsSyntax.galgas4", 198)) ;
-        GGS_LocatedString var_actualParameterName_8153 = inCompiler->synthetizedAttribute_tokenString () ;
+        GGS_LocatedString var_selector_8103 = GGS_String::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("galgasInstructionsSyntax.galgas4", 198)) ;
+        GGS_LocatedString var_actualParameterName_8151 = inCompiler->synthetizedAttribute_tokenString () ;
         inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("galgasInstructionsSyntax.galgas4", 199)) ;
-        outArgument_outActualInputParameterList.plusPlusAssignOperation (GGS_ActualInputParameterAST::init_21__21_ (var_selector_8105, GGS_InputParameterVariable::init_21_ (var_actualParameterName_8153, inCompiler COMMA_HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("galgasInstructionsSyntax.galgas4", 200)) ;
+        outArgument_outActualInputParameterList.plusPlusAssignOperation (GGS_ActualInputParameterAST::init_21__21_ (var_selector_8103, GGS_InputParameterVariable::init_21_ (var_actualParameterName_8151, inCompiler COMMA_HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("galgasInstructionsSyntax.galgas4", 200)) ;
       } break ;
       default:
         break ;
@@ -9017,7 +9019,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_for_5F_instruct
   }
   switch (select_galgas_34_Syntax_115 (inCompiler)) {
   case 1: {
-    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2A_ COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 122)) ;
+    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__5F_ COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 122)) ;
     ioArgument_ioElementList.plusPlusAssignOperation (GGS_TemplateStringForInstructionEnumeratedElementAST::init_21__21__21_ (var_typeName_4373, GGS_Bool (true), GGS_String::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 123)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 123)) ;
   } break ;
   case 2: {
@@ -9045,7 +9047,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_for_5F_instruct
   }
   switch (select_galgas_34_Syntax_115 (inCompiler)) {
   case 1: {
-    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2A_ COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 122)) ;
+    inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__5F_ COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 122)) ;
   } break ;
   case 2: {
     inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("template-instruction-for.galgas4", 125)) ;
@@ -9255,22 +9257,23 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_switch_5F_case_
         outArgument_outAssociatedValuesExtraction.plusPlusAssignOperation (GGS_SwitchExtractedValuesAST::init_21__21__21_ (GGS_String::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 81)), GGS_String::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 81)), GGS_Bool (false), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 81)) ;
       } break ;
       case 3: {
-        GGS_LocatedString var_constantName_3533 = inCompiler->synthetizedAttribute_tokenString () ;
+        inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_let COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 83)) ;
+        GGS_LocatedString var_constantName_3531 = inCompiler->synthetizedAttribute_tokenString () ;
         inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 84)) ;
-        GGS_LocatedString var_typeName_3577 ;
+        GGS_LocatedString var_typeName_3575 ;
         switch (select_galgas_34_Syntax_124 (inCompiler)) {
         case 1: {
           inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__3A_ COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 87)) ;
-          nt_type_5F_definition_ (ioArgument_ioDeclarations, var_typeName_3577, inCompiler) ;
+          nt_type_5F_definition_ (ioArgument_ioDeclarations, var_typeName_3575, inCompiler) ;
         } break ;
         case 2: {
-          var_typeName_3577 = GGS_String::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 90)) ;
+          var_typeName_3575 = GGS_String::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 90)) ;
         } break ;
         default:
           break ;
         }
-        GGS_Bool var_constantMarkedAsUnused_3767 = var_constantName_3533.readProperty_string ().getter_hasPrefix (GGS_String ("_") COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 92)) ;
-        outArgument_outAssociatedValuesExtraction.plusPlusAssignOperation (GGS_SwitchExtractedValuesAST::init_21__21__21_ (var_typeName_3577, var_constantName_3533, var_constantMarkedAsUnused_3767, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 93)) ;
+        GGS_Bool var_constantMarkedAsUnused_3765 = var_constantName_3531.readProperty_string ().getter_hasPrefix (GGS_String ("_") COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 92)) ;
+        outArgument_outAssociatedValuesExtraction.plusPlusAssignOperation (GGS_SwitchExtractedValuesAST::init_21__21__21_ (var_typeName_3575, var_constantName_3531, var_constantMarkedAsUnused_3765, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 93)) ;
       } break ;
       default:
         break ;
@@ -9316,6 +9319,7 @@ void cParser_galgas_34_Syntax::rule_galgas_34_Syntax_template_5F_switch_5F_case_
         inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken__2A_ COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 80)) ;
       } break ;
       case 3: {
+        inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_let COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 83)) ;
         inCompiler->acceptTerminal (Lexique_galgasScanner_34_::kToken_identifier COMMA_SOURCE_FILE ("template-switch-instruction.galgas4", 84)) ;
         switch (select_galgas_34_Syntax_124 (inCompiler)) {
         case 1: {

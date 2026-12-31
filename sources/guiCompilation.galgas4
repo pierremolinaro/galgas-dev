@@ -412,7 +412,7 @@ import UniformTypeIdentifiers
 //--------------------------------------------------------------------------------------------------
 
 extension UTType {
-#(for (lkey, *, *) in gui_context.mExtensionMap do
+#(for (lkey, _, _) in gui_context.mExtensionMap do
 )#  nonisolated static let #(!lkey.string.identifierRepresentation)# = UTType (exportedAs: Bundle.main.bundleIdentifier! + ".#(!lkey.string.lowercased)#")\n#(
 end
 )#}
@@ -421,7 +421,7 @@ end
 
 extension ProjectDocument {
   static let readableContentTypes : [UTType] = [#(
-for (lkey, *, *) in gui_context.mExtensionMap
+for (lkey, _, _) in gui_context.mExtensionMap
   do )#.#(!lkey.string.identifierRepresentation
   between )#, #(
 end
@@ -433,7 +433,7 @@ end
 //--------------------------------------------------------------------------------------------------
 
 let projectFileExtensions = Set ([#(
-for (lkey, *, *) in gui_context.mExtensionMap
+for (lkey, _, _) in gui_context.mExtensionMap
   do !lkey.string.lowercased.utf8RepresentationEscapingQuestionMark
   between )#, #(
 end
@@ -446,7 +446,7 @@ end
 @MainActor func scannerFor (extension inExtension : String) -> AbstractScanner? {
   var result : AbstractScanner? = nil
   let fileExtension = inExtension.lowercased ()\n#(
-for (lkey, mLexiqueName, *) in gui_context.mExtensionMap
+for (lkey, mLexiqueName, _) in gui_context.mExtensionMap
   before )#  if#(
   do )# fileExtension == #(!lkey.string.lowercased.utf8RepresentationEscapingQuestionMark)# {\n#(
      )#    result = ScannerFor_#(!mLexiqueName)# ()\n#(

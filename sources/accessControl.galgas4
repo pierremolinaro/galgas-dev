@@ -118,9 +118,9 @@ enum AccessControlAST {
       result = .privateAccess (!declaringType: inDeclaringType)
     case privateSetAccess :
       result = .privateSetAccess (!declaringType: inDeclaringType)
-    case fileprivateAccess (declarationLocation) :
+    case fileprivateAccess (let declarationLocation) :
       result = .fileprivateAccess (!declarationLocation: declarationLocation)
-    case fileprivateSetAccess (declarationLocation) :
+    case fileprivateSetAccess (let declarationLocation) :
       result = .fileprivateSetAccess (!declarationLocation: declarationLocation)
     end
   }
@@ -146,11 +146,11 @@ enum AccessControl {
                        let inErrorLocation : Location) {
     switch self
     case publicAccess :
-    case protectedAccess (declaringType) :
+    case protectedAccess (let declaringType) :
       switch inOptionalCurrentType
       case none :
         error inErrorLocation : "inaccessible property (due to 'protected' qualifier)"
-      case available (t, *) :
+      case available (let t, *) :
         var currentType = t
         var ok = declaringType.typeName == currentType.typeName
         loop while (not ok) && (currentType.definition.superType != .null) do
@@ -161,11 +161,11 @@ enum AccessControl {
           error inErrorLocation : "inaccessible property (due to 'protected' qualifier)"
         end
       end
-    case protectedSetAccess (declaringType) :
+    case protectedSetAccess (let declaringType) :
       switch inOptionalCurrentType
       case none :
          warning inErrorLocation : "inaccessible property (due to 'protected(set)' qualifier)"
-      case available (t, *) :
+      case available (let t, *) :
         var currentType = t
         var ok = declaringType.typeName == currentType.typeName
         loop while (not ok) && (currentType.definition.superType != .null) do
@@ -176,29 +176,29 @@ enum AccessControl {
           warning inErrorLocation : "inaccessible property (due to 'protected(set)' qualifier)"
         end
       end
-    case privateAccess (declaringType) :
+    case privateAccess (let declaringType) :
       switch inOptionalCurrentType
       case none :
         error inErrorLocation : "inaccessible property (due to 'private' qualifier)"
-      case available (currentType, *) :
+      case available (let currentType, *) :
         if declaringType.typeName != currentType.typeName then
           error inErrorLocation : "inaccessible property (due to 'private' qualifier)"
         end
       end
-    case privateSetAccess (declaringType) :
+    case privateSetAccess (let declaringType) :
       switch inOptionalCurrentType
       case none :
          warning inErrorLocation : "inaccessible property (due to 'private(set)' qualifier)"
-      case available (currentType, *) :
+      case available (let currentType, *) :
         if declaringType.typeName != currentType.typeName then
           error inErrorLocation : "inaccessible property (due to 'private(set)' qualifier)"
         end
       end
-    case fileprivateAccess (declaringLocation) :
+    case fileprivateAccess (let declaringLocation) :
       if declaringLocation.sourceFile != inErrorLocation.sourceFile then
         error inErrorLocation : "inaccessible property (due to 'fileprivate' qualifier)"
       end
-    case fileprivateSetAccess (declaringLocation) :
+    case fileprivateSetAccess (let declaringLocation) :
       if declaringLocation.sourceFile != inErrorLocation.sourceFile then
         error inErrorLocation : "inaccessible property (due to 'fileprivate(set)' qualifier)"
       end
@@ -213,11 +213,11 @@ enum AccessControl {
     case publicAccess :
     case protectedSetAccess (*) :
     case privateSetAccess (*) :
-    case protectedAccess (declaringType) :
+    case protectedAccess (let declaringType) :
       switch inOptionalCurrentType
       case none :
         error inErrorLocation : "inaccessible property (due to 'private' qualifier)"
-      case available (t, *) :
+      case available (let t, *) :
         var currentType = t
         var ok = declaringType.typeName == currentType.typeName
         loop while (not ok) && (currentType.definition.superType != .null) do
@@ -228,16 +228,16 @@ enum AccessControl {
           error inErrorLocation : "inaccessible property (due to 'protected' qualifier)"
         end
       end
-    case privateAccess (declaringType) :
+    case privateAccess (let declaringType) :
       switch inOptionalCurrentType
       case none :
         error inErrorLocation : "inaccessible property (due to 'private' qualifier)"
-      case available (currentType, *) :
+      case available (let currentType, *) :
         if declaringType.typeName != currentType.typeName then
           error inErrorLocation : "inaccessible property (due to 'private' qualifier)"
         end
       end
-    case fileprivateAccess (declaringLocation) :
+    case fileprivateAccess (let declaringLocation) :
       if declaringLocation.sourceFile != inErrorLocation.sourceFile then
         error inErrorLocation : "inaccessible property (due to 'fileprivate' qualifier)"
       end

@@ -184,7 +184,7 @@ final class LoopInstructionWithoutVariantForGeneration : SemanticInstructionForG
       !?ioGeneratedCode
     )
     var first = true
-    for * in self.mLoopExpression do
+    for _ in self.mLoopExpression do
       if first then
         first = false
       else

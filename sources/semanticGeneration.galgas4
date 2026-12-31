@@ -810,7 +810,7 @@ end
 )#
 //--------------------------------- Instance Methods
 #(
-for (lkey, mKind, mParameterList, *, mHasCompilerArgument, mQualifier) in instance_method_map do
+for (lkey, mKind, mParameterList, _, mHasCompilerArgument, mQualifier) in instance_method_map do
   if mKind == .definedAsMember then
     if (mQualifier == .isVirtualAbstract) | (mQualifier == .isBasic) | (mQualifier == .isBasicFinal) then
       )#  public: void method_#(!lkey.string.identifierRepresentation)# (#(?^
@@ -881,7 +881,7 @@ end
 )#
 //--------------------------------- Getters
 #(
-for (lkey, kind, argumentTypeList, *, hasCompilerArgument, returnedType, qualifier) in getter_map do
+for (lkey, kind, argumentTypeList, _, hasCompilerArgument, returnedType, qualifier) in getter_map do
   switch kind
   case definedAsExtension :
   case definedAsMember :
@@ -1215,7 +1215,7 @@ class cParser_#(!component_name.identifierRepresentation)# {
 
 //--- Non terminal declarations
 #(for (lkey, mLabelMap) in nonterminal_map do
-  for (label_lkey, *, label_mSignature, *) in mLabelMap do
+  for (label_lkey, _, label_mSignature, _) in mLabelMap do
   )#  protected: virtual void nt_#(!lkey.string.identifierRepresentation)#_#(!label_lkey.string.identifierRepresentation)# (#(?^
     for parameter in label_mSignature do (idx)
       if parameter.mFormalArgumentPassingMode == .argumentConstantIn then

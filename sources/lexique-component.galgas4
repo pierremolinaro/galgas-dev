@@ -759,7 +759,7 @@ private func implementationZone2Galgas3 (?String lexique_identifier,
 //--------------------------------------------------------------------------------------------------
 
 cTokenFor_#(!lexique_identifier)#::cTokenFor_#(!lexique_identifier)# (void)#(
-  for (lkey, *) in lexical_attribute_map
+  for (lkey, _) in lexical_attribute_map
   before )# :\n#(
   do )#mLexicalAttribute_#(!lkey.string.identifierRepresentation)# ()#(
   between )#,\n#(
@@ -788,7 +788,7 @@ Lexique (inCallerCompiler, inSourceString, inStringForError COMMA_THERE) {
 //                        Lexical error message list
 //--------------------------------------------------------------------------------------------------
 #(
-  for (lkey, mLexicalMessage, *) in lexical_message_map do
+  for (lkey, mLexicalMessage, _) in lexical_message_map do
    )#\nstatic const char * gLexicalMessage_#(!lexique_identifier)#_#(!lkey.string)# = #(!mLexicalMessage.string.utf8RepresentationEscapingQuestionMark)# ;\n#(
   end
 )#
@@ -821,7 +821,7 @@ String Lexique_#(!lexique_identifier)#::getMessageForTerminal (const int32_t inT
   end
 )#
 #(
-  for (tokenList_lkey, tokenList_mExplicitTokenListMap, tokenList_mTokenSortedList, *) in lexical_token_list_map do
+  for (tokenList_lkey, tokenList_mExplicitTokenListMap, tokenList_mTokenSortedList, _) in lexical_token_list_map do
     )#//--------------------------------------------------------------------------------------------------\n#(
     )#//             Key words table '#(!tokenList_lkey.string)#'\n#(
     )#//--------------------------------------------------------------------------------------------------\n#(
@@ -937,7 +937,7 @@ void Lexique_#(!lexique_identifier)#::enterToken (cTokenFor_#(!lexique_identifie
   ptr->mStartLocation = mTokenStartLocation ;
   ptr->mEndLocation = mTokenEndLocation ;
 #(
-  for (lkey, *) in lexical_attribute_map do
+  for (lkey, _) in lexical_attribute_map do
     )#  ptr->mLexicalAttribute_#(!lkey.string.identifierRepresentation)# = ioToken.mLexicalAttribute_#(!lkey.string.identifierRepresentation)# ;\n#(
   end
 )#  enterTokenFromPointer (ptr) ;
@@ -985,7 +985,7 @@ static void getKeywordLists_#(!lexique_identifier)# (GenericUniqueArray <String>
 if lexical_token_list_map.count == 0 then )#/* ioList */#( else )#ioList#( end
 )#) {
 #(
-for (lkey, *, *, *) in lexical_token_list_map do
+for (lkey, _, _, _) in lexical_token_list_map do
   )#  ioList.appendObject (#(!(lexique_component_name + ":" + lkey).utf8RepresentationEscapingQuestionMark)#) ;\n#(
 end
 )#}
@@ -997,7 +997,7 @@ static void getKeywordsForIdentifier_#(!lexique_identifier)# (#(?^)#const String
      #(!^)#GenericUniqueArray <String> & #(if lexical_token_list_map.count == 0 then )#/* ioList */#( else )#ioList#( end
 )#) {
 #(
-for (lkey, *, mTokenSortedList, *) in lexical_token_list_map do
+for (lkey, _, mTokenSortedList, _) in lexical_token_list_map do
   )#  if (inIdentifier == #(!(lexique_component_name + ":" + lkey).utf8RepresentationEscapingQuestionMark)#) {\n#(
   )#    ioFound = true ;\n#(
   for token in mTokenSortedList do
@@ -1386,7 +1386,7 @@ if indexing_list.count > 0 then
 
 }
 
-#(for (tokenList_lkey, *, tokenList_mTokenSortedList, tokenList_mShouldBeGenerated) in lexique_analysis_context.mLexicalTokenListMap do
+#(for (tokenList_lkey, _, tokenList_mTokenSortedList, tokenList_mShouldBeGenerated) in lexique_analysis_context.mLexicalTokenListMap do
     if tokenList_mShouldBeGenerated then
 )#//--------------------------------------------------------------------------------------------------
 //             Key words table '#(!tokenList_lkey.string)#'

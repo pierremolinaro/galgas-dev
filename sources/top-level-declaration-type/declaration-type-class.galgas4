@@ -806,10 +806,10 @@ class cPtr_#(!type_identifier)# : public #(if super_type_identifier == "" then)#
 end)#
 
 #(
-for (lkey, *, argumentTypeList, *, hasCompilerArgument, returnedType, qualifier) in getter_map do
+for (lkey, _, argumentTypeList, _, hasCompilerArgument, returnedType, qualifier) in getter_map do
   !generateClassGetterDeclaration (lkey, argumentTypeList, hasCompilerArgument, returnedType, qualifier)
 end
-for (lkey, *, argumentTypeList, *, hasCompilerArgument, qualifier) in instance_method_map do
+for (lkey, _, argumentTypeList, _, hasCompilerArgument, qualifier) in instance_method_map do
   !generateClassInstanceMethodDeclaration (lkey, argumentTypeList, hasCompilerArgument, qualifier)
 end
 )#

@@ -117,12 +117,12 @@ enum CommaSeparatedExpressionElement {
 proc [CommaSeparatedExpressionElement].enterExpressionListInSemanticContext (?!ioTypeMap : UnifiedTypeMap) {
   for entry in self do
     switch entry
-    case regularExpression (expression, *) :
+    case regularExpression (let expression, *) :
       expression.enterExpressionInSemanticContext (!?ioTypeMap)
-    case letVarExpClassCast (2*, expression, *, typeName : LocatedString) :
+    case letVarExpClassCast (2*, let expression, *, let typeName : LocatedString) :
       expression.enterExpressionInSemanticContext (!?ioTypeMap)
       !?ioTypeMap.makeEntry (typeName, ?*)
-    case letVarExpEnumCast (2*, expression, 2*) :
+    case letVarExpEnumCast (2*, let expression, 2*) :
       expression.enterExpressionInSemanticContext (!?ioTypeMap)
     end
   end
@@ -139,7 +139,7 @@ proc [CommaSeparatedExpressionElement].analyzeSemanticExpressionList (let inUsef
   outTestListForGeneration = @()
   for entry in self do
     switch entry
-    case regularExpression (exp, endOfExpression) :
+    case regularExpression (let exp, let endOfExpression) :
       exp.analyzeSemanticExpression (
         !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
         !?ioUsefulEntitiesGraph,
@@ -158,7 +158,7 @@ proc [CommaSeparatedExpressionElement].analyzeSemanticExpressionList (let inUsef
       outTestListForGeneration ++= .regular (!exp: if_expression)
       !?ioVariableMap.openOverrideForSelectBlock ()
       !?ioVariableMap.openBranch ()
-    case letVarExpEnumCast (varName, isConstant, expression, endOfExpression, enumConstantName) :
+    case letVarExpEnumCast (let varName, let isConstant, let expression, let endOfExpression, let enumConstantName) :
       expression.analyzeSemanticExpression (
         !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
         !?ioUsefulEntitiesGraph,
@@ -227,7 +227,7 @@ proc [CommaSeparatedExpressionElement].analyzeSemanticExpressionList (let inUsef
       else
         error endOfExpression : "expression should be an instance of an enum type" spoil outTestListForGeneration
       end
-    case letVarExpClassCast (varName, isConstant, exp, *, typeName : LocatedString) :
+    case letVarExpClassCast (let varName, let isConstant, let exp, *, let typeName : LocatedString) :
       exp.analyzeSemanticExpression (
         !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
         !?ioUsefulEntitiesGraph,
@@ -371,7 +371,7 @@ proc [CommaSeparatedExpressionElementForGeneration].generateInstruction (?!ioInc
     ioGeneratedCode += "if (GalgasBool::boolTrue == " + outTestVar + ") {\n"
     !?ioGeneratedCode.incIndentation (2)
     switch expression
-    case regular (exp) :
+    case regular (let exp) :
       exp.generateExpression (
         !?ioGeneratedCode,
         !?ioInclusionSet,
@@ -380,7 +380,7 @@ proc [CommaSeparatedExpressionElementForGeneration].generateInstruction (?!ioInc
         ?let cppVarName
       )
       ioGeneratedCode += outTestVar + " = " + cppVarName + ".boolEnum () ;\n"
-    case letVarExpClassCast (targetVarCppName, exp, targetType, testType) :
+    case letVarExpClassCast (let targetVarCppName, let exp, let targetType, let testType) :
       targetType.addHeaderFileName (!?ioInclusionSet)
       testType.addHeaderFileName (!?ioInclusionSet)
       let targetTypeName = targetType.identifierRepresentation
@@ -397,7 +397,7 @@ proc [CommaSeparatedExpressionElementForGeneration].generateInstruction (?!ioInc
       ioGeneratedCode += "if (nullptr == " + targetVarCppName + ".ptr ()) {\n"
       ioGeneratedCode += "  " + outTestVar + " = GalgasBool::boolFalse ;\n"
       ioGeneratedCode += "}\n"
-    case optionalExp (targetVarCppName, isConstant, exp, targetType) :
+    case optionalExp (let targetVarCppName, let isConstant, let exp, let targetType) :
       let targetTypeName = targetType.identifierRepresentation
       exp.generateExpression (
         !?ioGeneratedCode,
@@ -414,7 +414,7 @@ proc [CommaSeparatedExpressionElementForGeneration].generateInstruction (?!ioInc
       ioGeneratedCode += "if (!" + cppVarName + ".isValuated ()) {\n"
       ioGeneratedCode += "  " + outTestVar + " = GalgasBool::boolFalse ;\n"
       ioGeneratedCode += "}\n"
-    case letVarExpEnumCast (unwrappedTargetVariableCppName, isConstant, wrappedTargetVariableCppName, wrappedType, unwrappedType, expression, enumConstantName) :
+    case letVarExpEnumCast (let unwrappedTargetVariableCppName, let isConstant, let wrappedTargetVariableCppName, let wrappedType, let unwrappedType, let expression, let enumConstantName) :
       wrappedType.addHeaderFileName (!?ioInclusionSet)
       unwrappedType.addHeaderFileName (!?ioInclusionSet)
       expression.generateExpression (

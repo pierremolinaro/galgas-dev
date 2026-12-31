@@ -131,11 +131,11 @@ proc [FixitElementAST].enterFixItListInSemanticContext (?!ioTypeMap : UnifiedTyp
   for entry in self do
     switch entry
     case fixItRemove :
-    case fixItReplace (exp : SemanticExpressionAST, *) :
+    case fixItReplace (let exp : SemanticExpressionAST, *) :
       exp.enterExpressionInSemanticContext (!?ioTypeMap)
-    case fixItInsertBefore (exp : SemanticExpressionAST, *) :
+    case fixItInsertBefore (let exp : SemanticExpressionAST, *) :
       exp.enterExpressionInSemanticContext (!?ioTypeMap)
-    case fixItInsertAfter (exp : SemanticExpressionAST, *) :
+    case fixItInsertAfter (let exp : SemanticExpressionAST, *) :
       exp.enterExpressionInSemanticContext (!?ioTypeMap)
     end
   end
@@ -200,7 +200,7 @@ proc analyzeErrorOrWarningInstruction (let inUsefulnessCallerEntityName : Locate
     switch entry
     case fixItRemove :
       outFixitListForGeneration ++= .fixItRemove
-    case fixItReplace (exp, errorLocation) :
+    case fixItReplace (let exp, let errorLocation) :
       exp.analyzeSemanticExpression (
         !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
         !?ioUsefulEntitiesGraph,
@@ -219,7 +219,7 @@ proc analyzeErrorOrWarningInstruction (let inUsefulnessCallerEntityName : Locate
         
       end
       outFixitListForGeneration ++= .fixItReplace (!exp:expression)
-    case fixItInsertBefore (exp, errorLocation) :
+    case fixItInsertBefore (let exp, let errorLocation) :
       exp.analyzeSemanticExpression (
         !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
         !?ioUsefulEntitiesGraph,
@@ -238,7 +238,7 @@ proc analyzeErrorOrWarningInstruction (let inUsefulnessCallerEntityName : Locate
         
       end
       outFixitListForGeneration ++= .fixItInsertBefore (!exp:expression)
-    case fixItInsertAfter (exp, errorLocation) :
+    case fixItInsertAfter (let exp, let errorLocation) :
       exp.analyzeSemanticExpression (
         !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
         !?ioUsefulEntitiesGraph,
@@ -326,7 +326,7 @@ proc [FixitElementForGeneration].generateFixIt (?!ioInclusionSet : StringSet,
     switch (entry)
     case fixItRemove :
       ioGeneratedCode += outFixItArrayCppName + ".appendObject (FixItDescription (EnumFixItKind::fixItRemove, \"\")) ;\n"
-    case fixItReplace (exp : SemanticExpressionForGeneration) :
+    case fixItReplace (let exp : SemanticExpressionForGeneration) :
       exp.generateExpression
         (!?ioGeneratedCode,
         !?ioInclusionSet,
@@ -335,7 +335,7 @@ proc [FixitElementForGeneration].generateFixIt (?!ioInclusionSet : StringSet,
         ?let receiverCppVarName
       )
       ioGeneratedCode += "appendFixItActions (" + outFixItArrayCppName + ", EnumFixItKind::fixItReplace, " + receiverCppVarName + ") ;\n"
-    case fixItInsertBefore (exp : SemanticExpressionForGeneration) :
+    case fixItInsertBefore (let exp : SemanticExpressionForGeneration) :
       exp.generateExpression
         (!?ioGeneratedCode,
         !?ioInclusionSet,
@@ -344,7 +344,7 @@ proc [FixitElementForGeneration].generateFixIt (?!ioInclusionSet : StringSet,
         ?let receiverCppVarName
       )
       ioGeneratedCode += "appendFixItActions (" + outFixItArrayCppName + ", EnumFixItKind::fixItInsertBefore, " + receiverCppVarName + ") ;\n"
-    case fixItInsertAfter (exp : SemanticExpressionForGeneration) :
+    case fixItInsertAfter (let exp : SemanticExpressionForGeneration) :
       exp.generateExpression
         (!?ioGeneratedCode,
         !?ioInclusionSet,

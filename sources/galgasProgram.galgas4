@@ -556,7 +556,7 @@ end
 //--- Class functions
 if element.definition.classFunctionMap.count > 0 then
   )#<tr class="result_line"><td>Class Functions</td><td>#(
-  for (lkey, mArgumentTypeList, *, mReturnedType) in element.definition.classFunctionMap do
+  for (lkey, mArgumentTypeList, _, mReturnedType) in element.definition.classFunctionMap do
     )#<b>class function</b> #(!lkey.string
     for formal in mArgumentTypeList do
       )#<br>&nbsp;&nbsp;&nbsp;&nbsp;#(
@@ -569,7 +569,7 @@ end
 //--- Readers
 if element.definition.getterMap.count > 0 then
   )#<tr class="result_line"><td>Getters</td><td>#(
-  for (lkey, mKind, mArgumentTypeList, *, *, mReturnedType, mQualifier) in element.definition.getterMap do
+  for (lkey, mKind, mArgumentTypeList, _, _, mReturnedType, mQualifier) in element.definition.getterMap do
     switch mKind
     case definedAsMember :
     case definedAsExtension : )#(extension) #(
@@ -596,7 +596,7 @@ end
 //--- Methods
 if element.definition.instanceMethodMap.count > 0 then
   )#<tr class="result_line"><td>Methods</td><td>#(
-  for (lkey, mKind, mParameterList, *, *, mQualifier) in element.definition.instanceMethodMap do
+  for (lkey, mKind, mParameterList, _, _, mQualifier) in element.definition.instanceMethodMap do
     switch mKind
     case definedAsMember :
     case definedAsExtension : )#(extension) #(
@@ -629,7 +629,7 @@ end
 //--- Modifiers
 if element.definition.setterMap.count > 0 then
   )#<tr class="result_line"><td>Setters</td><td>#(
-  for (lkey, mKind, mParameterList, *, mQualifier) in element.definition.setterMap do
+  for (lkey, mKind, mParameterList, _, mQualifier) in element.definition.setterMap do
     switch mKind
     case definedAsMember :
     case definedAsExtension : )#(extension) #(
@@ -662,7 +662,7 @@ end
 //--- type proc
 if element.definition.classMethodMap.count > 0 then
   )#<tr class="result_line"><td>Type procs</td><td>#(
-  for (lkey, mParameterList, *) in element.definition.classMethodMap do
+  for (lkey, mParameterList, _) in element.definition.classMethodMap do
     )#<b>proc</b> @#(!lkey.string)# #(!lkey.string
     for parameter in mParameterList do
       )#<br>&nbsp;&nbsp;&nbsp;&nbsp;#(

@@ -137,7 +137,7 @@ final class IfInstructionAST : SemanticInstructionAST {
     )
     var expressions = self.mExpressions
     !?expressions.removeLast (?*)
-    for * in expressions do
+    for _ in expressions do
       !?ioVariableMap.closeBranch (self.mEndOf_then_branch)
       !?ioVariableMap.closeOverride (self.mEndOf_then_branch)
     end
@@ -221,7 +221,7 @@ final class IfInstructionForGeneration : SemanticInstructionForGeneration {
       !?ioGeneratedCode
     )
     ioGeneratedCode += "}\n"
-    for * in self.mExpressions do
+    for _ in self.mExpressions do
       !?ioGeneratedCode.decIndentation (2)
       ioGeneratedCode += "}\n"
     end

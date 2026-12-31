@@ -73,14 +73,14 @@ syntax extension galgas4Syntax {
         select
           $literalInt$ (?let n)
           $*$
-          for * in 0 ..< n.bigint do
+          for _ in 0 ..< n.bigint do
             outAssociatedValuesExtraction ++= @("".here, "".here, false)
           end
          or
           $*$
           outAssociatedValuesExtraction ++= @("".here, "".here, false)
          or
-//          $let$
+          $let$
           $identifier$ (?let constantName : LocatedString)
           let typeName : LocatedString
           select

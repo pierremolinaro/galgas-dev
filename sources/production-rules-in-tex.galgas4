@@ -238,7 +238,7 @@ proc ProductionRuleForGrammarAnalysis.displayRuleVertically (let inSyntaxCompone
                                                               ?!ioGeneratedCode : String) {
   var currentNode : String = "P0start"
   var rowArray : [Row] = @()
-  for * in 1 ..< self.mInstructionList.count do
+  for _ in 1 ..< self.mInstructionList.count do
     rowArray ++= @([@("", "")])
   end
   rowArray ++= @([@(currentNode, "[firstPoint] ()")])
@@ -348,7 +348,7 @@ mutating proc [Row].appendRow (
 //--- Add rows ?
   let length = self.count
   if length <= inRow then
-    for * in length ... inRow do
+    for _ in length ... inRow do
       self += @()
     end
   end
@@ -356,7 +356,7 @@ mutating proc [Row].appendRow (
   var cols = self [inRow].columns
 //--- add column pads in row
   if cols.count <= inColumn then
-    for * in cols.count ... inColumn do
+    for _ in cols.count ... inColumn do
       cols ++= @("", "")
     end
   end

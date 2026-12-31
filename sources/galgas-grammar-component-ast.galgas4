@@ -486,12 +486,12 @@ private proc emitClassGraphFile (let inDotDocumentFilePath : String,
   for type in inTypeMap.mMapEx do
     switch type.mElement.mDefinition
     case unsolved :
-    case solved (definition : UnifiedTypeDefinition) :
+    case solved (let definition : UnifiedTypeDefinition) :
       if definition.typeKind is classType then
         switch definition.superType
         case null :
           document += "  \"@" + definition.typeName + "\" ;\n"
-        case element (superType) :
+        case element (let superType) :
           if let solvedType = superType.mDefinition as? solved then
             document += "  \"@" + definition.typeName + "\" ;\n"
             document += "  \"@" + definition.typeName + "\" -> \"@"

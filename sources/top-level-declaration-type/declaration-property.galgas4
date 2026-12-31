@@ -110,7 +110,7 @@ proc [PropertyInCollectionAST].buildPropertyInitializationCode (let inTypeNameFo
   for property in self do
    switch property.initialization
     case none :
-    case some (expressionAST) :
+    case some (let expressionAST) :
       var variableMap = LocalVarManager (inSemanticContext.mGlobalConstantMap)
       let analysisContext : AnalysisContext = @(
         inSemanticContext,

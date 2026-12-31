@@ -131,7 +131,7 @@ struct UnifiedTypeMap {
   func typeDefinition (?let LocatedString inLKey) -> UnifiedTypeDefinition {
     if let node = self.mMapEx [inLKey] then
       switch node.mElement.mDefinition
-      case solved (definition) :
+      case solved (let definition) :
         result = definition
       case unsolved :
         error inLKey : "unsolved type" spoil result
@@ -200,7 +200,7 @@ final class UnifiedTypeMapElementClass {
     switch self.mDefinition
     case unsolved :
       error .nowhere : "unsolved type" spoil result
-    case solved (definition) :
+    case solved (let definition) :
       result = definition
     end
   }
@@ -223,11 +223,11 @@ enum UnifiedTypeMapEntry #equatable {
     switch self
     case null :
       error .nowhere : "null type" spoil result
-    case element (element) :
+    case element (let element) :
       switch element.mDefinition
       case unsolved :
         error .nowhere : "unsolved type" spoil result
-      case solved (definition) :
+      case solved (let definition) :
         result = definition
       end
     end
