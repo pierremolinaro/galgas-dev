@@ -327,8 +327,8 @@ struct LocalVarManager {
     if self.mOverridenManagers.count > 0 then
       !?self.mOverridenManagers.removeLast (?let savedManager)
       switch savedManager
-      case selectOverrideFirstBranch (CurrentVarManager _savedManager) :
-      case selectOverrideNextBranches (CurrentVarManager _savedManager, CurrentVarManager referenceManager) :
+      case selectOverrideFirstBranch (_savedManager : CurrentVarManager) :
+      case selectOverrideNextBranches (_savedManager : CurrentVarManager, referenceManager : CurrentVarManager) :
         self.mCurrentManager = referenceManager
       case repeatOverride :
       end
@@ -349,10 +349,10 @@ struct LocalVarManager {
     if self.mOverridenManagers.count > 0 then
       !?self.mOverridenManagers.removeLast (?let savedManager)
       switch savedManager
-      case selectOverrideFirstBranch (CurrentVarManager savedManager) :
+      case selectOverrideFirstBranch (savedManager : CurrentVarManager) :
         self.mOverridenManagers ++= .selectOverrideNextBranches (!savedManager: savedManager, !referenceManager: self.mCurrentManager)
         self.mCurrentManager = savedManager
-      case selectOverrideNextBranches (CurrentVarManager savedManager, CurrentVarManager referenceManager) :
+      case selectOverrideNextBranches (savedManager : CurrentVarManager, referenceManager : CurrentVarManager) :
         var newReferenceManager = self.mCurrentManager
         !?newReferenceManager.combineManagerWith (!otherManager: referenceManager, !errorLocation: inEndOfBranchLocation)
         self.mOverridenManagers ++= .selectOverrideNextBranches (!savedManager: savedManager, !referenceManager: newReferenceManager)

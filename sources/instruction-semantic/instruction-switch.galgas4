@@ -85,14 +85,21 @@ syntax extension galgas4Syntax {
          or
           $*$
           outAssociatedValuesExtraction ++= @("".here, "".here, false)
+//         or
+//          <type_definition> (!?ioDeclarations, ?let typeName)
+//          $identifier$ (?let LocatedString constantName)
+//          warning constantName.location.unioning (typeName.location) : "OLD STYLE"
+//          let constantMarkedAsUnused = constantName.string.hasPrefix ("_")
+//          outAssociatedValuesExtraction ++= @(typeName, constantName, constantMarkedAsUnused)
          or
+          $identifier$ (?let LocatedString constantName)
           let typeName : LocatedString
           select
+            $:$
             <type_definition> (!?ioDeclarations, ?typeName)
           or
             typeName = "".here
           end
-          $identifier$ (?let LocatedString constantName)
           let constantMarkedAsUnused = constantName.string.hasPrefix ("_")
           outAssociatedValuesExtraction ++= @(typeName, constantName, constantMarkedAsUnused)
         end

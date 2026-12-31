@@ -69,7 +69,7 @@ final class SuperMethodCallInstructionAST : SemanticInstructionAST {
     switch inAnalysisContext.selfAvailability
     case none :
       error self.mMethodName : "'super' is not available in this context" spoil selfType
-    case available (UnifiedTypeMapEntry type, SelfMutability _selfMutability) :
+    case available (type : UnifiedTypeMapEntry, _selfMutability : SelfMutability) :
       selfType = type
     end
   //--- Check self type is a class

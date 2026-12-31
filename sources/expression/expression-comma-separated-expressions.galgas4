@@ -119,7 +119,7 @@ proc [CommaSeparatedExpressionElement].enterExpressionListInSemanticContext (?!i
     switch entry
     case regularExpression (expression, *) :
       expression.enterExpressionInSemanticContext (!?ioTypeMap)
-    case letVarExpClassCast (2*, expression, *, LocatedString typeName) :
+    case letVarExpClassCast (2*, expression, *, typeName : LocatedString) :
       expression.enterExpressionInSemanticContext (!?ioTypeMap)
       !?ioTypeMap.makeEntry (typeName, ?*)
     case letVarExpEnumCast (2*, expression, 2*) :
@@ -227,7 +227,7 @@ proc [CommaSeparatedExpressionElement].analyzeSemanticExpressionList (let inUsef
       else
         error endOfExpression : "expression should be an instance of an enum type" spoil outTestListForGeneration
       end
-    case letVarExpClassCast (varName, isConstant, exp, *, LocatedString typeName) :
+    case letVarExpClassCast (varName, isConstant, exp, *, typeName : LocatedString) :
       exp.analyzeSemanticExpression (
         !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
         !?ioUsefulEntitiesGraph,

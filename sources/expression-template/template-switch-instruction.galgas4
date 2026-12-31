@@ -1,3 +1,4 @@
+//--------------------------------------------------------------------------------------------------
 //
 //  MIT License
 //
@@ -79,6 +80,7 @@ syntax extension galgas4Syntax {
           $*$
           outAssociatedValuesExtraction ++= @("".here, "".here, false)
          or
+//          $let$
           $identifier$ (?let LocatedString constantName)
           let typeName : LocatedString
           select
@@ -89,14 +91,9 @@ syntax extension galgas4Syntax {
           end
           let constantMarkedAsUnused = constantName.string.hasPrefix ("_")
           outAssociatedValuesExtraction ++= @(typeName, constantName, constantMarkedAsUnused)
-//        or
-//          <type_definition> (!?ioDeclarations, ?let typeName)
-//          $identifier$ (?let LocatedString constantName)
-////    warning Location.here.unioning (typeName.location) : "OLD SYLE"
-//          let constantMarkedAsUnused = constantName.string.hasPrefix ("_")
-//          outAssociatedValuesExtraction ++= @(typeName, constantName, constantMarkedAsUnused)
         end
       while
+        $,$
       end
       $)$
     end

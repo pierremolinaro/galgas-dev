@@ -486,7 +486,7 @@ private proc emitClassGraphFile (let inDotDocumentFilePath : String,
   for type in inTypeMap.mMapEx do
     switch type.mElement.mDefinition
     case unsolved :
-    case solved (UnifiedTypeDefinition definition) :
+    case solved (definition : UnifiedTypeDefinition) :
       if definition.typeKind is classType then
         switch definition.superType
         case null :

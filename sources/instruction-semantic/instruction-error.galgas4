@@ -131,11 +131,11 @@ proc [FixitElementAST].enterFixItListInSemanticContext (?!ioTypeMap : UnifiedTyp
   for entry in self do
     switch entry
     case fixItRemove :
-    case fixItReplace (SemanticExpressionAST exp, *) :
+    case fixItReplace (exp : SemanticExpressionAST, *) :
       exp.enterExpressionInSemanticContext (!?ioTypeMap)
-    case fixItInsertBefore (SemanticExpressionAST exp, *) :
+    case fixItInsertBefore (exp : SemanticExpressionAST, *) :
       exp.enterExpressionInSemanticContext (!?ioTypeMap)
-    case fixItInsertAfter (SemanticExpressionAST exp, *) :
+    case fixItInsertAfter (exp : SemanticExpressionAST, *) :
       exp.enterExpressionInSemanticContext (!?ioTypeMap)
     end
   end
@@ -326,7 +326,7 @@ proc [FixitElementForGeneration].generateFixIt (?!ioInclusionSet : StringSet,
     switch (entry)
     case fixItRemove :
       ioGeneratedCode += outFixItArrayCppName + ".appendObject (FixItDescription (EnumFixItKind::fixItRemove, \"\")) ;\n"
-    case fixItReplace (SemanticExpressionForGeneration exp) :
+    case fixItReplace (exp : SemanticExpressionForGeneration) :
       exp.generateExpression
         (!?ioGeneratedCode,
         !?ioInclusionSet,
@@ -335,7 +335,7 @@ proc [FixitElementForGeneration].generateFixIt (?!ioInclusionSet : StringSet,
         ?let receiverCppVarName
       )
       ioGeneratedCode += "appendFixItActions (" + outFixItArrayCppName + ", EnumFixItKind::fixItReplace, " + receiverCppVarName + ") ;\n"
-    case fixItInsertBefore (SemanticExpressionForGeneration exp) :
+    case fixItInsertBefore (exp : SemanticExpressionForGeneration) :
       exp.generateExpression
         (!?ioGeneratedCode,
         !?ioInclusionSet,
@@ -344,7 +344,7 @@ proc [FixitElementForGeneration].generateFixIt (?!ioInclusionSet : StringSet,
         ?let receiverCppVarName
       )
       ioGeneratedCode += "appendFixItActions (" + outFixItArrayCppName + ", EnumFixItKind::fixItInsertBefore, " + receiverCppVarName + ") ;\n"
-    case fixItInsertAfter (SemanticExpressionForGeneration exp) :
+    case fixItInsertAfter (exp : SemanticExpressionForGeneration) :
       exp.generateExpression
         (!?ioGeneratedCode,
         !?ioInclusionSet,
