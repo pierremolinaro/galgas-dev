@@ -106,7 +106,7 @@ override proc OverridingAbstractExtensionGetterAST.enterDeclarationInGraph (
   if not ioExtensionGetterMapForBuildingContext.contains (self.mTypeName.string) then
     !?ioExtensionGetterMapForBuildingContext.insertKey
       (self.mTypeName,
-      @()
+      .()
     )
   end
   var entry = ioExtensionGetterMapForBuildingContext [!searchKey: self.mTypeName]
@@ -158,7 +158,7 @@ override proc OverridingAbstractExtensionGetterAST.semanticAnalysis (
 //--- Find base type name
   var baseTypeName : String = ""
   var superType : UnifiedTypeMapEntry = selfType.definition.superType
-  var inheritedSignature : [FunctionSignatureElement] = @()
+  var inheritedSignature : [FunctionSignatureElement] = .()
   var inheritedReturnType : UnifiedTypeMapEntry = .null
   var inheritedDeclarationLocation : Location = Location.here
   loop while (superType != .null) & (baseTypeName == "") do
@@ -185,7 +185,7 @@ override proc OverridingAbstractExtensionGetterAST.semanticAnalysis (
   if baseTypeName != "" then
     var formalParameterListForGeneration = [FormalInputParameterForGeneration] ()
     for parameter in self.mAbstractExtensionGetterFormalInputParameterList do
-      formalParameterListForGeneration ++= @(
+      formalParameterListForGeneration ++= .(
         parameter.mFormalSelector,
         ioTypeMap.typeMapEntryForLKey (parameter.mFormalArgumentTypeName),
         parameter.mFormalArgumentName.string,

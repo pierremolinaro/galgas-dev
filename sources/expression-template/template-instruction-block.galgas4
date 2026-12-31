@@ -84,9 +84,9 @@ final class TemplateStringBlockInstructionAST : TemplateStringAbstractInstructio
         expression.mLocation,
         .definedAsMember,
         expression,
-        @(),
+        .(),
         !getterName: "u32",
-        @(),
+        .(),
         true
       )
       expression = conversionExpression
@@ -98,7 +98,7 @@ final class TemplateStringBlockInstructionAST : TemplateStringAbstractInstructio
       !?ioUsefulEntitiesGraph,
       inAnalysisContext,
       !?ioTypeMap,
-      !localConstantList: @(),
+      !localConstantList: .(),
       self.mBlockInstructionList,
       !?ioVariableMap,
       ?let blockInstructionList

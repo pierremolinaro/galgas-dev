@@ -246,7 +246,7 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
       4, // 148 : galgasScanner4_1__5D_
       4, // 149 : galgasScanner4_1__2B__2B__3D_
       4, // 150 : galgasScanner4_1__2E_
-      4, // 151 : galgasScanner4_1__40__28_
+      4, // 151 : galgasScanner4_1__2E__28_
       4, // 152 : galgasScanner4_1__2E__2E__2E_
       4, // 153 : galgasScanner4_1__2E__2E__3C_
       4, // 154 : galgasScanner4_1__2B__3D_
@@ -432,7 +432,7 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
       true, // 148 : galgasScanner4_1__5D_
       true, // 149 : galgasScanner4_1__2B__2B__3D_
       true, // 150 : galgasScanner4_1__2E_
-      true, // 151 : galgasScanner4_1__40__28_
+      true, // 151 : galgasScanner4_1__2E__28_
       true, // 152 : galgasScanner4_1__2E__2E__2E_
       true, // 153 : galgasScanner4_1__2E__2E__3C_
       true, // 154 : galgasScanner4_1__2B__3D_
@@ -954,8 +954,6 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
       tokenCode = galgasScanner4_1__7C__3D_
     }else if scanningOk && self.testForInputString ("^=", advance: true) {
       tokenCode = galgasScanner4_1__5E__3D_
-    }else if scanningOk && self.testForInputString ("@(", advance: true) {
-      tokenCode = galgasScanner4_1__40__28_
     }else if scanningOk && self.testForInputString ("?^", advance: true) {
       tokenCode = galgasScanner4_1__3F__5E_
     }else if scanningOk && self.testForInputString (">>", advance: true) {
@@ -968,6 +966,8 @@ class ScannerFor_galgasScanner4 : AbstractScanner {
       tokenCode = galgasScanner4_1__3A__3E_
     }else if scanningOk && self.testForInputString ("/=", advance: true) {
       tokenCode = galgasScanner4_1__2F__3D_
+    }else if scanningOk && self.testForInputString (".(", advance: true) {
+      tokenCode = galgasScanner4_1__2E__28_
     }else if scanningOk && self.testForInputString ("-^", advance: true) {
       tokenCode = galgasScanner4_1__2D__5E_
     }else if scanningOk && self.testForInputString ("->", advance: true) {
@@ -1518,7 +1518,7 @@ let galgasScanner4_1__5B_ : UInt16 = 147
 let galgasScanner4_1__5D_ : UInt16 = 148
 let galgasScanner4_1__2B__2B__3D_ : UInt16 = 149
 let galgasScanner4_1__2E_ : UInt16 = 150
-let galgasScanner4_1__40__28_ : UInt16 = 151
+let galgasScanner4_1__2E__28_ : UInt16 = 151
 let galgasScanner4_1__2E__2E__2E_ : UInt16 = 152
 let galgasScanner4_1__2E__2E__3C_ : UInt16 = 153
 let galgasScanner4_1__2B__3D_ : UInt16 = 154

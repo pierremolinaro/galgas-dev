@@ -106,7 +106,7 @@ final class ProcDeclarationAST : ExternProcedureDeclarationAST {
     var routineSignature = [FormalParameterSignatureElement] ()
     for argument in self.mFormalArgumentListAST do
       !?ioTypeMap.makeEntry (argument.mFormalArgumentTypeName, ?let parameterTypeIndex)
-      routineSignature ++= @(
+      routineSignature ++= .(
         argument.mFormalSelector,
         parameterTypeIndex,
         argument.mFormalArgumentPassingMode,
@@ -135,7 +135,7 @@ final class ProcDeclarationAST : ExternProcedureDeclarationAST {
     var routineSignature = [FormalParameterSignatureElement] ()
     for argument in self.mFormalArgumentListAST do
       let parameterType = ioTypeMap.typeMapEntryForLKey (argument.mFormalArgumentTypeName)
-      routineSignature ++= @(
+      routineSignature ++= .(
         argument.mFormalSelector,
         parameterType,
         argument.mFormalArgumentPassingMode,

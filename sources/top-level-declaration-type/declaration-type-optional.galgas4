@@ -72,23 +72,23 @@ final class OptionalTypeDeclarationAST : SemanticDeclarationAST {
     commonGetterMapForAllTypes (!?ioTypeMap, ?var GetterMap getterMap)
   //--- Properties
     !?ioTypeMap.makeEntry ("Bool".nowhere, ?let boolTypeEntry)
-    var propertyMap : PropertyMap = @()
+    var propertyMap : PropertyMap = .()
     !?propertyMap.insertKey
-      (@("isSome", self.optionalTypeName),
+      (.("isSome", self.optionalTypeName),
       .publicAccess,
       true,
       boolTypeEntry
     )
     !?propertyMap.insertKey
-      (@("isNil", self.optionalTypeName),
+      (.("isNil", self.optionalTypeName),
       .publicAccess,
       true,
       boolTypeEntry
     )
   //--- Add extensions
-    var instanceMethodMap : InstanceMethodMap = @()
-    var setterMap : SetterMap = @()
-    var initializerMap : InitializerMap = @()
+    var instanceMethodMap : InstanceMethodMap = .()
+    var setterMap : SetterMap = .()
+    var initializerMap : InitializerMap = .()
     addExtensions (
       inExtensionInitializerMapForBuildingContext,
       inExtensionMethodMapForBuildingContext,
@@ -126,21 +126,21 @@ final class OptionalTypeDeclarationAST : SemanticDeclarationAST {
       !isFinal: true,
       !superType: .null,
       !typeKind: .valueType,
-      !enumConstantMap: @(),
+      !enumConstantMap: .(),
       !supportArrayLiteral: false,
-      !allTypedPropertyList: @(),
+      !allTypedPropertyList: .(),
       !propertyMap: propertyMap,
-      !currentTypedPropertyList: @(),
+      !currentTypedPropertyList: .(),
       !initializerMap: initializerMap,
-      !classFunctionMap: @(),
+      !classFunctionMap: .(),
       !getterMap: getterMap,
       !setterMap: setterMap,
       !instanceMethodMap: instanceMethodMap,
-      !classMethodMap: @(),
+      !classMethodMap: .(),
       !unwrappedType: unwrappedType,
-      !readSubscriptMap: @(),
-      !writeSubscriptMap: @(),
-      !enumerationDescriptorList: @(),
+      !readSubscriptMap: .(),
+      !writeSubscriptMap: .(),
+      !enumerationDescriptorList: .(),
       !features: features,
       !generateHeaderInSeparateFile: false,
       !typeForEnumeratedElement: .null,

@@ -23,11 +23,11 @@
 //--------------------------------------------------------------------------------------------------
 
 func transformLabelMap (?let [NonTerminalLabelAST] inLabels) -> NonterminalSymbolLabelMapForGrammarAnalysis {
-  result = @()
+  result = .()
   for aLabel in inLabels do
-    var formalParametersList : [SignatureElementForGrammarAnalysis] = @()
+    var formalParametersList : [SignatureElementForGrammarAnalysis] = .()
     for formalArg in aLabel.mFormalArgumentList do
-      formalParametersList ++= @(formalArg.mFormalArgumentPassingMode, formalArg.mFormalArgumentTypeName)
+      formalParametersList ++= .(formalArg.mFormalArgumentPassingMode, formalArg.mFormalArgumentTypeName)
     end
     !?result.insertKey (aLabel.mLabelName, formalParametersList)
   end

@@ -84,7 +84,7 @@ private proc appendPredefinedArrayTypeAST (?!ioDeclarations : GalgasDeclarationA
 private proc appendStructASTForTypeWithLocation (?!ioDeclarationListASTs : [SemanticDeclarationAST],
                                                  let inElementTypeName : String) {
   var propertyList = [PropertyInCollectionAST] ()
-  propertyList ++= @(
+  propertyList ++= .(
     !mutability: .mutableProperty,
     !typeName: inElementTypeName.here,
     !name: inElementTypeName.lowercased.here,
@@ -92,7 +92,7 @@ private proc appendStructASTForTypeWithLocation (?!ioDeclarationListASTs : [Sema
     !hasSelector: false,
     !initialization: .none
   )
-  propertyList ++= @(
+  propertyList ++= .(
     !mutability: .mutableProperty,
     !typeName: "Location".here,
     !name: "location".here,
@@ -147,7 +147,7 @@ private proc appendStructASTForTypeWithLocation (?!ioDeclarationListASTs : [Sema
 
 private proc append_StringString_StructAST (?!ioDeclarationListASTs : [SemanticDeclarationAST]) {
   var propertyList = [PropertyInCollectionAST] ()
-  propertyList ++= @(
+  propertyList ++= .(
     !mutability: .mutableProperty,
     !typeName: "String".here,
     !name: "left".here,
@@ -155,7 +155,7 @@ private proc append_StringString_StructAST (?!ioDeclarationListASTs : [SemanticD
     !hasSelector: false,
     !initialization: .none
   )
-  propertyList ++= @(
+  propertyList ++= .(
     !mutability: .mutableProperty,
     !typeName: "String".here,
     !name: "right".here,
@@ -177,8 +177,8 @@ private proc append_StringString_StructAST (?!ioDeclarationListASTs : [SemanticD
 //--------------------------------------------------------------------------------------------------
 
 private proc appendStructASTForRangeType (?!ioDeclarationListASTs : [SemanticDeclarationAST]) {
-  var propertyList : [PropertyInCollectionAST] = @()
-  propertyList ++= @(
+  var propertyList : [PropertyInCollectionAST] = .()
+  propertyList ++= .(
     !mutability: .mutableProperty,
     !typeName: "U32".here,
     !name: "start".here,
@@ -186,7 +186,7 @@ private proc appendStructASTForRangeType (?!ioDeclarationListASTs : [SemanticDec
     !hasSelector: false,
     !initialization: .none
   )
-  propertyList ++= @(
+  propertyList ++= .(
     !mutability: .mutableProperty,
     !typeName: "U32".here,
     !name: "length".here,

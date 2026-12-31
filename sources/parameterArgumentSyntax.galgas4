@@ -28,7 +28,7 @@ syntax extension galgas4Syntax {
 
   rule <formal_parameter_list> (?!ioDeclarations : GalgasDeclarationAST,
                                !outFormalParameterList : [FormalParameterAST] ) {
-    outFormalParameterList = @()
+    outFormalParameterList = .()
     $($
     select
     or
@@ -88,7 +88,7 @@ syntax extension galgas4Syntax {
         $:$
         <type_definition> (!?ioDeclarations, ?let formalParameterTypeName)
         let isUnused = formalParameterName.string.hasPrefix ("_")
-        outFormalParameterList ++= @(
+        outFormalParameterList ++= .(
           selector,
           formalParameterPassingMode,
           formalParameterTypeName,
@@ -109,7 +109,7 @@ syntax extension galgas4Syntax {
   rule <actual_parameter_list_with_parenthesis> (?!ioDeclarations : GalgasDeclarationAST,
                                                  !outActualParameterList : [ActualParameterAST] ) {
     $($
-    outActualParameterList = @()
+    outActualParameterList = .()
     select
     or
       repeat
@@ -293,7 +293,7 @@ syntax extension galgas4Syntax {
 
   rule <formal_input_parameter_list> (?!ioDeclarations : GalgasDeclarationAST,
                                      !outFormalInputParameterList : [FormalInputParameterAST] ) {
-    outFormalInputParameterList = @()
+    outFormalInputParameterList = .()
     $($
     select
     or
@@ -322,7 +322,7 @@ syntax extension galgas4Syntax {
           $:$
           <type_definition> (!?ioDeclarations, ?let formalParameterTypeName)
           let isUnused = formalParameterName.string.hasPrefix ("_")
-          outFormalInputParameterList ++= @(
+          outFormalInputParameterList ++= .(
             selector,
             formalParameterTypeName,
             formalParameterName,
@@ -333,7 +333,7 @@ syntax extension galgas4Syntax {
           <type_definition> (!?ioDeclarations, ?let formalParameterTypeName)
           $identifier$ (?let formalParameterName : LocatedString)
           let isUnused = formalParameterName.string.hasPrefix ("_")
-          outFormalInputParameterList ++= @(
+          outFormalInputParameterList ++= .(
             selector,
             formalParameterTypeName,
             formalParameterName,
@@ -351,13 +351,13 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <poisoned_var_list> (!outPoisonedVarNameList : [LocatedString] ) {
-    outPoisonedVarNameList = @()
+    outPoisonedVarNameList = .()
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <poisoned_var_list> (!outPoisonedVarNameList : [LocatedString] ) {
-    outPoisonedVarNameList = @()
+    outPoisonedVarNameList = .()
     $spoil$
     $($
     repeat

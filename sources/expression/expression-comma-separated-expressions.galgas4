@@ -25,7 +25,7 @@ syntax extension galgas4Syntax {
 
   rule <comma_separated_expression> (?!ioDeclarations : GalgasDeclarationAST,
                                      !outExpressionList : [CommaSeparatedExpressionElement]) {
-    outExpressionList = @()
+    outExpressionList = .()
     repeat
       select
         let varName : LocatedString
@@ -136,7 +136,7 @@ proc [CommaSeparatedExpressionElement].analyzeSemanticExpressionList (let inUsef
                                      ?!ioTypeMap : UnifiedTypeMap,
                                      ?!ioVariableMap : LocalVarManager,
                                      !outTestListForGeneration : [CommaSeparatedExpressionElementForGeneration]) {
-  outTestListForGeneration = @()
+  outTestListForGeneration = .()
   for entry in self do
     switch entry
     case regularExpression (let exp, let endOfExpression) :
@@ -178,9 +178,9 @@ proc [CommaSeparatedExpressionElement].analyzeSemanticExpressionList (let inUsef
           end
         //--- Return type
           let associatedTypeName = makeEmbeddedTypeName (!outer: analyzedExpression.mResultType.typeName, !inner: enumConstantName)
-          let unwrappedResultType = ioTypeMap.typeMapEntryForLKey (@(associatedTypeName, enumConstantName.location))
+          let unwrappedResultType = ioTypeMap.typeMapEntryForLKey (.(associatedTypeName, enumConstantName.location))
           let optionalTypeName = makeOptionalTypeName (!forTypeNamed: associatedTypeName)
-          let wrappedResultType = ioTypeMap.typeMapEntryForLKey (@(optionalTypeName, enumConstantName))
+          let wrappedResultType = ioTypeMap.typeMapEntryForLKey (.(optionalTypeName, enumConstantName))
           let wrappedTargetVariableCppName = "wrapped_" + varName.string.identifierRepresentation
                 + "_" + varName.location.startLocationIndex
           let unwrappedTargetVariableCppName = "un" + wrappedTargetVariableCppName

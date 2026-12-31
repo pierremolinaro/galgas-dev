@@ -29,10 +29,10 @@ syntax extension galgas4Syntax {
     <externtype_cpp_predeclaration> (?let cppPredeclarationCode)
     <externtype_cpp_classdeclaration> (?let cppClassCode)
     ${$
-    var externTypeConstructorList : [[TypeNameFormalParameterName]] = @()
-    var externTypeGetterList : [ExternTypeGetter] = @()
-    var externTypeSetterList : [ExternTypeSetter] = @()
-    var externTypeMethodList : [ExternTypeMethod] = @()
+    var externTypeConstructorList : [[TypeNameFormalParameterName]] = .()
+    var externTypeGetterList : [ExternTypeGetter] = .()
+    var externTypeSetterList : [ExternTypeSetter] = .()
+    var externTypeMethodList : [ExternTypeMethod] = .()
     repeat
     while
       <externtype_constructor> (!?ioDeclarations, !?externTypeConstructorList)
@@ -88,7 +88,7 @@ syntax extension galgas4Syntax {
                                 ?!ioExternTypeConstructorList : [[TypeNameFormalParameterName]]) {
     $init$
     $($
-    var argumentTypeList : [TypeNameFormalParameterName] = @()
+    var argumentTypeList : [TypeNameFormalParameterName] = .()
     select
     or
       repeat
@@ -96,7 +96,7 @@ syntax extension galgas4Syntax {
           $?selector:$ (?let selector)
           <type_definition> (!?ioDeclarations, ?let argumentTypeName)
           $identifier$ (?let argumentName)
-          argumentTypeList ++= @(selector, argumentTypeName, argumentName)
+          argumentTypeList ++= .(selector, argumentTypeName, argumentName)
 //        or // §
 //          $?$
 //          let selector = "".here
@@ -107,7 +107,7 @@ syntax extension galgas4Syntax {
           let selector = "".here
           <type_definition> (!?ioDeclarations, ?let argumentTypeName)
           $identifier$ (?let argumentName)
-          argumentTypeList ++= @(selector, argumentTypeName, argumentName)
+          argumentTypeList ++= .(selector, argumentTypeName, argumentName)
         end
       while
         $,$
@@ -124,7 +124,7 @@ syntax extension galgas4Syntax {
     $func$
     $identifier$ (?let getterName : LocatedString)
     $($
-    var argumentTypeList : [TypeNameFormalParameterName] = @()
+    var argumentTypeList : [TypeNameFormalParameterName] = .()
     select
     or
       repeat
@@ -132,7 +132,7 @@ syntax extension galgas4Syntax {
           $?selector:$ (?let selector)
           <type_definition> (!?ioDeclarations, ?let argumentTypeName)
           $identifier$ (?let argumentName : LocatedString)
-          argumentTypeList ++= @(selector, argumentTypeName, argumentName)
+          argumentTypeList ++= .(selector, argumentTypeName, argumentName)
     //    or // §
     //      $?$
     //      let selector = "".here
@@ -143,7 +143,7 @@ syntax extension galgas4Syntax {
           let selector = "".here
           <type_definition> (!?ioDeclarations, ?let argumentTypeName)
           $identifier$ (?let argumentName : LocatedString)
-          argumentTypeList ++= @(selector, argumentTypeName, argumentName)
+          argumentTypeList ++= .(selector, argumentTypeName, argumentName)
         end
       while
         $,$
@@ -152,7 +152,7 @@ syntax extension galgas4Syntax {
     $)$
     $->$
     <type_definition> (!?ioDeclarations, ?let resultTypeName)
-    ioExternTypeGetterList ++= @(getterName, resultTypeName, argumentTypeList)
+    ioExternTypeGetterList ++= .(getterName, resultTypeName, argumentTypeList)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -163,7 +163,7 @@ syntax extension galgas4Syntax {
     $proc$
     $identifier$ (?let setterName : LocatedString)
     <formal_parameter_list> (!?ioDeclarations, ?let [FormalParameterAST] formalParameterList)
-    ioExternTypeSetterList ++= @(setterName, formalParameterList)
+    ioExternTypeSetterList ++= .(setterName, formalParameterList)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -173,7 +173,7 @@ syntax extension galgas4Syntax {
     $proc$
     $identifier$ (?let methodName : LocatedString)
     <formal_parameter_list> (!?ioDeclarations, ?let [FormalParameterAST] formalParameterList)
-    ioExternTypeMethodList ++= @(methodName, formalParameterList, .here)
+    ioExternTypeMethodList ++= .(methodName, formalParameterList, .here)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -279,16 +279,16 @@ final class ExternTypeDeclarationAST : SemanticDeclarationAST {
   //---
     commonGetterMapForAllTypes (!?ioTypeMap, ?var GetterMap getterMap )
 //    var @classFunctionMap classFunctionMap = @()
-    var setterMap : SetterMap = @()
-    var instanceMethodMap : InstanceMethodMap = @()
+    var setterMap : SetterMap = .()
+    var instanceMethodMap : InstanceMethodMap = .()
   //--- Initializers
-    var initializerMap : InitializerMap = @()
+    var initializerMap : InitializerMap = .()
     for initializer in self.externTypeInitializerList do
     //---
-      var arguments : [FunctionSignatureElement] = @()
+      var arguments : [FunctionSignatureElement] = .()
       for parameter in initializer do
         !?ioTypeMap.makeEntry (parameter.mFormalParameterTypeName, ?let argumentTypeEntry)
-        arguments ++= @(parameter.mFormalSelector, argumentTypeEntry, parameter.mFormalParameterName.string, true)
+        arguments ++= .(parameter.mFormalSelector, argumentTypeEntry, parameter.mFormalParameterName.string, true)
       end
     //---
       let initializerName = LocatedString (initializer.initializerSignature, self.mExternTypeName)
@@ -298,10 +298,10 @@ final class ExternTypeDeclarationAST : SemanticDeclarationAST {
     for aGetter in self.mExternTypeGetterList do
       !?ioTypeMap.makeEntry (aGetter.mResultTypeName, ?let returnedTypeEntry)
     //---
-      var arguments : [FunctionSignatureElement] = @()
+      var arguments : [FunctionSignatureElement] = .()
       for parameter in aGetter.mParameterList do
         !?ioTypeMap.makeEntry (parameter.mFormalParameterTypeName, ?let argumentTypeEntry)
-        arguments ++= @(parameter.mFormalSelector, argumentTypeEntry, parameter.mFormalParameterName.string, true)
+        arguments ++= .(parameter.mFormalSelector, argumentTypeEntry, parameter.mFormalParameterName.string, true)
       end
     //---
       !?getterMap.insertKey (
@@ -316,13 +316,13 @@ final class ExternTypeDeclarationAST : SemanticDeclarationAST {
     end
   //--- Modifiers
     for aSetter in self.mExternTypeSetterList do
-      var routineSignature : [FormalParameterSignatureElement] = @()
+      var routineSignature : [FormalParameterSignatureElement] = .()
       for parameter in aSetter.mFormalParameterList do
         !?ioTypeMap.makeEntry (
           parameter.mFormalArgumentTypeName,
           ?let UnifiedTypeMapEntry parameterTypeIndex
         )
-        routineSignature ++= @(parameter.mFormalSelector, parameterTypeIndex, parameter.mFormalArgumentPassingMode, parameter.mFormalArgumentName.string)
+        routineSignature ++= .(parameter.mFormalSelector, parameterTypeIndex, parameter.mFormalArgumentPassingMode, parameter.mFormalArgumentName.string)
       end
     //---
       !?setterMap.insertKey (
@@ -341,7 +341,7 @@ final class ExternTypeDeclarationAST : SemanticDeclarationAST {
           parameter.mFormalArgumentTypeName,
           ?let parameterTypeIndex
         )
-        routineSignature ++= @(parameter.mFormalSelector, parameterTypeIndex, parameter.mFormalArgumentPassingMode, parameter.mFormalArgumentName.string)
+        routineSignature ++= .(parameter.mFormalSelector, parameterTypeIndex, parameter.mFormalArgumentPassingMode, parameter.mFormalArgumentName.string)
       end
     //---
       !?instanceMethodMap.insertKey (
@@ -369,21 +369,21 @@ final class ExternTypeDeclarationAST : SemanticDeclarationAST {
       !isFinal: true,
       !superType: .null,
       !typeKind: .valueType,
-      !enumConstantMap: @(),
+      !enumConstantMap: .(),
       !supportArrayLiteral: false,
-      !allTypedPropertyList: @(),
-      !propertyMap: @(),
-      !currentTypedPropertyList: @(),
+      !allTypedPropertyList: .(),
+      !propertyMap: .(),
+      !currentTypedPropertyList: .(),
       !initializerMap: initializerMap,
-      !classFunctionMap: @(),
+      !classFunctionMap: .(),
       !getterMap: getterMap,
       !setterMap: setterMap,
       !instanceMethodMap: instanceMethodMap,
-      !classMethodMap: @(),
+      !classMethodMap: .(),
       !unwrappedType: .null,
-      !readSubscriptMap: @(),
-      !writeSubscriptMap: @(),
-      !enumerationDescriptorList: @(),
+      !readSubscriptMap: .(),
+      !writeSubscriptMap: .(),
+      !enumerationDescriptorList: .(),
       !features: features,
       !generateHeaderInSeparateFile: false,
       !typeForEnumeratedElement: .null,

@@ -26,7 +26,7 @@
 //--------------------------------------------------------------------------------------------------
 
 struct UnifiedTypeMap {
-  private(set) var mMap : InternalTypeMap = @()
+  private(set) var mMap : InternalTypeMap = .()
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -55,12 +55,12 @@ struct UnifiedTypeMap {
   //! ANCIENNE IMPLÉMENTATION
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  private(set) var mMapEx : InternalTypeMapEx = @()
+  private(set) var mMapEx : InternalTypeMapEx = .()
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   func unsolvedEntryList () -> [LocatedString] {
-    result = @()
+    result = .()
     for (lkey, mElement) in self.mMapEx do
       if mElement.mDefinition is unsolved then
         result ++= lkey
@@ -91,7 +91,7 @@ struct UnifiedTypeMap {
       outEntry = .element (!weakElement: node.mElement)
     else
       let newElement = UnifiedTypeMapElementClass (.unsolved)
-      !?self.mMapEx.internalInsertKey (@(inKey, .nowhere), newElement)
+      !?self.mMapEx.internalInsertKey (.(inKey, .nowhere), newElement)
       outEntry = .element (!weakElement: newElement)
     end
   }

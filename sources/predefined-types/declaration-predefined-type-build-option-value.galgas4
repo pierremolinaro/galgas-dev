@@ -54,7 +54,7 @@ final class BuildOptionValueDeclarationAST : SemanticDeclarationAST {
         ?!ioTypeMap : UnifiedTypeMap,
         ?!ioSemanticContext : SemanticContext) {
   //---
-    var classFunctionMap : ClassFunctionMap = @()
+    var classFunctionMap : ClassFunctionMap = .()
     !?ioTypeMap.makeEntry ("Bool".nowhere, ?let boolType)
     for boolOption in ioSemanticContext.projectSettings.boolBuildOptionArray do
       !?classFunctionMap.insertKey (
@@ -83,10 +83,10 @@ final class BuildOptionValueDeclarationAST : SemanticDeclarationAST {
       )
     end  
   //---
-    let setterMap : SetterMap = @()
-    let instanceMethodMap : InstanceMethodMap = @()
-    let getterMap : GetterMap = @()
-    let initializerMap : InitializerMap = @()
+    let setterMap : SetterMap = .()
+    let instanceMethodMap : InstanceMethodMap = .()
+    let getterMap : GetterMap = .()
+    let initializerMap : InitializerMap = .()
     let features = TypeFeatures ()
   //--- Enter type in type map
     let typeDefinition = UnifiedTypeDefinition (
@@ -96,21 +96,21 @@ final class BuildOptionValueDeclarationAST : SemanticDeclarationAST {
       !isFinal: true,
       !superType: .null,
       !typeKind: .nameSpaceType,
-      !enumConstantMap: @(),
+      !enumConstantMap: .(),
       !supportArrayLiteral: false,
-      !allTypedPropertyList: @(),
-      !propertyMap: @(),
-      !currentTypedPropertyList: @(),
+      !allTypedPropertyList: .(),
+      !propertyMap: .(),
+      !currentTypedPropertyList: .(),
       !initializerMap: initializerMap,
       !classFunctionMap: classFunctionMap,
       !getterMap: getterMap,
       !setterMap: setterMap,
       !instanceMethodMap: instanceMethodMap,
-      !classMethodMap: @(),
+      !classMethodMap: .(),
       !unwrappedType: .null,
-      !readSubscriptMap: @(),
-      !writeSubscriptMap: @(),
-      !enumerationDescriptorList: @(),
+      !readSubscriptMap: .(),
+      !writeSubscriptMap: .(),
+      !enumerationDescriptorList: .(),
       !features: features,
       !generateHeaderInSeparateFile: false,
       !typeForEnumeratedElement: .null,

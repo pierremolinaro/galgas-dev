@@ -97,7 +97,7 @@ class ExternFunctionDeclarationAST : SemanticDeclarationAST {
     var functionSignature = [FunctionSignatureElement] ()
     for formal in self.mFormalArgumentList do
       !?ioTypeMap.makeEntry (formal.mFormalArgumentTypeName, ?let parameterTypeIndex)
-      functionSignature ++= @(formal.mFormalSelector, parameterTypeIndex, formal.mFormalArgumentTypeName.string, formal.mIsConstant)
+      functionSignature ++= .(formal.mFormalSelector, parameterTypeIndex, formal.mFormalArgumentTypeName.string, formal.mIsConstant)
     end
   //--- Result type
     !?ioTypeMap.makeEntry  (self.mResultTypeName, ?let resultTypeIndex)
@@ -128,7 +128,7 @@ class ExternFunctionDeclarationAST : SemanticDeclarationAST {
   //---
     var formalArgumentList = [FormalInputParameterForGeneration] ()
     for formal in self.mFormalArgumentList do
-      formalArgumentList ++= @(
+      formalArgumentList ++= .(
         formal.mFormalSelector,
         ioTypeMap.typeMapEntryForLKey (formal.mFormalArgumentTypeName),
         formal.mFormalArgumentName.string,

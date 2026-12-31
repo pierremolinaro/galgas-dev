@@ -10427,7 +10427,7 @@ class Lexique_galgasScanner_34_ : public Lexique {
   public: static const int32_t kToken__5D_ = 148 ;
   public: static const int32_t kToken__2B__2B__3D_ = 149 ;
   public: static const int32_t kToken__2E_ = 150 ;
-  public: static const int32_t kToken__40__28_ = 151 ;
+  public: static const int32_t kToken__2E__28_ = 151 ;
   public: static const int32_t kToken__2E__2E__2E_ = 152 ;
   public: static const int32_t kToken__2E__2E__3C_ = 153 ;
   public: static const int32_t kToken__2B__3D_ = 154 ;

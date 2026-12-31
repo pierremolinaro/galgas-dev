@@ -41,7 +41,7 @@ proc updateLIBPMatPath (let inLIBPMPath : String ) {
     actualDirectory.makeDirectory ()
   end
 //--- Update text files
-  var allNeededFileSet : StringSet = @()
+  var allNeededFileSet : StringSet = .()
   for value in fw.allTextFilePaths do
     let contents = fw.textFileContentsAtPath (value)
     let actualFilePath = inLIBPMPath + value
@@ -60,7 +60,7 @@ proc updateLIBPMatPath (let inLIBPMPath : String ) {
     allNeededFileSet ++= value
   end
 //--- Remove useless files
-  var allActualFileSet : StringSet = @()
+  var allActualFileSet : StringSet = .()
   for value in inLIBPMPath.regularFiles (true) do
     allActualFileSet ++= "/" + value
   end

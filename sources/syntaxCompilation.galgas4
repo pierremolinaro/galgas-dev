@@ -28,7 +28,7 @@ proc groupSyntaxComponentsGalgas3
   ?!ioDeclarationList : [SemanticDeclarationAST]
 ) {
 //--- Add extensions to syntax list
-  var componentNameSet : StringSet = @()
+  var componentNameSet : StringSet = .()
   for component in inAllSyntaxComponents do
     componentNameSet ++= component.mSyntaxComponentName.string
     var nonterminalDeclarationList = component.mNonterminalDeclarationList

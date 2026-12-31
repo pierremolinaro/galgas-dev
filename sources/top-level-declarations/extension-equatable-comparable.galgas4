@@ -131,7 +131,7 @@ final class EquatableExtensionAST : SemanticDeclarationAST {
           ?!_ioExtensionOverrideDefinitionList : [SemanticDeclarationAST]) {
     let key = LocatedString (self.keyRepresentation, self.mTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
-    !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: @("@" + self.mTypeName, self.mTypeName))
+    !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: .("@" + self.mTypeName, self.mTypeName))
   //---
     if let node = ioEquatableExtensionMap [self.mTypeName] then
       switch self.mExtension

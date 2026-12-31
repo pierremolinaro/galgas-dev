@@ -123,7 +123,7 @@ override proc SelfAssignmentInstructionAST.analyzeSemanticInstruction (
             expression.mEndOfExpressionLocation,
             !?expressionForGeneration
           )
-          expressionListForGeneration ++= @(expressionForGeneration, expression.mEndOfExpressionLocation)
+          expressionListForGeneration ++= .(expressionForGeneration, expression.mEndOfExpressionLocation)
         end
       end
       supplementIR = .subcript (!expressions: expressionListForGeneration, !subcriptSignature: subcriptArgs.subcriptSignature)

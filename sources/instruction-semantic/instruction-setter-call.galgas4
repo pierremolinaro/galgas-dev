@@ -307,9 +307,9 @@ override proc SetterCallInstructionForGeneration.generateInstruction (?!ioInclus
   end
   !?ioUnusedVariableCppNameSet.removeKey (self.mReceiverBaseName)
 //--- Parameters
-  var parameterCppNameList : [String] = @()
-  var jokerParametersToReleaseList : [String] = @()
-  var inputVariableList : [String] = @()
+  var parameterCppNameList : [String] = .()
+  var jokerParametersToReleaseList : [String] = .()
+  var inputVariableList : [String] = .()
   for entry in self.mActualParameterList do
     entry.generateActualParameter
       (!?ioInclusionSet,

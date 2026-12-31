@@ -26,7 +26,7 @@ func makeDictionaryTypeName (?let String inKeyTypeName, ?let String inValueTypeN
 //--------------------------------------------------------------------------------------------------
 
 func makeDictionaryTypeLName (?let LocatedString inKeyTypeName, ?let LocatedString inValueTypeName) -> LocatedString {
-  result = @(
+  result = .(
     makeDictionaryTypeName (inKeyTypeName, inValueTypeName),
     inKeyTypeName.location.unioning (inValueTypeName)
   )
@@ -102,7 +102,7 @@ final class DictionaryDeclarationAST : SemanticDeclarationAST {
   //--- value type
     !?ioTypeMap.makeEntryFromString (self.valueTypeName, ?let valueType)
   //--- Enumeration description
-    let enumerationDescriptor = [EnumerationDescriptor] [@(keyType, "key"), @(valueType, "value")]
+    let enumerationDescriptor = [EnumerationDescriptor] [.(keyType, "key"), .(valueType, "value")]
   //---
     commonGetterMapForAllTypes (!?ioTypeMap, ?var GetterMap getterMap )
   //--- Getters
@@ -122,24 +122,24 @@ final class DictionaryDeclarationAST : SemanticDeclarationAST {
       !hasCompilerArgument:false
     )
   //--- Handle remove mutating proc
-    var setterMap : SetterMap = @()
+    var setterMap : SetterMap = .()
     !?setterMap.insertKey (
-      @("remove", self.dictionaryTypeName.location),
+      .("remove", self.dictionaryTypeName.location),
       MethodKind.definedAsMember,
-      [@("key".nowhere, keyType, .argumentConstantIn, "inKey")],
+      [.("key".nowhere, keyType, .argumentConstantIn, "inKey")],
       true,
       MethodQualifier.isBasic
     )
   //--- Add initializer without argument
-    var initializerMap : InitializerMap = @()
-    let emptyArgumentList : [FunctionSignatureElement] = @()
+    var initializerMap : InitializerMap = .()
+    let emptyArgumentList : [FunctionSignatureElement] = .()
     !?initializerMap.insertKey (
-      @(emptyArgumentList.initializerSignature, self.dictionaryTypeName),
+      .(emptyArgumentList.initializerSignature, self.dictionaryTypeName),
       emptyArgumentList,
       !hasCompilerArgument: true
     )
   //--- Add extensions
-    var instanceMethodMap : InstanceMethodMap = @()
+    var instanceMethodMap : InstanceMethodMap = .()
     addExtensions (
       inExtensionInitializerMapForBuildingContext,
       inExtensionMethodMapForBuildingContext,
@@ -171,16 +171,16 @@ final class DictionaryDeclarationAST : SemanticDeclarationAST {
     let optionalElementTypeName = makeOptionalTypeLName (!forTypeNamed: self.valueTypeName)
     !?ioTypeMap.makeEntry (optionalElementTypeName, ?let UnifiedTypeMapEntry optionalElementType)
   //--- Read subcripts
-    var readSubscriptMap : ReadSubscriptMap = @()
-    let firstArgumentTypeList : [FunctionSignatureElement] = [@("".nowhere, keyType, "inKey", true)]
+    var readSubscriptMap : ReadSubscriptMap = .()
+    let firstArgumentTypeList : [FunctionSignatureElement] = [.("".nowhere, keyType, "inKey", true)]
     !?readSubscriptMap.insertKey (
       firstArgumentTypeList.subcriptSignature.nowhere,
       firstArgumentTypeList,
       optionalElementType
     )
     let secondArgumentTypeList : [FunctionSignatureElement] = [
-       @("".nowhere, keyType, "inKey", true),
-       @("default".nowhere, valueType, "inDefaultValue", true)
+       .("".nowhere, keyType, "inKey", true),
+       .("default".nowhere, valueType, "inDefaultValue", true)
     ]
     !?readSubscriptMap.insertKey (
       secondArgumentTypeList.subcriptSignature.nowhere,
@@ -188,7 +188,7 @@ final class DictionaryDeclarationAST : SemanticDeclarationAST {
       valueType
     )
     let thirdArgumentTypeList : [FunctionSignatureElement] = [
-       @("unwrap".nowhere, keyType, "inKey", true)
+       .("unwrap".nowhere, keyType, "inKey", true)
     ]
     !?readSubscriptMap.insertKey (
       thirdArgumentTypeList.subcriptSignature.nowhere,
@@ -196,14 +196,14 @@ final class DictionaryDeclarationAST : SemanticDeclarationAST {
       valueType
     )
   //--- Write subcript
-    var writeSubcriptMap : WriteSubscriptMap = @()
+    var writeSubcriptMap : WriteSubscriptMap = .()
     !?writeSubcriptMap.insertKey (
       firstArgumentTypeList.subcriptSignature.nowhere,
       firstArgumentTypeList,
       valueType
     )
     let writeUnique_ArgumentTypeList : [FunctionSignatureElement] = [
-       @("unique".nowhere, keyType, "inKey", true)
+       .("unique".nowhere, keyType, "inKey", true)
     ]
     !?writeSubcriptMap.insertKey (
       writeUnique_ArgumentTypeList.subcriptSignature.nowhere,
@@ -218,17 +218,17 @@ final class DictionaryDeclarationAST : SemanticDeclarationAST {
       !isFinal: true,
       !superType: .null,
       !typeKind: .valueType,
-      !enumConstantMap: @(),
+      !enumConstantMap: .(),
       !supportArrayLiteral: false,
-      !allTypedPropertyList: @(),
-      !propertyMap: @(),
+      !allTypedPropertyList: .(),
+      !propertyMap: .(),
       !currentTypedPropertyList: [],
       !initializerMap: initializerMap,
-      !classFunctionMap: @(),
+      !classFunctionMap: .(),
       !getterMap: getterMap,
       !setterMap: setterMap,
       !instanceMethodMap: instanceMethodMap,
-      !classMethodMap: @(),
+      !classMethodMap: .(),
       !unwrappedType: .null,
       !readSubscriptMap: readSubscriptMap,
       !writeSubscriptMap: writeSubcriptMap,

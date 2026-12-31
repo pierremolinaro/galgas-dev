@@ -112,7 +112,7 @@ override proc OverridingExtensionGetterAST.enterDeclarationInGraph (
   if not ioExtensionGetterMapForBuildingContext.contains (self.mTypeName.string) then
     !?ioExtensionGetterMapForBuildingContext.insertKey
       (self.mTypeName,
-      @()
+      .()
     )
   end
   var entry = ioExtensionGetterMapForBuildingContext [!searchKey: self.mTypeName]
@@ -173,7 +173,7 @@ override proc OverridingExtensionGetterAST.semanticAnalysis (
 //--- Find base type name
   var baseTypeName : String = ""
   var superType : UnifiedTypeMapEntry = selfType.definition.superType
-  var inheritedSignature : [FunctionSignatureElement] = @()
+  var inheritedSignature : [FunctionSignatureElement] = .()
   var inheritedReturnType = UnifiedTypeMapEntry.null
   var inheritedDeclarationLocation : Location = Location.here
   loop while (superType != .null) & (baseTypeName == "") do

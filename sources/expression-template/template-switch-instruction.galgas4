@@ -31,7 +31,7 @@ syntax extension galgas4Syntax {
     <expression> (!?ioDeclarations, ?let switchExpression)
     let endOfSwitchExpression : Location = .here
   //--- Loop on "case" clauses
-    var templateInstructionSwitchBranchList : [TemplateStringInstructionSwitchBranchAST] = @()
+    var templateInstructionSwitchBranchList : [TemplateStringInstructionSwitchBranchAST] = .()
     repeat
     while
       $case$
@@ -42,7 +42,7 @@ syntax extension galgas4Syntax {
       )
       $:$
       <template_string_instruction_list> (!?ioDeclarations, ?let instructionList)
-      templateInstructionSwitchBranchList ++= @(constantNameList, associatedValuesExtraction, instructionList, .here)
+      templateInstructionSwitchBranchList ++= .(constantNameList, associatedValuesExtraction, instructionList, .here)
     end
     $end$
   //---
@@ -58,14 +58,14 @@ syntax extension galgas4Syntax {
   rule <template_switch_case> (?!ioDeclarations : GalgasDeclarationAST,
                                !outConstantNameList : [LocatedString],
                                !outAssociatedValuesExtraction : [SwitchExtractedValuesAST] ) {
-    outConstantNameList = @()
+    outConstantNameList = .()
     repeat
       $identifier$ (?let constantName : LocatedString)
       !?outConstantNameList.append (constantName)
     while
       $,$
     end
-    outAssociatedValuesExtraction = @()
+    outAssociatedValuesExtraction = .()
     select
     or
       $($
@@ -76,11 +76,11 @@ syntax extension galgas4Syntax {
             error n : "wildcard count should be > 0"
           end
           for _ in 0 ..< n.bigint do
-            outAssociatedValuesExtraction ++= @("".here, "".here, false)
+            outAssociatedValuesExtraction ++= .("".here, "".here, false)
           end
          or
           $_$
-          outAssociatedValuesExtraction ++= @("".here, "".here, false)
+          outAssociatedValuesExtraction ++= .("".here, "".here, false)
          or
           $let$
           $identifier$ (?let constantName : LocatedString)
@@ -92,7 +92,7 @@ syntax extension galgas4Syntax {
             typeName = "".here
           end
           let constantMarkedAsUnused = constantName.string.hasPrefix ("_")
-          outAssociatedValuesExtraction ++= @(typeName, constantName, constantMarkedAsUnused)
+          outAssociatedValuesExtraction ++= .(typeName, constantName, constantMarkedAsUnused)
         end
       while
         $,$
@@ -153,11 +153,11 @@ final class TemplateStringInstructionSwitchAST : TemplateStringAbstractInstructi
     )
     if switchExpression.mResultType.definition.typeKind is enumType then
       let enumConstantMap = switchExpression.mResultType.definition.enumConstantMap
-      var constantsNamedInSwitchInstruction : StringSet = @()
+      var constantsNamedInSwitchInstruction : StringSet = .()
     //--- Analyze branches
-      var templateInstructionSwitchBranchList : [TemplateStringInstructionSwitchBranchForGeneration] = @()
+      var templateInstructionSwitchBranchList : [TemplateStringInstructionSwitchBranchForGeneration] = .()
       for templateInstructionSwitchBranch in self.templateInstructionSwitchBranchList do
-        var extractedAssociatedValuesForGeneration : [ExtractedAssociatedValueForGeneration] = @()
+        var extractedAssociatedValuesForGeneration : [ExtractedAssociatedValueForGeneration] = .()
         for constantName in templateInstructionSwitchBranch.constantList do
           if enumConstantMap.contains (constantName.string) then
             if constantsNamedInSwitchInstruction.contains (constantName.string) then
@@ -185,7 +185,7 @@ final class TemplateStringInstructionSwitchAST : TemplateStringAbstractInstructi
                 end
                 let cppName = "extractedValue_" + associatedValue.mExtractedValueName.location.startLocationIndex
                   + "_" + associatedValue.mExtractedValueName + "_" + idx
-                extractedAssociatedValuesForGeneration ++= @(
+                extractedAssociatedValuesForGeneration ++= .(
                   descriptor.type,
                   cppName,
                   descriptor.name
@@ -220,12 +220,12 @@ final class TemplateStringInstructionSwitchAST : TemplateStringAbstractInstructi
           !?ioUsefulEntitiesGraph,
           inAnalysisContext,
           !?ioTypeMap,
-          !localConstantList: @(),
+          !localConstantList: .(),
           templateInstructionSwitchBranch.instructionList,
           !?ioVariableMap,
           ?let instructionListIR
         )
-        templateInstructionSwitchBranchList ++= @(
+        templateInstructionSwitchBranchList ++= .(
           templateInstructionSwitchBranch.constantList,
           extractedAssociatedValuesForGeneration,
           templateInstructionSwitchBranch.endOfBranch.startLocationIndex,

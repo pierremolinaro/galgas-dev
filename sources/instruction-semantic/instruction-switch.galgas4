@@ -29,7 +29,7 @@ syntax extension galgas4Syntax {
     let instructionLocation = Location.here
     <expression> (!?ioDeclarations, ?let switchExpression)
     let endOfSwitchExpression = Location.here
-    var switchBranches : [SwitchBranchAST] = @()
+    var switchBranches : [SwitchBranchAST] = .()
     repeat
       $case$
       <switch_case> (
@@ -38,7 +38,7 @@ syntax extension galgas4Syntax {
         ?let [SwitchExtractedValuesAST] associatedValuesExtraction)
       $:$
       <semantic_instruction_list> (!?ioDeclarations, ?let instructions)
-      switchBranches ++= @(constantNameList, associatedValuesExtraction, instructions, Location.here)
+      switchBranches ++= .(constantNameList, associatedValuesExtraction, instructions, Location.here)
     while
     end
     $end$
@@ -57,7 +57,7 @@ syntax extension galgas4Syntax {
   rule <switch_case> (?!ioDeclarations : GalgasDeclarationAST,
                       !outConstantNameList : [LocatedString],
                       !outAssociatedValuesExtraction : [SwitchExtractedValuesAST]) {
-    outConstantNameList = @()
+    outConstantNameList = .()
     repeat
       $identifier$ (?let constantName : LocatedString)
       !?outConstantNameList.append (constantName)
@@ -71,7 +71,7 @@ syntax extension galgas4Syntax {
 
   rule <switch_extracted_values> (?!ioDeclarations : GalgasDeclarationAST,
                                   !outAssociatedValuesExtraction : [SwitchExtractedValuesAST]) {
-    outAssociatedValuesExtraction = @()
+    outAssociatedValuesExtraction = .()
     select
     or
       $($
@@ -82,11 +82,11 @@ syntax extension galgas4Syntax {
             error n : "wildcard count should be > 0"
           end
           for _ in 0 ..< n.bigint do
-            outAssociatedValuesExtraction ++= @("".here, "".here, false)
+            outAssociatedValuesExtraction ++= .("".here, "".here, false)
           end
          or
           $_$
-          outAssociatedValuesExtraction ++= @("".here, "".here, false)
+          outAssociatedValuesExtraction ++= .("".here, "".here, false)
         or
           $let$
           $identifier$ (?let constantName : LocatedString)
@@ -98,7 +98,7 @@ syntax extension galgas4Syntax {
             typeName = "".here
           end
           let constantMarkedAsUnused = constantName.string.hasPrefix ("_")
-          outAssociatedValuesExtraction ++= @(typeName, constantName, constantMarkedAsUnused)
+          outAssociatedValuesExtraction ++= .(typeName, constantName, constantMarkedAsUnused)
         end
       while
         $,$
@@ -169,13 +169,13 @@ final class SwitchInstructionAST : SemanticInstructionAST {
     if switchExpression.mResultType.definition.typeKind is enumType then
       let enumConstantMap = switchExpression.mResultType.definition.enumConstantMap
     //--- Enum constant map
-      var constantsNamedInSwitchInstruction : StringSet = @()
+      var constantsNamedInSwitchInstruction : StringSet = .()
     //--- Analyze branches
       !?ioVariableMap.openOverrideForSelectBlock ()
-      var switchBranchesForGeneration : [SwitchBranchForGeneration] = @()
+      var switchBranchesForGeneration : [SwitchBranchForGeneration] = .()
       for branch in self.mBranches do
         !?ioVariableMap.openBranch ()
-        var extractedAssociatedValuesForGeneration : [ExtractedAssociatedValueForGeneration] = @()
+        var extractedAssociatedValuesForGeneration : [ExtractedAssociatedValueForGeneration] = .()
         for constantName in branch.mSwitchConstantList do
           if enumConstantMap.contains (constantName.string) then
             if constantsNamedInSwitchInstruction.contains (constantName.string) then
@@ -212,7 +212,7 @@ final class SwitchInstructionAST : SemanticInstructionAST {
                 let cppName = "extractedValue_"
                   + associatedValue.mExtractedValueName.location.startLocationIndex
                   + "_" + associatedValue.mExtractedValueName + "_" + idx
-                extractedAssociatedValuesForGeneration ++= @(
+                extractedAssociatedValuesForGeneration ++= .(
                   descriptor.type,
                   cppName,
                   descriptor.name
@@ -248,13 +248,13 @@ final class SwitchInstructionAST : SemanticInstructionAST {
           !?ioUsefulEntitiesGraph,
           inAnalysisContext,
           !?ioTypeMap,
-          !localConstantList: @(),
+          !localConstantList: .(),
           branch.mInstructions,
           !?ioVariableMap,
           ?let [SemanticInstructionForGeneration] instructionList
         )
         !?ioVariableMap.closeBranch (branch.mEndOfBranch)
-        switchBranchesForGeneration ++= @(
+        switchBranchesForGeneration ++= .(
           branch.mSwitchConstantList,
           extractedAssociatedValuesForGeneration,
           branch.mEndOfBranch.startLocationIndex,

@@ -34,7 +34,7 @@ syntax extension galgas4Syntax {
 
   rule <primary> (?!_ioDeclarations : GalgasDeclarationAST,
                  !outExpression : SemanticExpressionAST ) {
-    var literalStringList : [String] = @()
+    var literalStringList : [String] = .()
     repeat
       $literal-string$ (?let literalString)
       literalStringList ++= literalString.string

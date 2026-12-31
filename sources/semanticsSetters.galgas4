@@ -29,8 +29,8 @@ proc enterModifierWithInputArgument (?!ioSetterMap : SetterMap,
   ?setterName:let inSetterName : String,
   ?compilerArg:let inHasCompilerArgument : Bool) {
   !?ioUnifiedTypeMap.makeEntryFromString (inInputArgumentTypeName, ?let argumentTypeIndex)
-  var argList : [FormalParameterSignatureElement] = @()
-  argList ++= @("".nowhere, argumentTypeIndex, .argumentConstantIn, inInputArgumentName)
+  var argList : [FormalParameterSignatureElement] = .()
+  argList ++= .("".nowhere, argumentTypeIndex, .argumentConstantIn, inInputArgumentName)
   !?ioSetterMap.insertOrReplace (
     inSetterName.here,
     MethodKind.definedAsMember,
@@ -52,9 +52,9 @@ proc enterModifierWithOutputAndInputArguments (?!ioSetterMap : SetterMap,
   ?compilerArg:let inHasCompilerArgument : Bool) {
   !?ioUnifiedTypeMap.makeEntryFromString (inOutputArgumentTypeName, ?let outputArgumentTypeIndex)
   !?ioUnifiedTypeMap.makeEntryFromString (inInputArgumentTypeName, ?let inputArgumentTypeIndex)
-  var argList : [FormalParameterSignatureElement] = @()
-  argList ++= @("".nowhere, outputArgumentTypeIndex, .argumentOut, inOutputArgumentName)
-  argList ++= @("".nowhere, inputArgumentTypeIndex, .argumentConstantIn, inInputArgumentName)
+  var argList : [FormalParameterSignatureElement] = .()
+  argList ++= .("".nowhere, outputArgumentTypeIndex, .argumentOut, inOutputArgumentName)
+  argList ++= .("".nowhere, inputArgumentTypeIndex, .argumentConstantIn, inInputArgumentName)
   !?ioSetterMap.insertOrReplace (
     inSetterName.here,
     MethodKind.definedAsMember,
@@ -74,11 +74,11 @@ proc enterModifierWith2InputArguments (?!ioSetterMap : SetterMap,
   ?arg2Name:let inInputArgument2Name : String,
   ?setterName:let inSetterName : String,
   ?compilerArg:let inHasCompilerArgument : Bool) {
-  var argList : [FormalParameterSignatureElement] = @()
+  var argList : [FormalParameterSignatureElement] = .()
   !?ioUnifiedTypeMap.makeEntryFromString (inInputArgument1TypeName, ?UnifiedTypeMapEntry argumentTypeIndex)
-  argList ++= @("".nowhere, argumentTypeIndex, .argumentConstantIn, inInputArgument1Name)
+  argList ++= .("".nowhere, argumentTypeIndex, .argumentConstantIn, inInputArgument1Name)
   !?ioUnifiedTypeMap.makeEntryFromString (inInputArgument2TypeName, ?argumentTypeIndex)
-  argList ++= @("".nowhere, argumentTypeIndex, .argumentConstantIn, inInputArgument2Name)
+  argList ++= .("".nowhere, argumentTypeIndex, .argumentConstantIn, inInputArgument2Name)
   !?ioSetterMap.insertOrReplace (
     inSetterName.here,
     MethodKind.definedAsMember,

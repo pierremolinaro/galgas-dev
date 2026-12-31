@@ -65,12 +65,12 @@ final class AbstractExtensionMethodAST : SemanticDeclarationAST {
       self.mAbstractExtensionMethodName.location
     )
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
-    !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: @("@" + self.mTypeName, self.mTypeName.location))
+    !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: .("@" + self.mTypeName, self.mTypeName.location))
   //---
     if not ioExtensionMethodMapForBuildingContext.contains (self.mTypeName.string) then
       !?ioExtensionMethodMapForBuildingContext.insertKey
         (self.mTypeName,
-        @()
+        .()
       )
     end
     var entry = ioExtensionMethodMapForBuildingContext [!searchKey: self.mTypeName]
@@ -128,7 +128,7 @@ final class AbstractExtensionMethodAST : SemanticDeclarationAST {
   //--- Compute proc signature
     var formalParameterListForGeneration = [FormalParameterForGeneration] ()
     for formalParameter in self.mAbstractExtensionMethodFormalParameterList do
-      formalParameterListForGeneration ++= @(
+      formalParameterListForGeneration ++= .(
         formalParameter.mFormalSelector,
         formalParameter.mFormalArgumentPassingMode,
         ioTypeMap.typeMapEntryForLKey (formalParameter.mFormalArgumentTypeName),

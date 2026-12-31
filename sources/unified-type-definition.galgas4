@@ -32,22 +32,22 @@ class Type {
   public let isFinal : Bool #initArgLabel // true if not class
   public var superType : Type? = nil
   public let typeKind : TypeKindEnum #initArgLabel
-  public var enumConstantMap : ConstantIndexMap = @()
+  public var enumConstantMap : ConstantIndexMap = .()
   public var supportArrayLiteral : Bool = false
   public var allTypedPropertyList : [TypedProperty] = []
-  public var propertyMap : PropertyMap = @() // struct, class
-  public var currentTypedPropertyList : [TypedProperty] = @()
-  public var initializerMap : InitializerMap = @()
-  public var classFunctionMap : ClassFunctionMap = @()
-  public var getterMap : GetterMap = @()
-  public var setterMap : SetterMap = @()
-  public var instanceMethodMap : InstanceMethodMap = @()
-  public var classMethodMap : ClassMethodMap = @()
+  public var propertyMap : PropertyMap = .() // struct, class
+  public var currentTypedPropertyList : [TypedProperty] = .()
+  public var initializerMap : InitializerMap = .()
+  public var classFunctionMap : ClassFunctionMap = .()
+  public var getterMap : GetterMap = .()
+  public var setterMap : SetterMap = .()
+  public var instanceMethodMap : InstanceMethodMap = .()
+  public var classMethodMap : ClassMethodMap = .()
   public var unwrappedType : Type? = nil // nil if not optional
-  public var readSubscriptMap : ReadSubscriptMap = @() // Read access
-  public var writeSubscriptMap : WriteSubscriptMap = @() // Write access
+  public var readSubscriptMap : ReadSubscriptMap = .() // Read access
+  public var writeSubscriptMap : WriteSubscriptMap = .() // Write access
   public var enumerationDescriptorList : [EnumerationDescriptor] = [] // Empty List if cannot be enumerated
-  public var features : TypeFeatures = @()
+  public var features : TypeFeatures = .()
   public let generateHeaderInSeparateFile : Bool #initArgLabel // Significant only for classes
   public var typeForEnumeratedElement : Type? = nil
   public let headerFileName : String #initArgLabel // Name of C++ header file that contains type declaration

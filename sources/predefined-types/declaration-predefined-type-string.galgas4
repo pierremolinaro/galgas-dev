@@ -81,7 +81,7 @@ final class StringTypeDeclarationAST : SemanticDeclarationAST {
       | .comparable | .equatable
       | .generateDescriptionGetterDeclaration
   //--- Class func map
-    var classFunctionMap : ClassFunctionMap = @()
+    var classFunctionMap : ClassFunctionMap = .()
     enterClassFunctionWithoutArgument (
       !?classFunctionMap,
       !?ioTypeMap,
@@ -228,7 +228,7 @@ final class StringTypeDeclarationAST : SemanticDeclarationAST {
       !hasLexiqueArg:false
     )
   //--- Class method map
-    var classMethodMap : ClassMethodMap = @()
+    var classMethodMap : ClassMethodMap = .()
     enterClassMethodWithStringInputArgument (
       !?classMethodMap,
       !?ioTypeMap,
@@ -259,25 +259,25 @@ final class StringTypeDeclarationAST : SemanticDeclarationAST {
     )
     !?ioTypeMap.makeEntryFromString ("String", ?let UnifiedTypeMapEntry stringType)
     !?ioTypeMap.makeEntryFromString ("Bool", ?let UnifiedTypeMapEntry boolType)
-    var argList : [FormalParameterSignatureElement] = @()
-    argList ++= @("".nowhere, stringType, FormalArgumentPassingModeAST. argumentConstantIn, "inStartPath")
-    argList ++= @("".nowhere, stringType, FormalArgumentPassingModeAST. argumentConstantIn, "inFileName")
-    argList ++= @("".nowhere, stringType, FormalArgumentPassingModeAST. argumentConstantIn, "inContents")
+    var argList : [FormalParameterSignatureElement] = .()
+    argList ++= .("".nowhere, stringType, FormalArgumentPassingModeAST. argumentConstantIn, "inStartPath")
+    argList ++= .("".nowhere, stringType, FormalArgumentPassingModeAST. argumentConstantIn, "inFileName")
+    argList ++= .("".nowhere, stringType, FormalArgumentPassingModeAST. argumentConstantIn, "inContents")
     !?classMethodMap.insertOrReplace (
       "generateFile".nowhere,
       argList,
       true
     )
-    argList = @()
-    argList ++= @("startPath".nowhere, stringType, .argumentConstantIn, "inStartPath")
-    argList ++= @("fileName".nowhere, stringType, .argumentConstantIn, "inFileName")
-    argList ++= @("lineComment".nowhere, stringType, .argumentConstantIn, "inLineCommentPrefix")
-    argList ++= @("header".nowhere, stringType, .argumentConstantIn, "inHeader")
-    argList ++= @("defaultUserZone1".nowhere, stringType, .argumentConstantIn, "inDefaultUserZone1")
-    argList ++= @("generatedZone2".nowhere, stringType, .argumentConstantIn, "inGeneratedZone2")
-    argList ++= @("defaultUserZone2".nowhere, stringType, .argumentConstantIn, "inDefaultUserZone2")
-    argList ++= @("generatedZone3".nowhere, stringType, .argumentConstantIn, "inGeneratedZone3")
-    argList ++= @("makeExecutable".nowhere, boolType, .argumentConstantIn, "inMakeExecutable")
+    argList = .()
+    argList ++= .("startPath".nowhere, stringType, .argumentConstantIn, "inStartPath")
+    argList ++= .("fileName".nowhere, stringType, .argumentConstantIn, "inFileName")
+    argList ++= .("lineComment".nowhere, stringType, .argumentConstantIn, "inLineCommentPrefix")
+    argList ++= .("header".nowhere, stringType, .argumentConstantIn, "inHeader")
+    argList ++= .("defaultUserZone1".nowhere, stringType, .argumentConstantIn, "inDefaultUserZone1")
+    argList ++= .("generatedZone2".nowhere, stringType, .argumentConstantIn, "inGeneratedZone2")
+    argList ++= .("defaultUserZone2".nowhere, stringType, .argumentConstantIn, "inDefaultUserZone2")
+    argList ++= .("generatedZone3".nowhere, stringType, .argumentConstantIn, "inGeneratedZone3")
+    argList ++= .("makeExecutable".nowhere, boolType, .argumentConstantIn, "inMakeExecutable")
     !?classMethodMap.insertOrReplace (
       "generateFileWithPattern".nowhere,
       argList,
@@ -898,7 +898,7 @@ final class StringTypeDeclarationAST : SemanticDeclarationAST {
       !hasCompilerArgument:false
     )
   //--- Setter Map
-    var setterMap : SetterMap = @()
+    var setterMap : SetterMap = .()
     enterModifierWithInputArgument (
       !?setterMap,
       !?ioTypeMap,
@@ -962,7 +962,7 @@ final class StringTypeDeclarationAST : SemanticDeclarationAST {
       !compilerArg:true
     )
   //--- Instance method map
-    var instanceMethodMap : InstanceMethodMap = @()
+    var instanceMethodMap : InstanceMethodMap = .()
     enterInstanceMethodWithInputArgument (
       !?instanceMethodMap,
       !?ioTypeMap,
@@ -1009,11 +1009,11 @@ final class StringTypeDeclarationAST : SemanticDeclarationAST {
       true
     )
   //--- writeToFileWhenDifferentContents, writeToExecutableFileWhenDifferentContents
-    argList = @()
+    argList = .()
     !?ioTypeMap.makeEntryFromString ("String", ?UnifiedTypeMapEntry t)
-    argList ++= @("".nowhere, t, FormalArgumentPassingModeAST. argumentConstantIn, "inFilePath")
+    argList ++= .("".nowhere, t, FormalArgumentPassingModeAST. argumentConstantIn, "inFilePath")
     !?ioTypeMap.makeEntryFromString ("Bool", ?t)
-    argList ++= @("".nowhere, t, FormalArgumentPassingModeAST. argumentOut, "outFileModified")
+    argList ++= .("".nowhere, t, FormalArgumentPassingModeAST. argumentOut, "outFileModified")
     !?instanceMethodMap.insertKey (
       "writeToFileWhenDifferentContents".nowhere,
       MethodKind.definedAsMember,
@@ -1031,11 +1031,11 @@ final class StringTypeDeclarationAST : SemanticDeclarationAST {
       MethodQualifier.isBasic
     ) 
   //--- Initializer map
-    var initializerMap : InitializerMap = @()
+    var initializerMap : InitializerMap = .()
     !?initializerMap.enter (
       !args: [
-        @("repeating".nowhere, "String".nowhere, "inString".nowhere, false, true),
-        @("count".nowhere, "U32".nowhere, "inCount".nowhere, false, true)
+        .("repeating".nowhere, "String".nowhere, "inString".nowhere, false, true),
+        .("count".nowhere, "U32".nowhere, "inCount".nowhere, false, true)
       ],
       !hasCompilerArg: false,
       !?ioTypeMap
@@ -1064,11 +1064,11 @@ final class StringTypeDeclarationAST : SemanticDeclarationAST {
       !isFinal: true,
       !superType: .null,
       !typeKind: .valueType,
-      !enumConstantMap: @(),
+      !enumConstantMap: .(),
       !supportArrayLiteral: false,
-      !allTypedPropertyList: @(),
-      !propertyMap: @(),
-      !currentTypedPropertyList: @(),
+      !allTypedPropertyList: .(),
+      !propertyMap: .(),
+      !currentTypedPropertyList: .(),
       !initializerMap: initializerMap,
       !classFunctionMap: classFunctionMap,
       !getterMap: getterMap,
@@ -1076,9 +1076,9 @@ final class StringTypeDeclarationAST : SemanticDeclarationAST {
       !instanceMethodMap: instanceMethodMap,
       !classMethodMap: classMethodMap,
       !unwrappedType: .null,
-      !readSubscriptMap: @(),
-      !writeSubscriptMap: @(),
-      !enumerationDescriptorList: @(),
+      !readSubscriptMap: .(),
+      !writeSubscriptMap: .(),
+      !enumerationDescriptorList: .(),
       !features: features,
       !generateHeaderInSeparateFile: false,
       !typeForEnumeratedElement: .null,

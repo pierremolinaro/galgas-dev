@@ -185,7 +185,7 @@ proc emitProductionRulesInTexFile
 proc ProductionRuleForGrammarAnalysis.displayRule (let inSyntaxComponentName : String,
                                                     ?!ioGeneratedCode : String) {
   var currentNode : String = "P0start"
-  var rowArray : [Row] = [@([@(currentNode, "[firstPoint] ()")])]
+  var rowArray : [Row] = [.([.(currentNode, "[firstPoint] ()")])]
   var arrows : String = ""
   var arrowStyle : String = "--"
   var column : U32 = 1
@@ -237,11 +237,11 @@ proc ProductionRuleForGrammarAnalysis.displayRule (let inSyntaxComponentName : S
 proc ProductionRuleForGrammarAnalysis.displayRuleVertically (let inSyntaxComponentName : String,
                                                               ?!ioGeneratedCode : String) {
   var currentNode : String = "P0start"
-  var rowArray : [Row] = @()
+  var rowArray : [Row] = .()
   for _ in 1 ..< self.mInstructionList.count do
-    rowArray ++= @([@("", "")])
+    rowArray ++= .([.("", "")])
   end
-  rowArray ++= @([@(currentNode, "[firstPoint] ()")])
+  rowArray ++= .([.(currentNode, "[firstPoint] ()")])
   var arrows : String = ""
   var arrowStyle : String = "--"
   var unusedMaxUsedRowIndex : U32 = 0 // Unused
@@ -349,7 +349,7 @@ mutating proc [Row].appendRow (
   let length = self.count
   if length <= inRow then
     for _ in length ... inRow do
-      self += @()
+      self += .()
     end
   end
 //--- Get row
@@ -357,14 +357,14 @@ mutating proc [Row].appendRow (
 //--- add column pads in row
   if cols.count <= inColumn then
     for _ in cols.count ... inColumn do
-      cols ++= @("", "")
+      cols ++= .("", "")
     end
   end
 //--- Add node
   outNodeName = "p" + inRow + "-" + cols.count
-  cols ++= @(outNodeName, inNodeDefinition)
+  cols ++= .(outNodeName, inNodeDefinition)
 //--- Set new row
-  self [inRow] = @(cols)
+  self [inRow] = .(cols)
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -438,7 +438,7 @@ override proc SelectInstructionForGrammarAnalysis.tikzNodeForSyntaxInstruction
   )
   var endColumn = branchZeroColumn
 //--- Enter following branches
-  var endingNodes : [String] = @()
+  var endingNodes : [String] = .()
   for branch in branches do
     maxUsedRowIndex += 1
     var branchColumn = ioColumn
@@ -540,7 +540,7 @@ override proc RepeatInstructionForGrammarAnalysis.tikzNodeForSyntaxInstruction
     oneEmptyBranch = firstBranch.count == 0
   end
 //--- Enter branches
-  var endingNodes : [String] = @()
+  var endingNodes : [String] = .()
   if oneEmptyBranch then
     endingNodes ++= startNodeName
   else

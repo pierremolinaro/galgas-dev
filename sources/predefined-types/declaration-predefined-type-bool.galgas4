@@ -75,7 +75,7 @@ final class BoolTypeDeclarationAST : SemanticDeclarationAST {
       | .equatable | .comparable
       | .generateDescriptionGetterDeclaration
   //--- Class func map
-    let classFunctionMap : ClassFunctionMap = @()
+    let classFunctionMap : ClassFunctionMap = .()
   //--- Getter map
     commonGetterMapForAllTypes (!?ioTypeMap, ?var GetterMap getterMap)
     enterBaseFinalGetterWithoutArgument (
@@ -121,13 +121,13 @@ final class BoolTypeDeclarationAST : SemanticDeclarationAST {
       !hasCompilerArgument:false
     )
   //--- Class Method map
-    let classMethodMap : ClassMethodMap = @()
+    let classMethodMap : ClassMethodMap = .()
   //--- Setter Map
-    var setterMap : SetterMap = @()
+    var setterMap : SetterMap = .()
   //--- Instance method map
-    var instanceMethodMap : InstanceMethodMap = @()
+    var instanceMethodMap : InstanceMethodMap = .()
   //--- Initializer map
-    var initializerMap : InitializerMap = @()
+    var initializerMap : InitializerMap = .()
   //--- Add extensions
     addExtensions (
       inExtensionInitializerMapForBuildingContext,
@@ -152,11 +152,11 @@ final class BoolTypeDeclarationAST : SemanticDeclarationAST {
       !isFinal: true,
       !superType: .null,
       !typeKind: .valueType,
-      !enumConstantMap: @(),
+      !enumConstantMap: .(),
       !supportArrayLiteral: false,
-      !allTypedPropertyList: @(),
-      !propertyMap: @(),
-      !currentTypedPropertyList: @(),
+      !allTypedPropertyList: .(),
+      !propertyMap: .(),
+      !currentTypedPropertyList: .(),
       !initializerMap: initializerMap,
       !classFunctionMap: classFunctionMap,
       !getterMap: getterMap,
@@ -164,9 +164,9 @@ final class BoolTypeDeclarationAST : SemanticDeclarationAST {
       !instanceMethodMap: instanceMethodMap,
       !classMethodMap: classMethodMap,
       !unwrappedType: .null,
-      !readSubscriptMap: @(),
-      !writeSubscriptMap: @(),
-      !enumerationDescriptorList: @(),
+      !readSubscriptMap: .(),
+      !writeSubscriptMap: .(),
+      !enumerationDescriptorList: .(),
       !features: features,
       !generateHeaderInSeparateFile: false,
       !typeForEnumeratedElement: .null,

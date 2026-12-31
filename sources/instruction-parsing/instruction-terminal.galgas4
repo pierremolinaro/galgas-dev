@@ -50,7 +50,7 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <terminal_instruction_indexing> (!outIndexNameList : [LStringLString]) {
-    outIndexNameList = @()
+    outIndexNameList = .()
     select
     or
       $indexing$
@@ -63,7 +63,7 @@ syntax extension galgas4Syntax {
         or
           $literal-string$ (?postfixName)
         end
-        outIndexNameList ++= @(indexName, postfixName)
+        outIndexNameList ++= .(indexName, postfixName)
       while
         $,$
       end

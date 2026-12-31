@@ -102,12 +102,12 @@ final class ExtensionMethodAST : SemanticDeclarationAST {
       self.mExtensionMethodName.location
     )
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
-    !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: @("@" + self.mTypeName, self.mTypeName.location))
+    !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: .("@" + self.mTypeName, self.mTypeName.location))
   //---
     if not ioExtensionMethodMapForBuildingContext.contains (self.mTypeName.string) then
       !?ioExtensionMethodMapForBuildingContext.insertKey (
         self.mTypeName,
-        @()
+        .()
       )
     end
     var entry = ioExtensionMethodMapForBuildingContext [!searchKey: self.mTypeName]
@@ -265,7 +265,7 @@ override proc ExtensionMethodForGeneration.appendSpecificImplementation (let _in
   if self.mImplementedAsFunction then
     var extensionMethodFormalParameterList : [FormalParameterForGeneration] = self.mExtensionMethodFormalParameterList
     !?extensionMethodFormalParameterList.insert (
-      @("".nowhere, .argumentConstantIn, self.mReceiverType, "self".here, "inObject"),
+      .("".nowhere, .argumentConstantIn, self.mReceiverType, "self".here, "inObject"),
       !at: 0
     )
     ioInclusionSet ++= "proc-" + self.mReceiverType.definition.typeName.string.fileNameRepresentation + "-" + self.mExtensionMethodName.fileNameRepresentation

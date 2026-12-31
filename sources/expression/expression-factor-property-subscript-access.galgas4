@@ -109,7 +109,7 @@ final class StructPropertyAccessExpressionAST : SemanticExpressionAST {
     if let prop = propertyMap [self.propertyName] then
       if exprGeneration is SelfInExpressionForGeneration then
         !?ioVariableMap.searchForReadAccess
-          (@("self." + self.propertyName, self.propertyName),
+          (.("self." + self.propertyName, self.propertyName),
           ?3
         )
       end
@@ -135,9 +135,9 @@ final class StructPropertyAccessExpressionAST : SemanticExpressionAST {
             self.propertyName.location,
             theGetter.mKind,
             exprGeneration,
-            @(),
+            .(),
             !getterName: self.propertyName.string,
-            @(),
+            .(),
             theGetter.mHasCompilerArgument
           )
         end
@@ -303,7 +303,7 @@ final class SubcriptReadAccessExpressionForGeneration : SemanticExpressionForGen
       ?let String operand
     )
   //--- subcript arments
-    var subcriptArgumentList : [String] = @()
+    var subcriptArgumentList : [String] = .()
     for actualArg in self.actualExpressionList do
       actualArg.generateExpression (
         !?ioGeneratedCode,

@@ -25,8 +25,8 @@
 //--------------------------------------------------------------------------------------------------
 
 struct LocalVarManager {
-  private var mCurrentManager : CurrentVarManager = @()
-  private var mOverridenManagers : [OverrideKind] = @()
+  private var mCurrentManager : CurrentVarManager = .()
+  private var mOverridenManagers : [OverrideKind] = .()
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -52,7 +52,7 @@ struct LocalVarManager {
       inType,
       inCppName,
       inNameForCheckingFormalParameterUsing,
-       @(),
+       .(),
       .declared (!usedInSubscope: false)
     )
   }
@@ -70,7 +70,7 @@ struct LocalVarManager {
       inType,
       inCppName,
       inNameForCheckingFormalParameterUsing,
-      if inWarnsIfNotMutated then @() else .acceptInitializedStateAsFinalState | .acceptReadStateAsFinalState end,
+      if inWarnsIfNotMutated then .() else .acceptInitializedStateAsFinalState | .acceptReadStateAsFinalState end,
       .initialized
     )
   }
@@ -414,8 +414,8 @@ enum OverrideKind {
 //--------------------------------------------------------------------------------------------------
 
 struct CurrentVarManager {
-  private var mLocalVarMap : ScopeLocalVarMap = @()
-  private var mSubMaps : [ScopeLocalVarMap] = @()
+  private var mLocalVarMap : ScopeLocalVarMap = .()
+  private var mSubMaps : [ScopeLocalVarMap] = .()
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -789,7 +789,7 @@ mutating proc LocalVarValuation.readWriteTransition (let inVarName : LocatedStri
 
 mutating proc CurrentVarManager.openScope () {
   !?self.mSubMaps.insert (self.mLocalVarMap, !at: 0)
-  self.mLocalVarMap = @()
+  self.mLocalVarMap = .()
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -963,7 +963,7 @@ mutating proc CurrentVarManager.combineManagerWith (?otherManager: let inOtherMa
   if self.mSubMaps.count != inOtherManager.mSubMaps.count then
     s += "Scope deepth error, " + self.mSubMaps.count + " != " + inOtherManager.mSubMaps.count
   else
-    var newSubMapList : [ScopeLocalVarMap] = @()
+    var newSubMapList : [ScopeLocalVarMap] = .()
     for aMap in self.mSubMaps, otherSubMap in inOtherManager.mSubMaps do
       var mutableSubMap = aMap
       !?mutableSubMap.combineMapWith (

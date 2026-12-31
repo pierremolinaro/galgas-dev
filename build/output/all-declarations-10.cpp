@@ -524,9 +524,9 @@ void extensionSetter_addCppFile (GGS_XcodeProjectDescriptor & ioObject,
                                  COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outFileRef.drop () ; // Release 'out' argument
   {
-  extensionSetter_getReferenceKey (ioObject, outArgument_outFileRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 96)) ;
+  extensionSetter_getReferenceKey (ioObject, outArgument_outFileRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 78)) ;
   }
-  ioObject.mProperty_mCppFileList.plusPlusAssignOperation (GGS_StringString::init_21__21_ (outArgument_outFileRef, constinArgument_inFileName, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 97)) ;
+  ioObject.mProperty_mCppFileList.plusPlusAssignOperation (GGS_StringString::init_21__21_ (outArgument_outFileRef, constinArgument_inFileName, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 79)) ;
 }
 
 
@@ -541,9 +541,9 @@ void extensionSetter_addCFile (GGS_XcodeProjectDescriptor & ioObject,
                                COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outFileRef.drop () ; // Release 'out' argument
   {
-  extensionSetter_getReferenceKey (ioObject, outArgument_outFileRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 105)) ;
+  extensionSetter_getReferenceKey (ioObject, outArgument_outFileRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 87)) ;
   }
-  ioObject.mProperty_mCFileList.plusPlusAssignOperation (GGS_StringString::init_21__21_ (outArgument_outFileRef, constinArgument_inFileName, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 106)) ;
+  ioObject.mProperty_mCFileList.plusPlusAssignOperation (GGS_StringString::init_21__21_ (outArgument_outFileRef, constinArgument_inFileName, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 88)) ;
 }
 
 
@@ -558,9 +558,9 @@ void extensionSetter_addHeaderFile (GGS_XcodeProjectDescriptor & ioObject,
                                     COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outFileRef.drop () ; // Release 'out' argument
   {
-  extensionSetter_getReferenceKey (ioObject, outArgument_outFileRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 114)) ;
+  extensionSetter_getReferenceKey (ioObject, outArgument_outFileRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 96)) ;
   }
-  ioObject.mProperty_mHeaderFileList.plusPlusAssignOperation (GGS_StringString::init_21__21_ (outArgument_outFileRef, constinArgument_inFileName, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 115)) ;
+  ioObject.mProperty_mHeaderFileList.plusPlusAssignOperation (GGS_StringString::init_21__21_ (outArgument_outFileRef, constinArgument_inFileName, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 97)) ;
 }
 
 
@@ -576,9 +576,9 @@ void extensionSetter_addBuildFile (GGS_XcodeProjectDescriptor & ioObject,
                                    COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outBuildRef.drop () ; // Release 'out' argument
   {
-  extensionSetter_getReferenceKey (ioObject, outArgument_outBuildRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 124)) ;
+  extensionSetter_getReferenceKey (ioObject, outArgument_outBuildRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 106)) ;
   }
-  ioObject.mProperty_mBuildFileList.plusPlusAssignOperation (GGS_BuildFile::init_21__21__21_ (constinArgument_inFileReference, constinArgument_inFileName, outArgument_outBuildRef, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 125)) ;
+  ioObject.mProperty_mBuildFileList.plusPlusAssignOperation (GGS_BuildFile::init_21__21__21_ (constinArgument_inFileReference, constinArgument_inFileName, outArgument_outBuildRef, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 107)) ;
 }
 
 
@@ -599,28 +599,28 @@ void extensionSetter_addToolTarget (GGS_XcodeProjectDescriptor & ioObject,
   outArgument_outTargetRef.drop () ; // Release 'out' argument
   outArgument_outProductFileRef.drop () ; // Release 'out' argument
   {
-  extensionSetter_getReferenceKey (ioObject, outArgument_outProductFileRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 138)) ;
+  extensionSetter_getReferenceKey (ioObject, outArgument_outProductFileRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 120)) ;
   }
-  GGS_String var_buildPhaseRef_5630 ;
+  GGS_String var_buildPhaseRef_4974 ;
   {
-  extensionSetter_getReferenceKey (ioObject, var_buildPhaseRef_5630, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 139)) ;
+  extensionSetter_getReferenceKey (ioObject, var_buildPhaseRef_4974, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 121)) ;
   }
   {
-  extensionSetter_getReferenceKey (ioObject, outArgument_outTargetRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 140)) ;
+  extensionSetter_getReferenceKey (ioObject, outArgument_outTargetRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 122)) ;
   }
-  GGS_String var_buildConfigurationListRef_5727 ;
+  GGS_String var_buildConfigurationListRef_5071 ;
   {
-  extensionSetter_getReferenceKey (ioObject, var_buildConfigurationListRef_5727, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 141)) ;
+  extensionSetter_getReferenceKey (ioObject, var_buildConfigurationListRef_5071, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 123)) ;
   }
-  GGS_String var_buildConfigurationRef_5790 ;
+  GGS_String var_buildConfigurationRef_5134 ;
   {
-  extensionSetter_getReferenceKey (ioObject, var_buildConfigurationRef_5790, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 142)) ;
+  extensionSetter_getReferenceKey (ioObject, var_buildConfigurationRef_5134, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 124)) ;
   }
-  GGS_String var_frameworkBuildRef_5849 ;
+  GGS_String var_frameworkBuildRef_5193 ;
   {
-  extensionSetter_getReferenceKey (ioObject, var_frameworkBuildRef_5849, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 143)) ;
+  extensionSetter_getReferenceKey (ioObject, var_frameworkBuildRef_5193, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 125)) ;
   }
-  ioObject.mProperty_mToolTargetList.plusPlusAssignOperation (GGS_XCodeToolTarget::init_21__21__21__21__21__21__21__21__21__21__21_ (outArgument_outTargetRef, constinArgument_inTargetName, outArgument_outProductFileRef, constinArgument_inProductFileName, constinArgument_inSourceList, var_buildPhaseRef_5630, var_buildConfigurationListRef_5727, constinArgument_inBuildConfigurationSettingList, var_buildConfigurationRef_5790, constinArgument_inToolFrameworksFileRefList, var_frameworkBuildRef_5849, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 144)) ;
+  ioObject.mProperty_mToolTargetList.plusPlusAssignOperation (GGS_XCodeToolTarget::init_21__21__21__21__21__21__21__21__21__21__21_ (outArgument_outTargetRef, constinArgument_inTargetName, outArgument_outProductFileRef, constinArgument_inProductFileName, constinArgument_inSourceList, var_buildPhaseRef_4974, var_buildConfigurationListRef_5071, constinArgument_inBuildConfigurationSettingList, var_buildConfigurationRef_5134, constinArgument_inToolFrameworksFileRefList, var_frameworkBuildRef_5193, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 126)) ;
 }
 
 
@@ -642,53 +642,53 @@ void extensionSetter_addAppTarget (GGS_XcodeProjectDescriptor & ioObject,
                                    COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outProductFileRef.drop () ; // Release 'out' argument
   {
-  extensionSetter_getReferenceKey (ioObject, outArgument_outProductFileRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 170)) ;
+  extensionSetter_getReferenceKey (ioObject, outArgument_outProductFileRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 152)) ;
   }
-  GGS_String var_buildPhaseRef_6916 ;
+  GGS_String var_buildPhaseRef_6260 ;
   {
-  extensionSetter_getReferenceKey (ioObject, var_buildPhaseRef_6916, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 171)) ;
+  extensionSetter_getReferenceKey (ioObject, var_buildPhaseRef_6260, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 153)) ;
   }
-  GGS_String var_targetRef_6967 ;
+  GGS_String var_targetRef_6311 ;
   {
-  extensionSetter_getReferenceKey (ioObject, var_targetRef_6967, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 172)) ;
+  extensionSetter_getReferenceKey (ioObject, var_targetRef_6311, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 154)) ;
   }
-  GGS_String var_buildConfigurationListRef_7014 ;
+  GGS_String var_buildConfigurationListRef_6358 ;
   {
-  extensionSetter_getReferenceKey (ioObject, var_buildConfigurationListRef_7014, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 173)) ;
+  extensionSetter_getReferenceKey (ioObject, var_buildConfigurationListRef_6358, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 155)) ;
   }
-  GGS_String var_buildConfigurationRef_7077 ;
+  GGS_String var_buildConfigurationRef_6421 ;
   {
-  extensionSetter_getReferenceKey (ioObject, var_buildConfigurationRef_7077, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 174)) ;
+  extensionSetter_getReferenceKey (ioObject, var_buildConfigurationRef_6421, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 156)) ;
   }
-  GGS_String var_frameworkBuildRef_7136 ;
+  GGS_String var_frameworkBuildRef_6480 ;
   {
-  extensionSetter_getReferenceKey (ioObject, var_frameworkBuildRef_7136, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 175)) ;
+  extensionSetter_getReferenceKey (ioObject, var_frameworkBuildRef_6480, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 157)) ;
   }
-  GGS_String var_resourceBuildRef_7191 ;
+  GGS_String var_resourceBuildRef_6535 ;
   {
-  extensionSetter_getReferenceKey (ioObject, var_resourceBuildRef_7191, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 176)) ;
+  extensionSetter_getReferenceKey (ioObject, var_resourceBuildRef_6535, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 158)) ;
   }
-  GGS__5B_StringString_5D_ var_dependentTargets_7215 = GGS__5B_StringString_5D_::init (HERE) ;
-  UpEnumerator__5B_String_5D_ enumerator_7270 (constinArgument_inDependentTargetRefList) ;
-  while (enumerator_7270.hasCurrentObject ()) {
-    GGS_String var_dependencyBuildRef_7336 ;
+  GGS__5B_StringString_5D_ var_dependentTargets_6559 = GGS__5B_StringString_5D_::init (HERE) ;
+  UpEnumerator__5B_String_5D_ enumerator_6614 (constinArgument_inDependentTargetRefList) ;
+  while (enumerator_6614.hasCurrentObject ()) {
+    GGS_String var_dependencyBuildRef_6680 ;
     {
-    extensionSetter_getReferenceKey (ioObject, var_dependencyBuildRef_7336, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 179)) ;
+    extensionSetter_getReferenceKey (ioObject, var_dependencyBuildRef_6680, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 161)) ;
     }
-    var_dependentTargets_7215.plusPlusAssignOperation (GGS_StringString::init_21__21_ (var_dependencyBuildRef_7336, enumerator_7270.current (HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 180)) ;
-    enumerator_7270.gotoNextObject () ;
+    var_dependentTargets_6559.plusPlusAssignOperation (GGS_StringString::init_21__21_ (var_dependencyBuildRef_6680, enumerator_6614.current (HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 162)) ;
+    enumerator_6614.gotoNextObject () ;
   }
-  GGS__5B_String_5D_ var_resourceFileBuildRefs_7422 = constinArgument_inResourceFileBuildRefs ;
-  UpEnumerator__5B_StringString_5D_ enumerator_7496 (constinArgument_inProductCopyList) ;
-  while (enumerator_7496.hasCurrentObject ()) {
-    GGS_String var_buildRef_7609 ;
+  GGS__5B_String_5D_ var_resourceFileBuildRefs_6766 = constinArgument_inResourceFileBuildRefs ;
+  UpEnumerator__5B_StringString_5D_ enumerator_6840 (constinArgument_inProductCopyList) ;
+  while (enumerator_6840.hasCurrentObject ()) {
+    GGS_String var_buildRef_6953 ;
     {
-    extensionSetter_addBuildFile (ioObject, enumerator_7496.current (HERE).readProperty_left (), enumerator_7496.current (HERE).readProperty_right (), var_buildRef_7609, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 184)) ;
+    extensionSetter_addBuildFile (ioObject, enumerator_6840.current (HERE).readProperty_left (), enumerator_6840.current (HERE).readProperty_right (), var_buildRef_6953, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 166)) ;
     }
-    var_resourceFileBuildRefs_7422.plusPlusAssignOperation (var_buildRef_7609  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 185)) ;
-    enumerator_7496.gotoNextObject () ;
+    var_resourceFileBuildRefs_6766.plusPlusAssignOperation (var_buildRef_6953  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 167)) ;
+    enumerator_6840.gotoNextObject () ;
   }
-  ioObject.mProperty_mAppTargetList.plusPlusAssignOperation (GGS_XCodeAppTarget::init_21__21__21__21__21__21__21__21__21__21__21__21__21__21_ (var_targetRef_6967, constinArgument_inTargetName, outArgument_outProductFileRef, constinArgument_inProductFileName, constinArgument_inSourceList, var_buildPhaseRef_6916, var_buildConfigurationListRef_7014, constinArgument_inBuildConfigurationSettingList, var_buildConfigurationRef_7077, constinArgument_inFrameworksFileRefList, var_frameworkBuildRef_7136, var_dependentTargets_7215, var_resourceBuildRef_7191, var_resourceFileBuildRefs_7422, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 187)) ;
+  ioObject.mProperty_mAppTargetList.plusPlusAssignOperation (GGS_XCodeAppTarget::init_21__21__21__21__21__21__21__21__21__21__21__21__21__21_ (var_targetRef_6311, constinArgument_inTargetName, outArgument_outProductFileRef, constinArgument_inProductFileName, constinArgument_inSourceList, var_buildPhaseRef_6260, var_buildConfigurationListRef_6358, constinArgument_inBuildConfigurationSettingList, var_buildConfigurationRef_6421, constinArgument_inFrameworksFileRefList, var_frameworkBuildRef_6480, var_dependentTargets_6559, var_resourceBuildRef_6535, var_resourceFileBuildRefs_6766, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 169)) ;
 }
 
 
@@ -710,7 +710,7 @@ void extensionSetter_addGroup (GGS_XcodeProjectDescriptor & ioObject,
     test_0 = GGS_Bool (ComparisonKind::equal, temp_1.readProperty_mDefaultConfigurationRef ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
       {
-      extensionSetter_getReferenceKey (ioObject, ioObject.mProperty_mDefaultConfigurationRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 213)) ;
+      extensionSetter_getReferenceKey (ioObject, ioObject.mProperty_mDefaultConfigurationRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 195)) ;
       }
     }
   }
@@ -720,7 +720,7 @@ void extensionSetter_addGroup (GGS_XcodeProjectDescriptor & ioObject,
     test_2 = GGS_Bool (ComparisonKind::equal, temp_3.readProperty_mProjectBuildConfigurationRef ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
     if (GalgasBool::boolTrue == test_2) {
       {
-      extensionSetter_getReferenceKey (ioObject, ioObject.mProperty_mProjectBuildConfigurationRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 216)) ;
+      extensionSetter_getReferenceKey (ioObject, ioObject.mProperty_mProjectBuildConfigurationRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 198)) ;
       }
     }
   }
@@ -730,14 +730,14 @@ void extensionSetter_addGroup (GGS_XcodeProjectDescriptor & ioObject,
     test_4 = GGS_Bool (ComparisonKind::equal, temp_5.readProperty_mMainGroupReference ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
     if (GalgasBool::boolTrue == test_4) {
       {
-      extensionSetter_getReferenceKey (ioObject, ioObject.mProperty_mMainGroupReference, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 219)) ;
+      extensionSetter_getReferenceKey (ioObject, ioObject.mProperty_mMainGroupReference, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 201)) ;
       }
     }
   }
   {
-  extensionSetter_getReferenceKey (ioObject, outArgument_outGroupRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 221)) ;
+  extensionSetter_getReferenceKey (ioObject, outArgument_outGroupRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 203)) ;
   }
-  ioObject.mProperty_mGroupList.plusPlusAssignOperation (GGS_XCodeGroup::init_21__21__21__21_ (outArgument_outGroupRef, constinArgument_inGroupName, constinArgument_inGroupPath, constinArgument_inChildrenRefs, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 222)) ;
+  ioObject.mProperty_mGroupList.plusPlusAssignOperation (GGS_XCodeGroup::init_21__21__21__21_ (outArgument_outGroupRef, constinArgument_inGroupName, constinArgument_inGroupPath, constinArgument_inChildrenRefs, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 204)) ;
 }
 
 
@@ -764,7 +764,7 @@ void extensionSetter_addGroupWithFiles (GGS_XcodeProjectDescriptor & ioObject,
     test_0 = GGS_Bool (ComparisonKind::equal, temp_1.readProperty_mDefaultConfigurationRef ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
       {
-      extensionSetter_getReferenceKey (ioObject, ioObject.mProperty_mDefaultConfigurationRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 238)) ;
+      extensionSetter_getReferenceKey (ioObject, ioObject.mProperty_mDefaultConfigurationRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 220)) ;
       }
     }
   }
@@ -774,7 +774,7 @@ void extensionSetter_addGroupWithFiles (GGS_XcodeProjectDescriptor & ioObject,
     test_2 = GGS_Bool (ComparisonKind::equal, temp_3.readProperty_mProjectBuildConfigurationRef ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
     if (GalgasBool::boolTrue == test_2) {
       {
-      extensionSetter_getReferenceKey (ioObject, ioObject.mProperty_mProjectBuildConfigurationRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 241)) ;
+      extensionSetter_getReferenceKey (ioObject, ioObject.mProperty_mProjectBuildConfigurationRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 223)) ;
       }
     }
   }
@@ -784,161 +784,161 @@ void extensionSetter_addGroupWithFiles (GGS_XcodeProjectDescriptor & ioObject,
     test_4 = GGS_Bool (ComparisonKind::equal, temp_5.readProperty_mMainGroupReference ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
     if (GalgasBool::boolTrue == test_4) {
       {
-      extensionSetter_getReferenceKey (ioObject, ioObject.mProperty_mMainGroupReference, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 244)) ;
+      extensionSetter_getReferenceKey (ioObject, ioObject.mProperty_mMainGroupReference, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 226)) ;
       }
     }
   }
   {
-  extensionSetter_getReferenceKey (ioObject, outArgument_outGroupRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 246)) ;
+  extensionSetter_getReferenceKey (ioObject, outArgument_outGroupRef, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 228)) ;
   }
-  GGS__5B_String_5D_ var_childrenRefs_9799 = GGS__5B_String_5D_::init (HERE) ;
-  UpEnumerator_StringSet enumerator_9842 (constinArgument_inFileNames) ;
-  while (enumerator_9842.hasCurrentObject ()) {
+  GGS__5B_String_5D_ var_childrenRefs_9143 = GGS__5B_String_5D_::init (HERE) ;
+  UpEnumerator_StringSet enumerator_9186 (constinArgument_inFileNames) ;
+  while (enumerator_9186.hasCurrentObject ()) {
     GalgasBool test_6 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_6) {
-      test_6 = GGS_Bool (ComparisonKind::equal, enumerator_9842.current (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 250)).objectCompare (GGS_String ("c"))).boolEnum () ;
+      test_6 = GGS_Bool (ComparisonKind::equal, enumerator_9186.current (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 232)).objectCompare (GGS_String ("c"))).boolEnum () ;
       if (GalgasBool::boolTrue == test_6) {
-        GGS_String var_cFileRef_9953 ;
+        GGS_String var_cFileRef_9297 ;
         {
-        extensionSetter_addCFile (ioObject, enumerator_9842.current (HERE), var_cFileRef_9953, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 251)) ;
+        extensionSetter_addCFile (ioObject, enumerator_9186.current (HERE), var_cFileRef_9297, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 233)) ;
         }
-        var_childrenRefs_9799.plusPlusAssignOperation (var_cFileRef_9953  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 252)) ;
-        GGS_String var_buildRef_10078 ;
+        var_childrenRefs_9143.plusPlusAssignOperation (var_cFileRef_9297  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 234)) ;
+        GGS_String var_buildRef_9422 ;
         {
-        extensionSetter_addBuildFile (ioObject, var_cFileRef_9953, enumerator_9842.current (HERE), var_buildRef_10078, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 253)) ;
+        extensionSetter_addBuildFile (ioObject, var_cFileRef_9297, enumerator_9186.current (HERE), var_buildRef_9422, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 235)) ;
         }
-        ioArgument_ioCFileBuildRefs.plusPlusAssignOperation (var_buildRef_10078  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 254)) ;
+        ioArgument_ioCFileBuildRefs.plusPlusAssignOperation (var_buildRef_9422  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 236)) ;
       }
     }
     if (GalgasBool::boolFalse == test_6) {
       GalgasBool test_7 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_7) {
-        test_7 = GGS_Bool (ComparisonKind::equal, enumerator_9842.current (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 255)).objectCompare (GGS_String ("cpp"))).boolEnum () ;
+        test_7 = GGS_Bool (ComparisonKind::equal, enumerator_9186.current (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 237)).objectCompare (GGS_String ("cpp"))).boolEnum () ;
         if (GalgasBool::boolTrue == test_7) {
-          GGS_String var_cppFileRef_10227 ;
+          GGS_String var_cppFileRef_9571 ;
           {
-          extensionSetter_addCppFile (ioObject, enumerator_9842.current (HERE), var_cppFileRef_10227, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 256)) ;
+          extensionSetter_addCppFile (ioObject, enumerator_9186.current (HERE), var_cppFileRef_9571, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 238)) ;
           }
-          var_childrenRefs_9799.plusPlusAssignOperation (var_cppFileRef_10227  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 257)) ;
-          GGS_String var_buildRef_10358 ;
+          var_childrenRefs_9143.plusPlusAssignOperation (var_cppFileRef_9571  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 239)) ;
+          GGS_String var_buildRef_9702 ;
           {
-          extensionSetter_addBuildFile (ioObject, var_cppFileRef_10227, enumerator_9842.current (HERE), var_buildRef_10358, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 258)) ;
+          extensionSetter_addBuildFile (ioObject, var_cppFileRef_9571, enumerator_9186.current (HERE), var_buildRef_9702, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 240)) ;
           }
-          ioArgument_ioCppFileBuildRefs.plusPlusAssignOperation (var_buildRef_10358  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 259)) ;
+          ioArgument_ioCppFileBuildRefs.plusPlusAssignOperation (var_buildRef_9702  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 241)) ;
         }
       }
       if (GalgasBool::boolFalse == test_7) {
         GalgasBool test_8 = GalgasBool::boolTrue ;
         if (GalgasBool::boolTrue == test_8) {
-          test_8 = GGS_Bool (ComparisonKind::equal, enumerator_9842.current (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 260)).objectCompare (GGS_String ("h"))).boolEnum () ;
+          test_8 = GGS_Bool (ComparisonKind::equal, enumerator_9186.current (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 242)).objectCompare (GGS_String ("h"))).boolEnum () ;
           if (GalgasBool::boolTrue == test_8) {
-            GGS_String var_headerFileRef_10510 ;
+            GGS_String var_headerFileRef_9854 ;
             {
-            extensionSetter_addHeaderFile (ioObject, enumerator_9842.current (HERE), var_headerFileRef_10510, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 261)) ;
+            extensionSetter_addHeaderFile (ioObject, enumerator_9186.current (HERE), var_headerFileRef_9854, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 243)) ;
             }
-            var_childrenRefs_9799.plusPlusAssignOperation (var_headerFileRef_10510  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 262)) ;
+            var_childrenRefs_9143.plusPlusAssignOperation (var_headerFileRef_9854  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 244)) ;
           }
         }
         if (GalgasBool::boolFalse == test_8) {
           GalgasBool test_9 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_9) {
-            test_9 = GGS_Bool (ComparisonKind::equal, enumerator_9842.current (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 263)).objectCompare (GGS_String ("framework"))).boolEnum () ;
+            test_9 = GGS_Bool (ComparisonKind::equal, enumerator_9186.current (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 245)).objectCompare (GGS_String ("framework"))).boolEnum () ;
             if (GalgasBool::boolTrue == test_9) {
-              GGS_String var_framework_5F_FileRef_10677 ;
+              GGS_String var_framework_5F_FileRef_10021 ;
               {
-              extensionSetter_addFrameworkFile (ioObject, enumerator_9842.current (HERE), var_framework_5F_FileRef_10677, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 264)) ;
+              extensionSetter_addFrameworkFile (ioObject, enumerator_9186.current (HERE), var_framework_5F_FileRef_10021, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 246)) ;
               }
-              GGS_String var_buildRef_10788 ;
+              GGS_String var_buildRef_10132 ;
               {
-              extensionSetter_addBuildFile (ioObject, var_framework_5F_FileRef_10677, enumerator_9842.current (HERE), var_buildRef_10788, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 265)) ;
+              extensionSetter_addBuildFile (ioObject, var_framework_5F_FileRef_10021, enumerator_9186.current (HERE), var_buildRef_10132, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 247)) ;
               }
-              var_childrenRefs_9799.plusPlusAssignOperation (var_framework_5F_FileRef_10677  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 266)) ;
-              ioArgument_ioFrameWorkFileBuildRefs.plusPlusAssignOperation (var_buildRef_10788  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 267)) ;
+              var_childrenRefs_9143.plusPlusAssignOperation (var_framework_5F_FileRef_10021  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 248)) ;
+              ioArgument_ioFrameWorkFileBuildRefs.plusPlusAssignOperation (var_buildRef_10132  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 249)) ;
             }
           }
           if (GalgasBool::boolFalse == test_9) {
             GalgasBool test_10 = GalgasBool::boolTrue ;
             if (GalgasBool::boolTrue == test_10) {
-              test_10 = GGS_Bool (ComparisonKind::equal, enumerator_9842.current (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 268)).objectCompare (GGS_String ("plist"))).boolEnum () ;
+              test_10 = GGS_Bool (ComparisonKind::equal, enumerator_9186.current (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 250)).objectCompare (GGS_String ("plist"))).boolEnum () ;
               if (GalgasBool::boolTrue == test_10) {
-                GGS_String var_resource_5F_FileRef_10994 ;
+                GGS_String var_resource_5F_FileRef_10338 ;
                 {
-                extensionSetter_addInfoPlistFile (ioObject, enumerator_9842.current (HERE), var_resource_5F_FileRef_10994, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 269)) ;
+                extensionSetter_addInfoPlistFile (ioObject, enumerator_9186.current (HERE), var_resource_5F_FileRef_10338, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 251)) ;
                 }
-                var_childrenRefs_9799.plusPlusAssignOperation (var_resource_5F_FileRef_10994  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 270)) ;
+                var_childrenRefs_9143.plusPlusAssignOperation (var_resource_5F_FileRef_10338  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 252)) ;
               }
             }
             if (GalgasBool::boolFalse == test_10) {
               GalgasBool test_11 = GalgasBool::boolTrue ;
               if (GalgasBool::boolTrue == test_11) {
-                test_11 = GGS_Bool (ComparisonKind::equal, enumerator_9842.current (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 271)).objectCompare (GGS_String ("xib"))).boolEnum () ;
+                test_11 = GGS_Bool (ComparisonKind::equal, enumerator_9186.current (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 253)).objectCompare (GGS_String ("xib"))).boolEnum () ;
                 if (GalgasBool::boolTrue == test_11) {
-                  GGS_String var_resource_5F_FileRef_11155 ;
+                  GGS_String var_resource_5F_FileRef_10499 ;
                   {
-                  extensionSetter_addXIBFile (ioObject, enumerator_9842.current (HERE), var_resource_5F_FileRef_11155, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 272)) ;
+                  extensionSetter_addXIBFile (ioObject, enumerator_9186.current (HERE), var_resource_5F_FileRef_10499, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 254)) ;
                   }
-                  var_childrenRefs_9799.plusPlusAssignOperation (var_resource_5F_FileRef_11155  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 273)) ;
-                  GGS_String var_buildRef_11304 ;
+                  var_childrenRefs_9143.plusPlusAssignOperation (var_resource_5F_FileRef_10499  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 255)) ;
+                  GGS_String var_buildRef_10648 ;
                   {
-                  extensionSetter_addBuildFile (ioObject, var_resource_5F_FileRef_11155, enumerator_9842.current (HERE), var_buildRef_11304, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 274)) ;
+                  extensionSetter_addBuildFile (ioObject, var_resource_5F_FileRef_10499, enumerator_9186.current (HERE), var_buildRef_10648, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 256)) ;
                   }
-                  ioArgument_ioResourceFileBuildRefs.plusPlusAssignOperation (var_buildRef_11304  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 275)) ;
+                  ioArgument_ioResourceFileBuildRefs.plusPlusAssignOperation (var_buildRef_10648  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 257)) ;
                 }
               }
               if (GalgasBool::boolFalse == test_11) {
                 GalgasBool test_12 = GalgasBool::boolTrue ;
                 if (GalgasBool::boolTrue == test_12) {
-                  test_12 = GGS_Bool (ComparisonKind::equal, enumerator_9842.current (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 276)).objectCompare (GGS_String ("tiff"))).boolEnum () ;
+                  test_12 = GGS_Bool (ComparisonKind::equal, enumerator_9186.current (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 258)).objectCompare (GGS_String ("tiff"))).boolEnum () ;
                   if (GalgasBool::boolTrue == test_12) {
-                    GGS_String var_resource_5F_FileRef_11463 ;
+                    GGS_String var_resource_5F_FileRef_10807 ;
                     {
-                    extensionSetter_addTIFF_5F_file (ioObject, enumerator_9842.current (HERE), var_resource_5F_FileRef_11463, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 277)) ;
+                    extensionSetter_addTIFF_5F_file (ioObject, enumerator_9186.current (HERE), var_resource_5F_FileRef_10807, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 259)) ;
                     }
-                    var_childrenRefs_9799.plusPlusAssignOperation (var_resource_5F_FileRef_11463  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 278)) ;
-                    GGS_String var_buildRef_11612 ;
+                    var_childrenRefs_9143.plusPlusAssignOperation (var_resource_5F_FileRef_10807  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 260)) ;
+                    GGS_String var_buildRef_10956 ;
                     {
-                    extensionSetter_addBuildFile (ioObject, var_resource_5F_FileRef_11463, enumerator_9842.current (HERE), var_buildRef_11612, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 279)) ;
+                    extensionSetter_addBuildFile (ioObject, var_resource_5F_FileRef_10807, enumerator_9186.current (HERE), var_buildRef_10956, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 261)) ;
                     }
-                    ioArgument_ioResourceFileBuildRefs.plusPlusAssignOperation (var_buildRef_11612  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 280)) ;
+                    ioArgument_ioResourceFileBuildRefs.plusPlusAssignOperation (var_buildRef_10956  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 262)) ;
                   }
                 }
                 if (GalgasBool::boolFalse == test_12) {
                   GalgasBool test_13 = GalgasBool::boolTrue ;
                   if (GalgasBool::boolTrue == test_13) {
-                    test_13 = GGS_Bool (ComparisonKind::equal, enumerator_9842.current (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 281)).objectCompare (GGS_String ("icns"))).boolEnum () ;
+                    test_13 = GGS_Bool (ComparisonKind::equal, enumerator_9186.current (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 263)).objectCompare (GGS_String ("icns"))).boolEnum () ;
                     if (GalgasBool::boolTrue == test_13) {
-                      GGS_String var_resource_5F_FileRef_11771 ;
+                      GGS_String var_resource_5F_FileRef_11115 ;
                       {
-                      extensionSetter_addICNS_5F_file (ioObject, enumerator_9842.current (HERE), var_resource_5F_FileRef_11771, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 282)) ;
+                      extensionSetter_addICNS_5F_file (ioObject, enumerator_9186.current (HERE), var_resource_5F_FileRef_11115, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 264)) ;
                       }
-                      var_childrenRefs_9799.plusPlusAssignOperation (var_resource_5F_FileRef_11771  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 283)) ;
-                      GGS_String var_buildRef_11920 ;
+                      var_childrenRefs_9143.plusPlusAssignOperation (var_resource_5F_FileRef_11115  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 265)) ;
+                      GGS_String var_buildRef_11264 ;
                       {
-                      extensionSetter_addBuildFile (ioObject, var_resource_5F_FileRef_11771, enumerator_9842.current (HERE), var_buildRef_11920, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 284)) ;
+                      extensionSetter_addBuildFile (ioObject, var_resource_5F_FileRef_11115, enumerator_9186.current (HERE), var_buildRef_11264, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 266)) ;
                       }
-                      ioArgument_ioResourceFileBuildRefs.plusPlusAssignOperation (var_buildRef_11920  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 285)) ;
+                      ioArgument_ioResourceFileBuildRefs.plusPlusAssignOperation (var_buildRef_11264  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 267)) ;
                     }
                   }
                   if (GalgasBool::boolFalse == test_13) {
                     GalgasBool test_14 = GalgasBool::boolTrue ;
                     if (GalgasBool::boolTrue == test_14) {
-                      test_14 = GGS_Bool (ComparisonKind::equal, enumerator_9842.current (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 286)).objectCompare (GGS_String ("swift"))).boolEnum () ;
+                      test_14 = GGS_Bool (ComparisonKind::equal, enumerator_9186.current (HERE).getter_pathExtension (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 268)).objectCompare (GGS_String ("swift"))).boolEnum () ;
                       if (GalgasBool::boolTrue == test_14) {
-                        GGS_String var_swiftFileRef_12080 ;
+                        GGS_String var_swiftFileRef_11424 ;
                         {
-                        extensionSetter_addSwiftFile (ioObject, enumerator_9842.current (HERE), var_swiftFileRef_12080, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 287)) ;
+                        extensionSetter_addSwiftFile (ioObject, enumerator_9186.current (HERE), var_swiftFileRef_11424, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 269)) ;
                         }
-                        GGS_String var_buildRef_12181 ;
+                        GGS_String var_buildRef_11525 ;
                         {
-                        extensionSetter_addBuildFile (ioObject, var_swiftFileRef_12080, enumerator_9842.current (HERE), var_buildRef_12181, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 288)) ;
+                        extensionSetter_addBuildFile (ioObject, var_swiftFileRef_11424, enumerator_9186.current (HERE), var_buildRef_11525, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 270)) ;
                         }
-                        var_childrenRefs_9799.plusPlusAssignOperation (var_swiftFileRef_12080  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 289)) ;
-                        ioArgument_ioSwiftFileBuildRefs.plusPlusAssignOperation (var_buildRef_12181  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 290)) ;
+                        var_childrenRefs_9143.plusPlusAssignOperation (var_swiftFileRef_11424  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 271)) ;
+                        ioArgument_ioSwiftFileBuildRefs.plusPlusAssignOperation (var_buildRef_11525  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 272)) ;
                       }
                     }
                     if (GalgasBool::boolFalse == test_14) {
                       GenericArray <FixItDescription> fixItArray15 ;
-                      inCompiler->emitSemanticError (GGS_Location::class_func_nowhere (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 292)), GGS_String ("unhandled extension for file '").add_operation (enumerator_9842.current (HERE), inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 292)).add_operation (GGS_String ("'"), inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 292)), fixItArray15  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 292)) ;
+                      inCompiler->emitSemanticError (GGS_Location::class_func_nowhere (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 274)), GGS_String ("unhandled extension for file '").add_operation (enumerator_9186.current (HERE), inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 274)).add_operation (GGS_String ("'"), inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 274)), fixItArray15  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 274)) ;
                     }
                   }
                 }
@@ -948,9 +948,9 @@ void extensionSetter_addGroupWithFiles (GGS_XcodeProjectDescriptor & ioObject,
         }
       }
     }
-    enumerator_9842.gotoNextObject () ;
+    enumerator_9186.gotoNextObject () ;
   }
-  ioObject.mProperty_mGroupList.plusPlusAssignOperation (GGS_XCodeGroup::init_21__21__21__21_ (outArgument_outGroupRef, constinArgument_inGroupName, constinArgument_inGroupPath, var_childrenRefs_9799, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 295)) ;
+  ioObject.mProperty_mGroupList.plusPlusAssignOperation (GGS_XCodeGroup::init_21__21__21__21_ (outArgument_outGroupRef, constinArgument_inGroupName, constinArgument_inGroupPath, var_childrenRefs_9143, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 277)) ;
 }
 
 
@@ -962,7 +962,7 @@ void extensionSetter_placeGroupAsMainGroup (GGS_XcodeProjectDescriptor & ioObjec
                                             const GGS_String constinArgument_inGroupRef,
                                             Compiler * /* inCompiler */
                                             COMMA_UNUSED_LOCATION_ARGS) {
-  ioObject.mProperty_mMainGroupChildrenRefs.plusPlusAssignOperation (constinArgument_inGroupRef  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 302)) ;
+  ioObject.mProperty_mMainGroupChildrenRefs.plusPlusAssignOperation (constinArgument_inGroupRef  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 284)) ;
 }
 
 
@@ -974,7 +974,7 @@ void extensionSetter_addSettingsToDefaultConfiguration (GGS_XcodeProjectDescript
                                                         const GGS__5B_String_5D_ constinArgument_inSettingList,
                                                         Compiler * inCompiler
                                                         COMMA_UNUSED_LOCATION_ARGS) {
-  ioObject.mProperty_mDefaultConfigurationSettingList.plusAssignOperation(constinArgument_inSettingList, inCompiler  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 309)) ;
+  ioObject.mProperty_mDefaultConfigurationSettingList.plusAssignOperation(constinArgument_inSettingList, inCompiler  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 291)) ;
 }
 
 
@@ -993,13 +993,13 @@ void extensionSetter_getReferenceKey (GGS_XcodeProjectDescriptor & ioObject,
     test_0 = GGS_Bool (ComparisonKind::equal, temp_1.readProperty_mProjectObjectReference ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
       const GGS_XcodeProjectDescriptor temp_2 = ioObject ;
-      ioObject.mProperty_mProjectObjectReference = temp_2.readProperty_mSequenceNumber ().getter_string (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 369)).getter_md_35_ (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 369)).getter_rightSubString (GGS_U_33__32_ (uint32_t (24U)) COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 369)) ;
-      ioObject.mProperty_mSequenceNumber.plusAssignOperation(GGS_U_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 370)) ;
+      ioObject.mProperty_mProjectObjectReference = temp_2.readProperty_mSequenceNumber ().getter_string (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 351)).getter_md_35_ (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 351)).getter_rightSubString (GGS_U_33__32_ (uint32_t (24U)) COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 351)) ;
+      ioObject.mProperty_mSequenceNumber.plusAssignOperation(GGS_U_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 352)) ;
     }
   }
   const GGS_XcodeProjectDescriptor temp_3 = ioObject ;
-  outArgument_outRef = temp_3.readProperty_mSequenceNumber ().getter_string (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 372)).getter_md_35_ (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 372)).getter_rightSubString (GGS_U_33__32_ (uint32_t (24U)) COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 372)) ;
-  ioObject.mProperty_mSequenceNumber.plusAssignOperation(GGS_U_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 373)) ;
+  outArgument_outRef = temp_3.readProperty_mSequenceNumber ().getter_string (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 354)).getter_md_35_ (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 354)).getter_rightSubString (GGS_U_33__32_ (uint32_t (24U)) COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 354)) ;
+  ioObject.mProperty_mSequenceNumber.plusAssignOperation(GGS_U_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 355)) ;
 }
 
 
@@ -1033,23 +1033,23 @@ void extensionMethod_generateAtPath (const GGS_XcodeProjectDescriptor inObject,
   const GGS_XcodeProjectDescriptor temp_18 = inObject ;
   const GGS_XcodeProjectDescriptor temp_19 = inObject ;
   const GGS_XcodeProjectDescriptor temp_20 = inObject ;
-  GGS_String var_contents_16824 = function_xcodeproj (temp_0.readProperty_mProjectObjectReference (), temp_1.readProperty_mMainGroupReference (), temp_2.readProperty_mGroupList (), temp_3.readProperty_mMainGroupChildrenRefs (), temp_4.readProperty_mToolTargetList (), temp_5.readProperty_mAppTargetList (), temp_6.readProperty_mCFileList (), temp_7.readProperty_mCppFileList (), temp_8.readProperty_m_5F_Swift_5F_FileList (), temp_9.readProperty_mFrameworkFileList (), temp_10.readProperty_mHeaderFileList (), temp_11.readProperty_mInfoPlistFileList (), temp_12.readProperty_mTIFF_5F_fileList (), temp_13.readProperty_mICNS_5F_fileList (), temp_14.readProperty_mXIB_5F_fileList (), temp_15.readProperty_mBuildFileList (), temp_16.readProperty_mDefaultConfigurationRef (), temp_17.readProperty_mDefaultConfigurationSettingList (), temp_18.readProperty_mProjectBuildConfigurationRef (), temp_19.readProperty_mApplicationBundleName (), temp_20.readProperty_mProjectName (), inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 411)) ;
-  GGS_String var_projectCoreFile_17504 = constinArgument_inPath.add_operation (GGS_String ("/project.pbxproj"), inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 436)) ;
+  GGS_String var_contents_16168 = function_xcodeproj (temp_0.readProperty_mProjectObjectReference (), temp_1.readProperty_mMainGroupReference (), temp_2.readProperty_mGroupList (), temp_3.readProperty_mMainGroupChildrenRefs (), temp_4.readProperty_mToolTargetList (), temp_5.readProperty_mAppTargetList (), temp_6.readProperty_mCFileList (), temp_7.readProperty_mCppFileList (), temp_8.readProperty_m_5F_Swift_5F_FileList (), temp_9.readProperty_mFrameworkFileList (), temp_10.readProperty_mHeaderFileList (), temp_11.readProperty_mInfoPlistFileList (), temp_12.readProperty_mTIFF_5F_fileList (), temp_13.readProperty_mICNS_5F_fileList (), temp_14.readProperty_mXIB_5F_fileList (), temp_15.readProperty_mBuildFileList (), temp_16.readProperty_mDefaultConfigurationRef (), temp_17.readProperty_mDefaultConfigurationSettingList (), temp_18.readProperty_mProjectBuildConfigurationRef (), temp_19.readProperty_mApplicationBundleName (), temp_20.readProperty_mProjectName (), inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 393)) ;
+  GGS_String var_projectCoreFile_16848 = constinArgument_inPath.add_operation (GGS_String ("/project.pbxproj"), inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 418)) ;
   GalgasBool test_21 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_21) {
-    GGS_Bool test_22 = var_projectCoreFile_17504.getter_fileExists (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 437)).operator_not (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 437)) ;
+    GGS_Bool test_22 = var_projectCoreFile_16848.getter_fileExists (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 419)).operator_not (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 419)) ;
     if (GalgasBool::boolTrue != test_22.boolEnum ()) {
-      test_22 = constinArgument_inCacheFilePath.getter_fileExists (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 437)).operator_not (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 437)) ;
+      test_22 = constinArgument_inCacheFilePath.getter_fileExists (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 419)).operator_not (SOURCE_FILE ("XcodeProjectGeneration.galgas4", 419)) ;
     }
     GGS_Bool test_23 = test_22 ;
     if (GalgasBool::boolTrue != test_23.boolEnum ()) {
-      test_23 = GGS_Bool (ComparisonKind::notEqual, GGS_String::class_func_stringWithContentsOfFile (constinArgument_inCacheFilePath, inCompiler  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 437)).objectCompare (var_contents_16824)) ;
+      test_23 = GGS_Bool (ComparisonKind::notEqual, GGS_String::class_func_stringWithContentsOfFile (constinArgument_inCacheFilePath, inCompiler  COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 419)).objectCompare (var_contents_16168)) ;
     }
     test_21 = test_23.boolEnum () ;
     if (GalgasBool::boolTrue == test_21) {
-      GGS_Bool joker_17761 ; // Joker input parameter
-      var_contents_16824.method_writeToFileWhenDifferentContents (constinArgument_inCacheFilePath, joker_17761, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 438)) ;
-      var_contents_16824.method_makeDirectoryAndWriteToFile (var_projectCoreFile_17504, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 439)) ;
+      GGS_Bool joker_17105 ; // Joker input parameter
+      var_contents_16168.method_writeToFileWhenDifferentContents (constinArgument_inCacheFilePath, joker_17105, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 420)) ;
+      var_contents_16168.method_makeDirectoryAndWriteToFile (var_projectCoreFile_16848, inCompiler COMMA_SOURCE_FILE ("XcodeProjectGeneration.galgas4", 421)) ;
     }
   }
 }
@@ -5214,38 +5214,38 @@ GGS_String GGS_Type_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
 //--------------------------------------------------------------------------------------------------
 
 static const char * gNonTerminalNames_galgas4Grammar [324] = {
-  "<actual_parameter_list_with_parenthesis>",// Index 0
-  "<primary>",// Index 1
-  "<semantic_instruction>",// Index 2
-  "<syntax_instruction>",// Index 3
-  "<issue_fixit>",// Index 4
-  "<semantic_instruction_beginning_with_identifier>",// Index 5
-  "<grammar_instruction_core>",// Index 6
-  "<if_instruction_core>",// Index 7
-  "<for_instruction_element>",// Index 8
-  "<for_instruction_enumerated_object>",// Index 9
-  "<switch_case>",// Index 10
-  "<switch_extracted_values>",// Index 11
-  "<declaration>",// Index 12
-  "<lexical_indexing_declaration>",// Index 13
-  "<lexical_message_declaration>",// Index 14
-  "<lexical_implicit_rule>",// Index 15
-  "<lexical_routine>",// Index 16
-  "<lexical_explicit_rule>",// Index 17
-  "<lexical_instruction>",// Index 18
-  "<lexical_output_effective_argument>",// Index 19
-  "<lexical_expression>",// Index 20
-  "<lexical_term>",// Index 21
-  "<lexical_factor>",// Index 22
-  "<lexical_list_declaration>",// Index 23
-  "<lexical_list_entry>",// Index 24
-  "<lexical_property_declaration>",// Index 25
-  "<terminal_declaration>",// Index 26
-  "<start_symbol>",// Index 27
-  "<semantic_instruction_list>",// Index 28
-  "<syntax_directed_translation_result>",// Index 29
-  "<actual_input_parameter_list>",// Index 30
-  "<formal_parameter_list>",// Index 31
+  "<primary>",// Index 0
+  "<semantic_instruction>",// Index 1
+  "<syntax_instruction>",// Index 2
+  "<issue_fixit>",// Index 3
+  "<semantic_instruction_beginning_with_identifier>",// Index 4
+  "<grammar_instruction_core>",// Index 5
+  "<if_instruction_core>",// Index 6
+  "<for_instruction_element>",// Index 7
+  "<for_instruction_enumerated_object>",// Index 8
+  "<switch_case>",// Index 9
+  "<switch_extracted_values>",// Index 10
+  "<declaration>",// Index 11
+  "<lexical_indexing_declaration>",// Index 12
+  "<lexical_message_declaration>",// Index 13
+  "<lexical_implicit_rule>",// Index 14
+  "<lexical_routine>",// Index 15
+  "<lexical_explicit_rule>",// Index 16
+  "<lexical_instruction>",// Index 17
+  "<lexical_output_effective_argument>",// Index 18
+  "<lexical_expression>",// Index 19
+  "<lexical_term>",// Index 20
+  "<lexical_factor>",// Index 21
+  "<lexical_list_declaration>",// Index 22
+  "<lexical_list_entry>",// Index 23
+  "<lexical_property_declaration>",// Index 24
+  "<terminal_declaration>",// Index 25
+  "<start_symbol>",// Index 26
+  "<semantic_instruction_list>",// Index 27
+  "<syntax_directed_translation_result>",// Index 28
+  "<actual_input_parameter_list>",// Index 29
+  "<formal_parameter_list>",// Index 30
+  "<actual_parameter_list_with_parenthesis>",// Index 31
   "<actual_parameter>",// Index 32
   "<formal_input_parameter_list>",// Index 33
   "<poisoned_var_list>",// Index 34
@@ -6000,7 +6000,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -6035,7 +6035,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -6065,7 +6065,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -6123,7 +6123,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -6527,7 +6527,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_REDUCE (580)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_REDUCE (580)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_REDUCE (580)
@@ -6567,7 +6567,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -6820,7 +6820,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -6958,7 +6958,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -7208,7 +7208,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -7233,7 +7233,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -7379,7 +7379,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -7404,7 +7404,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -7434,7 +7434,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_REDUCE (576)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_REDUCE (576)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_REDUCE (576)
@@ -7683,7 +7683,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -8633,7 +8633,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -8658,7 +8658,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -8683,7 +8683,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -8708,7 +8708,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -8733,7 +8733,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -8759,7 +8759,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_REDUCE (580)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_REDUCE (580)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_REDUCE (580)
@@ -8966,7 +8966,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -9445,7 +9445,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_REDUCE (579)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_REDUCE (579)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_REDUCE (579)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_REDUCE (579)
@@ -9473,7 +9473,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -9504,7 +9504,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_REDUCE (420)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_REDUCE (420)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_REDUCE (420)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_REDUCE (420)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_REDUCE (420)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_REDUCE (420)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_REDUCE (420)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_REDUCE (420)
@@ -9529,7 +9529,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -9554,7 +9554,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -9579,7 +9579,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -9604,7 +9604,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -9629,7 +9629,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -9654,7 +9654,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -9679,7 +9679,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -9704,7 +9704,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -9797,7 +9797,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -10164,7 +10164,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_REDUCE (576)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_REDUCE (576)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_REDUCE (576)
@@ -10730,7 +10730,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -10763,7 +10763,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -10788,7 +10788,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -10813,7 +10813,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -11115,7 +11115,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_REDUCE (575)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_REDUCE (575)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_REDUCE (575)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_REDUCE (575)
@@ -11146,7 +11146,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -11285,7 +11285,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_REDUCE (580)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_REDUCE (580)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_REDUCE (580)
@@ -11420,7 +11420,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -11445,7 +11445,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -11470,7 +11470,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -11495,7 +11495,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -11520,7 +11520,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -11650,7 +11650,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -11675,7 +11675,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -11700,7 +11700,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -11725,7 +11725,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -11750,7 +11750,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -11775,7 +11775,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -11899,7 +11899,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -11924,7 +11924,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -11949,7 +11949,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -11974,7 +11974,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -11999,7 +11999,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -12024,7 +12024,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -12049,7 +12049,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -12074,7 +12074,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -12099,7 +12099,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -12304,7 +12304,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -12329,7 +12329,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -12443,7 +12443,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -12468,7 +12468,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -12493,7 +12493,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -12518,7 +12518,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -12543,7 +12543,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -12654,7 +12654,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_REDUCE (576)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_REDUCE (576)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_REDUCE (576)
@@ -12685,7 +12685,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -13155,7 +13155,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -13180,7 +13180,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -13286,7 +13286,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -13316,7 +13316,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -13343,7 +13343,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -13395,7 +13395,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -13468,7 +13468,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -13528,7 +13528,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -14237,7 +14237,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -14481,7 +14481,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_REDUCE (576)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_REDUCE (576)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_REDUCE (576)
@@ -14532,7 +14532,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_REDUCE (419)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_REDUCE (419)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_REDUCE (419)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_REDUCE (419)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_REDUCE (419)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_REDUCE (419)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_REDUCE (419)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_REDUCE (419)
@@ -14604,7 +14604,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -15049,7 +15049,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_REDUCE (576)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_REDUCE (576)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_REDUCE (576)
@@ -15189,7 +15189,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -15214,7 +15214,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -19040,7 +19040,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_REDUCE (580)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_REDUCE (580)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_REDUCE (580)
@@ -19203,7 +19203,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -20643,7 +20643,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_REDUCE (580)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_REDUCE (580)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_REDUCE (580)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_REDUCE (580)
@@ -20676,7 +20676,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_REDUCE (420)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_REDUCE (420)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_REDUCE (420)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_REDUCE (420)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_REDUCE (420)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_REDUCE (420)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_REDUCE (420)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_REDUCE (420)
@@ -20787,7 +20787,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -21242,7 +21242,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_REDUCE (576)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_REDUCE (576)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_REDUCE (576)
@@ -21272,7 +21272,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_REDUCE (576)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_REDUCE (576)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_REDUCE (576)
@@ -24200,7 +24200,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_REDUCE (576)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_REDUCE (576)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_REDUCE (576)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_REDUCE (576)
@@ -24678,7 +24678,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -24834,7 +24834,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -24933,7 +24933,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -24958,7 +24958,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -25046,7 +25046,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -25138,7 +25138,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -25207,7 +25207,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -25304,7 +25304,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -26188,7 +26188,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -26375,7 +26375,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -26588,7 +26588,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -27322,7 +27322,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -27347,7 +27347,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -27372,7 +27372,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -28566,7 +28566,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -28622,7 +28622,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -28651,7 +28651,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -29282,7 +29282,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -29362,7 +29362,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -29615,7 +29615,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -31332,7 +31332,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -32078,7 +32078,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_not, BOTTOM_UP_SHIFT (150)
 , Lexique_galgasScanner_34_::kToken__26__2D_, BOTTOM_UP_SHIFT (151)
 , Lexique_galgasScanner_34_::kToken_filewrapper, BOTTOM_UP_SHIFT (152)
-, Lexique_galgasScanner_34_::kToken__40__28_, BOTTOM_UP_SHIFT (153)
+, Lexique_galgasScanner_34_::kToken__2E__28_, BOTTOM_UP_SHIFT (153)
 , Lexique_galgasScanner_34_::kToken_true, BOTTOM_UP_SHIFT (154)
 , Lexique_galgasScanner_34_::kToken_false, BOTTOM_UP_SHIFT (155)
 , Lexique_galgasScanner_34_::kToken__2B_, BOTTOM_UP_SHIFT (156)
@@ -35284,8 +35284,8 @@ static const uint32_t gActionTableIndex_galgas4Grammar [1711] = {
 // Successor tables handle non terminal successors ;
 // an entry is (non_terminal_symbol, n) ; successor is state n.
 
-static const int32_t gSuccessorTable_galgas4Grammar_0 [11] = {12, 24,
-  27, 25,
+static const int32_t gSuccessorTable_galgas4Grammar_0 [11] = {11, 24,
+  26, 25,
   139, 26,
   186, 27,
   301, 28, -1} ;
@@ -35300,14 +35300,14 @@ static const int32_t gSuccessorTable_galgas4Grammar_10 [5] = {66, 46,
 
 static const int32_t gSuccessorTable_galgas4Grammar_15 [3] = {66, 56, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_24 [9] = {12, 24,
+static const int32_t gSuccessorTable_galgas4Grammar_24 [9] = {11, 24,
   139, 63,
   186, 27,
   301, 28, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_29 [9] = {2, 81,
-  5, 82,
-  28, 83,
+static const int32_t gSuccessorTable_galgas4Grammar_29 [9] = {1, 81,
+  4, 82,
+  27, 83,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_32 [5] = {65, 87,
@@ -35351,7 +35351,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_61 [3] = {294, 128, -1} ;
 static const int32_t gSuccessorTable_galgas4Grammar_67 [5] = {90, 135,
   121, 136, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_68 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_68 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 162,
@@ -35363,7 +35363,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_68 [19] = {1, 159,
 
 static const int32_t gSuccessorTable_galgas4Grammar_69 [3] = {120, 175, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_70 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_70 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 176,
@@ -35373,8 +35373,8 @@ static const int32_t gSuccessorTable_galgas4Grammar_70 [19] = {1, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_72 [27] = {1, 159,
-  7, 180,
+static const int32_t gSuccessorTable_galgas4Grammar_72 [27] = {0, 159,
+  6, 180,
   48, 181,
   54, 160,
   56, 161,
@@ -35387,14 +35387,14 @@ static const int32_t gSuccessorTable_galgas4Grammar_72 [27] = {1, 159,
   224, 183,
   225, 184, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_73 [9] = {2, 81,
-  5, 82,
-  28, 185,
+static const int32_t gSuccessorTable_galgas4Grammar_73 [9] = {1, 81,
+  4, 82,
+  27, 185,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_74 [3] = {102, 187, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_75 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_75 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 188,
@@ -35414,14 +35414,14 @@ static const int32_t gSuccessorTable_galgas4Grammar_84 [3] = {143, 200, -1} ;
 static const int32_t gSuccessorTable_galgas4Grammar_85 [5] = {65, 201,
   66, 88, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_86 [19] = {13, 209,
-  14, 210,
-  15, 211,
-  16, 212,
-  17, 213,
-  23, 214,
-  25, 215,
-  26, 216,
+static const int32_t gSuccessorTable_galgas4Grammar_86 [19] = {12, 209,
+  13, 210,
+  14, 211,
+  15, 212,
+  16, 213,
+  22, 214,
+  24, 215,
+  25, 216,
   123, 217, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_87 [3] = {293, 219, -1} ;
@@ -35431,7 +35431,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_88 [3] = {290, 222, -1} ;
 static const int32_t gSuccessorTable_galgas4Grammar_90 [5] = {66, 223,
   273, 224, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_91 [3] = {31, 226, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_91 [3] = {30, 226, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_92 [7] = {35, 230,
   36, 231,
@@ -35474,10 +35474,10 @@ static const int32_t gSuccessorTable_galgas4Grammar_131 [3] = {302, 273, -1} ;
 static const int32_t gSuccessorTable_galgas4Grammar_134 [5] = {53, 278,
   239, 279, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_135 [5] = {0, 289,
+static const int32_t gSuccessorTable_galgas4Grammar_135 [5] = {31, 289,
   91, 290, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_137 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_137 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 293,
@@ -35489,7 +35489,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_137 [19] = {1, 159,
 
 static const int32_t gSuccessorTable_galgas4Grammar_138 [3] = {49, 295, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_141 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_141 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 297,
@@ -35499,7 +35499,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_141 [19] = {1, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_143 [23] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_143 [23] = {0, 159,
   54, 160,
   56, 161,
   57, 298,
@@ -35513,21 +35513,21 @@ static const int32_t gSuccessorTable_galgas4Grammar_143 [23] = {1, 159,
 
 static const int32_t gSuccessorTable_galgas4Grammar_144 [3] = {240, 302, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_146 [7] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_146 [7] = {0, 159,
   54, 303,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_147 [7] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_147 [7] = {0, 159,
   54, 304,
   66, 167, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_148 [3] = {40, 312, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_150 [7] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_150 [7] = {0, 159,
   54, 313,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_151 [7] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_151 [7] = {0, 159,
   54, 314,
   66, 167, -1} ;
 
@@ -35535,7 +35535,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_153 [7] = {52, 317,
   235, 318,
   237, 319, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_156 [7] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_156 [7] = {0, 159,
   54, 320,
   66, 167, -1} ;
 
@@ -35556,9 +35556,9 @@ static const int32_t gSuccessorTable_galgas4Grammar_166 [3] = {249, 358, -1} ;
 static const int32_t gSuccessorTable_galgas4Grammar_167 [5] = {51, 362,
   241, 363, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_168 [3] = {5, 365, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_168 [3] = {4, 365, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_169 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_169 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 366,
@@ -35568,7 +35568,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_169 [19] = {1, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_170 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_170 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 367,
@@ -35578,7 +35578,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_170 [19] = {1, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_171 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_171 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 368,
@@ -35588,7 +35588,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_171 [19] = {1, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_172 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_172 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 369,
@@ -35598,7 +35598,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_172 [19] = {1, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_173 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_173 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 370,
@@ -35617,15 +35617,15 @@ static const int32_t gSuccessorTable_galgas4Grammar_178 [3] = {226, 378, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_183 [3] = {223, 383, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_187 [5] = {9, 389,
+static const int32_t gSuccessorTable_galgas4Grammar_187 [5] = {8, 389,
   99, 390, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_192 [3] = {118, 397, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_197 [5] = {2, 401,
-  5, 82, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_197 [5] = {1, 401,
+  4, 82, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_199 [25] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_199 [25] = {0, 159,
   48, 402,
   54, 160,
   56, 161,
@@ -35638,88 +35638,88 @@ static const int32_t gSuccessorTable_galgas4Grammar_199 [25] = {1, 159,
   224, 183,
   225, 184, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_206 [7] = {20, 413,
-  21, 414,
-  22, 415, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_206 [7] = {19, 413,
+  20, 414,
+  21, 415, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_209 [19] = {13, 209,
-  14, 210,
-  15, 211,
-  16, 212,
-  17, 213,
-  23, 214,
-  25, 215,
-  26, 216,
+static const int32_t gSuccessorTable_galgas4Grammar_209 [19] = {12, 209,
+  13, 210,
+  14, 211,
+  15, 212,
+  16, 213,
+  22, 214,
+  24, 215,
+  25, 216,
   123, 418, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_210 [19] = {13, 209,
-  14, 210,
-  15, 211,
-  16, 212,
-  17, 213,
-  23, 214,
-  25, 215,
-  26, 216,
+static const int32_t gSuccessorTable_galgas4Grammar_210 [19] = {12, 209,
+  13, 210,
+  14, 211,
+  15, 212,
+  16, 213,
+  22, 214,
+  24, 215,
+  25, 216,
   123, 419, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_211 [19] = {13, 209,
-  14, 210,
-  15, 211,
-  16, 212,
-  17, 213,
-  23, 214,
-  25, 215,
-  26, 216,
+static const int32_t gSuccessorTable_galgas4Grammar_211 [19] = {12, 209,
+  13, 210,
+  14, 211,
+  15, 212,
+  16, 213,
+  22, 214,
+  24, 215,
+  25, 216,
   123, 420, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_212 [19] = {13, 209,
-  14, 210,
-  15, 211,
-  16, 212,
-  17, 213,
-  23, 214,
-  25, 215,
-  26, 216,
+static const int32_t gSuccessorTable_galgas4Grammar_212 [19] = {12, 209,
+  13, 210,
+  14, 211,
+  15, 212,
+  16, 213,
+  22, 214,
+  24, 215,
+  25, 216,
   123, 421, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_213 [19] = {13, 209,
-  14, 210,
-  15, 211,
-  16, 212,
-  17, 213,
-  23, 214,
-  25, 215,
-  26, 216,
+static const int32_t gSuccessorTable_galgas4Grammar_213 [19] = {12, 209,
+  13, 210,
+  14, 211,
+  15, 212,
+  16, 213,
+  22, 214,
+  24, 215,
+  25, 216,
   123, 422, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_214 [19] = {13, 209,
-  14, 210,
-  15, 211,
-  16, 212,
-  17, 213,
-  23, 214,
-  25, 215,
-  26, 216,
+static const int32_t gSuccessorTable_galgas4Grammar_214 [19] = {12, 209,
+  13, 210,
+  14, 211,
+  15, 212,
+  16, 213,
+  22, 214,
+  24, 215,
+  25, 216,
   123, 423, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_215 [19] = {13, 209,
-  14, 210,
-  15, 211,
-  16, 212,
-  17, 213,
-  23, 214,
-  25, 215,
-  26, 216,
+static const int32_t gSuccessorTable_galgas4Grammar_215 [19] = {12, 209,
+  13, 210,
+  14, 211,
+  15, 212,
+  16, 213,
+  22, 214,
+  24, 215,
+  25, 216,
   123, 424, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_216 [19] = {13, 209,
-  14, 210,
-  15, 211,
-  16, 212,
-  17, 213,
-  23, 214,
-  25, 215,
-  26, 216,
+static const int32_t gSuccessorTable_galgas4Grammar_216 [19] = {12, 209,
+  13, 210,
+  14, 211,
+  15, 212,
+  16, 213,
+  22, 214,
+  24, 215,
+  25, 216,
   123, 425, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_218 [5] = {65, 427,
@@ -35753,7 +35753,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_236 [3] = {306, 458, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_238 [3] = {307, 461, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_241 [3] = {31, 463, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_241 [3] = {30, 463, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_243 [3] = {33, 464, -1} ;
 
@@ -35766,7 +35766,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_248 [5] = {66, 472,
 static const int32_t gSuccessorTable_galgas4Grammar_249 [5] = {66, 474,
   255, 475, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_254 [3] = {31, 479, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_254 [3] = {30, 479, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_256 [3] = {33, 480, -1} ;
 
@@ -35792,11 +35792,11 @@ static const int32_t gSuccessorTable_galgas4Grammar_271 [3] = {187, 510, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_273 [3] = {303, 513, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_274 [3] = {0, 514, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_274 [3] = {31, 514, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_276 [3] = {90, 517, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_279 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_279 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 519,
@@ -35812,7 +35812,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_280 [11] = {32, 525,
   162, 528,
   165, 529, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_281 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_281 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 530,
@@ -35822,7 +35822,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_281 [19] = {1, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_282 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_282 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 531,
@@ -35832,7 +35832,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_282 [19] = {1, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_283 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_283 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 532,
@@ -35842,7 +35842,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_283 [19] = {1, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_284 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_284 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 533,
@@ -35852,7 +35852,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_284 [19] = {1, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_285 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_285 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 534,
@@ -35862,7 +35862,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_285 [19] = {1, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_286 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_286 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 535,
@@ -35872,7 +35872,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_286 [19] = {1, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_287 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_287 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 536,
@@ -35882,7 +35882,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_287 [19] = {1, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_288 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_288 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 537,
@@ -35892,7 +35892,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_288 [19] = {1, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_291 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_291 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 538,
@@ -35916,7 +35916,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_299 [7] = {51, 362,
 
 static const int32_t gSuccessorTable_galgas4Grammar_301 [3] = {240, 548, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_305 [27] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_305 [27] = {0, 159,
   45, 549,
   48, 550,
   54, 160,
@@ -35932,7 +35932,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_305 [27] = {1, 159,
 
 static const int32_t gSuccessorTable_galgas4Grammar_306 [3] = {193, 552, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_307 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_307 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 553,
@@ -35942,7 +35942,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_307 [19] = {1, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_308 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_308 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 554,
@@ -35952,7 +35952,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_308 [19] = {1, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_309 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_309 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 555,
@@ -35966,7 +35966,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_312 [7] = {40, 557,
   44, 558,
   210, 559, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_319 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_319 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 562,
@@ -35979,57 +35979,57 @@ static const int32_t gSuccessorTable_galgas4Grammar_319 [19] = {1, 159,
 static const int32_t gSuccessorTable_galgas4Grammar_322 [5] = {53, 564,
   239, 279, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_324 [7] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_324 [7] = {0, 159,
   54, 565,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_325 [7] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_325 [7] = {0, 159,
   54, 566,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_326 [7] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_326 [7] = {0, 159,
   54, 567,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_327 [7] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_327 [7] = {0, 159,
   54, 568,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_328 [7] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_328 [7] = {0, 159,
   54, 569,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_330 [9] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_330 [9] = {0, 159,
   54, 160,
   56, 570,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_331 [9] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_331 [9] = {0, 159,
   54, 160,
   56, 571,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_332 [9] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_332 [9] = {0, 159,
   54, 160,
   56, 572,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_333 [9] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_333 [9] = {0, 159,
   54, 160,
   56, 573,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_334 [9] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_334 [9] = {0, 159,
   54, 160,
   56, 574,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_335 [9] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_335 [9] = {0, 159,
   54, 160,
   56, 575,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_337 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_337 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 576,
@@ -36039,49 +36039,49 @@ static const int32_t gSuccessorTable_galgas4Grammar_337 [19] = {1, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_338 [11] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_338 [11] = {0, 159,
   54, 160,
   56, 161,
   58, 577,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_339 [11] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_339 [11] = {0, 159,
   54, 160,
   56, 161,
   58, 578,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_340 [11] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_340 [11] = {0, 159,
   54, 160,
   56, 161,
   58, 579,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_341 [11] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_341 [11] = {0, 159,
   54, 160,
   56, 161,
   58, 580,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_342 [11] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_342 [11] = {0, 159,
   54, 160,
   56, 161,
   58, 581,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_343 [11] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_343 [11] = {0, 159,
   54, 160,
   56, 161,
   58, 582,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_344 [11] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_344 [11] = {0, 159,
   54, 160,
   56, 161,
   58, 583,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_345 [11] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_345 [11] = {0, 159,
   54, 160,
   56, 161,
   58, 584,
@@ -36089,21 +36089,21 @@ static const int32_t gSuccessorTable_galgas4Grammar_345 [11] = {1, 159,
 
 static const int32_t gSuccessorTable_galgas4Grammar_348 [3] = {247, 588, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_350 [13] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_350 [13] = {0, 159,
   54, 160,
   56, 161,
   58, 163,
   60, 589,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_351 [13] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_351 [13] = {0, 159,
   54, 160,
   56, 161,
   58, 163,
   60, 590,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_353 [15] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_353 [15] = {0, 159,
   54, 160,
   56, 161,
   58, 163,
@@ -36111,7 +36111,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_353 [15] = {1, 159,
   61, 591,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_354 [15] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_354 [15] = {0, 159,
   54, 160,
   56, 161,
   58, 163,
@@ -36119,7 +36119,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_354 [15] = {1, 159,
   61, 592,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_355 [15] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_355 [15] = {0, 159,
   54, 160,
   56, 161,
   58, 163,
@@ -36127,7 +36127,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_355 [15] = {1, 159,
   61, 593,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_356 [15] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_356 [15] = {0, 159,
   54, 160,
   56, 161,
   58, 163,
@@ -36135,7 +36135,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_356 [15] = {1, 159,
   61, 594,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_357 [15] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_357 [15] = {0, 159,
   54, 160,
   56, 161,
   58, 163,
@@ -36151,7 +36151,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_360 [7] = {55, 598,
   66, 599,
   242, 600, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_361 [21] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_361 [21] = {0, 159,
   54, 160,
   56, 161,
   57, 601,
@@ -36165,7 +36165,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_361 [21] = {1, 159,
 static const int32_t gSuccessorTable_galgas4Grammar_364 [5] = {90, 135,
   122, 605, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_372 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_372 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 607,
@@ -36175,7 +36175,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_372 [19] = {1, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_373 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_373 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 608,
@@ -36185,14 +36185,14 @@ static const int32_t gSuccessorTable_galgas4Grammar_373 [19] = {1, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_375 [3] = {0, 610, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_375 [3] = {31, 610, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_381 [9] = {2, 81,
-  5, 82,
-  28, 611,
+static const int32_t gSuccessorTable_galgas4Grammar_381 [9] = {1, 81,
+  4, 82,
+  27, 611,
   140, 84, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_382 [23] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_382 [23] = {0, 159,
   54, 160,
   56, 161,
   57, 182,
@@ -36204,7 +36204,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_382 [23] = {1, 159,
   224, 612,
   225, 184, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_384 [17] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_384 [17] = {0, 159,
   54, 160,
   56, 161,
   58, 163,
@@ -36213,7 +36213,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_384 [17] = {1, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_385 [25] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_385 [25] = {0, 159,
   48, 614,
   54, 160,
   56, 161,
@@ -36226,19 +36226,19 @@ static const int32_t gSuccessorTable_galgas4Grammar_385 [25] = {1, 159,
   224, 183,
   225, 184, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_386 [5] = {8, 617,
+static const int32_t gSuccessorTable_galgas4Grammar_386 [5] = {7, 617,
   96, 618, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_387 [3] = {100, 620, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_389 [3] = {101, 622, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_391 [3] = {10, 625, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_391 [3] = {9, 625, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_392 [5] = {65, 626,
   66, 88, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_393 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_393 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 627,
@@ -36248,13 +36248,13 @@ static const int32_t gSuccessorTable_galgas4Grammar_393 [19] = {1, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_395 [5] = {0, 629,
+static const int32_t gSuccessorTable_galgas4Grammar_395 [5] = {31, 629,
   115, 630, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_398 [5] = {65, 632,
   66, 88, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_399 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_399 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 633,
@@ -36264,12 +36264,12 @@ static const int32_t gSuccessorTable_galgas4Grammar_399 [19] = {1, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_400 [3] = {0, 634, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_400 [3] = {31, 634, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_401 [5] = {141, 635,
   142, 197, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_403 [21] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_403 [21] = {0, 159,
   54, 160,
   56, 161,
   57, 638,
@@ -36295,13 +36295,13 @@ static const int32_t gSuccessorTable_galgas4Grammar_430 [3] = {291, 659, -1} ;
 static const int32_t gSuccessorTable_galgas4Grammar_433 [5] = {66, 223,
   273, 660, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_434 [3] = {31, 661, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_434 [3] = {30, 661, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_439 [3] = {155, 664, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_444 [9] = {2, 81,
-  5, 82,
-  28, 667,
+static const int32_t gSuccessorTable_galgas4Grammar_444 [9] = {1, 81,
+  4, 82,
+  27, 667,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_454 [7] = {81, 454,
@@ -36338,7 +36338,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_476 [5] = {66, 703,
 static const int32_t gSuccessorTable_galgas4Grammar_477 [5] = {66, 705,
   267, 706, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_478 [21] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_478 [21] = {0, 159,
   54, 160,
   56, 161,
   57, 708,
@@ -36413,7 +36413,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_527 [7] = {65, 778,
 
 static const int32_t gSuccessorTable_galgas4Grammar_528 [3] = {163, 783, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_529 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_529 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 784,
@@ -36427,7 +36427,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_540 [7] = {52, 785,
   235, 318,
   237, 319, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_543 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_543 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 787,
@@ -36437,7 +36437,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_543 [19] = {1, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_544 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_544 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 788,
@@ -36533,10 +36533,10 @@ static const int32_t gSuccessorTable_galgas4Grammar_601 [3] = {234, 845, -1} ;
 static const int32_t gSuccessorTable_galgas4Grammar_604 [5] = {53, 848,
   239, 279, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_608 [5] = {4, 851,
+static const int32_t gSuccessorTable_galgas4Grammar_608 [5] = {3, 851,
   85, 852, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_610 [3] = {6, 855, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_610 [3] = {5, 855, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_611 [3] = {95, 858, -1} ;
 
@@ -36555,7 +36555,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_621 [3] = {102, 868, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_622 [3] = {103, 870, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_623 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_623 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 871,
@@ -36573,26 +36573,26 @@ static const int32_t gSuccessorTable_galgas4Grammar_631 [3] = {118, 878, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_632 [3] = {119, 880, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_636 [9] = {2, 81,
-  5, 82,
-  28, 881,
+static const int32_t gSuccessorTable_galgas4Grammar_636 [9] = {1, 81,
+  4, 82,
+  27, 881,
   140, 84, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_637 [9] = {2, 81,
-  5, 82,
-  28, 882,
+static const int32_t gSuccessorTable_galgas4Grammar_637 [9] = {1, 81,
+  4, 82,
+  27, 882,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_642 [3] = {138, 887, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_650 [5] = {18, 901,
+static const int32_t gSuccessorTable_galgas4Grammar_650 [5] = {17, 901,
   125, 902, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_651 [3] = {22, 903, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_651 [3] = {21, 903, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_655 [3] = {133, 907, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_656 [5] = {18, 908,
+static const int32_t gSuccessorTable_galgas4Grammar_656 [5] = {17, 908,
   124, 909, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_658 [5] = {65, 910,
@@ -36604,7 +36604,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_672 [7] = {81, 919,
   83, 920,
   315, 921, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_673 [5] = {31, 922,
+static const int32_t gSuccessorTable_galgas4Grammar_673 [5] = {30, 922,
   82, 923, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_686 [11] = {77, 686,
@@ -36641,21 +36641,21 @@ static const int32_t gSuccessorTable_galgas4Grammar_697 [7] = {65, 939,
 static const int32_t gSuccessorTable_galgas4Grammar_699 [5] = {66, 472,
   266, 942, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_700 [3] = {31, 943, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_700 [3] = {30, 943, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_701 [5] = {66, 474,
   255, 944, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_702 [3] = {33, 945, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_707 [9] = {2, 81,
-  5, 82,
-  28, 950,
+static const int32_t gSuccessorTable_galgas4Grammar_707 [9] = {1, 81,
+  4, 82,
+  27, 950,
   140, 84, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_710 [9] = {2, 81,
-  5, 82,
-  28, 951,
+static const int32_t gSuccessorTable_galgas4Grammar_710 [9] = {1, 81,
+  4, 82,
+  27, 951,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_711 [5] = {65, 952,
@@ -36664,9 +36664,9 @@ static const int32_t gSuccessorTable_galgas4Grammar_711 [5] = {65, 952,
 static const int32_t gSuccessorTable_galgas4Grammar_712 [5] = {66, 481,
   260, 953, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_713 [3] = {31, 954, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_713 [3] = {30, 954, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_715 [3] = {31, 956, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_715 [3] = {30, 956, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_738 [3] = {285, 971, -1} ;
 
@@ -36806,7 +36806,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_777 [7] = {65, 1010,
 
 static const int32_t gSuccessorTable_galgas4Grammar_780 [3] = {164, 1014, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_782 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_782 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 1015,
@@ -36851,7 +36851,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_806 [3] = {250, 1036, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_807 [3] = {250, 1037, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_820 [5] = {4, 1039,
+static const int32_t gSuccessorTable_galgas4Grammar_820 [5] = {3, 1039,
   85, 852, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_838 [7] = {52, 1040,
@@ -36862,7 +36862,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_841 [7] = {55, 1042,
   66, 599,
   244, 1043, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_844 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_844 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 1044,
@@ -36874,7 +36874,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_844 [19] = {1, 159,
 
 static const int32_t gSuccessorTable_galgas4Grammar_847 [3] = {90, 517, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_849 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_849 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 1046,
@@ -36886,7 +36886,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_849 [19] = {1, 159,
 
 static const int32_t gSuccessorTable_galgas4Grammar_850 [3] = {87, 1051, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_853 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_853 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 1052,
@@ -36896,7 +36896,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_853 [19] = {1, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_854 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_854 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 1053,
@@ -36906,13 +36906,13 @@ static const int32_t gSuccessorTable_galgas4Grammar_854 [19] = {1, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_856 [9] = {2, 81,
-  5, 82,
-  28, 1054,
+static const int32_t gSuccessorTable_galgas4Grammar_856 [9] = {1, 81,
+  4, 82,
+  27, 1054,
   140, 84, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_857 [27] = {1, 159,
-  7, 1055,
+static const int32_t gSuccessorTable_galgas4Grammar_857 [27] = {0, 159,
+  6, 1055,
   48, 181,
   54, 160,
   56, 161,
@@ -36925,21 +36925,21 @@ static const int32_t gSuccessorTable_galgas4Grammar_857 [27] = {1, 159,
   224, 183,
   225, 184, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_862 [9] = {2, 81,
-  5, 82,
-  28, 1057,
+static const int32_t gSuccessorTable_galgas4Grammar_862 [9] = {1, 81,
+  4, 82,
+  27, 1057,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_863 [5] = {65, 1058,
   66, 88, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_865 [5] = {8, 1059,
+static const int32_t gSuccessorTable_galgas4Grammar_865 [5] = {7, 1059,
   96, 618, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_868 [5] = {9, 1061,
+static const int32_t gSuccessorTable_galgas4Grammar_868 [5] = {8, 1061,
   99, 390, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_869 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_869 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 1062,
@@ -36951,15 +36951,15 @@ static const int32_t gSuccessorTable_galgas4Grammar_869 [19] = {1, 159,
 
 static const int32_t gSuccessorTable_galgas4Grammar_870 [3] = {104, 1064, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_873 [5] = {11, 1067,
+static const int32_t gSuccessorTable_galgas4Grammar_873 [5] = {10, 1067,
   110, 1068, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_874 [9] = {2, 81,
-  5, 82,
-  28, 1069,
+static const int32_t gSuccessorTable_galgas4Grammar_874 [9] = {1, 81,
+  4, 82,
+  27, 1069,
   140, 84, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_875 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_875 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 1070,
@@ -36971,7 +36971,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_875 [19] = {1, 159,
 
 static const int32_t gSuccessorTable_galgas4Grammar_877 [3] = {116, 1072, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_879 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_879 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 1073,
@@ -36991,10 +36991,10 @@ static const int32_t gSuccessorTable_galgas4Grammar_891 [3] = {129, 1082, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_893 [3] = {46, 1086, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_898 [5] = {18, 1091,
+static const int32_t gSuccessorTable_galgas4Grammar_898 [5] = {17, 1091,
   220, 1092, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_901 [5] = {18, 901,
+static const int32_t gSuccessorTable_galgas4Grammar_901 [5] = {17, 901,
   125, 1095, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_903 [3] = {128, 1097, -1} ;
@@ -37003,16 +37003,16 @@ static const int32_t gSuccessorTable_galgas4Grammar_904 [3] = {132, 1098, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_905 [3] = {132, 1099, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_908 [5] = {18, 908,
+static const int32_t gSuccessorTable_galgas4Grammar_908 [5] = {17, 908,
   124, 1102, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_910 [3] = {291, 1104, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_911 [3] = {290, 1105, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_912 [9] = {2, 81,
-  5, 82,
-  28, 1106,
+static const int32_t gSuccessorTable_galgas4Grammar_912 [9] = {1, 81,
+  4, 82,
+  27, 1106,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_913 [5] = {65, 1107,
@@ -37043,31 +37043,31 @@ static const int32_t gSuccessorTable_galgas4Grammar_927 [9] = {65, 1124,
   308, 1125,
   310, 1126, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_928 [3] = {31, 1127, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_928 [3] = {30, 1127, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_937 [5] = {65, 1130,
   66, 88, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_940 [3] = {167, 1134, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_941 [9] = {2, 81,
-  5, 82,
-  28, 1135,
+static const int32_t gSuccessorTable_galgas4Grammar_941 [9] = {1, 81,
+  4, 82,
+  27, 1135,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_946 [5] = {66, 703,
   258, 1138, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_947 [3] = {31, 1139, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_947 [3] = {30, 1139, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_948 [5] = {66, 705,
   267, 1140, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_949 [3] = {33, 1141, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_955 [9] = {2, 81,
-  5, 82,
-  28, 1146,
+static const int32_t gSuccessorTable_galgas4Grammar_955 [9] = {1, 81,
+  4, 82,
+  27, 1146,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_957 [5] = {66, 716,
@@ -37075,18 +37075,18 @@ static const int32_t gSuccessorTable_galgas4Grammar_957 [5] = {66, 716,
 
 static const int32_t gSuccessorTable_galgas4Grammar_958 [3] = {33, 1149, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_959 [3] = {31, 1150, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_959 [3] = {30, 1150, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_960 [3] = {33, 1151, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_961 [5] = {66, 1152,
   259, 1153, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_963 [3] = {31, 1155, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_963 [3] = {30, 1155, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_964 [3] = {33, 1156, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_965 [3] = {31, 1157, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_965 [3] = {30, 1157, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_970 [5] = {65, 1162,
   66, 88, -1} ;
@@ -37108,7 +37108,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_998 [11] = {62, 997,
   274, 498,
   304, 1176, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1001 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_1001 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 1178,
@@ -37122,7 +37122,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_1002 [3] = {157, 1179, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1012 [3] = {34, 1184, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1017 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_1017 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 1186,
@@ -37148,7 +37148,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_1025 [3] = {194, 1197, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1029 [3] = {205, 1200, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1034 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_1034 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 1203,
@@ -37165,7 +37165,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_1041 [5] = {50, 1208,
 
 static const int32_t gSuccessorTable_galgas4Grammar_1044 [3] = {234, 1209, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1048 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_1048 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 1210,
@@ -37175,7 +37175,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_1048 [19] = {1, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1049 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_1049 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 1211,
@@ -37185,7 +37185,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_1049 [19] = {1, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1050 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_1050 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 1212,
@@ -37207,9 +37207,9 @@ static const int32_t gSuccessorTable_galgas4Grammar_1059 [3] = {98, 1222, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1061 [3] = {101, 1224, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1063 [9] = {2, 81,
-  5, 82,
-  28, 1225,
+static const int32_t gSuccessorTable_galgas4Grammar_1063 [9] = {1, 81,
+  4, 82,
+  27, 1225,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1065 [3] = {109, 1227, -1} ;
@@ -37218,22 +37218,22 @@ static const int32_t gSuccessorTable_galgas4Grammar_1066 [3] = {112, 1231, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1069 [3] = {108, 1233, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1072 [3] = {0, 1235, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1072 [3] = {31, 1235, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1074 [9] = {2, 81,
-  5, 82,
-  28, 1236,
+static const int32_t gSuccessorTable_galgas4Grammar_1074 [9] = {1, 81,
+  4, 82,
+  27, 1236,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1078 [3] = {138, 1237, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1083 [3] = {214, 1243, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1090 [7] = {20, 1245,
-  21, 414,
-  22, 415, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1090 [7] = {19, 1245,
+  20, 414,
+  21, 415, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1091 [5] = {18, 1091,
+static const int32_t gSuccessorTable_galgas4Grammar_1091 [5] = {17, 1091,
   220, 1246, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1092 [3] = {47, 1248, -1} ;
@@ -37246,9 +37246,9 @@ static const int32_t gSuccessorTable_galgas4Grammar_1109 [7] = {35, 230,
 
 static const int32_t gSuccessorTable_galgas4Grammar_1111 [3] = {174, 1258, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1117 [13] = {2, 1266,
-  3, 1267,
-  5, 82,
+static const int32_t gSuccessorTable_galgas4Grammar_1117 [13] = {1, 1266,
+  2, 1267,
+  4, 82,
   84, 1268,
   319, 1269,
   321, 1270, -1} ;
@@ -37263,34 +37263,34 @@ static const int32_t gSuccessorTable_galgas4Grammar_1128 [9] = {65, 1278,
   311, 1279,
   313, 1280, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1129 [3] = {31, 1281, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1129 [3] = {30, 1281, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1131 [5] = {65, 1283,
   66, 88, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1133 [3] = {168, 1284, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1136 [9] = {2, 81,
-  5, 82,
-  28, 1286,
+static const int32_t gSuccessorTable_galgas4Grammar_1136 [9] = {1, 81,
+  4, 82,
+  27, 1286,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1137 [5] = {65, 1287,
   66, 88, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1144 [9] = {2, 81,
-  5, 82,
-  28, 1289,
+static const int32_t gSuccessorTable_galgas4Grammar_1144 [9] = {1, 81,
+  4, 82,
+  27, 1289,
   140, 84, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1145 [9] = {2, 81,
-  5, 82,
-  28, 1290,
+static const int32_t gSuccessorTable_galgas4Grammar_1145 [9] = {1, 81,
+  4, 82,
+  27, 1290,
   140, 84, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1147 [9] = {2, 81,
-  5, 82,
-  28, 1292,
+static const int32_t gSuccessorTable_galgas4Grammar_1147 [9] = {1, 81,
+  4, 82,
+  27, 1292,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1154 [3] = {33, 1298, -1} ;
@@ -37320,7 +37320,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_1187 [7] = {40, 557,
   44, 1321,
   210, 559, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1188 [27] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_1188 [27] = {0, 159,
   45, 1322,
   48, 550,
   54, 160,
@@ -37344,7 +37344,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_1195 [9] = {42, 1325,
   66, 88,
   202, 795, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1196 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_1196 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 1326,
@@ -37356,7 +37356,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_1196 [19] = {1, 159,
 
 static const int32_t gSuccessorTable_galgas4Grammar_1197 [3] = {195, 1328, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1198 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_1198 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 1329,
@@ -37376,9 +37376,9 @@ static const int32_t gSuccessorTable_galgas4Grammar_1203 [3] = {236, 1334, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1213 [3] = {87, 1336, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1215 [3] = {29, 1338, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1215 [3] = {28, 1338, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1217 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_1217 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 1339,
@@ -37388,7 +37388,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_1217 [19] = {1, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1223 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_1223 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 1340,
@@ -37402,7 +37402,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_1226 [3] = {105, 1342, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1231 [3] = {111, 1345, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1232 [3] = {10, 1346, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1232 [3] = {9, 1346, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1234 [3] = {116, 1348, -1} ;
 
@@ -37410,22 +37410,22 @@ static const int32_t gSuccessorTable_galgas4Grammar_1239 [3] = {129, 1349, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1240 [3] = {130, 1351, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1242 [3] = {19, 1357, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1242 [3] = {18, 1357, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1243 [3] = {215, 1359, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1247 [7] = {20, 1362,
-  21, 414,
-  22, 415, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1247 [7] = {19, 1362,
+  20, 414,
+  21, 415, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1248 [5] = {47, 1363,
   221, 1364, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1252 [3] = {154, 1367, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1260 [3] = {31, 1371, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1260 [3] = {30, 1371, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1261 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_1261 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 1372,
@@ -37435,21 +37435,21 @@ static const int32_t gSuccessorTable_galgas4Grammar_1261 [19] = {1, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1262 [5] = {30, 1374,
+static const int32_t gSuccessorTable_galgas4Grammar_1262 [5] = {29, 1374,
   145, 1375, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1263 [3] = {0, 1376, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1263 [3] = {31, 1376, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1264 [13] = {2, 1266,
-  3, 1267,
-  5, 82,
+static const int32_t gSuccessorTable_galgas4Grammar_1264 [13] = {1, 1266,
+  2, 1267,
+  4, 82,
   84, 1377,
   319, 1269,
   321, 1270, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1265 [13] = {2, 1266,
-  3, 1267,
-  5, 82,
+static const int32_t gSuccessorTable_galgas4Grammar_1265 [13] = {1, 1266,
+  2, 1267,
+  4, 82,
   84, 1378,
   319, 1269,
   321, 1270, -1} ;
@@ -37457,7 +37457,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_1265 [13] = {2, 1266,
 static const int32_t gSuccessorTable_galgas4Grammar_1270 [5] = {320, 1381,
   322, 1382, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1271 [5] = {31, 1383,
+static const int32_t gSuccessorTable_galgas4Grammar_1271 [5] = {30, 1383,
   82, 1384, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1275 [7] = {65, 1124,
@@ -37469,9 +37469,9 @@ static const int32_t gSuccessorTable_galgas4Grammar_1277 [5] = {65, 1387,
 
 static const int32_t gSuccessorTable_galgas4Grammar_1280 [3] = {312, 1391, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1282 [9] = {2, 81,
-  5, 82,
-  28, 1392,
+static const int32_t gSuccessorTable_galgas4Grammar_1282 [9] = {1, 81,
+  4, 82,
+  27, 1392,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1284 [3] = {169, 1393, -1} ;
@@ -37482,9 +37482,9 @@ static const int32_t gSuccessorTable_galgas4Grammar_1288 [5] = {65, 1396,
 static const int32_t gSuccessorTable_galgas4Grammar_1293 [5] = {65, 1400,
   66, 88, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1294 [9] = {2, 81,
-  5, 82,
-  28, 1401,
+static const int32_t gSuccessorTable_galgas4Grammar_1294 [9] = {1, 81,
+  4, 82,
+  27, 1401,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1295 [5] = {65, 1402,
@@ -37493,14 +37493,14 @@ static const int32_t gSuccessorTable_galgas4Grammar_1295 [5] = {65, 1402,
 static const int32_t gSuccessorTable_galgas4Grammar_1296 [5] = {66, 1152,
   259, 1403, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1297 [3] = {31, 1404, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1297 [3] = {30, 1404, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1299 [5] = {65, 1406,
   66, 88, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1300 [9] = {2, 81,
-  5, 82,
-  28, 1407,
+static const int32_t gSuccessorTable_galgas4Grammar_1300 [9] = {1, 81,
+  4, 82,
+  27, 1407,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1301 [3] = {281, 1409, -1} ;
@@ -37538,9 +37538,9 @@ static const int32_t gSuccessorTable_galgas4Grammar_1336 [3] = {86, 1439, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1339 [3] = {94, 1442, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1342 [9] = {2, 81,
-  5, 82,
-  28, 1444,
+static const int32_t gSuccessorTable_galgas4Grammar_1342 [9] = {1, 81,
+  4, 82,
+  27, 1444,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1343 [3] = {113, 1446, -1} ;
@@ -37553,13 +37553,13 @@ static const int32_t gSuccessorTable_galgas4Grammar_1353 [3] = {126, 1453, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1357 [3] = {214, 1454, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1361 [5] = {18, 1458,
+static const int32_t gSuccessorTable_galgas4Grammar_1361 [5] = {17, 1458,
   218, 1459, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1363 [5] = {47, 1363,
   221, 1461, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1366 [3] = {24, 1464, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1366 [3] = {23, 1464, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1368 [3] = {173, 1466, -1} ;
 
@@ -37574,9 +37574,9 @@ static const int32_t gSuccessorTable_galgas4Grammar_1374 [5] = {37, 1476,
 
 static const int32_t gSuccessorTable_galgas4Grammar_1376 [3] = {179, 1479, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1382 [9] = {2, 1266,
-  3, 1267,
-  5, 82,
+static const int32_t gSuccessorTable_galgas4Grammar_1382 [9] = {1, 1266,
+  2, 1267,
+  4, 82,
   321, 1482, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1384 [3] = {318, 1483, -1} ;
@@ -37591,9 +37591,9 @@ static const int32_t gSuccessorTable_galgas4Grammar_1393 [7] = {65, 939,
   66, 88,
   170, 1489, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1395 [9] = {2, 81,
-  5, 82,
-  28, 1490,
+static const int32_t gSuccessorTable_galgas4Grammar_1395 [9] = {1, 81,
+  4, 82,
+  27, 1490,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1405 [5] = {65, 1494,
@@ -37623,7 +37623,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_1420 [5] = {65, 1509,
 
 static const int32_t gSuccessorTable_galgas4Grammar_1421 [3] = {191, 1511, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1428 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_1428 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 1517,
@@ -37641,7 +37641,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_1440 [7] = {65, 1526,
   66, 88,
   144, 1527, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1441 [3] = {29, 1528, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1441 [3] = {28, 1528, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1444 [3] = {106, 1531, -1} ;
 
@@ -37650,21 +37650,21 @@ static const int32_t gSuccessorTable_galgas4Grammar_1445 [5] = {65, 1532,
 
 static const int32_t gSuccessorTable_galgas4Grammar_1447 [3] = {111, 1533, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1449 [9] = {2, 81,
-  5, 82,
-  28, 1534,
+static const int32_t gSuccessorTable_galgas4Grammar_1449 [9] = {1, 81,
+  4, 82,
+  27, 1534,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1452 [3] = {127, 1537, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1455 [3] = {216, 1539, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1458 [5] = {18, 1458,
+static const int32_t gSuccessorTable_galgas4Grammar_1458 [5] = {17, 1458,
   218, 1541, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1459 [3] = {217, 1543, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1460 [5] = {18, 1544,
+static const int32_t gSuccessorTable_galgas4Grammar_1460 [5] = {17, 1544,
   222, 1545, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1463 [3] = {135, 1547, -1} ;
@@ -37679,18 +37679,18 @@ static const int32_t gSuccessorTable_galgas4Grammar_1474 [3] = {146, 1565, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1476 [3] = {180, 1568, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1478 [3] = {29, 1569, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1478 [3] = {28, 1569, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1480 [13] = {2, 1266,
-  3, 1267,
-  5, 82,
+static const int32_t gSuccessorTable_galgas4Grammar_1480 [13] = {1, 1266,
+  2, 1267,
+  4, 82,
   84, 1570,
   319, 1269,
   321, 1270, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1481 [13] = {2, 1266,
-  3, 1267,
-  5, 82,
+static const int32_t gSuccessorTable_galgas4Grammar_1481 [13] = {1, 1266,
+  2, 1267,
+  4, 82,
   84, 1571,
   319, 1269,
   321, 1270, -1} ;
@@ -37705,17 +37705,17 @@ static const int32_t gSuccessorTable_galgas4Grammar_1487 [3] = {312, 1574, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1489 [3] = {167, 1575, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1491 [9] = {2, 81,
-  5, 82,
-  28, 1577,
+static const int32_t gSuccessorTable_galgas4Grammar_1491 [9] = {1, 81,
+  4, 82,
+  27, 1577,
   140, 84, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1493 [9] = {2, 81,
-  5, 82,
-  28, 1578,
+static const int32_t gSuccessorTable_galgas4Grammar_1493 [9] = {1, 81,
+  4, 82,
+  27, 1578,
   140, 84, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1497 [19] = {1, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_1497 [19] = {0, 159,
   54, 160,
   56, 161,
   57, 1579,
@@ -37748,31 +37748,31 @@ static const int32_t gSuccessorTable_galgas4Grammar_1521 [3] = {208, 1596, -1} ;
 static const int32_t gSuccessorTable_galgas4Grammar_1525 [5] = {65, 1598,
   66, 88, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1530 [9] = {2, 81,
-  5, 82,
-  28, 1601,
+static const int32_t gSuccessorTable_galgas4Grammar_1530 [9] = {1, 81,
+  4, 82,
+  27, 1601,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1531 [3] = {107, 1603, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1534 [3] = {108, 1604, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1536 [3] = {19, 1605, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1536 [3] = {18, 1605, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1540 [3] = {212, 1609, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1542 [7] = {20, 1610,
-  21, 414,
-  22, 415, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1542 [7] = {19, 1610,
+  20, 414,
+  21, 415, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1544 [5] = {18, 1544,
+static const int32_t gSuccessorTable_galgas4Grammar_1544 [5] = {17, 1544,
   222, 1612, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1546 [3] = {135, 1613, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1547 [3] = {136, 1615, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1548 [3] = {24, 1616, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1548 [3] = {23, 1616, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1550 [5] = {65, 1618,
   66, 88, -1} ;
@@ -37785,7 +37785,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_1555 [3] = {173, 1623, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1564 [3] = {147, 1628, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1567 [3] = {29, 1631, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1567 [3] = {28, 1631, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1570 [3] = {184, 1633, -1} ;
 
@@ -37804,9 +37804,9 @@ static const int32_t gSuccessorTable_galgas4Grammar_1594 [5] = {65, 1647,
 
 static const int32_t gSuccessorTable_galgas4Grammar_1596 [3] = {207, 1648, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1602 [9] = {2, 81,
-  5, 82,
-  28, 1650,
+static const int32_t gSuccessorTable_galgas4Grammar_1602 [9] = {1, 81,
+  4, 82,
+  27, 1650,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1605 [3] = {127, 1652, -1} ;
@@ -37815,7 +37815,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_1607 [3] = {216, 1653, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1609 [3] = {213, 1657, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1611 [5] = {18, 1659,
+static const int32_t gSuccessorTable_galgas4Grammar_1611 [5] = {17, 1659,
   219, 1660, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1616 [3] = {134, 1662, -1} ;
@@ -37836,18 +37836,18 @@ static const int32_t gSuccessorTable_galgas4Grammar_1628 [3] = {146, 1674, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1630 [3] = {183, 1676, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1631 [3] = {29, 1677, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1631 [3] = {28, 1677, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1632 [13] = {2, 1266,
-  3, 1267,
-  5, 82,
+static const int32_t gSuccessorTable_galgas4Grammar_1632 [13] = {1, 1266,
+  2, 1267,
+  4, 82,
   84, 1678,
   319, 1269,
   321, 1270, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1634 [13] = {2, 1266,
-  3, 1267,
-  5, 82,
+static const int32_t gSuccessorTable_galgas4Grammar_1634 [13] = {1, 1266,
+  2, 1267,
+  4, 82,
   84, 1680,
   319, 1269,
   321, 1270, -1} ;
@@ -37861,10 +37861,10 @@ static const int32_t gSuccessorTable_galgas4Grammar_1645 [7] = {40, 557,
 
 static const int32_t gSuccessorTable_galgas4Grammar_1646 [3] = {198, 1685, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1658 [5] = {18, 1458,
+static const int32_t gSuccessorTable_galgas4Grammar_1658 [5] = {17, 1458,
   218, 1688, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1659 [5] = {18, 1659,
+static const int32_t gSuccessorTable_galgas4Grammar_1659 [5] = {17, 1659,
   219, 1689, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1665 [3] = {175, 1692, -1} ;
@@ -38336,86 +38336,86 @@ gSuccessorTable_galgas4Grammar_0, nullptr, nullptr, nullptr,
 //--------------------------------------------------------------------------------------------------
 
 static const int32_t gProductionsTable_galgas4Grammar [796 * 2] = {
+  0, 3,
+  1, 4,
+  2, 2,
+  3, 1,
+  1, 6,
   1, 3,
-  2, 4,
-  3, 2,
-  4, 1,
-  2, 6,
-  2, 3,
-  2, 3,
-  2, 3,
-  2, 3,
-  2, 3,
-  2, 1,
-  2, 3,
+  1, 3,
+  1, 3,
+  1, 3,
+  1, 3,
+  1, 1,
+  1, 3,
+  4, 3,
+  1, 5,
+  1, 5,
   5, 3,
-  2, 5,
-  2, 5,
-  6, 3,
-  6, 5,
-  7, 4,
-  2, 3,
-  2, 7,
-  8, 1,
-  9, 6,
+  5, 5,
+  6, 4,
+  1, 3,
+  1, 7,
+  7, 1,
+  8, 6,
+  8, 3,
+  1, 12,
+  1, 8,
   9, 3,
-  2, 12,
-  2, 8,
-  10, 3,
-  11, 1,
-  2, 4,
-  2, 4,
-  2, 5,
-  2, 3,
-  2, 4,
-  2, 5,
-  2, 4,
-  2, 6,
-  2, 4,
-  2, 4,
-  2, 6,
-  12, 5,
+  10, 1,
+  1, 4,
+  1, 4,
+  1, 5,
+  1, 3,
+  1, 4,
+  1, 5,
+  1, 4,
+  1, 6,
+  1, 4,
+  1, 4,
+  1, 6,
+  11, 5,
+  12, 4,
   13, 4,
-  14, 4,
-  15, 3,
+  14, 3,
+  15, 5,
   16, 5,
-  17, 5,
+  17, 2,
+  18, 1,
+  18, 1,
+  18, 1,
   18, 2,
   19, 1,
-  19, 1,
-  19, 1,
-  19, 2,
-  20, 1,
+  20, 2,
+  21, 1,
+  21, 8,
   21, 2,
-  22, 1,
-  22, 8,
-  22, 2,
-  22, 1,
-  23, 10,
+  21, 1,
+  22, 10,
+  23, 3,
   24, 3,
-  25, 3,
-  26, 6,
-  27, 1,
-  28, 2,
-  29, 4,
-  30, 1,
+  25, 6,
+  26, 1,
+  27, 2,
+  28, 4,
+  29, 1,
+  30, 3,
   31, 3,
-  0, 3,
   32, 2,
   32, 2,
   32, 2,
   33, 3,
   34, 0,
   34, 5,
-  12, 5,
+  11, 5,
   35, 6,
   36, 4,
-  3, 3,
-  3, 4,
+  2, 3,
+  2, 4,
   37, 1,
-  3, 6,
-  3, 6,
-  12, 11,
+  2, 6,
+  2, 6,
+  11, 11,
   38, 3,
   39, 4,
   39, 3,
@@ -38433,50 +38433,50 @@ static const int32_t gProductionsTable_galgas4Grammar [796 * 2] = {
   40, 4,
   43, 3,
   40, 2,
-  1, 4,
+  0, 4,
   44, 1,
   40, 1,
   40, 1,
   40, 3,
   45, 4,
   46, 7,
-  18, 5,
-  18, 2,
-  18, 9,
+  17, 5,
+  17, 2,
+  17, 9,
   46, 1,
-  18, 4,
-  18, 5,
+  17, 4,
+  17, 5,
   47, 4,
-  18, 2,
-  18, 2,
-  18, 2,
-  12, 4,
+  17, 2,
+  17, 2,
+  17, 2,
+  11, 4,
   48, 2,
   49, 2,
   50, 1,
-  1, 3,
+  0, 3,
   51, 3,
-  1, 1,
+  0, 1,
   52, 1,
   53, 3,
-  1, 1,
-  1, 1,
-  1, 1,
-  1, 2,
+  0, 1,
+  0, 1,
+  0, 1,
+  0, 2,
   54, 2,
   54, 2,
   54, 2,
-  1, 5,
-  1, 2,
+  0, 5,
+  0, 2,
   55, 2,
-  1, 3,
-  1, 2,
+  0, 3,
+  0, 2,
   51, 3,
-  1, 2,
+  0, 2,
   56, 2,
-  1, 1,
-  1, 1,
-  1, 1,
+  0, 1,
+  0, 1,
+  0, 1,
   54, 2,
   57, 2,
   58, 2,
@@ -38484,68 +38484,68 @@ static const int32_t gProductionsTable_galgas4Grammar [796 * 2] = {
   54, 2,
   54, 2,
   60, 2,
-  1, 1,
-  1, 4,
+  0, 1,
+  0, 4,
   61, 2,
-  1, 7,
-  1, 1,
-  12, 7,
-  12, 12,
+  0, 7,
+  0, 1,
+  11, 7,
+  11, 12,
   62, 9,
-  12, 6,
-  12, 6,
+  11, 6,
+  11, 6,
   62, 4,
-  12, 8,
+  11, 8,
   62, 6,
-  12, 10,
+  11, 10,
   62, 7,
-  12, 5,
-  12, 9,
-  12, 10,
+  11, 5,
+  11, 9,
+  11, 10,
   62, 5,
-  12, 11,
+  11, 11,
   62, 9,
-  12, 10,
+  11, 10,
   62, 7,
   62, 6,
-  12, 10,
+  11, 10,
   62, 7,
-  12, 7,
-  12, 8,
-  12, 6,
-  12, 9,
+  11, 7,
+  11, 8,
+  11, 6,
+  11, 9,
   62, 6,
   63, 1,
-  12, 6,
+  11, 6,
   64, 7,
-  12, 6,
-  12, 6,
-  12, 7,
+  11, 6,
+  11, 6,
+  11, 7,
   65, 3,
   66, 1,
   66, 4,
-  12, 7,
+  11, 7,
   67, 4,
   68, 4,
   69, 4,
   70, 4,
   71, 1,
   72, 5,
-  12, 2,
-  12, 3,
+  11, 2,
+  11, 3,
   73, 6,
-  12, 8,
+  11, 8,
   74, 2,
-  12, 8,
-  12, 7,
+  11, 8,
+  11, 7,
   75, 3,
   76, 3,
   77, 4,
   78, 7,
   79, 4,
   80, 3,
-  12, 8,
-  12, 6,
+  11, 8,
+  11, 6,
   81, 4,
   82, 4,
   83, 4,
@@ -39133,30 +39133,6 @@ static const int32_t gProductionsTable_galgas4Grammar [796 * 2] = {
   322, 0,
   323, 1
 } ;
-
-//--------------------------------------------------------------------------------------------------
-//
-//              'actual_parameter_list_with_parenthesis' non terminal implementation                
-//
-//--------------------------------------------------------------------------------------------------
-
-void cGrammar_galgas_34_Grammar::nt_actual_5F_parameter_5F_list_5F_with_5F_parenthesis_indexing (Lexique_galgasScanner_34_ * inLexique) {
-  if (inLexique->nextProductionIndex () == 64) {
-  rule_galgas_34_Syntax_actual_5F_parameter_5F_list_5F_with_5F_parenthesis_i64_indexing(inLexique) ;
-  }else{
-    inLexique->internalBottomUpParserError (HERE) ;
-  }
-}
-
-void cGrammar_galgas_34_Grammar::nt_actual_5F_parameter_5F_list_5F_with_5F_parenthesis_ (GGS_GalgasDeclarationAST &  parameter_1,
-                                GGS__5B_ActualParameterAST_5D_ &  parameter_2,
-                                Lexique_galgasScanner_34_ * inLexique) {
-  if (inLexique->nextProductionIndex () == 64) {
-  rule_galgas_34_Syntax_actual_5F_parameter_5F_list_5F_with_5F_parenthesis_i64_(parameter_1, parameter_2, inLexique) ;
-  }else{
-    inLexique->internalBottomUpParserError (HERE) ;
-  }
-}
 
 //--------------------------------------------------------------------------------------------------
 //
@@ -40623,6 +40599,30 @@ void cGrammar_galgas_34_Grammar::nt_formal_5F_parameter_5F_list_ (GGS_GalgasDecl
                                 Lexique_galgasScanner_34_ * inLexique) {
   if (inLexique->nextProductionIndex () == 63) {
   rule_galgas_34_Syntax_formal_5F_parameter_5F_list_i63_(parameter_1, parameter_2, inLexique) ;
+  }else{
+    inLexique->internalBottomUpParserError (HERE) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//              'actual_parameter_list_with_parenthesis' non terminal implementation                
+//
+//--------------------------------------------------------------------------------------------------
+
+void cGrammar_galgas_34_Grammar::nt_actual_5F_parameter_5F_list_5F_with_5F_parenthesis_indexing (Lexique_galgasScanner_34_ * inLexique) {
+  if (inLexique->nextProductionIndex () == 64) {
+  rule_galgas_34_Syntax_actual_5F_parameter_5F_list_5F_with_5F_parenthesis_i64_indexing(inLexique) ;
+  }else{
+    inLexique->internalBottomUpParserError (HERE) ;
+  }
+}
+
+void cGrammar_galgas_34_Grammar::nt_actual_5F_parameter_5F_list_5F_with_5F_parenthesis_ (GGS_GalgasDeclarationAST &  parameter_1,
+                                GGS__5B_ActualParameterAST_5D_ &  parameter_2,
+                                Lexique_galgasScanner_34_ * inLexique) {
+  if (inLexique->nextProductionIndex () == 64) {
+  rule_galgas_34_Syntax_actual_5F_parameter_5F_list_5F_with_5F_parenthesis_i64_(parameter_1, parameter_2, inLexique) ;
   }else{
     inLexique->internalBottomUpParserError (HERE) ;
   }

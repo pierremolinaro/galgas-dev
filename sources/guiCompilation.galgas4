@@ -108,9 +108,9 @@ syntax extension galgas4Syntax {
     $gui$
     $identifier$ (?let mGUIName : LocatedString)
     ${$
-    var simpleGlobalAttributes : [GuiSimpleAttributeAST] = @()
-    var withLexiqueList : [WithLexiqueAST] = @()
-    var projectExtensionList : [ProjectIndexingDescriptorAST] = @()
+    var simpleGlobalAttributes : [GuiSimpleAttributeAST] = .()
+    var withLexiqueList : [WithLexiqueAST] = .()
+    var projectExtensionList : [ProjectIndexingDescriptorAST] = .()
     repeat
     while
       $project$
@@ -118,15 +118,14 @@ syntax extension galgas4Syntax {
       $indexing$
       $in$
       $literal-string$ (?let indexingPathSuffix)
-      projectExtensionList ++= @(fileExtension, indexingPathSuffix)
+      projectExtensionList ++= .(fileExtension, indexingPathSuffix)
     while
       <gui_attributes> (!?simpleGlobalAttributes)
     while
       <gui_with_lexique_declaration> (!?withLexiqueList)
     end
-  //---
     $}$
-    ioDeclarations.mGUIComponentList ++= @(
+    ioDeclarations.mGUIComponentList ++= .(
       mGUIName,
       simpleGlobalAttributes,
       withLexiqueList,
@@ -140,9 +139,9 @@ syntax extension galgas4Syntax {
     $with$
     $lexique$
     $identifier$ (?let lexiqueReference : LocatedString)
-    var labels : [GuiLabelAST] = @()
-    var simpleAttributes : [GuiSimpleAttributeAST] = @()
-    var compoundAttributes : [GuiCompoundAttributeAST] = @()
+    var labels : [GuiLabelAST] = .()
+    var simpleAttributes : [GuiSimpleAttributeAST] = .()
+    var compoundAttributes : [GuiCompoundAttributeAST] = .()
     ${$
     repeat
     while
@@ -154,7 +153,7 @@ syntax extension galgas4Syntax {
         $*$
         displayStyle = 1
       end
-      var terminalList : [TerminalLabelAST] = @()
+      var terminalList : [TerminalLabelAST] = .()
       repeat
         $\$terminal\$$ (?let  terminal : LocatedString)
         let displayFlags : U32
@@ -177,11 +176,11 @@ syntax extension galgas4Syntax {
           displayFlags = ((leadingStrip.bigint << 4) | endingStrip.bigint).u32
          $)$
         end
-        terminalList ++= @(terminal, displayFlags)
+        terminalList ++= .(terminal, displayFlags)
       while
         $,$
       end
-      labels ++= @(displayStyle, terminalList, Location.here)
+      labels ++= .(displayStyle, terminalList, Location.here)
     while
       $identifier$ (?let key : LocatedString)
       $literal-string$ (?let name : LocatedString)
@@ -192,15 +191,15 @@ syntax extension galgas4Syntax {
         value = LocatedString (value.string + v.string, v.location)
       while
       end
-      compoundAttributes ++= @(key, name, value)
+      compoundAttributes ++= .(key, name, value)
     while
       $identifier$ (?let name : LocatedString)
       $:$
       $literal-string$ (?let value : LocatedString)
-      simpleAttributes ++= @(name, value)
+      simpleAttributes ++= .(name, value)
     end
     $}$
-    ioWithLexiqueList ++= @(lexiqueReference, labels, simpleAttributes, compoundAttributes)
+    ioWithLexiqueList ++= .(lexiqueReference, labels, simpleAttributes, compoundAttributes)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -214,7 +213,7 @@ syntax extension galgas4Syntax {
       mValue = LocatedString (mValue.string + value.string, value.location)
     while
     end
-    ioSimpleGlobalAttributes ++= @(mKey, mValue)
+    ioSimpleGlobalAttributes ++= .(mKey, mValue)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -226,12 +225,12 @@ syntax extension galgas4Syntax {
 //--------------------------------------------------------------------------------------------------
 
 struct GuiAnalysisContext {
-  public var mImportedOptionComponentList : [String] = @()
-  public var mNibAndClassList : [String] = @()
-  public var mExtensionMap : ExtensionMap = @()
-  public var mWithLexiqueList : [ImportedLexiqueAST] = @()
+  public var mImportedOptionComponentList : [String] = .()
+  public var mNibAndClassList : [String] = .()
+  public var mExtensionMap : ExtensionMap = .()
+  public var mWithLexiqueList : [ImportedLexiqueAST] = .()
   public var mBuildRunOption : String = ""
-  public var mProjectIndexingDescriptorList : [ProjectIndexingDescriptorAST] = @()
+  public var mProjectIndexingDescriptorList : [ProjectIndexingDescriptorAST] = .()
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -247,7 +246,7 @@ proc compileAllGuiComponentFromASTGalgas3 (
   let inGuiComponentListAST : [GalgasGUIComponentAST],
   let inSemanticContext : SemanticContext,
   !outOptionComponentMapForGeneration : OptionComponentMapForGeneration ) {
-  outOptionComponentMapForGeneration = @()
+  outOptionComponentMapForGeneration = .()
   for guiAST in inGuiComponentListAST do
     guiComponentSemanticAnalysis (
       guiAST,
@@ -266,7 +265,7 @@ private proc guiComponentSemanticAnalysis (let inGUIComponentAST : GalgasGUIComp
     error inGUIComponentAST.mGUIComponentName : "the gui name should be 'cocoa'"
   end
 //---
-  var context : GuiAnalysisContext = @()
+  var context : GuiAnalysisContext = .()
   context.mProjectIndexingDescriptorList = inGUIComponentAST.mProjectIndexingDescriptorList
 //--- Check imported options components
 //  for value in inGUIComponentAST.mImportedOptionList do
@@ -318,12 +317,12 @@ private proc guiComponentSemanticAnalysis (let inGUIComponentAST : GalgasGUIComp
       end
     end
   //--- Compound attributes
-    var textMacroList : [TextMacroAST] = @()
+    var textMacroList : [TextMacroAST] = .()
     for compoundAttribute in withLexiqueEntry.mCompoundAttributes do
       if compoundAttribute.mKey.string != "textMacro" then
         error compoundAttribute.mKey: "for a compound attribute, only the 'textMacro' key is valid"
       else
-        textMacroList ++= @(compoundAttribute.mAttributeName.string, compoundAttribute.mValue.string)
+        textMacroList ++= .(compoundAttribute.mAttributeName.string, compoundAttribute.mValue.string)
       end
     end
   //--- Simple attributes
@@ -361,7 +360,7 @@ private proc guiComponentSemanticAnalysis (let inGUIComponentAST : GalgasGUIComp
       error withLexiqueEntry.mLexiqueFileName:"the 'title' key should be defined once (it is not defined)"
     end
   //---
-    context.mWithLexiqueList ++= @(
+    context.mWithLexiqueList ++= .(
       withLexiqueEntry.mLexiqueFileName.string,
       idx,
       blockComment,

@@ -61,7 +61,7 @@ syntax extension galgas4Syntax {
 
   rule <output_expression_list> (?!ioDeclarations : GalgasDeclarationAST,
                                  !outExpressionList : [ActualOutputArgumentAST] ) {
-    outExpressionList = @()
+    outExpressionList = .()
     select
       repeat
         let selector : LocatedString
@@ -74,7 +74,7 @@ syntax extension galgas4Syntax {
           selector = "".here
         end
         <expression> (!?ioDeclarations, ?let SemanticExpressionAST expression)
-        outExpressionList ++= @(selector, expression, .here)
+        outExpressionList ++= .(selector, expression, .here)
       while
         $,$
       end
@@ -86,7 +86,7 @@ syntax extension galgas4Syntax {
 
   rule <non_empty_output_expression_list> (?!ioDeclarations : GalgasDeclarationAST,
                                            !outExpressionList : [ActualOutputArgumentAST]) {
-    outExpressionList = @()
+    outExpressionList = .()
     repeat
       let selector : LocatedString
       select
@@ -98,7 +98,7 @@ syntax extension galgas4Syntax {
         selector = "".here
       end
       <expression> (!?ioDeclarations, ?let SemanticExpressionAST expression)
-      outExpressionList ++= @(selector, expression, .here)
+      outExpressionList ++= .(selector, expression, .here)
     while
       $,$
     end

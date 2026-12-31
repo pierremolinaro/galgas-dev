@@ -138,9 +138,9 @@ proc checkAssignmentTypeWithImplicitGetterCall (?targetType: inTargetType : Unif
         inErrorLocation,
         kind,
         ioExpression,
-        @(),
+        .(),
         !getterName: targetTypeDef.typeName.string.lowercased,
-        @(),
+        .(),
         hasCompilerArgument
       )
       ioExpression = conversionExpression
@@ -196,7 +196,7 @@ proc checkDiadicOperator (?operatorIsHandled: let inOperandIsHandled : Bool,
       ok = prop.mPropertyType == leftResultType
     elsif (not ok) && rightType.definition.getterMap.contains (leftResultType.definition.typeName.string.lowercased) then
       rightType.definition.getterMap.searchKey (
-        @(leftResultType.definition.typeName.string.lowercased, leftResultType.definition.typeName.location),
+        .(leftResultType.definition.typeName.string.lowercased, leftResultType.definition.typeName.location),
         ?let kind,
         ?let [FunctionSignatureElement] argumentTypeList,
         ?_,
@@ -211,9 +211,9 @@ proc checkDiadicOperator (?operatorIsHandled: let inOperandIsHandled : Bool,
         inErrorLocation,
         kind,
         ioRightExpression,
-        @(),
+        .(),
         !getterName: leftResultType.definition.typeName.string.lowercased,
-        @(),
+        .(),
         hasCompilerArgument
       )
       ioRightExpression = conversionExpression

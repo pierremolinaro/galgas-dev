@@ -44,7 +44,7 @@ syntax extension galgas4Syntax {
                                                          !outInstruction : SemanticInstructionAST) {
     $identifier$ (?let receiverName : LocatedString)
     let instructionLocation = Location.here
-    var propertyList : [LocatedString] = @()
+    var propertyList : [LocatedString] = .()
     repeat
     while
       $.$

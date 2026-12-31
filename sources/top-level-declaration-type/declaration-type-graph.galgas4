@@ -57,7 +57,7 @@ syntax extension galgas4Syntax {
       $identifier$ (?let insertName : LocatedString)
       $#errorMessage$
       $literal-string$ (?let errorMessage : LocatedString)
-      graphInsertModifierList ++= @(insertName, errorMessage)
+      graphInsertModifierList ++= .(insertName, errorMessage)
     end
     $}$
     ioDeclarations.mDeclarationList ++= GraphDeclarationAST (
@@ -153,36 +153,36 @@ final class GraphDeclarationAST : SemanticDeclarationAST {
     !?ioTypeMap.makeEntryFromString (makeArrayTypeLName ("LocatedString".nowhere), ?let UnifiedTypeMapEntry lstringArrayTypeEntry)
   //---
     commonGetterMapForAllTypes (!?ioTypeMap, ?var GetterMap getterMap )
-    var setterMap : SetterMap = @()
-    var instanceMethodMap : InstanceMethodMap = @()
+    var setterMap : SetterMap = .()
+    var instanceMethodMap : InstanceMethodMap = .()
   //--- Methods 'topologicalSort', 'depthFirstTopologicalSort'
     var formalParameterList = [FormalParameterSignatureElement] ()
-    formalParameterList ++= @(
+    formalParameterList ++= .(
       "".nowhere,
       associatedArrayType,
       .argumentOut,
       "outSortedInformationList"
     )
-    formalParameterList ++= @(
+    formalParameterList ++= .(
       "".nowhere,
       lstringArrayTypeEntry,
       .argumentOut,
       "outSortedLKeyList"
     )
-    formalParameterList ++= @(
+    formalParameterList ++= .(
       "".nowhere,
       associatedArrayType,
       .argumentOut,
       "outUnsortedInformationList"
     )
-    formalParameterList ++= @(
+    formalParameterList ++= .(
       "".nowhere,
       lstringArrayTypeEntry,
       .argumentOut,
       "outUnsortedLKeyList"
     )
     !?instanceMethodMap.insertKey (
-      @("topologicalSort", .here),
+      .("topologicalSort", .here),
       .definedAsMember,
       formalParameterList,
       .here,
@@ -190,7 +190,7 @@ final class GraphDeclarationAST : SemanticDeclarationAST {
       .isBasic
     )
     !?instanceMethodMap.insertKey (
-      @("depthFirstTopologicalSort", .here),
+      .("depthFirstTopologicalSort", .here),
       .definedAsMember,
       formalParameterList,
       .here,
@@ -198,14 +198,14 @@ final class GraphDeclarationAST : SemanticDeclarationAST {
       .isBasic
     )
   //--- Methods 'nodesWithNoSuccessor', 'nodesWithNoPredecessor'
-    formalParameterList = @()
-    formalParameterList ++= @(
+    formalParameterList = .()
+    formalParameterList ++= .(
       "".nowhere,
       associatedArrayType,
       .argumentOut,
       "outInformationList"
     )
-    formalParameterList ++= @(
+    formalParameterList ++= .(
       "".nowhere,
       lstringArrayTypeEntry,
       .argumentOut,
@@ -352,14 +352,14 @@ final class GraphDeclarationAST : SemanticDeclarationAST {
       !hasCompilerArgument: true // has compiler argument
     )
   //--- mutating proc 'enterNode'
-    formalParameterList = @()
-    formalParameterList ++= @(
+    formalParameterList = .()
+    formalParameterList ++= .(
       "".nowhere,
       lstringTypeEntry,
       .argumentVarIn,
       "inLKey"
     )
-    formalParameterList ++= @(
+    formalParameterList ++= .(
       "".nowhere,
       associatedElementType,
       .argumentVarIn,
@@ -378,13 +378,13 @@ final class GraphDeclarationAST : SemanticDeclarationAST {
     !?setterMap.insertKey (
       "removeEdgesToDominators".nowhere,
       .definedAsMember,
-      @(),
+      .(),
       false, // No compiler argument
       .isInherited
     )
   //--- mutating proc 'removeEdgesToNode'
     formalParameterList = [FormalParameterSignatureElement] ()
-    formalParameterList ++= @("".nowhere, stringTypeEntry, .argumentVarIn, "inNodeName")
+    formalParameterList ++= .("".nowhere, stringTypeEntry, .argumentVarIn, "inNodeName")
     !?setterMap.insertKey (
       "removeEdgesToNode".nowhere,
       .definedAsMember,
@@ -394,8 +394,8 @@ final class GraphDeclarationAST : SemanticDeclarationAST {
     )
   //--- mutating proc 'addEdge'
     formalParameterList = [FormalParameterSignatureElement] ()
-    formalParameterList ++= @("from".nowhere, lstringTypeEntry, .argumentVarIn, "inSourceNodeLKey")
-    formalParameterList ++= @("to".nowhere, lstringTypeEntry, .argumentVarIn, "inTargetNodeLKey")
+    formalParameterList ++= .("from".nowhere, lstringTypeEntry, .argumentVarIn, "inSourceNodeLKey")
+    formalParameterList ++= .("to".nowhere, lstringTypeEntry, .argumentVarIn, "inTargetNodeLKey")
     !?setterMap.insertKey (
       "addEdge".nowhere,
       .definedAsMember,
@@ -405,7 +405,7 @@ final class GraphDeclarationAST : SemanticDeclarationAST {
     )
   //--- mutating proc 'noteNode'
     formalParameterList = [FormalParameterSignatureElement] ()
-    formalParameterList ++= @(
+    formalParameterList ++= .(
        "".nowhere,
        lstringTypeEntry,
        .argumentVarIn,
@@ -419,10 +419,10 @@ final class GraphDeclarationAST : SemanticDeclarationAST {
       .isInherited
     )
   //--- Add initializer without argument
-    var initializerMap : InitializerMap = @()
-    let constructorPropertyTypeList : [FunctionSignatureElement] = @()
+    var initializerMap : InitializerMap = .()
+    let constructorPropertyTypeList : [FunctionSignatureElement] = .()
     !?initializerMap.insertKey (
-      @(constructorPropertyTypeList.initializerSignature, self.mGraphTypeName),
+      .(constructorPropertyTypeList.initializerSignature, self.mGraphTypeName),
       constructorPropertyTypeList,
       !hasCompilerArgument: false
     )
@@ -459,21 +459,21 @@ final class GraphDeclarationAST : SemanticDeclarationAST {
       !isFinal: true,
       !superType: .null,
       !typeKind: .valueType,
-      !enumConstantMap: @(),
+      !enumConstantMap: .(),
       !supportArrayLiteral: false,
-      !allTypedPropertyList: @(),
-      !propertyMap: @(),
-      !currentTypedPropertyList: @(),
+      !allTypedPropertyList: .(),
+      !propertyMap: .(),
+      !currentTypedPropertyList: .(),
       !initializerMap: initializerMap,
-      !classFunctionMap: @(),
+      !classFunctionMap: .(),
       !getterMap: getterMap,
       !setterMap: setterMap,
       !instanceMethodMap: instanceMethodMap,
-      !classMethodMap: @(),
+      !classMethodMap: .(),
       !unwrappedType: .null,
-      !readSubscriptMap: @(),
-      !writeSubscriptMap: @(),
-      !enumerationDescriptorList: @(),
+      !readSubscriptMap: .(),
+      !writeSubscriptMap: .(),
+      !enumerationDescriptorList: .(),
       !features: features,
       !generateHeaderInSeparateFile: false,
       !typeForEnumeratedElement: .null,

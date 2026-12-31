@@ -49,7 +49,7 @@ proc handleNonTerminalDeclarationsFromRuleList (?!ioNonTerminalMapForGrammarAnal
   for aRule in inRuleList do
     var nonTerminalLabelListAST = [NonTerminalLabelAST] ()
     for aLabel in aRule.mLabelList do
-      nonTerminalLabelListAST ++= @(
+      nonTerminalLabelListAST ++= .(
         aLabel.mLabelName,
         aLabel.mFormalArguments,
         aLabel.mEndOfArgumentLocation
@@ -95,14 +95,14 @@ proc buildRuleList (let inNonTerminalMapForGrammarAnalysis : NonTerminalSymbolMa
       !?instructionList
     )
   //---
-    productionRulesList ++= @(
+    productionRulesList ++= .(
       aRule.mNonterminalName,
       nonTerminalIndex,
       instructionList,
       productionRulesList.count
     )
   end
-  ioSyntaxComponentListForGrammarAnalysis ++= @(
+  ioSyntaxComponentListForGrammarAnalysis ++= .(
     productionRulesList,
     inSyntaxComponentName
   )
@@ -114,7 +114,7 @@ proc checkLabelMap (let inNonTerminalLocation : Location,
                     let inLabels : [NonTerminalLabelAST],
                     let inOriginalNonTerminalLocation : Location,
                     let inNonterminalSymbolLabelMapForGrammarAnalysis : NonterminalSymbolLabelMapForGrammarAnalysis) {
-  var labelStringSet : StringSet = @()
+  var labelStringSet : StringSet = .()
   for aLabel in inLabels do
     labelStringSet ++= aLabel.mLabelName.string
     inNonterminalSymbolLabelMapForGrammarAnalysis.searchKey (aLabel.mLabelName, ?let formalParametersList)

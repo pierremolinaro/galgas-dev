@@ -10,7 +10,7 @@ map AMap #overridable {
 proc testsuite_map() {
   println ("*************************************** begin of map")
   var m : AMap = ()
-  !?m.insertKey (@("g", .here), 37)
+  !?m.insertKey (.("g", .here), 37)
   println (m.description)
   !?m.setValueForKey (56, "g")
   println (m.description)
@@ -19,7 +19,7 @@ proc testsuite_map() {
   var v : U32
   mm.searchKey (LocatedString ("g", .here), ?v)
   println (v.description) // Displays 56
-  !?mm.insertKey (@("g", .here), 11)
+  !?mm.insertKey (.("g", .here), 11)
   println (mm.description)
   mm.searchKey (LocatedString ("g", .here), ?v)
   println (v.description) // Displays 11

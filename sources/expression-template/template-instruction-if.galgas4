@@ -40,7 +40,7 @@ syntax extension galgas4Syntax {
     let endOf_then_branchLocation = Location.here
     let else_instructionList : [TemplateStringAbstractInstructionAST]
     select
-      else_instructionList = @()
+      else_instructionList = .()
     or
       $else$
       <template_string_instruction_list> (!?ioDeclarations, ?else_instructionList)
@@ -131,7 +131,7 @@ final class TemplateStringIfInstructionAST : TemplateStringAbstractInstructionAS
       !?ioUsefulEntitiesGraph,
       inAnalysisContext,
       !?ioTypeMap,
-      !localConstantList: @(),
+      !localConstantList: .(),
       self.m_then_instructionList,
       !?ioVariableMap,
       ?let then_instructionList
@@ -144,7 +144,7 @@ final class TemplateStringIfInstructionAST : TemplateStringAbstractInstructionAS
       !?ioUsefulEntitiesGraph,
       inAnalysisContext,
       !?ioTypeMap,
-      !localConstantList: @(),
+      !localConstantList: .(),
       self.m_else_instructionList,
       !?ioVariableMap,
       ?let else_instructionList

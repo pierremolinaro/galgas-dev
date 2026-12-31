@@ -161,7 +161,7 @@ proc generateProcedure
   !outGeneratedCode : String
 ) {
 //--- Build unused variable set
-  var unusedVariableCppNameSet : StringSet = @()
+  var unusedVariableCppNameSet : StringSet = .()
   if inGenerateSyntaxDirectedTranslationString then
     unusedVariableCppNameSet ++= gSyntaxDirectedTranslationResultVarName
   end
@@ -281,7 +281,7 @@ proc generateFunction (let inFunctionCppRepresentationName : String,
   outGeneratedCode = ""
   inResultType.addHeaderFileName (!?ioInclusionSet)
 //--- Build unused variable set
-  var unusedVariableCppNameSet : StringSet = @()
+  var unusedVariableCppNameSet : StringSet = .()
   unusedVariableCppNameSet ++= gCompilerCppName
 //--- Release 'in' and 'const in' arguments at the end of the routine
   for formal in inFormalArgumentList do
@@ -363,7 +363,7 @@ proc generateExtensionGetter (let inFunctionCppRepresentationName : String,
   outGeneratedCode = ""
   inResultType.addHeaderFileName (!?ioInclusionSet)
 //--- Build unused variable set
-  var unusedVariableCppNameSet : StringSet = @()
+  var unusedVariableCppNameSet : StringSet = .()
   unusedVariableCppNameSet ++= gCompilerCppName
 //--- Release 'in' and 'const in' arguments at the end of the routine
   for formal in inFormalArgumentList do
@@ -437,7 +437,7 @@ proc generateExtensionMethodNew (let inReceiverType : UnifiedTypeMapEntry,
                                 !outGeneratedCode : String ) {
   let className = inReceiverType.definition.typeName.string
 //--- Build unused variable set
-  var unusedVariableCppNameSet : StringSet = @()
+  var unusedVariableCppNameSet : StringSet = .()
   unusedVariableCppNameSet ++= gCompilerCppName
   unusedVariableCppNameSet ++= "object"
   for entry in inFormalArgumentList do
@@ -1140,13 +1140,13 @@ proc generatePredefinedTypeFiles (let inDirectory : String,
   end
   for declaration in inSemanticDeclarationListForGeneration do
     if declaration.isPredefined then
-      declaration.appendDeclaration1 (!? #from @(), ?let String code)
+      declaration.appendDeclaration1 (!? #from .(), ?let String code)
       generatedCode += code
     end
   end
   for declaration in inSemanticDeclarationListForGeneration do
     if declaration.isPredefined then
-      declaration.appendDeclaration2 (inDirectory, !? #from @(), ?let String headerString2)
+      declaration.appendDeclaration2 (inDirectory, !? #from .(), ?let String headerString2)
       generatedCode += headerString2
     end
   end
@@ -1170,7 +1170,7 @@ proc generatePredefinedTypeFiles (let inDirectory : String,
   for declaration in inSemanticDeclarationListForGeneration do
     if declaration.isPredefined then
       generatedCode += declaration.appendTypeGenericImplementation
-      declaration.appendSpecificImplementation (@(), !? #from @(), ?let String code)
+      declaration.appendSpecificImplementation (.(), !? #from .(), ?let String code)
       generatedCode += code
     end
   end

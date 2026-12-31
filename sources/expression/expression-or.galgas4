@@ -327,7 +327,7 @@ override proc ClosedSliceExpressionAST.analyzeSemanticExpression
   end
 //--- Generate expression
   outExpression = ClosedSliceExpressionForGeneration (
-    ioTypeMap.typeMapEntryForLKey (@("Range", leftExpression.mLocation)),
+    ioTypeMap.typeMapEntryForLKey (.("Range", leftExpression.mLocation)),
     self.mOperatorLocation,
     leftExpression,
     rightExpression
@@ -388,7 +388,7 @@ override proc OpenedSliceExpressionAST.analyzeSemanticExpression
   )
 //--- Generate expression
   outExpression = OpenedSliceExpressionForGeneration (
-    ioTypeMap.typeMapEntryForLKey (@("Range", leftExpression.mLocation)),
+    ioTypeMap.typeMapEntryForLKey (.("Range", leftExpression.mLocation)),
     self.mOperatorLocation,
     leftExpression,
     rightExpression

@@ -122,7 +122,7 @@ private proc parseAndAnalyzeProject (let inProjectSourceFilePath : LocatedString
 private proc compileProject (let inProjectSourceFilePath : LocatedString,
                              let inSourceToAnalyze : String,
                              let inProjectSettings : ProjectSettings) {
-  var declarationAST : GalgasDeclarationAST = @()
+  var declarationAST : GalgasDeclarationAST = .()
   appendPredefinedTypesASTs (!?declarationAST)
   declarationAST.mDeclarationList ++= BuildOptionValueDeclarationAST (!isPredefined: true, "BuildOptionValue".nowhere)
   declarationAST.mDeclarationList ++= BuildOptionInvocationStringDeclarationAST (
@@ -167,8 +167,8 @@ extern proc #usefull print (inString : String)
   let buildDirectoryName : String = "build"
   let absoluteBuildDirectory = inProjectSourceFilePath.string.deletingLastPathComponent + "/" + buildDirectoryName
   let productDirectory = absoluteBuildDirectory + "/output"
-  let appProductFileList : [String] = @()
-  var usefulnessRootEntities : [LocatedString] = @()
+  let appProductFileList : [String] = .()
+  var usefulnessRootEntities : [LocatedString] = .()
   var semanticContext : SemanticContext
   var typeMap : UnifiedTypeMap
   var semanticDeclarationSortedListForGeneration : [SemanticDeclarationForGeneration]
@@ -184,9 +184,9 @@ extern proc #usefull print (inString : String)
       ?semanticDeclarationSortedListForGeneration
     )
   else
-    semanticDeclarationSortedListForGeneration = @()
+    semanticDeclarationSortedListForGeneration = .()
     semanticContext = SemanticContext (inProjectSettings)
-    typeMap = @()
+    typeMap = .()
   end
 //--------------------------------- Compile GUI components
   let optionComponentMapForGeneration : OptionComponentMapForGeneration
@@ -197,7 +197,7 @@ extern proc #usefull print (inString : String)
       ?optionComponentMapForGeneration
     )
   else
-    optionComponentMapForGeneration = @()
+    optionComponentMapForGeneration = .()
   end
 //--------------------------------- Compile program declarations
   if Application.errorCount == 0 then
@@ -223,7 +223,7 @@ extern proc #usefull print (inString : String)
 //----------------------------------- Build an HTML file that contains all declared types
   let typeDumpFilePath = productDirectory + "/../helpers/" + inProjectSourceFilePath.string.lastPathComponent + ".html"
   if BuildOptionValue.outputHTMLTypeListFile then
-    var firstLetterSet : StringSet = @()
+    var firstLetterSet : StringSet = .()
     for entry in typeMap.mMapEx do
       firstLetterSet ++= entry.lkey.string.characterAtIndex(0).string
     end
@@ -292,13 +292,13 @@ private proc projectGeneration (let inTypeMap : UnifiedTypeMap,
   if not BuildOptionValue.quiet then
     println ("*** Generating files")
   end
-  var allProductFileSet : StringSet = @()
+  var allProductFileSet : StringSet = .()
 //--------------------------------- Create build/user-headers if does not exist
   let userHeadersDir = inAbsoluteBuildDirectory + "/user-headers"
   userHeadersDir.makeDirectory ()
 //--------------------------------- Generate GUI components
   let productDirectory = inAbsoluteBuildDirectory + "/output"
-  var swiftAppProductFileList : [String] = @()
+  var swiftAppProductFileList : [String] = .()
   if Application.errorCount == 0 then
     generateAllGuiComponentsGalgas3 (
       inOptionComponentMapForGeneration,
@@ -307,9 +307,9 @@ private proc projectGeneration (let inTypeMap : UnifiedTypeMap,
     )
   end
 //--------------------------------- Lexical Style Name Sorted Array
-  var sortedLexicalStyleArray : SortedLexicalStyleArray = @()
+  var sortedLexicalStyleArray : SortedLexicalStyleArray = .()
   for (name, comment, index) in inProjectSettings.lexicalStyleMap do
-    sortedLexicalStyleArray ++= @(name.string, comment.string, index)
+    sortedLexicalStyleArray ++= .(name.string, comment.string, index)
   end
 //----------------------------------------------------------------- find last predefined type index
   var lastPredefinedTypeIndex : U32 = inSemanticDeclarationSortedListForGeneration.count
@@ -326,8 +326,8 @@ private proc projectGeneration (let inTypeMap : UnifiedTypeMap,
 //  println (inSemanticDeclarationSortedListForGeneration.count)
 //--------------------------------- Generate semantic files
 //  message "*** Generate semantic\n" ;
-  var toolCppFileList : [String] = @()
-  var toolHeaderFileList : [String] = @()
+  var toolCppFileList : [String] = .()
+  var toolHeaderFileList : [String] = .()
   generatePredefinedTypeFiles (
     productDirectory,
     inSemanticDeclarationSortedListForGeneration,
@@ -348,7 +348,7 @@ private proc projectGeneration (let inTypeMap : UnifiedTypeMap,
 //--------------------------------- Update targets
 //  message "*** update targets\n" ;
   if 0 == Application.errorCount then
-    var handledExtensionSet : StringSet = @()
+    var handledExtensionSet : StringSet = .()
     for aRule in inProjectSettings.projectBuildSourceArray do
       handledExtensionSet ++= aRule.mSourceExtension.string
     end
@@ -369,7 +369,7 @@ private proc projectGeneration (let inTypeMap : UnifiedTypeMap,
   end
 //--------------------------------- Remove useless files
   if 0 == Application.errorCount then
-    var allActualFileSet : StringSet = @()
+    var allActualFileSet : StringSet = .()
     for value in productDirectory.regularFiles (false) do
       allActualFileSet ++= value
     end

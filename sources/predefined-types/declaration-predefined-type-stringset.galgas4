@@ -73,7 +73,7 @@ final class StringSetTypeDeclarationAST : SemanticDeclarationAST {
     ?!ioTypeMap : UnifiedTypeMap,
                       ?!ioSemanticContext : SemanticContext) {
   //--- Class func map
-    let classFunctionMap : ClassFunctionMap = @()
+    let classFunctionMap : ClassFunctionMap = .()
   //--- Features
     let features = TypeFeatures.infixSubOperator
       | .infixAndOperator | .infixOrOperator
@@ -111,14 +111,14 @@ final class StringSetTypeDeclarationAST : SemanticDeclarationAST {
       !hasCompilerArgument: false
     )
   //--- Class Method map
-    let classMethodMap : ClassMethodMap = @()
+    let classMethodMap : ClassMethodMap = .()
   //--- Setter Map
-    var setterMap : SetterMap = @()
+    var setterMap : SetterMap = .()
     !?ioTypeMap.makeEntryFromString ("String", ?let stringType)
     !?setterMap.insertKey (
       "removeKey".nowhere,
       .definedAsMember,
-      [FormalParameterSignatureElement] [@("".nowhere, stringType, .argumentVarIn, "inKey")],
+      [FormalParameterSignatureElement] [.("".nowhere, stringType, .argumentVarIn, "inKey")],
       false, // No Compiler argument
       .isBasic
     )
@@ -131,9 +131,9 @@ final class StringSetTypeDeclarationAST : SemanticDeclarationAST {
       !compilerArg: true
     )
   //--- Instance method map
-    var instanceMethodMap : InstanceMethodMap = @()
+    var instanceMethodMap : InstanceMethodMap = .()
   //--- Initializer map
-    var initializerMap : InitializerMap = @()
+    var initializerMap : InitializerMap = .()
     !?initializerMap.enter (
       !args: [],
       !hasCompilerArg: false,
@@ -141,14 +141,14 @@ final class StringSetTypeDeclarationAST : SemanticDeclarationAST {
     )
     !?initializerMap.enter (
       !args: [
-        @("string".nowhere, "String".nowhere, "inString".nowhere, false, true)
+        .("string".nowhere, "String".nowhere, "inString".nowhere, false, true)
       ],
       !hasCompilerArg: false,
       !?ioTypeMap
     )
     !?initializerMap.enter (
       !args: [
-        @("array".nowhere, makeArrayTypeLName ("String".nowhere), "inArray".nowhere, false, true)
+        .("array".nowhere, makeArrayTypeLName ("String".nowhere), "inArray".nowhere, false, true)
       ],
       !hasCompilerArg: false,
       !?ioTypeMap
@@ -177,11 +177,11 @@ final class StringSetTypeDeclarationAST : SemanticDeclarationAST {
       !isFinal: true,
       !superType: .null,
       !typeKind: .valueType,
-      !enumConstantMap: @(),
+      !enumConstantMap: .(),
       !supportArrayLiteral: true,
-      !allTypedPropertyList: @(),
-      !propertyMap: @(),
-      !currentTypedPropertyList: @(),
+      !allTypedPropertyList: .(),
+      !propertyMap: .(),
+      !currentTypedPropertyList: .(),
       !initializerMap: initializerMap,
       !classFunctionMap: classFunctionMap,
       !getterMap: getterMap,
@@ -189,9 +189,9 @@ final class StringSetTypeDeclarationAST : SemanticDeclarationAST {
       !instanceMethodMap: instanceMethodMap,
       !classMethodMap: classMethodMap,
       !unwrappedType: .null,
-      !readSubscriptMap: @(),
-      !writeSubscriptMap: @(),
-      !enumerationDescriptorList: @(),
+      !readSubscriptMap: .(),
+      !writeSubscriptMap: .(),
+      !enumerationDescriptorList: .(),
       !features: features,
       !generateHeaderInSeparateFile: false,
       !typeForEnumeratedElement: stringType,

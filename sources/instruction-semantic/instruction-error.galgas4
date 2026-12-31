@@ -45,7 +45,7 @@ syntax extension galgas4Syntax {
 
   rule <issue_fixit> (?!ioDeclarations : GalgasDeclarationAST,
                       !outFixitListAST : [FixitElementAST]) {
-    outFixitListAST = @()
+    outFixitListAST = .()
     select
     or
       $fixit$
@@ -195,7 +195,7 @@ proc analyzeErrorOrWarningInstruction (let inUsefulnessCallerEntityName : Locate
     ?outMessageExpression
   )
 //--- Analyze fixit expressions
-  outFixitListForGeneration = @()
+  outFixitListForGeneration = .()
   for entry in inFixitListAST do
     switch entry
     case fixItRemove :

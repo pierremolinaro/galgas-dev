@@ -69,7 +69,7 @@ final class GetterCallExpressionAST : SemanticExpressionAST {
         + aGetter.mArgumentTypeList.count + " parameter(s), while this call has "
         + self.mActualArgumentList.count + " parameter(s)" spoil outExpression
       else
-        var constructorEffectiveParameterList : [SemanticExpressionForGeneration] = @()
+        var constructorEffectiveParameterList : [SemanticExpressionForGeneration] = .()
         for actual in self.mActualArgumentList, formal in aGetter.mArgumentTypeList do
           actual.mExpression.analyzeSemanticExpression (
             !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
@@ -92,7 +92,7 @@ final class GetterCallExpressionAST : SemanticExpressionAST {
           self.mGetterName.location,
           aGetter.mKind,
           receiverExpression,
-          @(),
+          .(),
           !getterName: self.mGetterName.string,
           constructorEffectiveParameterList,
           aGetter.mHasCompilerArgument
@@ -108,13 +108,13 @@ final class GetterCallExpressionAST : SemanticExpressionAST {
     else
       var matchingReaderCount : U32 = 0
       if receiverType.definition.typeKind is structType then
-        var getterFormalArgumentTypeList : [FunctionSignatureElement] = @()
+        var getterFormalArgumentTypeList : [FunctionSignatureElement] = .()
         var hasCompilerArgument = true
         var returnedType = UnifiedTypeMapEntry.null
         var kind = MethodKind.definedAsExtension
-        let fieldList : [String] = @()
+        let fieldList : [String] = .()
         for property in receiverType.definition.currentTypedPropertyList do
-          let propertyType = ioTypeMap.typeMapEntryForLKey (@(property.typeEntry.definition.typeName.string, .here))
+          let propertyType = ioTypeMap.typeMapEntryForLKey (.(property.typeEntry.definition.typeName.string, .here))
           let aMap = propertyType.definition.getterMap
           if let entry = aMap [self.mGetterName.string] then
             if property.typeEntry.definition.typeName.string == property.name.string then
@@ -155,7 +155,7 @@ final class GetterCallExpressionAST : SemanticExpressionAST {
           + getterFormalArgumentTypeList.count.string + " parameter(s), while this call has "
           + self.mActualArgumentList.count.string + " parameter(s)" spoil outExpression
         else
-          var constructorEffectiveParameterList : [SemanticExpressionForGeneration] = @()
+          var constructorEffectiveParameterList : [SemanticExpressionForGeneration] = .()
           for actual in self.mActualArgumentList, formal in getterFormalArgumentTypeList do
             actual.mExpression.analyzeSemanticExpression (
               !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
@@ -233,7 +233,7 @@ final class GetterCallExpressionForGeneration : SemanticExpressionForGeneration 
       ?let String receiverCppName
     )
   //--- Reader operands
-    var getterArgumentCppNameList : [String] = @()
+    var getterArgumentCppNameList : [String] = .()
     for expression in self.mActualArgumentList do
       expression.generateExpression
         (!?ioGeneratedCode,

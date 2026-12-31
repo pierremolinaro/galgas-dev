@@ -70,9 +70,9 @@ proc enterInheritedGetterWithArgument
   ?hasCompilerArgument:let inHasCompilerArgument : Bool
  ) {
   !?ioUnifiedTypeMap.makeEntryFromString (inReturnedTypeName, ?let returnedTypeIndex)
-  var argList : [FunctionSignatureElement] = @()
+  var argList : [FunctionSignatureElement] = .()
   !?ioUnifiedTypeMap.makeEntryFromString (inArgument1TypeName, ?let t)
-  argList ++= @("".nowhere, t, inArgument1Name, true)
+  argList ++= .("".nowhere, t, inArgument1Name, true)
   !?ioGetterMap.insertOrReplace
     (inGetterName.nowhere,
     MethodKind. definedAsMember,
@@ -96,11 +96,11 @@ proc enterBaseGetterWithArgument (
   ?hasCompilerArgument:let inHasCompilerArgument : Bool
  ) {
   !?ioUnifiedTypeMap.makeEntryFromString (inReturnedTypeName, ?let returnedTypeIndex)
-  var argList : [FunctionSignatureElement] = @()
+  var argList : [FunctionSignatureElement] = .()
   !?ioUnifiedTypeMap.makeEntryFromString (inArgument1TypeName, ?let t)
-  argList ++= @("".nowhere, t, inArgument1Name, true)
+  argList ++= .("".nowhere, t, inArgument1Name, true)
   !?ioGetterMap.insertOrReplace
-    (@(inGetterName, .here),
+    (.(inGetterName, .here),
     .definedAsMember,
     argList,
     .here,
@@ -124,13 +124,13 @@ proc enterBaseGetterWith2Arguments (
   ?hasCompilerArgument:let inHasCompilerArgument : Bool
 ) {
   !?ioUnifiedTypeMap.makeEntryFromString (inReturnedTypeName, ?let returnedTypeIndex)
-  var argList : [FunctionSignatureElement] = @()
+  var argList : [FunctionSignatureElement] = .()
   !?ioUnifiedTypeMap.makeEntryFromString (inArgument1TypeName, ?UnifiedTypeMapEntry t)
-  argList ++= @("".nowhere, t, inArgument1Name, true)
+  argList ++= .("".nowhere, t, inArgument1Name, true)
   !?ioUnifiedTypeMap.makeEntryFromString (inArgument2TypeName, ?t)
-  argList ++= @("".nowhere, t, inArgument2Name, true)
+  argList ++= .("".nowhere, t, inArgument2Name, true)
   !?ioGetterMap.insertOrReplace
-    (@(inGetterName, .here),
+    (.(inGetterName, .here),
     .definedAsMember,
     argList,
     Location.here,
@@ -170,9 +170,9 @@ proc enterBaseGetterWithArgument (?!ioGetterMap : GetterMap,
                                  ?returnedTypeName:let inReturnedTypeName : String,
                                  ?hasCompilerArgument:let inHasCompilerArgument : Bool) {
   !?ioUnifiedTypeMap.makeEntryFromString (inReturnedTypeName, ?let returnedTypeIndex)
-  var argList : [FunctionSignatureElement] = @()
+  var argList : [FunctionSignatureElement] = .()
   !?ioUnifiedTypeMap.makeEntryFromString (inArgument1TypeName, ?let t)
-  argList ++= @(inArgument1Selector.nowhere, t, inArgument1Name, true)
+  argList ++= .(inArgument1Selector.nowhere, t, inArgument1Name, true)
   !?ioGetterMap.insertOrReplace
     (inGetterName.nowhere,
     MethodKind. definedAsMember,
@@ -196,9 +196,9 @@ proc enterBaseFinalGetterWithArgument
   ?hasCompilerArgument:let inHasCompilerArgument : Bool
  ) {
   !?ioUnifiedTypeMap.makeEntryFromString (inReturnedTypeName, ?let returnedTypeIndex)
-  var argList : [FunctionSignatureElement] = @()
+  var argList : [FunctionSignatureElement] = .()
   !?ioUnifiedTypeMap.makeEntryFromString (inArgument1TypeName, ?let t)
-  argList ++= @("".nowhere, t, inArgument1Name, true)
+  argList ++= .("".nowhere, t, inArgument1Name, true)
   !?ioGetterMap.insertOrReplace
     (inGetterName.nowhere,
     MethodKind. definedAsMember,
@@ -224,11 +224,11 @@ proc enterBaseGetterWith2Arguments (?!ioGetterMap : GetterMap,
                                     ?returnedTypeName:let inReturnedTypeName : String,
                                     ?hasCompilerArgument:let inHasCompilerArgument : Bool) {
   !?ioUnifiedTypeMap.makeEntryFromString (inReturnedTypeName, ?let returnedTypeIndex)
-  var argList : [FunctionSignatureElement] = @()
+  var argList : [FunctionSignatureElement] = .()
   !?ioUnifiedTypeMap.makeEntryFromString (inArgument1TypeName, ?UnifiedTypeMapEntry t)
-  argList ++= @(inArgument1Selector.nowhere, t, inArgument1Name, true)
+  argList ++= .(inArgument1Selector.nowhere, t, inArgument1Name, true)
   !?ioUnifiedTypeMap.makeEntryFromString (inArgument2TypeName, ?t)
-  argList ++= @(inArgument2Selector.nowhere, t, inArgument2Name, true)
+  argList ++= .(inArgument2Selector.nowhere, t, inArgument2Name, true)
   !?ioGetterMap.insertOrReplace
     (inGetterName.nowhere,
     MethodKind. definedAsMember,
@@ -254,11 +254,11 @@ proc enterBaseFinalGetterWith2Arguments
   ?hasCompilerArgument:let inHasCompilerArgument : Bool
 ) {
   !?ioUnifiedTypeMap.makeEntryFromString (inReturnedTypeName, ?let returnedTypeIndex)
-  var argList : [FunctionSignatureElement] = @()
+  var argList : [FunctionSignatureElement] = .()
   !?ioUnifiedTypeMap.makeEntryFromString (inArgument1TypeName, ?UnifiedTypeMapEntry t)
-  argList ++= @("".nowhere, t, inArgument1Name, true)
+  argList ++= .("".nowhere, t, inArgument1Name, true)
   !?ioUnifiedTypeMap.makeEntryFromString (inArgument2TypeName, ?t)
-  argList ++= @("".nowhere, t, inArgument2Name, true)
+  argList ++= .("".nowhere, t, inArgument2Name, true)
   !?ioGetterMap.insertOrReplace
     (inGetterName.nowhere,
     MethodKind. definedAsMember,
@@ -286,13 +286,13 @@ proc enterBaseFinalGetterWith3Arguments
   ?hasCompilerArgument:let inHasCompilerArgument : Bool
 ) {
   !?ioUnifiedTypeMap.makeEntryFromString (inReturnedTypeName, ?let returnedTypeIndex)
-  var argList : [FunctionSignatureElement] = @()
+  var argList : [FunctionSignatureElement] = .()
   !?ioUnifiedTypeMap.makeEntryFromString (inArgument1TypeName, ?UnifiedTypeMapEntry t)
-  argList ++= @("".nowhere, t, inArgument1Name, true)
+  argList ++= .("".nowhere, t, inArgument1Name, true)
   !?ioUnifiedTypeMap.makeEntryFromString (inArgument2TypeName, ?t)
-  argList ++= @("".nowhere, t, inArgument2Name, true)
+  argList ++= .("".nowhere, t, inArgument2Name, true)
   !?ioUnifiedTypeMap.makeEntryFromString (inArgument3TypeName, ?t)
-  argList ++= @("".nowhere, t, inArgument3Name, true)
+  argList ++= .("".nowhere, t, inArgument3Name, true)
   !?ioGetterMap.insertOrReplace (
     inGetterName.nowhere,
     MethodKind. definedAsMember,
@@ -308,7 +308,7 @@ proc enterBaseFinalGetterWith3Arguments
 
 proc commonGetterMapForAllTypes (?!ioUnifiedTypeMap : UnifiedTypeMap,
                                  !outMap : GetterMap) {
-  outMap = @()
+  outMap = .()
   enterInheritedGetterWithoutArgument (
     !?outMap,
     !?ioUnifiedTypeMap,

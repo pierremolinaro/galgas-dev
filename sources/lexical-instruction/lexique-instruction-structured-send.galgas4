@@ -25,13 +25,13 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <lexical_send_instruction> (!outInstruction : LexicalInstructionAST) {
-    var lexicalSendSearchList : [LexicalSendSearchAST] = @()
+    var lexicalSendSearchList : [LexicalSendSearchAST] = .()
     $#searchString$
     repeat
       $identifier$ (?let attributeName : LocatedString)
       $in$
       $identifier$ (?let searchListName : LocatedString)
-      lexicalSendSearchList ++= @(attributeName, searchListName)
+      lexicalSendSearchList ++= .(attributeName, searchListName)
       $default$
     while
       $#searchString$

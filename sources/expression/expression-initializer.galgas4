@@ -65,18 +65,18 @@ syntax extension galgas4Syntax {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-  //  Primary beginning with @(
+  //  Primary beginning with .(
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <primary> (?!ioDeclarations : GalgasDeclarationAST,
                  !outExpression : SemanticExpressionAST ) {
-    $@($
+    $.($
     let initLocation = Location.here
     <output_expression_list> (!?ioDeclarations, ?let expressionList)
     let endOfExpression = Location.here
     $)$
     outExpression = InitializerCallAST (
-      @("", initLocation),
+      .("", initLocation),
       expressionList,
       endOfExpression
     )
@@ -116,8 +116,8 @@ syntax extension galgas4Syntax {
     let endOfExpression = Location.here
     $)$
     outExpression = InitializerCallAST (
-      @("", endOfExpression),
-      @(),
+      .("", endOfExpression),
+      .(),
       endOfExpression
     )
   }
@@ -220,7 +220,7 @@ private proc analyzeInitializerInvocation (let inUsefulnessCallerEntityName : Lo
       )
       !?ioUsefulEntitiesGraph.addEdge (!from: inUsefulnessCallerEntityName, !to: nameForUsefulness)
     //--- Search initializer
-      outInitializerName = @(inInvocationArguments.initializerSignature, inEndOfExpressions)
+      outInitializerName = .(inInvocationArguments.initializerSignature, inEndOfExpressions)
       let initializerMap = instanciedTypeDefinition.initializerMap
       let formalSignature : [FunctionSignatureElement]
       if initializerMap.contains (outInitializerName) then
@@ -242,7 +242,7 @@ private proc analyzeInitializerInvocation (let inUsefulnessCallerEntityName : Lo
         spoil formalSignature, outHasCompilerArgument
       end
     //--- Analysis arguments
-      outConstructorEffectiveParameterList = @()
+      outConstructorEffectiveParameterList = .()
       for effectiveParameter in inInvocationArguments,
           formalArg in formalSignature do
         effectiveParameter.mExpression.analyzeSemanticExpression (
@@ -291,7 +291,7 @@ final class InitializerCallForGeneration : SemanticExpressionForGeneration {
                                     ?!ioUnusedVariableCppNameSet : StringSet,
                                     !outCppExpression : String ) {
     self.mResultType.addHeaderFileName (!?ioInclusionSet)
-    var parameterList : [String] = @()
+    var parameterList : [String] = .()
     for expression in self.mEffectiveParameterList do
       expression.generateExpression (
         !?ioGeneratedCode,

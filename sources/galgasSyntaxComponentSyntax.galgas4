@@ -53,7 +53,7 @@ syntax extension galgas4Syntax {
     end
   //--- end
     $}$
-    ioDeclarations.mSyntaxComponentList ++= @(
+    ioDeclarations.mSyntaxComponentList ++= .(
       syntaxComponentName,
       importedLexiqueReference,
       nonterminalDeclarationList,
@@ -98,17 +98,17 @@ syntax extension galgas4Syntax {
                                  ?!ioNonterminalDeclarationList : [NonterminalDeclarationAST] ) {
     $rule$
     $<non_terminal>$ (?let mNonterminalName : LocatedString) indexing (ruleDefinition)
-    var labels : [NonTerminalLabelAST] = @()
+    var labels : [NonTerminalLabelAST] = .()
     <formal_parameter_list> (!?ioDeclarations, ?let [FormalParameterAST] firstBranchFormalParameters)
-    labels ++= @(@("", .here), firstBranchFormalParameters, .here)
+    labels ++= .(.("", .here), firstBranchFormalParameters, .here)
     repeat
     while
       $label$
       $identifier$ (?let labelName : LocatedString)
       <formal_parameter_list> (!?ioDeclarations, ?let [FormalParameterAST] formalParameters)
-      labels ++= @(labelName, formalParameters, .here)
+      labels ++= .(labelName, formalParameters, .here)
     end
-    ioNonterminalDeclarationList ++= @(mNonterminalName, labels)
+    ioNonterminalDeclarationList ++= .(mNonterminalName, labels)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -122,7 +122,7 @@ syntax extension galgas4Syntax {
     let endOfArguments = Location.here
     ${$
     <syntax_instruction_list> (!?ioDeclarations, ?let [SyntaxInstructionAST] mSyntaxInstructionList)
-    ioLabelList ++= @(
+    ioLabelList ++= .(
       inLabelName,
       mFormalParameters,
       endOfArguments,
@@ -145,7 +145,7 @@ syntax extension galgas4Syntax {
       $label$
       $identifier$ (?labelName)
     end
-    ioRuleList ++= @(
+    ioRuleList ++= .(
       mNonterminalName,
       mLabelList)
   }
@@ -156,7 +156,7 @@ syntax extension galgas4Syntax {
 
   rule <syntax_instruction_list> (?!ioDeclarations : GalgasDeclarationAST,
                                  !outSyntaxInstructionList : [SyntaxInstructionAST] ) {
-    outSyntaxInstructionList = @()
+    outSyntaxInstructionList = .()
     select
     or
       repeat

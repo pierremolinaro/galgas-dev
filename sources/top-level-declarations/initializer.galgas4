@@ -32,7 +32,7 @@ syntax extension galgas4Syntax {
     let endOfMethodLocation = Location.here
     ioDeclarations.mDeclarationList ++= InitializerAST (
       !isPredefined: false,
-      @(inTypeName.string, initLocation),
+      .(inTypeName.string, initLocation),
       formalParameterList,
       routineInstructionList,
       endOfMethodLocation
@@ -74,12 +74,12 @@ final class InitializerAST : SemanticDeclarationAST {
           ?!_ioExtensionOverrideDefinitionList : [SemanticDeclarationAST]) {
     let key = LocatedString (self.keyRepresentation, self.mTypeName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
-    !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: @("@" + self.mTypeName, self.mTypeName))
+    !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: .("@" + self.mTypeName, self.mTypeName))
   //---
     if not ioExtensionInitializerForBuildingContext.contains (self.mTypeName.string) then
       !?ioExtensionInitializerForBuildingContext.insertKey (
         self.mTypeName,
-        @()
+        .()
       )
     end
     var entry = ioExtensionInitializerForBuildingContext [!searchKey: self.mTypeName]
@@ -202,7 +202,7 @@ private proc analyzeInitializerBody (let inUsefulnessCallerEntityName : LocatedS
     let parameterType = ioTypeMap.typeMapEntryForLKey (formalArg.mFormalArgumentTypeName)
     if formalArg.mIsConstant then
       let cppName : String = "constinArgument_" + formalArg.mFormalArgumentName.string.identifierRepresentation
-      outSignatureForGeneration ++= @(
+      outSignatureForGeneration ++= .(
         formalArg.mFormalSelector,
         parameterType,
         cppName,
@@ -215,7 +215,7 @@ private proc analyzeInitializerBody (let inUsefulnessCallerEntityName : LocatedS
       end
     else
       let cppName : String = "inArgument_" + formalArg.mFormalArgumentName.string.identifierRepresentation
-      outSignatureForGeneration ++= @(
+      outSignatureForGeneration ++= .(
         formalArg.mFormalSelector,
         parameterType,
         cppName,
@@ -303,7 +303,7 @@ private proc generateInitializer (let inReceiverType : UnifiedTypeMapEntry,
                          !outGeneratedCode : String) {
   let className = inReceiverType.definition.typeName.string
 //--- Build unused variable set
-  var unusedVariableCppNameSet : StringSet = @()
+  var unusedVariableCppNameSet : StringSet = .()
   unusedVariableCppNameSet ++= gCompilerCppName
   for formalArg in inFormalArgumentList do
     unusedVariableCppNameSet ++= formalArg.mFormalArgumentCppName

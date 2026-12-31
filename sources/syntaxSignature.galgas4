@@ -38,7 +38,7 @@ func syntaxSignatureOfInstructionList (
   ?let [SemanticInstructionForGeneration] inInstructionList)
   -> [SemanticInstructionForGeneration]
 {
-  result = @()
+  result = .()
   for instruction in inInstructionList do
     instruction.appendSyntaxSignature (inPosfix, !?result)
   end

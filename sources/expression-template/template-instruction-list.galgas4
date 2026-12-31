@@ -123,7 +123,7 @@ proc analyzeTemplateInstructionListWithoutBranch (let inUsefulnessCallerEntityNa
                                                   let inSemanticInstructionListAST : [TemplateStringAbstractInstructionAST],
                                                   ?!ioVariableMap : LocalVarManager,
                                                  !outInstructionListForGeneration : [TemplateStringInstructionForGeneration]) {
-  outInstructionListForGeneration = @()
+  outInstructionListForGeneration = .()
 //--- Declare local constants
   for localConstant in inLocalConstantList do
     if localConstant.mNoWarningIfUnused then

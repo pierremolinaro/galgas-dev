@@ -23,7 +23,7 @@
 //----------------------------------------------------------------------------------------------
 
 struct SyntaxExtensions {
-  private(set) var dictionary : [String : [Galgas3SyntaxExtensionAST]] = @()
+  private(set) var dictionary : [String : [Galgas3SyntaxExtensionAST]] = .()
 
   //·····························································································
 
@@ -32,7 +32,7 @@ struct SyntaxExtensions {
                     let inNonterminalDeclarationList : [NonterminalDeclarationAST],
                     let inRuleList : [SyntaxRuleAST]) {
     var array = self.dictionary [inKey, !default: []]
-    array ++= @(inSyntaxComponentName, inNonterminalDeclarationList, inRuleList)
+    array ++= .(inSyntaxComponentName, inNonterminalDeclarationList, inRuleList)
     self.dictionary [inKey] = array
   }
 
@@ -308,12 +308,12 @@ final class Galgas3SyntaxComponentAST : SemanticDeclarationAST {
     ?!_ioExtensionOverrideDefinitionList : [SemanticDeclarationAST] ) {
     let key = LocatedString ("syntax " + self.mSyntaxComponentName, self.mSyntaxComponentName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
-    !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: @("lexique " + self.mLexiqueName, self.mLexiqueName.location))
+    !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: .("lexique " + self.mLexiqueName, self.mLexiqueName.location))
     for aRule in self.mRuleList do
       for aLabel in aRule.mLabelList do
         for formal in aLabel.mFormalArguments do
           switch formal.mFormalArgumentPassingMode
-            case argumentVarIn : !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: @("@" + formal.mFormalArgumentTypeName, formal.mFormalArgumentTypeName.location))
+            case argumentVarIn : !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: .("@" + formal.mFormalArgumentTypeName, formal.mFormalArgumentTypeName.location))
             case argumentOut, argumentInOut, argumentConstantIn :
           end
         end
@@ -353,12 +353,12 @@ struct PrologueEpilogueAST {
 //--------------------------------------------------------------------------------------------------
 
 struct GalgasDeclarationAST {
-  public var mDeclarationList : [SemanticDeclarationAST] = @()
-  public var implicitTypeDeclarationSet : StringSet = @()
-  public var mSyntaxComponentList : [SyntaxComponentAST] = @()
-  public var mSyntaxExtensions : SyntaxExtensions = @()
-  public var mGUIComponentList : [GalgasGUIComponentAST] = @()
-  public var mPrologueDeclarationList : [PrologueEpilogueAST] = @()
+  public var mDeclarationList : [SemanticDeclarationAST] = .()
+  public var implicitTypeDeclarationSet : StringSet = .()
+  public var mSyntaxComponentList : [SyntaxComponentAST] = .()
+  public var mSyntaxExtensions : SyntaxExtensions = .()
+  public var mGUIComponentList : [GalgasGUIComponentAST] = .()
+  public var mPrologueDeclarationList : [PrologueEpilogueAST] = .()
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

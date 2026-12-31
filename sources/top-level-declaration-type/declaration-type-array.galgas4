@@ -26,7 +26,7 @@ func makeArrayTypeName (?let String inTypeName) -> String {
 //--------------------------------------------------------------------------------------------------
 
 func makeArrayTypeLName (?let LocatedString inTypeName) -> LocatedString {
-  result = @(makeArrayTypeName (inTypeName), inTypeName)
+  result = .(makeArrayTypeName (inTypeName), inTypeName)
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -135,9 +135,9 @@ final class ArrayTypeDeclarationAST : SemanticDeclarationAST {
       !hasCompilerArgument: true
     )
   //------------------------ Instance methods
-    var instanceMethodMap : InstanceMethodMap = @()
+    var instanceMethodMap : InstanceMethodMap = .()
   //---------------------------------------- Setters
-    var setterMap : SetterMap = @()
+    var setterMap : SetterMap = .()
     !?setterMap.insertKey (
       "removeAll".here,
       .definedAsMember,
@@ -148,29 +148,29 @@ final class ArrayTypeDeclarationAST : SemanticDeclarationAST {
     !?setterMap.insertKey (
       "append".here,
       .definedAsMember,
-      [@("".nowhere, elementType, .argumentConstantIn, "inElement")],
+      [.("".nowhere, elementType, .argumentConstantIn, "inElement")],
       true,
       .isBasic
     )
     !?setterMap.insertKey (
       "removeFirst".here,
       .definedAsMember,
-      [@("".nowhere, elementType, .argumentOut, "outElement")],
+      [.("".nowhere, elementType, .argumentOut, "outElement")],
       true,
       .isBasic
     )
     !?setterMap.insertKey (
       "removeLast".here,
       .definedAsMember,
-      [@("".nowhere, elementType, .argumentOut, "outElement")],
+      [.("".nowhere, elementType, .argumentOut, "outElement")],
       true,
       .isBasic
     )
     !?setterMap.insertKey (
       "remove".here,
       .definedAsMember,
-      [ @("".nowhere, elementType, .argumentOut, "outElement"),
-        @("at".nowhere, uintType, .argumentConstantIn, "inIndex")
+      [ .("".nowhere, elementType, .argumentOut, "outElement"),
+        .("at".nowhere, uintType, .argumentConstantIn, "inIndex")
       ],
       true,
       .isBasic
@@ -179,30 +179,30 @@ final class ArrayTypeDeclarationAST : SemanticDeclarationAST {
     !?setterMap.insertKey (
       "insert".here,
       .definedAsMember,
-      [ @("".nowhere, elementType, .argumentConstantIn, "inElement"),
-        @("at".nowhere, uintType, .argumentConstantIn, "inInsertionIndex")
+      [ .("".nowhere, elementType, .argumentConstantIn, "inElement"),
+        .("at".nowhere, uintType, .argumentConstantIn, "inInsertionIndex")
       ],
       true,
       .isBasic
     )
   //--- Add initializer without argument
-    var initializerMap : InitializerMap = @()
-    let emptyArgumentList : [FunctionSignatureElement] = @()
+    var initializerMap : InitializerMap = .()
+    let emptyArgumentList : [FunctionSignatureElement] = .()
     !?initializerMap.insertKey (
-      @(emptyArgumentList.initializerSignature, self.arrayTypeName),
+      .(emptyArgumentList.initializerSignature, self.arrayTypeName),
       emptyArgumentList,
       !hasCompilerArgument: false
     )
   //--- Read subcript
-    var readSubscriptMap : ReadSubscriptMap = @()
-    let subscriptArgumentList : [FunctionSignatureElement] = [@("".nowhere, uintType, "inIndex", true)]
+    var readSubscriptMap : ReadSubscriptMap = .()
+    let subscriptArgumentList : [FunctionSignatureElement] = [.("".nowhere, uintType, "inIndex", true)]
     !?readSubscriptMap.insertKey (
       subscriptArgumentList.subcriptSignature.nowhere,
       subscriptArgumentList,
       elementType
     )
   //--- Write subcript
-    var writeSubcriptMap : WriteSubscriptMap = @()
+    var writeSubcriptMap : WriteSubscriptMap = .()
     !?writeSubcriptMap.insertKey (
       subscriptArgumentList.subcriptSignature.nowhere,
       subscriptArgumentList,
@@ -242,17 +242,17 @@ final class ArrayTypeDeclarationAST : SemanticDeclarationAST {
       !isFinal: true,
       !superType: .null,
       !typeKind: .valueType,
-      !enumConstantMap: @(),
+      !enumConstantMap: .(),
       !supportArrayLiteral: true,
-      !allTypedPropertyList: @(),
-      !propertyMap: @(),
-      !currentTypedPropertyList: @(),
+      !allTypedPropertyList: .(),
+      !propertyMap: .(),
+      !currentTypedPropertyList: .(),
       !initializerMap: initializerMap,
-      !classFunctionMap: @(),
+      !classFunctionMap: .(),
       !getterMap: getterMap,
       !setterMap: setterMap,
       !instanceMethodMap: instanceMethodMap,
-      !classMethodMap: @(),
+      !classMethodMap: .(),
       !unwrappedType: .null,
       !readSubscriptMap: readSubscriptMap,
       !writeSubscriptMap: writeSubcriptMap,

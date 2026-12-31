@@ -10,10 +10,10 @@ sortedarray MySortedArray : MySorted {
 
 proc testsuite_sortedlist() {
   var strList = MySortedArray []
-  strList ++= @("b")
-  strList ++= @("a")
-  strList ++= @("d")
-  strList ++= @("c")
+  strList ++= .("b")
+  strList ++= .("a")
+  strList ++= .("d")
+  strList ++= .("c")
   println ("*************************************** begin of sorted list test")
   for s in strList do (idx)
     println ("  index " + idx + " : " + s.mValue)

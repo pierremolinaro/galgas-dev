@@ -87,9 +87,9 @@ map InitializerMap { // Key is argument signature
   mutating proc enter (?args: inFormalArguments : [FormalInputParameterAST],
                        ?hasCompilerArg: inHasCompilerArg : Bool,
                        ?!ioTypeMap : UnifiedTypeMap) {
-   var formalParameterList : [FunctionSignatureElement] = @()
+   var formalParameterList : [FunctionSignatureElement] = .()
     for argument in inFormalArguments do
-      formalParameterList ++= @(
+      formalParameterList ++= .(
         argument.mFormalSelector,
         ioTypeMap.typeMapEntryForLKey (argument.mFormalArgumentTypeName),
         argument.mFormalArgumentName.string,

@@ -130,24 +130,24 @@ map SyntaxComponentMap {
 //--------------------------------------------------------------------------------------------------
 
 struct SemanticContext {
-  var mRoutineMap : RoutineMap = @()
-  var mFunctionMap : FunctionMap = @()
-  var mGlobalConstantMap : GlobalConstantMap = @()
-  var mFilewrapperMap : FilewrapperMap = @()
-  var mGrammarMap : GrammarMap = @()
-  var mLexiqueComponentMapForSemanticAnalysis : LexiqueComponentMapForSemanticAnalysis = @()
-  var mSyntaxComponentMapForSemanticAnalysis : SyntaxComponentMap = @()
+  var mRoutineMap : RoutineMap = .()
+  var mFunctionMap : FunctionMap = .()
+  var mGlobalConstantMap : GlobalConstantMap = .()
+  var mFilewrapperMap : FilewrapperMap = .()
+  var mGrammarMap : GrammarMap = .()
+  var mLexiqueComponentMapForSemanticAnalysis : LexiqueComponentMapForSemanticAnalysis = .()
+  var mSyntaxComponentMapForSemanticAnalysis : SyntaxComponentMap = .()
   let projectSettings : ProjectSettings
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   mutating proc removeAll () {
-    self.mRoutineMap = @()
-    self.mFunctionMap = @()
-    self.mGlobalConstantMap = @()
-    self.mFilewrapperMap = @()
-    self.mLexiqueComponentMapForSemanticAnalysis = @()
-    self.mSyntaxComponentMapForSemanticAnalysis = @()
+    self.mRoutineMap = .()
+    self.mFunctionMap = .()
+    self.mGlobalConstantMap = .()
+    self.mFilewrapperMap = .()
+    self.mLexiqueComponentMapForSemanticAnalysis = .()
+    self.mSyntaxComponentMapForSemanticAnalysis = .()
   }
 
   //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -278,10 +278,10 @@ proc addExtensions (let inExtensionInitializerMapForBuildingContext : ExtensionI
   if inExtensionGetterMapForBuildingContext.contains (inTypeName.string) then
     inExtensionGetterMapForBuildingContext.searchKey (inTypeName, ?let extensionGetterMapForType)
     for extensionGetter in extensionGetterMapForType do
-      var formalArgumentList : [FunctionSignatureElement] = @()
+      var formalArgumentList : [FunctionSignatureElement] = .()
       for formalInputArgument in extensionGetter.mInputFormalParameterList do
         !?ioTypeMap.makeEntry (formalInputArgument.mFormalArgumentTypeName, ?let typeIndex)
-        formalArgumentList ++= @(
+        formalArgumentList ++= .(
           formalInputArgument.mFormalSelector,
           typeIndex,
           formalInputArgument.mFormalArgumentName.string,
@@ -329,7 +329,7 @@ proc addExtensions (let inExtensionInitializerMapForBuildingContext : ExtensionI
           parameter.mFormalArgumentTypeName,
           ?let UnifiedTypeMapEntry typeIndex
         )
-        formalArgumentList ++= @(
+        formalArgumentList ++= .(
           parameter.mFormalSelector,
           typeIndex,
           parameter.mFormalArgumentPassingMode,
@@ -368,10 +368,10 @@ proc addExtensions (let inExtensionInitializerMapForBuildingContext : ExtensionI
   if inExtensionSetterMapForBuildingContext.contains (inTypeName.string) then
     inExtensionSetterMapForBuildingContext.searchKey (inTypeName, ?let extensionSetterMapForType)
     for extensionSetter in extensionSetterMapForType do
-      var formalArgumentList : [FormalParameterSignatureElement] = @()
+      var formalArgumentList : [FormalParameterSignatureElement] = .()
       for parameter in extensionSetter.mFormalParameterList do
         !?ioTypeMap.makeEntry (parameter.mFormalArgumentTypeName, ?let typeIndex)
-        formalArgumentList ++= @(
+        formalArgumentList ++= .(
           parameter.mFormalSelector,
           typeIndex,
           parameter.mFormalArgumentPassingMode,
@@ -393,10 +393,10 @@ proc addExtensions (let inExtensionInitializerMapForBuildingContext : ExtensionI
   if inExtensionInitializerMapForBuildingContext.contains (inTypeName.string) then
     inExtensionInitializerMapForBuildingContext.searchKey (inTypeName, ?let initializerMapForType)
     for initializer in initializerMapForType do
-      var formalArgumentList : [FunctionSignatureElement] = @()
+      var formalArgumentList : [FunctionSignatureElement] = .()
       for formal in initializer.mFormalParameterList do
         !?ioTypeMap.makeEntry (formal.mFormalArgumentTypeName, ?let typeIndex)
-        formalArgumentList ++= @(formal.mFormalSelector, typeIndex, formal.mFormalArgumentName.string, formal.mIsConstant)
+        formalArgumentList ++= .(formal.mFormalSelector, typeIndex, formal.mFormalArgumentName.string, formal.mIsConstant)
       end
       !?ioInitializerMap.insertKey (initializer.lkey, formalArgumentList, !hasCompilerArgument: true)
     end
@@ -435,13 +435,13 @@ override proc Galgas3GrammarComponentAST.enterDeclarationInSemanticContext
   ?!ioSemanticContext : SemanticContext
 ) {
 //--- Analyze start symbol labels
-  var grammarLabelMap : GrammarLabelMap = @()
+  var grammarLabelMap : GrammarLabelMap = .()
   for startSymbolLabel in self.mStartSymbolLabelList do
   //--- Analyze signature
-    var formalArgumentList : [FormalParameterSignatureElement] = @()
+    var formalArgumentList : [FormalParameterSignatureElement] = .()
     for formal in startSymbolLabel.mFormalArgumentList do
       !?ioTypeMap.makeEntry (formal.mFormalArgumentTypeName, ?let argumentType)
-      formalArgumentList ++= @(
+      formalArgumentList ++= .(
         formal.mFormalSelector,
         argumentType,
         formal.mFormalArgumentPassingMode,

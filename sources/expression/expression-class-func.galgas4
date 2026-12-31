@@ -32,14 +32,14 @@ syntax extension galgas4Syntax {
     let startOfExpression = Location.here
     let expressionList : [ActualOutputArgumentAST]
     select
-      expressionList = @()
+      expressionList = .()
     or
       $($
       <output_expression_list> (!?ioDeclarations, ?expressionList)
       $)$
     end
     outExpression = ClassFuncExpressionAST (
-      @("", startOfExpression),
+      .("", startOfExpression),
       classFuncName,
       expressionList
     )
@@ -54,7 +54,7 @@ syntax extension galgas4Syntax {
   //--- Actual arguments
     let expressionList : [ActualOutputArgumentAST]
     select
-      expressionList = @()
+      expressionList = .()
     or
       $($
       <output_expression_list> (!?ioDeclarations, ?expressionList)
@@ -114,9 +114,9 @@ final class ClassFuncExpressionAST : SemanticExpressionAST {
       ?let [UnifiedTypeMapEntry] requiredTypes
     )
   //---
-    let typeUsefulnessName = typeNameForUsefulEntitiesGraph (@(classFuncType.definition.typeName.string, self.typeName))
+    let typeUsefulnessName = typeNameForUsefulEntitiesGraph (.(classFuncType.definition.typeName.string, self.typeName))
     !?ioUsefulEntitiesGraph.addEdge (!from: inUsefulnessCallerEntityName, !to: typeUsefulnessName)
-    let returnedTypeUsefulnessName = typeNameForUsefulEntitiesGraph (@(returnedType.definition.typeName.string, self.typeName))
+    let returnedTypeUsefulnessName = typeNameForUsefulEntitiesGraph (.(returnedType.definition.typeName.string, self.typeName))
     !?ioUsefulEntitiesGraph.addEdge (!from: inUsefulnessCallerEntityName, !to: returnedTypeUsefulnessName)
   //---
     outExpression = ClassFuncExpressionForGeneration (
@@ -151,7 +151,7 @@ private proc analyzeConstructorInvocation (let inUsefulnessCallerEntityName : Lo
                       !outHasCompilerArgument : Bool,
                       !outRequiredTypes : [UnifiedTypeMapEntry]) {
   outConstructorType = inType
-  outRequiredTypes = @()
+  outRequiredTypes = .()
   if inTypeName.string != "" then
     outConstructorType = ioTypeMap.typeMapEntryForLKey (inTypeName)
   end
@@ -190,7 +190,7 @@ private proc analyzeConstructorInvocation (let inUsefulnessCallerEntityName : Lo
       + constructorFormalArgumentTypeList.count.string + " parameter(s), while this call has "
       + inInitializerEffectiveParameterExpressions.count.string + " parameter(s)"
     end
-    outConstructorEffectiveParameterList = @()
+    outConstructorEffectiveParameterList = .()
     for effectiveParameter in inInitializerEffectiveParameterExpressions,
         formalArg in constructorFormalArgumentTypeList do
       outRequiredTypes ++= formalArg.mFormalArgumentType
@@ -245,7 +245,7 @@ final class ClassFuncExpressionForGeneration : SemanticExpressionForGeneration {
     for type in self.requiredTypes do
       type.addHeaderFileName (!?ioInclusionSet)
     end
-    var parameterList : [String] = @()
+    var parameterList : [String] = .()
     for expression in self.mEffectiveParameterList do
       expression.generateExpression (
         !?ioGeneratedCode,

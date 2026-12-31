@@ -44,7 +44,7 @@ syntax extension galgas4Syntax {
     repeat
       $while$
       <syntax_instruction_list> (!?ioDeclarations, ?let [SyntaxInstructionAST] mInstructionList)
-      mRepeatBranchList ++= @( mInstructionList, Location.here)
+      mRepeatBranchList ++= .( mInstructionList, Location.here)
     while
     end
     $end$
@@ -145,7 +145,7 @@ override proc RepeatInstruction.analyzeSyntaxInstruction
     ?let repeated_instructionList
   )
 //--- 'while' blocks
-  var listOfSemanticInstructionListForGeneration : [SemanticInstructionListForGeneration] = @()
+  var listOfSemanticInstructionListForGeneration : [SemanticInstructionListForGeneration] = .()
   for repeatBranch in self.mRepeatBranchList do
     analyzeSyntaxInstructionList (
       inUsefulnessCallerEntityName,
@@ -164,7 +164,7 @@ override proc RepeatInstruction.analyzeSyntaxInstruction
       !?ioSelectMethodCount,
       ?let instructionList
     )
-    listOfSemanticInstructionListForGeneration ++= @(instructionList, repeatBranch.mEndOf_instructions)
+    listOfSemanticInstructionListForGeneration ++= .(instructionList, repeatBranch.mEndOf_instructions)
   end
 //--- End block
   !?ioVariableMap.closeOverride (self.mEndOf_repeat_instruction)
@@ -202,7 +202,7 @@ override proc RepeatInstructionForGeneration.appendSyntaxSignature
   let repeated_instructionList = syntaxSignatureOfInstructionList (inPosfix, self.m_repeated_instructionList)
   var listOfSemanticInstructionListForGeneration = [SemanticInstructionListForGeneration] ()
   for entry in self.mListOfSemanticInstructionListForGeneration do
-    listOfSemanticInstructionListForGeneration ++= @(
+    listOfSemanticInstructionListForGeneration ++= .(
       syntaxSignatureOfInstructionList (inPosfix, entry.mInstructionList),
       entry.mEndOfInstructionList)
   end

@@ -72,11 +72,6 @@ syntax extension galgas4Syntax {
   //    M E T H O D    C A L L    I N S T R U C T I O N
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  rule <actual_parameter_list_with_parenthesis> (?!ioDeclarations : GalgasDeclarationAST,
-                                                 !outActualParameterList : [ActualParameterAST])
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
   rule <syntax_directed_translation_result> (?!ioDeclarations : GalgasDeclarationAST,
                                             !result : AbstractGrammarInstructionSyntaxDirectedTranslationResult ) {
     $($
@@ -113,11 +108,11 @@ syntax extension galgas4Syntax {
           $?$
           let selector = "".here
           $_$
-          outActualInputParameterList ++= @(selector, InputParameterAnonymousVariable ())
+          outActualInputParameterList ++= .(selector, InputParameterAnonymousVariable ())
         or
           $?selector:$ (?let selector)
           $_$
-          outActualInputParameterList ++= @(selector, InputParameterAnonymousVariable ())
+          outActualInputParameterList ++= .(selector, InputParameterAnonymousVariable ())
         or
           $?selector:$ (?let selector)
           $var$
@@ -129,7 +124,7 @@ syntax extension galgas4Syntax {
             $:$
             <type_definition> (!?ioDeclarations, ?actualParameterTypeName)
           end
-          outActualInputParameterList ++= @(
+          outActualInputParameterList ++= .(
             selector,
             InputParameterDeclaredVariable (actualParameterTypeName, actualParameterName)
           )
@@ -145,7 +140,7 @@ syntax extension galgas4Syntax {
             $:$
             <type_definition> (!?ioDeclarations, ?actualParameterTypeName)
           end
-          outActualInputParameterList ++= @(
+          outActualInputParameterList ++= .(
             selector,
             InputParameterDeclaredVariable (actualParameterTypeName, actualParameterName)
           )
@@ -160,7 +155,7 @@ syntax extension galgas4Syntax {
             $:$
             <type_definition> (!?ioDeclarations, ?actualParameterTypeName)
           end
-          outActualInputParameterList ++= @(
+          outActualInputParameterList ++= .(
             selector,
             InputParameterDeclaredConstant (actualParameterTypeName, actualParameterName)
           )
@@ -176,19 +171,19 @@ syntax extension galgas4Syntax {
             $:$
             <type_definition> (!?ioDeclarations, ?actualParameterTypeName)
           end
-          outActualInputParameterList ++= @(
+          outActualInputParameterList ++= .(
             selector,
             InputParameterDeclaredConstant (actualParameterTypeName, actualParameterName)
           )
         or
           $?selector:$ (?let selector)
           $identifier$ (?let actualParameterName)
-          outActualInputParameterList ++= @(selector, InputParameterVariable (actualParameterName))
+          outActualInputParameterList ++= .(selector, InputParameterVariable (actualParameterName))
         or
           $?$
           let selector = "".here
           $identifier$ (?let actualParameterName)
-          outActualInputParameterList ++= @(selector, InputParameterVariable (actualParameterName))
+          outActualInputParameterList ++= .(selector, InputParameterVariable (actualParameterName))
         end
       while
         $,$

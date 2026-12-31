@@ -43,11 +43,11 @@ syntax extension galgas4Syntax {
     ${$
     var propertyList = [PropertyInCollectionAST] ()
     var mInsertSetterList = [InsertSetterAST] ()
-    var mSearchMethodList : [MapAccessorAST] = @()
-    var mRemoveSetterList : [MapAccessorAST] = @()
-    var replaceMethodList : [MapAccessorAST] = @()
-    var insertOrReplaceDeclarationListAST : [Location] = @()
-    var searchSubcriptListAST : [MapAccessorAST] = @()
+    var mSearchMethodList : [MapAccessorAST] = .()
+    var mRemoveSetterList : [MapAccessorAST] = .()
+    var replaceMethodList : [MapAccessorAST] = .()
+    var insertOrReplaceDeclarationListAST : [Location] = .()
+    var searchSubcriptListAST : [MapAccessorAST] = .()
     repeat
     while
       <property_declaration> (!?ioDeclarations, !? propertyList)
@@ -89,7 +89,7 @@ syntax extension galgas4Syntax {
     $identifier$ (?let methodName : LocatedString)
     $#errorMessage$
     $literal-string$ (?let errorMessage : LocatedString)
-    ioMapSearchMethodListAST ++= @(methodName, errorMessage)
+    ioMapSearchMethodListAST ++= .(methodName, errorMessage)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -99,7 +99,7 @@ syntax extension galgas4Syntax {
     $identifier$ (?let methodName : LocatedString)
     $#errorMessage$
     $literal-string$ (?let errorMessage : LocatedString)
-    ioMapSearchSubcriptListAST ++= @(methodName, errorMessage)
+    ioMapSearchSubcriptListAST ++= .(methodName, errorMessage)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -109,7 +109,7 @@ syntax extension galgas4Syntax {
     $identifier$ (?let mMethodName : LocatedString)
     $#errorMessage$
     $literal-string$ (?let mErrorMessage : LocatedString)
-    ioMapRemoveMethodListAST ++= @(mMethodName, mErrorMessage)
+    ioMapRemoveMethodListAST ++= .(mMethodName, mErrorMessage)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -119,7 +119,7 @@ syntax extension galgas4Syntax {
     $identifier$ (?let mMethodName : LocatedString)
     $#errorMessage$
     $literal-string$ (?let mErrorMessage : LocatedString)
-    ioMapReplaceMethodListAST ++= @(mMethodName, mErrorMessage)
+    ioMapReplaceMethodListAST ++= .(mMethodName, mErrorMessage)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -143,7 +143,7 @@ syntax extension galgas4Syntax {
       $,$
       $literal-string$ (? mShadowErrorMessage)
     end
-    ioMapMethodList ++= @(
+    ioMapMethodList ++= .(
       mMethodName,
       mErrorMessage,
       mShadowErrorMessage)
@@ -221,7 +221,7 @@ final class MapDeclarationAST : SemanticDeclarationAST {
 
   override proc addAssociatedElement (?!ioDeclarations : GalgasDeclarationAST) {
     var structAttributeList = [PropertyInCollectionAST] ()
-    structAttributeList ++= @(
+    structAttributeList ++= .(
       !mutability: .constantProperty,
       !typeName: "LocatedString".nowhere,
       !name: "lkey".nowhere,
@@ -230,7 +230,7 @@ final class MapDeclarationAST : SemanticDeclarationAST {
       !initialization: .none
     )
     for property in self.mPropertyList do
-      structAttributeList ++= @(
+      structAttributeList ++= .(
         !mutability: .mutableProperty,
         !typeName: property.typeName,
         !name: property.name,
@@ -285,12 +285,12 @@ final class MapDeclarationAST : SemanticDeclarationAST {
   //--- lstring type index
     !?ioTypeMap.makeEntryFromString ("LocatedString", ?let lstringTypeIndex)
   //--- Enumeration description
-    var enumerationDescriptor : [EnumerationDescriptor] = [@(lstringTypeIndex, "lkey")]
+    var enumerationDescriptor : [EnumerationDescriptor] = [.(lstringTypeIndex, "lkey")]
   //---
-    let classFunctionMap : ClassFunctionMap = @()
+    let classFunctionMap : ClassFunctionMap = .()
     commonGetterMapForAllTypes (!?ioTypeMap, ?var GetterMap getterMap)
-    var setterMap : SetterMap = @()
-    var instanceMethodMap : InstanceMethodMap = @()
+    var setterMap : SetterMap = .()
+    var instanceMethodMap : InstanceMethodMap = .()
   //--- Getters
     if self.overridable then
       enterBaseGetterWithoutArgument (
@@ -361,52 +361,52 @@ final class MapDeclarationAST : SemanticDeclarationAST {
   //--- Handle properties
     var insertMethodFormalArgumentList = [FormalParameterSignatureElement] ()
     var typedPropertyList = [TypedProperty] ()
-    var optionalMethodSignature : [OptionalMethodSignatureElement] = @()
-    optionalMethodSignature ++= @(
+    var optionalMethodSignature : [OptionalMethodSignatureElement] = .()
+    optionalMethodSignature ++= .(
       true,
       "".nowhere,
       stringTypeIndex,
       "inKey")
-    var argumentTypeListForAddAssignWithFieldExpressionList : [FunctionSignatureElement] = @()
-    argumentTypeListForAddAssignWithFieldExpressionList ++= @(
+    var argumentTypeListForAddAssignWithFieldExpressionList : [FunctionSignatureElement] = .()
+    argumentTypeListForAddAssignWithFieldExpressionList ++= .(
       "".nowhere,
       lstringTypeIndex,
       "lkey",
       true)
-    insertMethodFormalArgumentList ++= @(
+    insertMethodFormalArgumentList ++= .(
       "".nowhere,
       lstringTypeIndex,
       FormalArgumentPassingModeAST.argumentConstantIn,
       "inLKey")
-    var removeMethodFormalArgumentList : [FormalParameterSignatureElement] = @()
-    removeMethodFormalArgumentList ++= @(
+    var removeMethodFormalArgumentList : [FormalParameterSignatureElement] = .()
+    removeMethodFormalArgumentList ++= .(
       "".nowhere,
       lstringTypeIndex,
       FormalArgumentPassingModeAST.argumentConstantIn,
       "inLKey")
-    var typesToIncludeInHeaderCompilation : [UnifiedTypeMapEntry] = @()
+    var typesToIncludeInHeaderCompilation : [UnifiedTypeMapEntry] = .()
     for property in self.mPropertyList do
       if property.initialization is some then
         error property.name : "property initialization is not handled for a map"
       end
       !?ioTypeMap.makeEntry (property.typeName, ?let attributeTypeIndex)
-      argumentTypeListForAddAssignWithFieldExpressionList ++= @("".nowhere, attributeTypeIndex, property.name.string, true)
-      typedPropertyList ++= @(attributeTypeIndex, property.name, property.initialization, !hasSetter: true, !hasSelector: property.hasSelector)
+      argumentTypeListForAddAssignWithFieldExpressionList ++= .("".nowhere, attributeTypeIndex, property.name.string, true)
+      typedPropertyList ++= .(attributeTypeIndex, property.name, property.initialization, !hasSetter: true, !hasSelector: property.hasSelector)
       typesToIncludeInHeaderCompilation ++= attributeTypeIndex
-      enumerationDescriptor ++= @(attributeTypeIndex, property.name.string)
-      insertMethodFormalArgumentList ++= @(
+      enumerationDescriptor ++= .(attributeTypeIndex, property.name.string)
+      insertMethodFormalArgumentList ++= .(
         if property.hasSelector then property.name else "".nowhere end,
         attributeTypeIndex,
         .argumentConstantIn,
         property.name.string
       )
-      removeMethodFormalArgumentList ++= @(
+      removeMethodFormalArgumentList ++= .(
         if property.hasSelector then property.name else "".nowhere end,
         attributeTypeIndex,
         .argumentOut,
         property.name.string
       )
-      optionalMethodSignature ++= @(
+      optionalMethodSignature ++= .(
         false,
         if property.hasSelector then property.name else "".nowhere end,
         attributeTypeIndex,
@@ -436,7 +436,7 @@ final class MapDeclarationAST : SemanticDeclarationAST {
   //--- Handle replace setters
     for entry in self.mReplaceSetterList do
       let replaceSetterFormalArgumentList : [FormalParameterSignatureElement] = [
-        @("with".nowhere, elementTypeEntry, .argumentConstantIn, "inEntry")
+        .("with".nowhere, elementTypeEntry, .argumentConstantIn, "inEntry")
       ]
       !?setterMap.insertOrReplace (
         entry.mName,
@@ -494,9 +494,9 @@ final class MapDeclarationAST : SemanticDeclarationAST {
         (property.typeName,
         ?let UnifiedTypeMapEntry attributeTypeIndex
       )
-      var accessorFormalArgumentList : [FormalParameterSignatureElement] = @()
-      accessorFormalArgumentList ++= @("".nowhere, attributeTypeIndex, .argumentConstantIn, property.name.string)
-      accessorFormalArgumentList ++= @("".nowhere, stringTypeIndex, .argumentConstantIn, "key")
+      var accessorFormalArgumentList : [FormalParameterSignatureElement] = .()
+      accessorFormalArgumentList ++= .("".nowhere, attributeTypeIndex, .argumentConstantIn, property.name.string)
+      accessorFormalArgumentList ++= .("".nowhere, stringTypeIndex, .argumentConstantIn, "key")
       !?setterMap.insertOrReplace (
         accessorName,
         MethodKind.definedAsMember,
@@ -506,17 +506,17 @@ final class MapDeclarationAST : SemanticDeclarationAST {
       )
     end
   //--- Add initializers
-    var initializerMap : InitializerMap = @()
-    let emptyArgumentList : [FunctionSignatureElement] = @()
+    var initializerMap : InitializerMap = .()
+    let emptyArgumentList : [FunctionSignatureElement] = .()
     !?initializerMap.insertKey (
-      @(emptyArgumentList.initializerSignature, self.mMapTypeName),
+      .(emptyArgumentList.initializerSignature, self.mMapTypeName),
       emptyArgumentList,
       !hasCompilerArgument: false
     )
     if self.overridable then
-      let argumentList : [FunctionSignatureElement] = [@("overridenMap".nowhere, selfType, "inMap".nowhere, true)]
+      let argumentList : [FunctionSignatureElement] = [.("overridenMap".nowhere, selfType, "inMap".nowhere, true)]
       !?initializerMap.insertKey (
-        @(argumentList.initializerSignature, self.mMapTypeName),
+        .(argumentList.initializerSignature, self.mMapTypeName),
         argumentList,
         !hasCompilerArgument: false
       )
@@ -556,17 +556,17 @@ final class MapDeclarationAST : SemanticDeclarationAST {
       ?let UnifiedTypeMapEntry optionalElementTypeEntry
     )
   //--- Read subcripts
-    var readSubcriptMap : ReadSubscriptMap = @()
-    let argumentTypeList : [FunctionSignatureElement] = [@("".nowhere, stringTypeIndex, "inKey", true)]
+    var readSubcriptMap : ReadSubscriptMap = .()
+    let argumentTypeList : [FunctionSignatureElement] = [.("".nowhere, stringTypeIndex, "inKey", true)]
     !?readSubcriptMap.insertKey (
-      @(argumentTypeList.subcriptSignature, .nowhere),
+      .(argumentTypeList.subcriptSignature, .nowhere),
       argumentTypeList,
       optionalElementTypeEntry
     )
     for searchSubcript in self.mSearchSubcriptList do
-       let subcriptArgumentTypeList : [FunctionSignatureElement] = [@(searchSubcript.mName, lstringTypeIndex, "inKey", true)]
+       let subcriptArgumentTypeList : [FunctionSignatureElement] = [.(searchSubcript.mName, lstringTypeIndex, "inKey", true)]
        !?readSubcriptMap.insertKey (
-        @(subcriptArgumentTypeList.subcriptSignature, .nowhere),
+        .(subcriptArgumentTypeList.subcriptSignature, .nowhere),
         subcriptArgumentTypeList,
         elementTypeEntry
       )
@@ -579,20 +579,20 @@ final class MapDeclarationAST : SemanticDeclarationAST {
       !isFinal: true,
       !superType: .null,
       !typeKind: .valueType,
-      !enumConstantMap: @(),
+      !enumConstantMap: .(),
       !supportArrayLiteral: false,
-      !allTypedPropertyList: @(),
-      !propertyMap: @(),
+      !allTypedPropertyList: .(),
+      !propertyMap: .(),
       !currentTypedPropertyList: typedPropertyList,
       !initializerMap: initializerMap,
       !classFunctionMap: classFunctionMap,
       !getterMap: getterMap,
       !setterMap: setterMap,
       !instanceMethodMap: instanceMethodMap,
-      !classMethodMap: @(),
+      !classMethodMap: .(),
       !unwrappedType: .null,
       !readSubscriptMap: readSubcriptMap,
-      !writeSubscriptMap: @(),
+      !writeSubscriptMap: .(),
       !enumerationDescriptorList: enumerationDescriptor,
       !features: features,
       !generateHeaderInSeparateFile: false,
@@ -634,7 +634,7 @@ final class MapDeclarationAST : SemanticDeclarationAST {
     end
   //--- Useful entities graph for init (?overridenMap: inMap) initializer
     if self.overridable then
-      let formalParameterList : [FormalInputParameterAST] = [@("overridenMap".nowhere, self.mMapTypeName, "inMap".nowhere, false, true)]
+      let formalParameterList : [FormalInputParameterAST] = [.("overridenMap".nowhere, self.mMapTypeName, "inMap".nowhere, false, true)]
        let initializerNameForUsefulness1 = initializerNameForUsefulEntitiesGraph (
         self.mMapTypeName,
         formalParameterList.initializerSignature
@@ -646,14 +646,14 @@ final class MapDeclarationAST : SemanticDeclarationAST {
       end
     end
   //----- Enter property
-    var typedAttributeList : [TypedProperty] = @()
-    var attributeMap : PropertyIndexMap = @()
+    var typedAttributeList : [TypedProperty] = .()
+    var attributeMap : PropertyIndexMap = .()
     for property in self.mPropertyList do
       let propertyTypeNameForUsefulness = typeNameForUsefulEntitiesGraph (property.typeName)
       !?ioUsefulEntitiesGraph.addEdge (!from: nameForUsefulness, !to: propertyTypeNameForUsefulness)
       let t : UnifiedTypeMapEntry = ioTypeMap.typeMapEntryForLKey (property.typeName)
       let hasSelector = false
-      typedAttributeList ++= @(
+      typedAttributeList ++= .(
         t,
         property.name,
         property.initialization,
@@ -670,14 +670,14 @@ final class MapDeclarationAST : SemanticDeclarationAST {
       !?attributeMap.insertKey (property.name, t)
     end
   //--- Enter insert setters
-    var insertMethodMap : InsertMethodMap = @()
+    var insertMethodMap : InsertMethodMap = .()
     for insertSetter in self.mInsertSetterList do
       !?insertMethodMap.insertKey (insertSetter.mInsertMethodName)
       check_K_L_escapeCharacters (insertSetter.mErrorMessage )
       check_K_L_escapeCharacters (insertSetter.mShadowErrorMessage )
     end
   //--- Enter search methods
-    var searchMethodMap : SearchMethodMap = @()
+    var searchMethodMap : SearchMethodMap = .()
     for searchMethod in self.mSearchMethodList do
       !?searchMethodMap.insertKey (searchMethod.mName)
       check_K_escapeCharacters (searchMethod.mErrorMessage )

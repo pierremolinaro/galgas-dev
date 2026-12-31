@@ -34,7 +34,7 @@ func routineMangledName (?let LocatedString inRoutineName,
     end
     str += parameter.mFormalSelector
   end
-  result = @(str, inRoutineName.location)
+  result = .(str, inRoutineName.location)
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -61,7 +61,7 @@ private func routineArgumentFromFormalParameters (?let [FormalParameterSignature
 //--------------------------------------------------------------------------------------------------
 
 struct RoutineMap {
-  private var mInternalRoutineMap : InternalRoutineMap = @()
+  private var mInternalRoutineMap : InternalRoutineMap = .()
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -72,14 +72,14 @@ struct RoutineMap {
     if self.mInternalRoutineMap.contains (inRoutineName) then
       self.mInternalRoutineMap.searchKey (inRoutineName, ?routineArgumentMap)
     else
-      routineArgumentMap = @()
+      routineArgumentMap = .()
     end
     let routineArguments = routineArgumentFromFormalParameters (inRoutineSignature)
     if routineArgumentMap.contains (routineArguments) then
       error inRoutineName : "duplicated declaration of the " + inRoutineName + routineArguments + " routine"
     else
      !?routineArgumentMap.insertKey (
-       @(routineArguments, inRoutineName.location),
+       .(routineArguments, inRoutineName.location),
        inRoutineSignature,
        inIsFilePrivate
      )
@@ -96,12 +96,12 @@ struct RoutineMap {
                   !routineMangledName: outRoutineMangledName : LocatedString) {
     if let routine = self.mInternalRoutineMap [inRoutineName] then
       outIsFilePrivate = false
-      outRoutineSignature = @()
+      outRoutineSignature = .()
       for entry in routine.mArgumentMap do
         outIsFilePrivate = entry.mIsFilePrivate
         outRoutineSignature = entry.mRoutineSignature
       end
-      var acceptableParameterList : [AcceptableParameter] = @()
+      var acceptableParameterList : [AcceptableParameter] = .()
       for entry in routine.mArgumentMap do
         var accept = inActualParameterList.count == entry.mRoutineSignature.count
         for formalParameter in entry.mRoutineSignature, actualParameter in inActualParameterList while accept do
@@ -111,7 +111,7 @@ struct RoutineMap {
           )
         end
         if accept then
-          acceptableParameterList ++= @(entry.mRoutineSignature, entry.mIsFilePrivate)
+          acceptableParameterList ++= .(entry.mRoutineSignature, entry.mIsFilePrivate)
         end
       end
       if acceptableParameterList.count == 1 then
@@ -148,12 +148,12 @@ struct RoutineMap {
                                   !routineMangledName: outRoutineMangledName : LocatedString) {
     if let routine = self.mInternalRoutineMap [inRoutineName] then
       outIsFilePrivate = false
-      outRoutineSignature = @()
+      outRoutineSignature = .()
       for entry in routine.mArgumentMap do
         outIsFilePrivate = entry.mIsFilePrivate
         outRoutineSignature = entry.mRoutineSignature
       end
-      var acceptableParameterList : [AcceptableParameter] = @()
+      var acceptableParameterList : [AcceptableParameter] = .()
       for entry in routine.mArgumentMap do
         var accept = inFormalParameterList.count == entry.mRoutineSignature.count
         for formalParameter in entry.mRoutineSignature, candidateParameter in inFormalParameterList while accept do
@@ -162,7 +162,7 @@ struct RoutineMap {
             && (formalParameter.mFormalArgumentPassingMode == candidateParameter.mFormalArgumentPassingMode)
         end
         if accept then
-          acceptableParameterList ++= @(entry.mRoutineSignature, entry.mIsFilePrivate)
+          acceptableParameterList ++= .(entry.mRoutineSignature, entry.mIsFilePrivate)
         end
       end
       if acceptableParameterList.count == 1 then

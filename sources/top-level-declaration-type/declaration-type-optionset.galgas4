@@ -34,7 +34,7 @@ syntax extension galgas4Syntax {
       isEquatable = true
     end
     ${$
-    var slotList : [LocatedString] = @()
+    var slotList : [LocatedString] = .()
     repeat
     while
       $case$
@@ -114,7 +114,7 @@ final class OptionSetDeclarationAST : SemanticDeclarationAST {
     ?!ioTypeMap : UnifiedTypeMap,
     ?!ioSemanticContext : SemanticContext) {
   //--- Check unicity of slot names
-    var slotNameSet : StringSet = @()
+    var slotNameSet : StringSet = .()
     for slotName in self.mFlagList do
       if slotNameSet.contains (slotName) then
         error slotName : "duplicated slot name"
@@ -136,28 +136,28 @@ final class OptionSetDeclarationAST : SemanticDeclarationAST {
       !hasCompilerArgument: false
     )
   //--- class functions
-    var classFunctionMap : ClassFunctionMap = @()
+    var classFunctionMap : ClassFunctionMap = .()
     for slotName in self.mFlagList do
       if not classFunctionMap.contains (slotName) then
         !?classFunctionMap.insertKey (
           slotName,
-          !argumentTypeList: @(),
+          !argumentTypeList: .(),
           !hasCompilerArgument: false,
           !returnedType: optionSetType
         )
       end
     end
   //--- Add initializer without argument
-    var initializerMap : InitializerMap = @()
-    let emptyArgumentList : [FunctionSignatureElement] = @()
+    var initializerMap : InitializerMap = .()
+    let emptyArgumentList : [FunctionSignatureElement] = .()
     !?initializerMap.insertKey (
-      @(emptyArgumentList.initializerSignature, self.mOptionSetTypeName),
+      .(emptyArgumentList.initializerSignature, self.mOptionSetTypeName),
       emptyArgumentList,
       !hasCompilerArgument: false
     )
   //--- Add extensions
-    var setterMap : SetterMap = @()
-    var instanceMethodMap : InstanceMethodMap = @()
+    var setterMap : SetterMap = .()
+    var instanceMethodMap : InstanceMethodMap = .()
     addExtensions (
       inExtensionInitializerMapForBuildingContext,
       inExtensionMethodMapForBuildingContext,
@@ -200,21 +200,21 @@ final class OptionSetDeclarationAST : SemanticDeclarationAST {
       !isFinal: true,
       !superType: .null,
       !typeKind: .valueType,
-      !enumConstantMap: @(),
+      !enumConstantMap: .(),
       !supportArrayLiteral: false,
-      !allTypedPropertyList: @(),
-      !propertyMap: @(),
-      !currentTypedPropertyList: @(),
+      !allTypedPropertyList: .(),
+      !propertyMap: .(),
+      !currentTypedPropertyList: .(),
       !initializerMap: initializerMap,
       !classFunctionMap: classFunctionMap,
       !getterMap: getterMap,
       !setterMap: setterMap,
       !instanceMethodMap: instanceMethodMap,
-      !classMethodMap: @(),
+      !classMethodMap: .(),
       !unwrappedType: .null,
-      !readSubscriptMap: @(),
-      !writeSubscriptMap: @(),
-      !enumerationDescriptorList: @(),
+      !readSubscriptMap: .(),
+      !writeSubscriptMap: .(),
+      !enumerationDescriptorList: .(),
       !features: features,
       !generateHeaderInSeparateFile: false,
       !typeForEnumeratedElement: .null,

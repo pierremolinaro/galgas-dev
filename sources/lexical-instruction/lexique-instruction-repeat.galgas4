@@ -27,12 +27,12 @@ syntax extension galgas4Syntax {
   rule <lexical_instruction> (?!ioInstructionList : [LexicalInstructionAST]) {
     $repeat$
     let location = Location.here
-    var repeatedInstructionList : [LexicalInstructionAST] = @()
+    var repeatedInstructionList : [LexicalInstructionAST] = .()
     repeat
     while
       <lexical_instruction> (!?repeatedInstructionList)
     end
-    var lexicalWhileBranchList : [LexicalWhileBranchAST] = @()
+    var lexicalWhileBranchList : [LexicalWhileBranchAST] = .()
     repeat
       <repeat_while_branch> (!?lexicalWhileBranchList)
     while
@@ -51,12 +51,12 @@ syntax extension galgas4Syntax {
     $while$
     <lexical_expression> (?let LexicalExpressionAST whileExpression)
     $:$
-    var whileInstructionList : [LexicalInstructionAST] = @()
+    var whileInstructionList : [LexicalInstructionAST] = .()
     repeat
     while
       <lexical_instruction> (!?whileInstructionList)
     end
-    ioLexicalWhileBranchList ++= @(whileExpression, whileInstructionList)
+    ioLexicalWhileBranchList ++= .(whileExpression, whileInstructionList)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

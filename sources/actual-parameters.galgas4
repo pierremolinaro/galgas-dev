@@ -38,8 +38,8 @@ proc [ActualParameterAST].analyzeRoutineArguments (let inUsefulnessCallerEntityN
     + self.count + " argument" + if self.count > 1 then "s" else "" end
     spoil outActualParameterListForGeneration
   else
-    outActualParameterListForGeneration = @()
-    var exclusiveVariableSet : StringSet = @()
+    outActualParameterListForGeneration = .()
+    var exclusiveVariableSet : StringSet = .()
     for formalArgument in inRoutineSignature, actualParameter in self do
       actualParameter.checkAgainstFormalArgument (
         inUsefulnessCallerEntityName,
@@ -120,7 +120,7 @@ final class OutputActualParameterAST : ActualParameterAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc enterInActualOutputParameterList (?!ioActualOutputArgumentList : [ActualOutputArgumentAST]) {
-    ioActualOutputArgumentList ++= @(
+    ioActualOutputArgumentList ++= .(
       self.mActualSelector,
       self.mOutputActualParameterExpression,
       self.mEndOfExpressionLocation
@@ -358,7 +358,7 @@ final class OutputInputJokerParameterAST : ActualParameterAST {
     ioActualParameterListForGeneration ++= OutputInputActualParameterForGeneration (
       inFormalArgumentType,
       cppVarName,
-      @(),
+      .(),
       [UnifiedTypeMapEntry] [inFormalArgumentType]
     )
   }
@@ -431,7 +431,7 @@ final class OutputInputSelfParameterAST : ActualParameterAST {
       ioActualParameterListForGeneration ++= OutputInputActualParameterForGeneration (
         inFormalArgumentType,
         "ioObject",
-        @(),
+        .(),
         [UnifiedTypeMapEntry] [inFormalArgumentType]
       )
     else
@@ -512,7 +512,7 @@ final class InputActualExistingVariableParameterAST : ActualParameterAST {
     end
     ioExclusiveVariableSet ++= self.mInputActualParameterName.string
   //--- Generate actual parameter
-    var poisonedVarCppNameList : [StringString] = @()
+    var poisonedVarCppNameList : [StringString] = .()
     for varName in self.mPoisonedVarNameList do
       !?ioVariableMap.searchForWriteAccess (
         varName,
@@ -520,7 +520,7 @@ final class InputActualExistingVariableParameterAST : ActualParameterAST {
         ?let targetVariableCppName,
         ?let nameForCheckingFormalParameterUsing
       )
-      poisonedVarCppNameList ++= @(targetVariableCppName, nameForCheckingFormalParameterUsing)
+      poisonedVarCppNameList ++= .(targetVariableCppName, nameForCheckingFormalParameterUsing)
     end
     ioActualParameterListForGeneration ++= InputActualParameterForGeneration (
       parameterType,
@@ -600,7 +600,7 @@ final class InputActualSelfPropertyParameterAST : ActualParameterAST {
         + "', it should be the same as the corresponding formal argument: '@" + inFormalArgumentType.definition.typeName.string + "'"
       end
     //--- Generate actual parameter
-      var poisonedVarCppNameList : [StringString] = @()
+      var poisonedVarCppNameList : [StringString] = .()
       for varName in self.mPoisonedVarNameList do
         !?ioVariableMap.searchForWriteAccess (
           varName,
@@ -608,7 +608,7 @@ final class InputActualSelfPropertyParameterAST : ActualParameterAST {
           ?let targetVariableCppName,
           ?let nameForCheckingFormalParameterUsing
         )
-        poisonedVarCppNameList ++= @(targetVariableCppName, nameForCheckingFormalParameterUsing)
+        poisonedVarCppNameList ++= .(targetVariableCppName, nameForCheckingFormalParameterUsing)
       end
       ioActualParameterListForGeneration ++= InputActualParameterForGeneration (
         parameterType,
@@ -688,7 +688,7 @@ final class InputActualSelfParameterAST : ActualParameterAST {
         + inFormalArgumentType.definition.typeName.string + "'"
       end
     //--- Generate actual parameter
-      var poisonedVarCppNameList : [StringString] = @()
+      var poisonedVarCppNameList : [StringString] = .()
       for varName in self.mPoisonedVarNameList do
         !?ioVariableMap.searchForWriteAccess (
           varName,
@@ -696,7 +696,7 @@ final class InputActualSelfParameterAST : ActualParameterAST {
           ?let targetVariableCppName,
           ?let nameForCheckingFormalParameterUsing
         )
-        poisonedVarCppNameList ++= @(targetVariableCppName, nameForCheckingFormalParameterUsing)
+        poisonedVarCppNameList ++= .(targetVariableCppName, nameForCheckingFormalParameterUsing)
       end
       ioActualParameterListForGeneration ++= InputActualParameterForGeneration (
         selfAvailable.type,
@@ -796,7 +796,7 @@ final class InputActualNewVariableParameterAST : ActualParameterAST {
     end
     ioExclusiveVariableSet ++= self.mInputActualParameterName.string
   //--- Generate actual parameter
-    var poisonedVarCppNameList : [StringString] = @()
+    var poisonedVarCppNameList : [StringString] = .()
     for varName in self.mPoisonedVarNameList do
       !?ioVariableMap.searchForWriteAccess (
         varName,
@@ -804,7 +804,7 @@ final class InputActualNewVariableParameterAST : ActualParameterAST {
         ?let targetVariableCppName,
         ?let nameForCheckingFormalParameterUsing
       )
-      poisonedVarCppNameList ++= @(targetVariableCppName, nameForCheckingFormalParameterUsing)
+      poisonedVarCppNameList ++= .(targetVariableCppName, nameForCheckingFormalParameterUsing)
     end
     ioActualParameterListForGeneration ++= InputActualParameterForGeneration (
       inFormalArgumentType,
@@ -909,7 +909,7 @@ final class InputActualNewConstantParameterAST : ActualParameterAST {
     end
     ioExclusiveVariableSet ++= self.mInputActualParameterName.string
   //--- Generate actual parameter
-    var poisonedVarCppNameList : [StringString] = @()
+    var poisonedVarCppNameList : [StringString] = .()
     for varName in self.mPoisonedVarNameList do
       !?ioVariableMap.searchForWriteAccess (
         varName,
@@ -917,7 +917,7 @@ final class InputActualNewConstantParameterAST : ActualParameterAST {
         ?let targetVariableCppName,
         ?let nameForCheckingFormalParameterUsing
       )
-      poisonedVarCppNameList ++= @(targetVariableCppName, nameForCheckingFormalParameterUsing)
+      poisonedVarCppNameList ++= .(targetVariableCppName, nameForCheckingFormalParameterUsing)
     end
     ioActualParameterListForGeneration ++= InputActualParameterForGeneration (
       inFormalArgumentType,
@@ -982,7 +982,7 @@ final class InputSingleJokerActualParameterAST : ActualParameterAST {
     else
       let cppVarName = "joker_" + self.mActualSelector.location.startLocationIndex
     //--- Generate actual parameter
-      var poisonedVarCppNameList : [StringString] = @()
+      var poisonedVarCppNameList : [StringString] = .()
       for varName in self.mPoisonedVarNameList do
         !?ioVariableMap.searchForWriteAccess (
           varName,
@@ -990,7 +990,7 @@ final class InputSingleJokerActualParameterAST : ActualParameterAST {
           ?let targetVariableCppName,
           ?let nameForCheckingFormalParameterUsing
         )
-        poisonedVarCppNameList ++= @(targetVariableCppName, nameForCheckingFormalParameterUsing)
+        poisonedVarCppNameList ++= .(targetVariableCppName, nameForCheckingFormalParameterUsing)
       end
       ioActualParameterListForGeneration ++= InputJokerParameterForGeneration (
         inFormalArgumentType,
@@ -1051,7 +1051,7 @@ final class InputJokerActualParameterAST : ActualParameterAST {
       ioActualParameterListForGeneration ++= InputJokerParameterForGeneration (
         inFormalArgumentType,
         cppVarName,
-        @()
+        .()
       )
     end
   }

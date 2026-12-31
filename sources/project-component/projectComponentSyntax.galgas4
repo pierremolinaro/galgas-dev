@@ -41,53 +41,53 @@ syntax projectComponentSyntax : projectComponentScanner {
     var versionDefined = false
     var productName = "".nowhere
     var productNameDefined = false
-    var lexicalStyleMap : LexicalStyleMap = @()
-    var boolBuildOptionArray : [ProjectBuildOption] = @()
-    var stringBuildOptionArray : [ProjectBuildOption] = @()
-    var u32BuildOptionArray : [ProjectBuildOption] = @()
+    var lexicalStyleMap : LexicalStyleMap = .()
+    var boolBuildOptionArray : [ProjectBuildOption] = .()
+    var stringBuildOptionArray : [ProjectBuildOption] = .()
+    var u32BuildOptionArray : [ProjectBuildOption] = .()
   //--- Predefined options
-    boolBuildOptionArray ++= @("display_version".here, LocatedChar ('\0', .here), "version".here, "Display version".here)
+    boolBuildOptionArray ++= .("display_version".here, LocatedChar ('\0', .here), "version".here, "Display version".here)
   //---
-    boolBuildOptionArray ++= @("display_help".here, LocatedChar ('\0', .here), "help".here, "Display help".here)
+    boolBuildOptionArray ++= .("display_help".here, LocatedChar ('\0', .here), "help".here, "Display help".here)
   //---
-    boolBuildOptionArray ++= @("quiet".here, LocatedChar ('q', .here), "quiet".here, "Quiet output".here)
+    boolBuildOptionArray ++= .("quiet".here, LocatedChar ('q', .here), "quiet".here, "Quiet output".here)
   //---
-    stringBuildOptionArray ++= @(
+    stringBuildOptionArray ++= .(
       "emit_issue_json_file".here,
       LocatedChar ('\0', .here),
       "emit-issue-json-file".here,
       "Emit a JSON file that contains all compilation issues".here
     )
   //---
-    boolBuildOptionArray ++= @(
+    boolBuildOptionArray ++= .(
       "outputConcreteSyntaxTree".here,
       LocatedChar ('\0', .here),
       "output-concrete-syntax-tree".here,
       "Generate the concrete syntax tree, in .dot format (suitable for Graphviz)".here
     )
   //---
-    boolBuildOptionArray ++= @(
+    boolBuildOptionArray ++= .(
       "log_file_read".here,
       LocatedChar ('\0', .here),
       "log-file-read".here,
       "Log every file read".here
     )
   //---
-    boolBuildOptionArray ++= @(
+    boolBuildOptionArray ++= .(
       "do_not_generate_any_file".here,
       LocatedChar ('\0', .here),
       "no-file-generation".here,
       "Do not generate any file".here
     )
   //---
-    boolBuildOptionArray ++= @(
+    boolBuildOptionArray ++= .(
       "treat_warnings_as_error".here,
       LocatedChar ('\0', .here),
       "Werror".here,
       "Treat warnings as errors".here
     )
   //---
-    boolBuildOptionArray ++= @(
+    boolBuildOptionArray ++= .(
       "no_color".here,
       LocatedChar ('\0', .here),
       "no-color".here,
@@ -103,28 +103,28 @@ syntax projectComponentSyntax : projectComponentScanner {
 //      )
 //    end
   //---
-    u32BuildOptionArray ++= @(
+    u32BuildOptionArray ++= .(
       "max_errors".here,
       LocatedChar ('\0', .here),
       "max-errors".here,
       "Stop after the given number of errors has been reached".here
     )
   //---
-    u32BuildOptionArray ++= @(
+    u32BuildOptionArray ++= .(
       "max_warnings".here,
       LocatedChar ('\0', .here),
       "max-warnings".here,
       "Stop after the given number of warnings has been reached".here
     )
   //---
-    stringBuildOptionArray ++= @(
+    stringBuildOptionArray ++= .(
       "outputKeywordList".here,
       LocatedChar ('\0', .here),
       "output-keyword-list-file".here,
       "Output a Latex file containing keyword list".here
     )
   //---
-    stringBuildOptionArray ++= @(
+    stringBuildOptionArray ++= .(
       "mode".here,
       LocatedChar ('\0', .here),
       "mode".here,
@@ -132,9 +132,9 @@ syntax projectComponentSyntax : projectComponentScanner {
     )
   //---
     var projectBuildSourceArray : [ProjectBuildSource] = []
-    var optionInvocationStringSet : StringSet = @()
-    var optionInvocationCharSet : StringSet = @()
-    var optionIdentifierSet : StringSet = @()
+    var optionInvocationStringSet : StringSet = .()
+    var optionInvocationCharSet : StringSet = .()
+    var optionIdentifierSet : StringSet = .()
     for boolOption in boolBuildOptionArray do
       optionIdentifierSet ++= boolOption.mIdentifier
       optionInvocationStringSet ++= boolOption.mInvocationString
@@ -174,7 +174,7 @@ syntax projectComponentSyntax : projectComponentScanner {
       end
       $->$
       $literal-string$ (?let explanationString : LocatedString)
-      u32BuildOptionArray ++= @(optionIdentifier, invocationChar, invocationString, explanationString)
+      u32BuildOptionArray ++= .(optionIdentifier, invocationChar, invocationString, explanationString)
       if invocationString.string != "" then
         if optionInvocationStringSet.contains (invocationString.string) then
           error invocationString : "Duplicated invocation string"
@@ -212,7 +212,7 @@ syntax projectComponentSyntax : projectComponentScanner {
       end
       $->$
       $literal-string$ (?let explanationString : LocatedString)
-      stringBuildOptionArray ++= @(optionIdentifier, invocationChar, invocationString, explanationString)
+      stringBuildOptionArray ++= .(optionIdentifier, invocationChar, invocationString, explanationString)
       if invocationString.string != "" then
         if optionInvocationStringSet.contains (invocationString.string) then
           error invocationString : "Duplicated invocation string"
@@ -250,7 +250,7 @@ syntax projectComponentSyntax : projectComponentScanner {
       end
       $->$
       $literal-string$ (?let explanationString : LocatedString)
-      boolBuildOptionArray ++= @(optionIdentifier, invocationChar, invocationString, explanationString)
+      boolBuildOptionArray ++= .(optionIdentifier, invocationChar, invocationString, explanationString)
       if invocationString.string != "" then
         if optionInvocationStringSet.contains (invocationString.string) then
           error invocationString : "Duplicated invocation string"
@@ -397,9 +397,9 @@ syntax projectComponentSyntax : projectComponentScanner {
       end 
       $#proc$
       $identifier$ (?let procName)
-      projectBuildSourceArray ++= @(sourceExtension, grammarName, performParsing, procName)
+      projectBuildSourceArray ++= .(sourceExtension, grammarName, performParsing, procName)
     end
-    outProject = @(
+    outProject = .(
       !productName: productName,
       !majorVersion: majorVersion,
       !minorVersion: minorVersion,

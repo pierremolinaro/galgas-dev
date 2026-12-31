@@ -32,7 +32,7 @@ final class LexicalExplicitRuleAST : AbstractLexicalRuleAST {
 
   override proc checkLexicalRule (?!ioLexiqueAnalysisContext : LexiqueAnalysisContext) {
     self.mLexicalRuleExpression.checkLexicalExpression (!?ioLexiqueAnalysisContext)
-    var tagMap : LexicalTagMap = @()
+    var tagMap : LexicalTagMap = .()
     for entry in self.mInstructionList do
       entry.checkLexicalInstruction (!?ioLexiqueAnalysisContext, !?tagMap)
     end

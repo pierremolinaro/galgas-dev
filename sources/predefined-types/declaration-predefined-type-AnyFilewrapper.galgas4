@@ -73,7 +73,7 @@ final class FilewrapperTypeDeclarationAST : SemanticDeclarationAST {
   //--- Features
     let features = TypeFeatures ()
   //--- Class func map
-    let classFunctionMap : ClassFunctionMap = @()
+    let classFunctionMap : ClassFunctionMap = .()
   //--- Getter map
     commonGetterMapForAllTypes (!?ioTypeMap, ?var GetterMap getterMap)
     enterBaseFinalGetterWithoutArgument (
@@ -168,9 +168,9 @@ final class FilewrapperTypeDeclarationAST : SemanticDeclarationAST {
       !hasCompilerArgument: true
     )
   //--- Class Method map
-    let classMethodMap : ClassMethodMap = @()
+    let classMethodMap : ClassMethodMap = .()
   //--- Setter Map
-    var setterMap : SetterMap = @()
+    var setterMap : SetterMap = .()
     enterModifierWithInputArgument (
       !?setterMap,
       !?ioTypeMap,
@@ -180,9 +180,9 @@ final class FilewrapperTypeDeclarationAST : SemanticDeclarationAST {
       !compilerArg:true
     )
   //--- Instance method map
-    var instanceMethodMap : InstanceMethodMap = @()
+    var instanceMethodMap : InstanceMethodMap = .()
   //--- Initializer map
-    var initializerMap : InitializerMap = @()
+    var initializerMap : InitializerMap = .()
   //--- Add extensions
     addExtensions (
       inExtensionInitializerMapForBuildingContext,
@@ -207,11 +207,11 @@ final class FilewrapperTypeDeclarationAST : SemanticDeclarationAST {
       !isFinal: true,
       !superType: .null,
       !typeKind: .valueType,
-      !enumConstantMap: @(),
+      !enumConstantMap: .(),
       !supportArrayLiteral: false,
-      !allTypedPropertyList: @(),
-      !propertyMap: @(),
-      !currentTypedPropertyList: @(),
+      !allTypedPropertyList: .(),
+      !propertyMap: .(),
+      !currentTypedPropertyList: .(),
       !initializerMap: initializerMap,
       !classFunctionMap: classFunctionMap,
       !getterMap: getterMap,
@@ -219,9 +219,9 @@ final class FilewrapperTypeDeclarationAST : SemanticDeclarationAST {
       !instanceMethodMap: instanceMethodMap,
       !classMethodMap: classMethodMap,
       !unwrappedType: .null,
-      !readSubscriptMap: @(),
-      !writeSubscriptMap: @(),
-      !enumerationDescriptorList: @(),
+      !readSubscriptMap: .(),
+      !writeSubscriptMap: .(),
+      !enumerationDescriptorList: .(),
       !features: features,
       !generateHeaderInSeparateFile: false,
       !typeForEnumeratedElement: .null,

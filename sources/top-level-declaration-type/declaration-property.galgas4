@@ -71,7 +71,7 @@ syntax extension galgas4Syntax {
       <expression> (!?ioDeclarations, ?let expression)
       initialization = .some (!expression: expression)
     end
-    ioAttributeInCollectionList ++= @(
+    ioAttributeInCollectionList ++= .(
       !mutability: mutability,
       !typeName: propertyTypeName,
       !name: propertyName,
@@ -112,7 +112,7 @@ proc [PropertyInCollectionAST].buildPropertyInitializationCode (let inTypeNameFo
     case none :
     case some (let expressionAST) :
       var variableMap = LocalVarManager (inSemanticContext.mGlobalConstantMap)
-      let analysisContext : AnalysisContext = @(
+      let analysisContext : AnalysisContext = .(
         inSemanticContext,
         inPredefinedTypes,
         !selfObjectCppName: "",

@@ -77,7 +77,7 @@ final class SuperInitInstructionAST : SemanticInstructionAST {
         for superProperty in superTypeDefinition.allTypedPropertyList do
           if superProperty.initialization == .none then
             !?ioVariableMap.searchForWriteAccess (
-              @("self." + superProperty.name, self.mInstructionLocation),
+              .("self." + superProperty.name, self.mInstructionLocation),
               ?3
             )
           end
@@ -150,7 +150,7 @@ final class SuperInitInstructionForGeneration : SemanticInstructionForGeneration
                                        ?!ioUnusedVariableCppNameSet : StringSet,
                                        let _inGenerateSyntaxDirectedTranslationString : Bool,
                                        ?!ioGeneratedCode : String) {
-    var getterArgumentCppNameList : [String] = @()
+    var getterArgumentCppNameList : [String] = .()
     for expression in self.mActualParameterList do
       expression.generateExpression
         (!?ioGeneratedCode,

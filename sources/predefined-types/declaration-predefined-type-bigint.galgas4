@@ -80,7 +80,7 @@ final class BigIntTypeDeclarationAST : SemanticDeclarationAST {
                .mulAssignOperatorWithExpression | .divAssignOperatorWithExpression
       | .generateDescriptionGetterDeclaration
   //--- Class func map
-    var classFunctionMap : ClassFunctionMap = @()
+    var classFunctionMap : ClassFunctionMap = .()
     enterClassFunctionWithoutArgument (
       !?classFunctionMap,
       !?ioTypeMap,
@@ -286,9 +286,9 @@ final class BigIntTypeDeclarationAST : SemanticDeclarationAST {
       !hasCompilerArgument:false
     )
   //--- Class Method map
-    let classMethodMap : ClassMethodMap = @()
+    let classMethodMap : ClassMethodMap = .()
   //--- Setter Map
-    var setterMap : SetterMap = @()
+    var setterMap : SetterMap = .()
     enterModifierWith2InputArguments (
       !?setterMap,
       !?ioTypeMap,
@@ -308,12 +308,12 @@ final class BigIntTypeDeclarationAST : SemanticDeclarationAST {
       !compilerArg:false
     )
   //--- Instance method map
-    var instanceMethodMap : InstanceMethodMap = @()
+    var instanceMethodMap : InstanceMethodMap = .()
     !?ioTypeMap.makeEntryFromString ("BigInt", ?let bigIntType)
-    var argList : [FormalParameterSignatureElement] = @()
-    argList ++= @("".nowhere, bigIntType, .argumentConstantIn, "inDivisor")
-    argList ++= @("quotient".nowhere, bigIntType, .argumentOut, "outQuotient")
-    argList ++= @("remainder".nowhere, bigIntType, .argumentOut, "outRemainder")
+    var argList : [FormalParameterSignatureElement] = .()
+    argList ++= .("".nowhere, bigIntType, .argumentConstantIn, "inDivisor")
+    argList ++= .("quotient".nowhere, bigIntType, .argumentOut, "outQuotient")
+    argList ++= .("remainder".nowhere, bigIntType, .argumentOut, "outRemainder")
     !?instanceMethodMap.insertKey (
       "divideBy".nowhere,
       .definedAsMember,
@@ -323,15 +323,15 @@ final class BigIntTypeDeclarationAST : SemanticDeclarationAST {
       .isBasic
     )
   //--- Initializer map
-    var initializerMap : InitializerMap = @()
+    var initializerMap : InitializerMap = .()
     !?initializerMap.enter (!args: [], !hasCompilerArg: false, !?ioTypeMap)
     !?initializerMap.enter (
-      !args: [@("bit".nowhere, "U32".nowhere, "inBitIndex".nowhere, false, true)],
+      !args: [.("bit".nowhere, "U32".nowhere, "inBitIndex".nowhere, false, true)],
       !hasCompilerArg: false,
       !?ioTypeMap
     )
     !?initializerMap.enter (
-      !args: [@("predicateString".nowhere, "String".nowhere, "inPredicateString".nowhere, false, true)],
+      !args: [.("predicateString".nowhere, "String".nowhere, "inPredicateString".nowhere, false, true)],
       !hasCompilerArg: true,
       !?ioTypeMap
     )
@@ -359,11 +359,11 @@ final class BigIntTypeDeclarationAST : SemanticDeclarationAST {
       !isFinal: true,
       !superType: .null,
       !typeKind: .valueType,
-      !enumConstantMap: @(),
+      !enumConstantMap: .(),
       !supportArrayLiteral: false,
-      !allTypedPropertyList: @(),
-      !propertyMap: @(),
-      !currentTypedPropertyList: @(),
+      !allTypedPropertyList: .(),
+      !propertyMap: .(),
+      !currentTypedPropertyList: .(),
       !initializerMap: initializerMap,
       !classFunctionMap: classFunctionMap,
       !getterMap: getterMap,
@@ -371,9 +371,9 @@ final class BigIntTypeDeclarationAST : SemanticDeclarationAST {
       !instanceMethodMap: instanceMethodMap,
       !classMethodMap: classMethodMap,
       !unwrappedType: .null,
-      !readSubscriptMap: @(),
-      !writeSubscriptMap: @(),
-      !enumerationDescriptorList: @(),
+      !readSubscriptMap: .(),
+      !writeSubscriptMap: .(),
+      !enumerationDescriptorList: .(),
       !features: features,
       !generateHeaderInSeparateFile: false,
       !typeForEnumeratedElement: .null,

@@ -32,7 +32,7 @@ syntax extension galgas4Syntax {
     <semantic_instruction_list> (!?ioDeclarations, ?let [SemanticInstructionAST] prologueInstructionList)
     let endOfPrologue = Location.here
     $}$
-    ioDeclarations.mPrologueDeclarationList ++= @(
+    ioDeclarations.mPrologueDeclarationList ++= .(
       prologueInstructionList,
       endOfPrologue
     )

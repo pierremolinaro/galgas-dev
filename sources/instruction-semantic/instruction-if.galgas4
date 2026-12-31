@@ -32,7 +32,7 @@ syntax extension galgas4Syntax {
     let endOf_then_branchLocation = Location.here
     let else_instructionList : [SemanticInstructionAST]
     select
-      else_instructionList = @()
+      else_instructionList = .()
     or
       $else$
       <semantic_instruction_list> (!?ioDeclarations, ?else_instructionList)
@@ -130,7 +130,7 @@ final class IfInstructionAST : SemanticInstructionAST {
       !?ioUsefulEntitiesGraph,
       inAnalysisContext,
       !?ioTypeMap,
-      !localConstantList: @(),
+      !localConstantList: .(),
       self.m_then_instructionList,
       !?ioVariableMap,
       ?let then_instructionList
@@ -148,7 +148,7 @@ final class IfInstructionAST : SemanticInstructionAST {
       !?ioUsefulEntitiesGraph,
       inAnalysisContext,
       !?ioTypeMap,
-      !localConstantList: @(),
+      !localConstantList: .(),
       self.m_else_instructionList,
       self.mEndOf_if_instruction,
       !?ioVariableMap,

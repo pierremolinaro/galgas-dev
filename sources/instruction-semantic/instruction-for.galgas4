@@ -27,7 +27,7 @@ syntax extension galgas4Syntax {
                                   ?!ioElementList : [ForInstructionEnumeratedObjectElementAST]) {
     select
       $_$
-      ioElementList ++= @("".here, true, "".here)
+      ioElementList ++= .("".here, true, "".here)
     or
       $identifier$ (?let constantName : LocatedString)
       let isUnused = constantName.string.hasPrefix ("_")
@@ -38,7 +38,7 @@ syntax extension galgas4Syntax {
         $:$
         <type_definition> (!?ioDeclarations, ?typeName)
       end
-      ioElementList ++= @(typeName, isUnused, constantName)
+      ioElementList ++= .(typeName, isUnused, constantName)
 //    or
 //      <type_definition> (!?ioDeclarations, ?let typeName)
 //      $identifier$ (?let constantName : LocatedString)
@@ -115,7 +115,7 @@ syntax extension galgas4Syntax {
         ascending = false
       end
       <for_instruction_enumerated_object> (!?ioDeclarations, ?let AbstractEnumeratedCollectionAST enumeratedObject)
-      enumeratedObjectList ++= @(ascending, enumeratedObject)
+      enumeratedObjectList ++= .(ascending, enumeratedObject)
     while
       $,$
     end
@@ -258,7 +258,7 @@ final class EnumeratedCollectionVarInExpAST : AbstractEnumeratedCollectionAST {
     if enumeratedElementType == .null then
       error self.mEndOfEnumerationExpression : "an '@" + outEnumerationExpression.mResultType.definition.typeName.string + "' object cannot be enumerated"
     elsif self.mEnumerationVariable.string != "" then
-      ioLocalConstantListForDoBranch ++= @(enumeratedElementType, self.mEnumerationVariable, false, outEnumeratorCppName + ".current (HERE)")
+      ioLocalConstantListForDoBranch ++= .(enumeratedElementType, self.mEnumerationVariable, false, outEnumeratorCppName + ".current (HERE)")
     end
   //--- Check enumeration type
     if self.mEnumerationOptionalTypeName.string != "" then
@@ -347,7 +347,7 @@ final class EnumeratedCollectionCstListInExpAST : AbstractEnumeratedCollectionAS
                 error element.mOptionalTypeName : "incorrect '@" + foundType.definition.typeName.string + "' type: '@" + descriptor.mEnumeratedType.definition.typeName.string + "' type required here"
               end
             end
-            ioLocalConstantListForDoBranch ++= @(
+            ioLocalConstantListForDoBranch ++= .(
               descriptor.mEnumeratedType,
               element.mOptionalConstantName,
               element.mDeclaredAsUnused, // No warning if unused
@@ -417,7 +417,7 @@ final class ForInstructionAST : SemanticInstructionAST {
       !?ioUsefulEntitiesGraph,
       inAnalysisContext,
       !?ioTypeMap,
-      !localConstantList: @(),
+      !localConstantList: .(),
       self.mBeforeInstructionList,
       self.mEndOf_before_branch,
       !?ioVariableMap,
@@ -431,7 +431,7 @@ final class ForInstructionAST : SemanticInstructionAST {
       !?ioUsefulEntitiesGraph,
       inAnalysisContext,
       !?ioTypeMap,
-      !localConstantList: @(),
+      !localConstantList: .(),
       self.mBetweenInstructionList,
       self.mEndOf_between_branch,
       !?ioVariableMap,
@@ -445,7 +445,7 @@ final class ForInstructionAST : SemanticInstructionAST {
       !?ioUsefulEntitiesGraph,
       inAnalysisContext,
       !?ioTypeMap,
-      !localConstantList: @(),
+      !localConstantList: .(),
       self.mAfterInstructionList,
       self.mEndOf_after_branch,
       !?ioVariableMap,
@@ -453,8 +453,8 @@ final class ForInstructionAST : SemanticInstructionAST {
     )
     !?ioVariableMap.closeOverride (self.mEndOf_after_branch)
   //--- Analyze enumerated objects
-    var localConstantListForDoBranch : [LocalConstant] = @()
-    var enumerationList : [ForInstructionEnumeratedObjectForGeneration] = @()
+    var localConstantListForDoBranch : [LocalConstant] = .()
+    var enumerationList : [ForInstructionEnumeratedObjectForGeneration] = .()
     for object in self.mEnumeratedObjectList do
       object.mEnumeratedCollection.analyzeEnumeration (
         inUsefulnessCallerEntityName,
@@ -467,7 +467,7 @@ final class ForInstructionAST : SemanticInstructionAST {
         ?let SemanticExpressionForGeneration enumerationExpression
       )
     //---
-      enumerationList ++= @(
+      enumerationList ++= .(
         if object.mAscending then "Up" else "Down" end,
         enumerationExpression,
         enumeratorCppName)
@@ -508,7 +508,7 @@ final class ForInstructionAST : SemanticInstructionAST {
     var indexCppName : String = ""
     if self.mIndexVariableName.string != "" then
       indexCppName = "index_" + self.mInstructionLocation.startLocationIndex
-      localConstantListForDoBranch ++= @(
+      localConstantListForDoBranch ++= .(
         inAnalysisContext.predefinedTypes.mUIntType,
         self.mIndexVariableName,
         false, // Warns if unused
@@ -580,7 +580,7 @@ final class ForInstructionForGeneration : SemanticInstructionForGeneration {
                                      ?!ioUnusedVariableCppNameSet : StringSet,
                                      let inGenerateSyntaxDirectedTranslationString : Bool,
                                      ?!ioGeneratedCode : String) {
-    var enumerationVarCppNameList : [String] = @()
+    var enumerationVarCppNameList : [String] = .()
     for entry in self.mEnumeratedObjectList do
       entry.mEnumeratedExpression.generateExpression (
         !?ioGeneratedCode,

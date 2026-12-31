@@ -26,7 +26,7 @@ syntax extension galgas4Syntax {
 
   rule <lexical_instruction> (?!ioInstructionList : [LexicalInstructionAST]) {
     $identifier$ (?let actionName : LocatedString)
-    var actualArgumentList : [AbstractLexicalRoutineActualArgumentAST] = @()
+    var actualArgumentList : [AbstractLexicalRoutineActualArgumentAST] = .()
     $($
     repeat
     while
@@ -40,7 +40,7 @@ syntax extension galgas4Syntax {
       $identifier$ (?let attributeName : LocatedString)
       actualArgumentList ++= LexicalAttributeInputOutputArgumentAST (passingModeLocation, attributeName)
     end
-    var errorMessageList : [LocatedString] = @()
+    var errorMessageList : [LocatedString] = .()
     select
     or
       $error$

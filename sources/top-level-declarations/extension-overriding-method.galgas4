@@ -113,7 +113,7 @@ override proc OverridingExtensionMethodAST.enterDeclarationInGraph (
   if not ioExtensionMethodMapForBuildingContext.contains (self.mTypeName.string) then
     !?ioExtensionMethodMapForBuildingContext.insertKey
       ( self.mTypeName,
-      @()
+      .()
     )
   end
   var entry = ioExtensionMethodMapForBuildingContext [!searchKey: self.mTypeName]

@@ -53,7 +53,7 @@ proc enterClassFunctionWithArgument (
   !?ioUnifiedTypeMap.makeEntryFromString (inArgument1TypeName, ?let t)
   !?ioClassFunctionMap.insertOrReplace
     (LocatedString (inClassFunctionName, Location.here),
-    !argumentTypeList: [FunctionSignatureElement] [@("".nowhere, t, inArgument1Name, true)],
+    !argumentTypeList: [FunctionSignatureElement] [.("".nowhere, t, inArgument1Name, true)],
     !hasCompilerArgument: inHasLexiqueArgument,
     !returnedType: returnedTypeIndex
   )
@@ -76,9 +76,9 @@ proc enterClassFunctionWith2Arguments (?!ioClassFunctionMap : ClassFunctionMap,
   var argumentTypeList = [FunctionSignatureElement] ()
   var t : UnifiedTypeMapEntry
   !?ioUnifiedTypeMap.makeEntryFromString (inArgument1TypeName, ?t)
-  argumentTypeList ++= @(inArgumentLabel1.nowhere, t, inArgument1Name, true)
+  argumentTypeList ++= .(inArgumentLabel1.nowhere, t, inArgument1Name, true)
   !?ioUnifiedTypeMap.makeEntryFromString (inArgument2TypeName, ?t)
-  argumentTypeList ++= @(inArgumentLabel2.nowhere, t, inArgument2Name, true)
+  argumentTypeList ++= .(inArgumentLabel2.nowhere, t, inArgument2Name, true)
   !?ioClassFunctionMap.insertOrReplace
     (LocatedString (inClassFunctionName, Location.here),
     !argumentTypeList: argumentTypeList,
@@ -105,12 +105,12 @@ proc enterClassFunctionWith3Arguments (?!ioClassFunctionMap : ClassFunctionMap,
                                        ?hasLexiqueArg:let inHasLexiqueArgument : Bool) {
   !?ioUnifiedTypeMap.makeEntryFromString (inReturnedTypeName, ?let returnedTypeIndex)
   !?ioUnifiedTypeMap.makeEntryFromString (inArgument1TypeName, ?var t)
-  var argumentTypeList : [FunctionSignatureElement] = @()
-  argumentTypeList ++= @(inLabel1.nowhere, t, inArgument1Name, true)
+  var argumentTypeList : [FunctionSignatureElement] = .()
+  argumentTypeList ++= .(inLabel1.nowhere, t, inArgument1Name, true)
   !?ioUnifiedTypeMap.makeEntryFromString (inArgument2TypeName, ?t)
-  argumentTypeList ++= @(inLabel2.nowhere, t, inArgument2Name, true)
+  argumentTypeList ++= .(inLabel2.nowhere, t, inArgument2Name, true)
   !?ioUnifiedTypeMap.makeEntryFromString (inArgument3TypeName, ?t)
-  argumentTypeList ++= @(inLabel3.nowhere, t, inArgument3Name, true)
+  argumentTypeList ++= .(inLabel3.nowhere, t, inArgument3Name, true)
   !?ioClassFunctionMap.insertOrReplace (
     inClassFunctionName.here,
     !argumentTypeList: argumentTypeList,

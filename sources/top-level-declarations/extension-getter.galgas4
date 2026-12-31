@@ -117,12 +117,12 @@ final class ExtensionGetterAST : SemanticDeclarationAST {
         ?!_ioExtensionOverrideDefinitionList : [SemanticDeclarationAST]) {
     let key = LocatedString ("extension func @" + self.mTypeName + " " + self.mExtensionGetterName, self.mExtensionGetterName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
-    !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: @("@" + self.mTypeName, self.mTypeName.location))
+    !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: .("@" + self.mTypeName, self.mTypeName.location))
   //---
     if not ioExtensionGetterMapForBuildingContext.contains (self.mTypeName.string) then
       !?ioExtensionGetterMapForBuildingContext.insertKey
         (self.mTypeName,
-        @()
+        .()
       )
     end
     var entry = ioExtensionGetterMapForBuildingContext [!searchKey: self.mTypeName]
@@ -294,7 +294,7 @@ final class ExtensionGetterForGeneration : SemanticDeclarationWithHeaderForGener
     var extensionReaderFormalParameterList = self.mExtensionGetterFormalParameterList
     if self.mImplementedAsFunction then
       !?extensionReaderFormalParameterList.insert (
-        @("".nowhere, self.mReceiverType, "inObject", "self".here, true),
+        .("".nowhere, self.mReceiverType, "inObject", "self".here, true),
         !at: 0
       )
       ioInclusionSet ++= "func-"

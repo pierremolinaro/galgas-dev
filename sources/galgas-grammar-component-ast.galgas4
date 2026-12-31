@@ -89,8 +89,8 @@ syntax extension galgas4Syntax {
   rule <grammar_start_symbol_label> (?!ioDeclarations : GalgasDeclarationAST,
                                      let inLabelName : LocatedString,
                                      ?!ioLabelList : [NonTerminalLabelAST]) {
-    var argumentNameSet : StringSet = @()
-    var formalParameterList : [FormalParameterAST] = @()
+    var argumentNameSet : StringSet = .()
+    var formalParameterList : [FormalParameterAST] = .()
     $($
     select
     or
@@ -105,7 +105,7 @@ syntax extension galgas4Syntax {
       end
     end
     $)$
-    ioLabelList ++= @(inLabelName, formalParameterList, .here)
+    ioLabelList ++= .(inLabelName, formalParameterList, .here)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -117,7 +117,7 @@ syntax extension galgas4Syntax {
     $var$
     <type_definition> (!?ioDeclarations, ?let LocatedString typeName)
     $identifier$ (?outArgumentName)
-    ioStartSymbolLabelFormalParameterList ++= @(
+    ioStartSymbolLabelFormalParameterList ++= .(
       selector,
       .argumentVarIn,
       typeName,
@@ -135,7 +135,7 @@ syntax extension galgas4Syntax {
     let selector = "".here
     <type_definition> (!?ioDeclarations, ?let LocatedString typeName)
     $identifier$ (?outArgumentName)
-    ioStartSymbolLabelFormalParameterList ++= @(
+    ioStartSymbolLabelFormalParameterList ++= .(
       selector,
       .argumentConstantIn,
       typeName,
@@ -153,7 +153,7 @@ syntax extension galgas4Syntax {
     $let$
     <type_definition> (!?ioDeclarations, ?let LocatedString typeName)
     $identifier$ (?outArgumentName)
-    ioStartSymbolLabelFormalParameterList++= @(
+    ioStartSymbolLabelFormalParameterList++= .(
       selector,
       .argumentConstantIn,
       typeName,
@@ -173,7 +173,7 @@ syntax extension galgas4Syntax {
     $identifier$ (?outArgumentName)
     $:$
     <type_definition> (!?ioDeclarations, ?let LocatedString typeName)
-    ioStartSymbolLabelFormalParameterList ++= @(
+    ioStartSymbolLabelFormalParameterList ++= .(
       selector,
       .argumentConstantIn,
       typeName,
@@ -190,7 +190,7 @@ syntax extension galgas4Syntax {
     $?!selector:$ (?let selector)
     <type_definition> (!?ioDeclarations, ?let LocatedString typeName)
     $identifier$ (?outArgumentName)
-    ioStartSymbolLabelFormalParameterList++= @(
+    ioStartSymbolLabelFormalParameterList++= .(
       selector,
       .argumentInOut,
       typeName,
@@ -208,7 +208,7 @@ syntax extension galgas4Syntax {
     let selector = "".here
     <type_definition> (!?ioDeclarations, ?let LocatedString typeName)
     $identifier$ (?outArgumentName)
-    ioStartSymbolLabelFormalParameterList ++= @(
+    ioStartSymbolLabelFormalParameterList ++= .(
       selector,
       .argumentInOut,
       typeName,
@@ -225,7 +225,7 @@ syntax extension galgas4Syntax {
     $!selector:$ (?let selector)
     <type_definition> (!?ioDeclarations, ?let LocatedString typeName)
     $identifier$ (?outArgumentName)
-    ioStartSymbolLabelFormalParameterList++= @(
+    ioStartSymbolLabelFormalParameterList++= .(
       selector,
       .argumentOut,
       typeName,
@@ -243,7 +243,7 @@ syntax extension galgas4Syntax {
     let selector = "".here
     <type_definition> (!?ioDeclarations, ?let LocatedString typeName)
     $identifier$ (?outArgumentName)
-    ioStartSymbolLabelFormalParameterList ++= @(selector, .argumentOut, typeName, outArgumentName, false)
+    ioStartSymbolLabelFormalParameterList ++= .(selector, .argumentOut, typeName, outArgumentName, false)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -280,7 +280,7 @@ final class Galgas3GrammarComponentAST : SemanticDeclarationAST {
     let key = LocatedString ("grammar " + self.mGrammarComponentName, self.mGrammarComponentName.location)
     !?ioSemanticTypePrecedenceGraph.addNode (key, self)
     for value in self.mSyntaxComponents do
-      !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: @("syntax " + value, value.location))
+      !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: .("syntax " + value, value.location))
     end
   }
 
@@ -300,11 +300,11 @@ final class Galgas3GrammarComponentAST : SemanticDeclarationAST {
     let grammarNameForUsefulness = grammarNameForUsefulEntitiesGraph (self.mGrammarComponentName)
     !?ioUsefulEntitiesGraph.addNode (grammarNameForUsefulness, grammarNameForUsefulness)
   //--------------------------------------------------------- Parse syntax components
-    var actuallyUsedTerminalSymbolMap : TerminalSymbolsMapForGrammarAnalysis = @()
-    var nonTerminalMapForGrammarAnalysis : NonTerminalSymbolMapForGrammarAnalysis = @()
+    var actuallyUsedTerminalSymbolMap : TerminalSymbolsMapForGrammarAnalysis = .()
+    var nonTerminalMapForGrammarAnalysis : NonTerminalSymbolMapForGrammarAnalysis = .()
     var lexiqueComponentName : LocatedString =  "".nowhere // Empty string means unknown
-    var syntaxComponentListForGrammarAnalysis : [SyntaxComponentForGrammarAnalysis] = @()
-    var nonTerminalToAddList : [NonTerminalToAdd] = @()
+    var syntaxComponentListForGrammarAnalysis : [SyntaxComponentForGrammarAnalysis] = .()
+    var nonTerminalToAddList : [NonTerminalToAdd] = .()
     var addedNonTerminalCount : U32 = 0
     for syntaxComponentName in self.mSyntaxComponents do
       let syntaxNameForUsefulness = syntaxNameForUsefulEntitiesGraph (syntaxComponentName)
@@ -354,7 +354,7 @@ final class Galgas3GrammarComponentAST : SemanticDeclarationAST {
       )
       var i : U32 = 0
       loop while i < (addedNonTerminalCount - addedNonTerminalCountRef) do
-        nonTerminalToAddList ++= @(syntaxComponentName, i)
+        nonTerminalToAddList ++= .(syntaxComponentName, i)
         i += 1
       end
     end
@@ -373,15 +373,15 @@ final class Galgas3GrammarComponentAST : SemanticDeclarationAST {
       startSymbolAltMap
     )
   //--------------------------------------------------------- Unused Non Terminal Symbols
-    var unusedNonTerminalSymbolsForGrammar : UnusedNonTerminalSymbolMapForGrammarAnalysis = @()
+    var unusedNonTerminalSymbolsForGrammar : UnusedNonTerminalSymbolMapForGrammarAnalysis = .()
     for unusedNonterminal in self.mUnusedNonterminalList do
       nonTerminalMapForGrammarAnalysis.searchKey (unusedNonterminal, ?let U32 nonterminalIndex, ?_)
       !?unusedNonTerminalSymbolsForGrammar.insertKey (unusedNonterminal, nonterminalIndex)
     end
   //--------------------------------------------------------- Non terminal symbols, sorted by index
-    var nonTerminalSymbolSortedListForGrammarAnalysis : NonTerminalSymbolSortedArrayForGrammarAnalysis = @()
+    var nonTerminalSymbolSortedListForGrammarAnalysis : NonTerminalSymbolSortedArrayForGrammarAnalysis = .()
     for nonTerminal in nonTerminalMapForGrammarAnalysis do
-      nonTerminalSymbolSortedListForGrammarAnalysis ++= @(nonTerminal.lkey, nonTerminal.mNonTerminalIndex, nonTerminal.mNonterminalSymbolParametersMap)
+      nonTerminalSymbolSortedListForGrammarAnalysis ++= .(nonTerminal.lkey, nonTerminal.mNonTerminalIndex, nonTerminal.mNonterminalSymbolParametersMap)
     end
   //--------------------------------------------------------- Print an tex file for grammar rule list
     if BuildOptionValue.emitSyntaxDiagrams then
@@ -406,7 +406,7 @@ final class Galgas3GrammarComponentAST : SemanticDeclarationAST {
     //--------------------------------------------------------- Header of implementation file
   //  Loop throuht all rules for detecting input arguments: as the generated C++ code uses a copy constructor
   // for these arguments, we need to include the corresponding type declaration.
-    var implementationFileHeader : StringSet = @()
+    var implementationFileHeader : StringSet = .()
     for nonTerminal in nonTerminalMapForGrammarAnalysis do
       for parameterList in nonTerminal.mNonterminalSymbolParametersMap do
         for formal in parameterList.mFormalParametersList do
@@ -420,7 +420,7 @@ final class Galgas3GrammarComponentAST : SemanticDeclarationAST {
       end
     end
     if BuildOptionValue.generateOneHeader then
-      implementationFileHeader = @()
+      implementationFileHeader = .()
     end
   //------ Analyze grammar
     let htmlfilepath = inProductDirectory + "/../helpers/" + self.mGrammarComponentName + ".html"

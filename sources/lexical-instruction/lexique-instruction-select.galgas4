@@ -24,21 +24,21 @@ syntax extension galgas4Syntax {
 
   rule <lexical_instruction> (?!ioInstructionList : [LexicalInstructionAST]) {
     $select$
-    var lexicalWhileBranchList : [LexicalSelectBranchAST] = @()
+    var lexicalWhileBranchList : [LexicalSelectBranchAST] = .()
     repeat
       $case$
       <lexical_expression> (?let LexicalExpressionAST selectExpression)
       $:$
-      var selectInstructionList : [LexicalInstructionAST] = @()
+      var selectInstructionList : [LexicalInstructionAST] = .()
       repeat
       while
         <lexical_instruction> (!?selectInstructionList)
       end
-      lexicalWhileBranchList ++= @(selectExpression, selectInstructionList)
+      lexicalWhileBranchList ++= .(selectExpression, selectInstructionList)
     while
     end
     $default$
-    var defaultInstructionList : [LexicalInstructionAST] = @()
+    var defaultInstructionList : [LexicalInstructionAST] = .()
     repeat
     while
       <lexical_instruction> (!?defaultInstructionList)

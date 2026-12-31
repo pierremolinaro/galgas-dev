@@ -35,7 +35,7 @@ syntax extension galgas4Syntax {
                                !outInstruction : SemanticInstructionAST) {
     $drop$
     let instructionLocation = Location.here
-    var dropList : [LocatedString] = @()
+    var dropList : [LocatedString] = .()
     repeat
       $identifier$ (?let variableName)
       dropList ++= variableName

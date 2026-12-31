@@ -113,12 +113,12 @@ override proc ExtensionSetterAST.enterDeclarationInGraph (
     self.mExtensionSetterName.location
   )
   !?ioSemanticTypePrecedenceGraph.addNode (key, self)
-  !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: @("@" + self.mTypeName, self.mTypeName.location))
+  !?ioSemanticTypePrecedenceGraph.addEdge (!from: key, !to: .("@" + self.mTypeName, self.mTypeName.location))
 //---
   if not ioExtensionSetterMapForBuildingContext.contains (self.mTypeName.string) then
     !?ioExtensionSetterMapForBuildingContext.insertKey
       (self.mTypeName,
-      @()
+      .()
     )
   end
   var entry = ioExtensionSetterMapForBuildingContext [!searchKey: self.mTypeName]
@@ -272,7 +272,7 @@ override proc ExtensionSetterForGeneration.appendSpecificImplementation (
   end
   var extensionSetterFormalParameterList = self.mExtensionSetterFormalParameterList
   !?extensionSetterFormalParameterList.insert (
-    @("".nowhere, .argumentInOut, self.mReceiverType, "self".here, "ioObject"),
+    .("".nowhere, .argumentInOut, self.mReceiverType, "self".here, "ioObject"),
     !at: 0
   )
   ioInclusionSet ++= "mutating-proc-" + self.mReceiverType.definition.typeName.string.fileNameRepresentation + "-" + self.mExtensionSetterName.fileNameRepresentation

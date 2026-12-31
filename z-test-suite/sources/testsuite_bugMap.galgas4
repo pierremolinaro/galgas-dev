@@ -5,7 +5,7 @@ map MyMap #overridable {
 
 proc bugMap() {
   var a : MyMap = ()
-  !?a.put (@("var", .here), "Hello")
+  !?a.put (.("var", .here), "Hello")
   let b : MyMap = a
   var c : MyMap = MyMap (!overridenMap: b)
   !?c.setValueForKey ("World", LocatedString ("var", .here))

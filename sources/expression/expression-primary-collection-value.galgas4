@@ -25,17 +25,17 @@ syntax extension galgas4Syntax {
                  !outExpression : SemanticExpressionAST ) {
     let startLocation = Location.here
     $[$
-    var expressionList : [CollectionValueElementAST] = @()
+    var expressionList : [CollectionValueElementAST] = .()
     select
     or
       repeat
         <expression> (!?ioDeclarations, ?let SemanticExpressionAST expression)
-        expressionList ++= @(expression, .here)
+        expressionList ++= .(expression, .here)
       while
         $,$
       end
     end
-    outExpression = CollectionValueAST (@("", startLocation), expressionList, .here)
+    outExpression = CollectionValueAST (.("", startLocation), expressionList, .here)
     $]$
   }
 
@@ -45,12 +45,12 @@ syntax extension galgas4Syntax {
                                     ?!ioDeclarations : GalgasDeclarationAST,
                                     !outExpression : SemanticExpressionAST ) {
     $[$
-    var expressionList : [CollectionValueElementAST] = @()
+    var expressionList : [CollectionValueElementAST] = .()
     select
     or
       repeat
         <expression> (!?ioDeclarations, ?let SemanticExpressionAST expression)
-        expressionList ++= @(expression, .here)
+        expressionList ++= .(expression, .here)
       while
         $,$
       end
@@ -111,11 +111,11 @@ final class CollectionValueAST : SemanticExpressionAST {
       + " type does not array literal value" spoil outExpression, defaultInitializerHasCompilerArgument
     else
       let initializerMap = targetType.definition.initializerMap
-      let emptyArgumentList : [FunctionSignatureElement] = @()
+      let emptyArgumentList : [FunctionSignatureElement] = .()
       if let initializer = initializerMap [emptyArgumentList.initializerSignature] then
         defaultInitializerHasCompilerArgument = initializer.hasCompilerArgument
       else
-        error self.mTypeName : "the @" + self.mTypeName + " has no @() initializer" spoil defaultInitializerHasCompilerArgument
+        error self.mTypeName : "the " + self.mTypeName + " has no .() initializer" spoil defaultInitializerHasCompilerArgument
       end
 //      if not initializerMap.contains (emptyArgumentList.initializerSignature) then
 //        error self.mTypeName : "the @" + self.mTypeName + " has no @() initializer"
@@ -128,7 +128,7 @@ final class CollectionValueAST : SemanticExpressionAST {
       !?ioUsefulEntitiesGraph.addEdge (!from: inUsefulnessCallerEntityName, !to: nameForUsefulness)
     //---
       let elementType = targetType.definition.typeForEnumeratedElement
-      var expressionListForGeneration : [CollectionValueElementForGeneration] = @()
+      var expressionListForGeneration : [CollectionValueElementForGeneration] = .()
       for exp in self.mExpressionList do
         exp.mExpression.analyzeSemanticExpression (
           !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
@@ -146,7 +146,7 @@ final class CollectionValueAST : SemanticExpressionAST {
           exp.location,
           !?expressionForGeneration
         )
-        expressionListForGeneration ++= @(expressionForGeneration, exp.location)
+        expressionListForGeneration ++= .(expressionForGeneration, exp.location)
       end
       outExpression = ExpressionCollectionForGeneration (
         targetType,

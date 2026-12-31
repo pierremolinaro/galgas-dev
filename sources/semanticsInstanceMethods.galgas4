@@ -28,7 +28,7 @@ proc enterInstanceMethodWithoutArgument (?!ioInstanceMethodMap : InstanceMethodM
   !?ioInstanceMethodMap.insertKey (
     inInstanceMethodName.nowhere,
     MethodKind.definedAsMember,
-    @(),
+    .(),
     .nowhere,
     inHasCompilerArgument,
     .isBasic
@@ -44,8 +44,8 @@ proc enterInstanceMethodWithInputArgument (?!ioInstanceMethodMap : InstanceMetho
                                            ?methodName:let inInstanceMethodName : String,
                                            let inHasCompilerArgument : Bool) {
   !?ioUnifiedTypeMap.makeEntryFromString (inInputArgumentTypeName, ?let argumentTypeIndex)
-  var argList : [FormalParameterSignatureElement] = @()
-  argList ++= @("".nowhere, argumentTypeIndex, FormalArgumentPassingModeAST. argumentConstantIn, inInputArgumentName)
+  var argList : [FormalParameterSignatureElement] = .()
+  argList ++= .("".nowhere, argumentTypeIndex, FormalArgumentPassingModeAST. argumentConstantIn, inInputArgumentName)
   !?ioInstanceMethodMap.insertKey (
     inInstanceMethodName.nowhere,
     MethodKind. definedAsMember,

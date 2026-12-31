@@ -75,7 +75,7 @@ final class DataTypeDeclarationAST : SemanticDeclarationAST {
   //--- Features
     let features = TypeFeatures.equatable | .generateDescriptionGetterDeclaration
   //--- Class func map
-    let classFunctionMap : ClassFunctionMap = @()
+    let classFunctionMap : ClassFunctionMap = .()
   //--- Getter map
     commonGetterMapForAllTypes (!?ioTypeMap, ?var GetterMap getterMap)
     enterBaseFinalGetterWithoutArgument (
@@ -93,9 +93,9 @@ final class DataTypeDeclarationAST : SemanticDeclarationAST {
       !hasCompilerArgument: false
     )
   //--- Class Method map
-    let classMethodMap : ClassMethodMap = @()
+    let classMethodMap : ClassMethodMap = .()
   //--- Setter Map
-    var setterMap : SetterMap = @()
+    var setterMap : SetterMap = .()
     enterModifierWithInputArgument (
       !?setterMap,
       !?ioTypeMap,
@@ -153,7 +153,7 @@ final class DataTypeDeclarationAST : SemanticDeclarationAST {
       !compilerArg: false
     )
   //--- Instance method map
-    var instanceMethodMap : InstanceMethodMap = @()
+    var instanceMethodMap : InstanceMethodMap = .()
     enterInstanceMethodWithInputArgument (
       !?instanceMethodMap,
       !?ioTypeMap,
@@ -170,11 +170,11 @@ final class DataTypeDeclarationAST : SemanticDeclarationAST {
       !methodName: "writeToExecutableFile",
       true
     )
-    var argList : [FormalParameterSignatureElement] = @()
+    var argList : [FormalParameterSignatureElement] = .()
     !?ioTypeMap.makeEntryFromString ("String", ?UnifiedTypeMapEntry t)
-    argList ++= @("".nowhere, t, FormalArgumentPassingModeAST. argumentConstantIn, "inFilePath")
+    argList ++= .("".nowhere, t, FormalArgumentPassingModeAST. argumentConstantIn, "inFilePath")
     !?ioTypeMap.makeEntryFromString ("Bool", ?t)
-    argList ++= @("".nowhere, t, FormalArgumentPassingModeAST. argumentOut, "outFileModified")
+    argList ++= .("".nowhere, t, FormalArgumentPassingModeAST. argumentOut, "outFileModified")
     !?instanceMethodMap.insertKey (
       "writeToFileWhenDifferentContents".here,
       .definedAsMember,
@@ -184,7 +184,7 @@ final class DataTypeDeclarationAST : SemanticDeclarationAST {
       .isBasic
     )
   //--- Initializer map
-    var initializerMap : InitializerMap = @()
+    var initializerMap : InitializerMap = .()
     !?initializerMap.enter (
       !args: [],
       !hasCompilerArg: false,
@@ -192,7 +192,7 @@ final class DataTypeDeclarationAST : SemanticDeclarationAST {
     )
     !?initializerMap.enter (
       !args: [
-        @("contentsAtPath".nowhere, "String".nowhere, "inPath".nowhere, false, true)
+        .("contentsAtPath".nowhere, "String".nowhere, "inPath".nowhere, false, true)
       ],
       !hasCompilerArg: true,
       !?ioTypeMap
@@ -223,11 +223,11 @@ final class DataTypeDeclarationAST : SemanticDeclarationAST {
       !isFinal: true,
       !superType: .null,
       !typeKind: .valueType,
-      !enumConstantMap: @(),
+      !enumConstantMap: .(),
       !supportArrayLiteral: false,
-      !allTypedPropertyList: @(),
-      !propertyMap: @(),
-      !currentTypedPropertyList: @(),
+      !allTypedPropertyList: .(),
+      !propertyMap: .(),
+      !currentTypedPropertyList: .(),
       !initializerMap: initializerMap,
       !classFunctionMap: classFunctionMap,
       !getterMap: getterMap,
@@ -235,9 +235,9 @@ final class DataTypeDeclarationAST : SemanticDeclarationAST {
       !instanceMethodMap: instanceMethodMap,
       !classMethodMap: classMethodMap,
       !unwrappedType: .null,
-      !readSubscriptMap: @(),
-      !writeSubscriptMap: @(),
-      !enumerationDescriptorList: @(),
+      !readSubscriptMap: .(),
+      !writeSubscriptMap: .(),
+      !enumerationDescriptorList: .(),
       !features: features,
       !generateHeaderInSeparateFile: false,
       !typeForEnumeratedElement: u8Type,

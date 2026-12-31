@@ -152,7 +152,7 @@ final class SelfDivEqualExpressionInstructionAST : SemanticInstructionAST {
         selfAvailable.type,
         inAnalysisContext.selfObjectCppName,
         "",
-        @(),
+        .(),
         expression,
         "divAssignOperation"
       )
@@ -221,7 +221,7 @@ final class SelfPlusEqualExpressionInstructionAST : SemanticInstructionAST {
         selfAvailable.type,
         inAnalysisContext.selfObjectCppName,
         "",
-        @(),
+        .(),
         expression,
         "plusAssignOperation"
       )
@@ -365,7 +365,7 @@ final class SelfPlusPlusEqualExpressionInstructionAST : SemanticInstructionAST {
         selfAvailable.type,
         inAnalysisContext.selfObjectCppName,
         "",
-        @(),
+        .(),
         expression,
         "plusPlusAssignOperation"
       )
@@ -435,7 +435,7 @@ final class SelfMinusEqualExpressionInstructionAST : SemanticInstructionAST {
         selfAvailable.type,
         inAnalysisContext.selfObjectCppName,
         "",
-        @(),
+        .(),
         expression,
         "minusAssignOperation"
       )
@@ -505,7 +505,7 @@ final class SelfMulEqualExpressionInstructionAST : SemanticInstructionAST {
         selfAvailable.type,
         inAnalysisContext.selfObjectCppName,
         "",
-        @(),
+        .(),
         expression,
         "mulAssignOperation"
       )

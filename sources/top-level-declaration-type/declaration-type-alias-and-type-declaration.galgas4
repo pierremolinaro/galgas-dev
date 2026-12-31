@@ -21,7 +21,7 @@
 
 func makeEmbeddedTypeLName (?outer: let LocatedString inOuterTypeName,
                             ?inner: let LocatedString inInnerTypeName) -> LocatedString {
-  result = @(
+  result = .(
     makeEmbeddedTypeName (!outer: inOuterTypeName, !inner: inInnerTypeName.string),
     inOuterTypeName.location.unioning (inInnerTypeName)
   )
@@ -60,7 +60,7 @@ func makeEmbeddedElementTypeName (?let String inTypeName ) -> String {
 //--------------------------------------------------------------------------------------------------
 
 func makeEmbeddedElementTypeLName (?let LocatedString inTypeName ) -> LocatedString {
-  result = @(makeEmbeddedElementTypeName (inTypeName), inTypeName)
+  result = .(makeEmbeddedElementTypeName (inTypeName), inTypeName)
 }
 
 //--------------------------------------------------------------------------------------------------

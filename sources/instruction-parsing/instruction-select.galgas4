@@ -38,11 +38,11 @@ syntax extension galgas4Syntax {
     let mSelectInstructionLocation = Location.here
     var mSelectBranchList = [SyntaxInstructionListAST] ()
     <syntax_instruction_list> (!?ioDeclarations, ?let [SyntaxInstructionAST] il)
-    mSelectBranchList ++= @(il, Location.here)
+    mSelectBranchList ++= .(il, Location.here)
     repeat
       $or$
       <syntax_instruction_list> (!?ioDeclarations, ?let [SyntaxInstructionAST] instructionList)
-      mSelectBranchList ++= @(instructionList, Location.here)
+      mSelectBranchList ++= .(instructionList, Location.here)
     while
     end
     $end$
@@ -132,7 +132,7 @@ override proc SelectInstruction.analyzeSyntaxInstruction
       !?ioSelectMethodCount,
       ?let instructionList
     )
-    listOfSemanticInstructionListForGeneration ++= @(instructionList, selectBranch.mEndOf_instructions)
+    listOfSemanticInstructionListForGeneration ++= .(instructionList, selectBranch.mEndOf_instructions)
   end
 //--- End block
   !?ioVariableMap.closeOverride (self.mEndOf_select_instruction)
@@ -163,7 +163,7 @@ override proc SelectInstructionForGeneration.appendSyntaxSignature
   ?!ioInstructionListForGeneration : [SemanticInstructionForGeneration] ) {
   var listOfSemanticInstructionListForGeneration = [SemanticInstructionListForGeneration] ()
   for entry in self.mListOfSemanticInstructionListForGeneration do
-    listOfSemanticInstructionListForGeneration ++= @(
+    listOfSemanticInstructionListForGeneration ++= .(
       syntaxSignatureOfInstructionList (inPosfix, entry.mInstructionList),
       entry.mEndOfInstructionList
     )

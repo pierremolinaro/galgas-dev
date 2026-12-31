@@ -90,7 +90,7 @@ class ExternProcedureDeclarationAST : SemanticDeclarationAST {
     var routineSignature = [FormalParameterSignatureElement] ()
     for argument in self.mFormalArgumentListAST do
       !?ioTypeMap.makeEntry (argument.mFormalArgumentTypeName, ?let parameterTypeIndex)
-      routineSignature ++= @(
+      routineSignature ++= .(
         argument.mFormalSelector,
         parameterTypeIndex,
         argument.mFormalArgumentPassingMode,
@@ -119,14 +119,14 @@ class ExternProcedureDeclarationAST : SemanticDeclarationAST {
     var routineSignature = [FormalParameterSignatureElement] ()
     for argument in self.mFormalArgumentListAST do
       let parameterType = ioTypeMap.typeMapEntryForLKey (argument.mFormalArgumentTypeName)
-      formalArgumentList ++= @(
+      formalArgumentList ++= .(
         argument.mFormalSelector,
         argument.mFormalArgumentPassingMode,
         parameterType,
         argument.mFormalArgumentName,
         argument.mFormalArgumentName.string
       )
-      routineSignature ++= @(
+      routineSignature ++= .(
         argument.mFormalSelector,
         parameterType,
         argument.mFormalArgumentPassingMode,

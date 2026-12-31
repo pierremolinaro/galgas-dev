@@ -184,7 +184,7 @@ proc buildLocalVariableMapAndSignature (let _inSemanticContext : SemanticContext
         )
       end
     end
-    outRoutineSignature ++= @(formalArgument.mFormalSelector, formalArgument.mFormalArgumentPassingMode, type, formalArgument.mFormalArgumentName, formalArgumentCppName)
+    outRoutineSignature ++= .(formalArgument.mFormalSelector, formalArgument.mFormalArgumentPassingMode, type, formalArgument.mFormalArgumentName, formalArgumentCppName)
   end
 }
 
@@ -262,7 +262,7 @@ proc analyzeFunctionBody (let inUsefulnessCallerEntityName : LocatedString,
     let parameterType = ioTypeMap.typeMapEntryForLKey (formalArg.mFormalArgumentTypeName)
     if formalArg.mIsConstant then
       let cppName : String = "constinArgument_" + formalArg.mFormalArgumentName.string.identifierRepresentation
-      outSignatureForGeneration ++= @(
+      outSignatureForGeneration ++= .(
         formalArg.mFormalSelector,
         parameterType,
         cppName,
@@ -275,7 +275,7 @@ proc analyzeFunctionBody (let inUsefulnessCallerEntityName : LocatedString,
       end
     else
       let cppName : String = "inArgument_" + formalArg.mFormalArgumentName.string.identifierRepresentation
-      outSignatureForGeneration ++= @(
+      outSignatureForGeneration ++= .(
         formalArg.mFormalSelector,
         parameterType,
         cppName,
@@ -343,7 +343,7 @@ override proc Galgas3SyntaxComponentAST.semanticAnalysis
     ?3
   )
 //-------------------------------------- Build "indexing" set
-  var indexNameSet : StringSet = @()
+  var indexNameSet : StringSet = .()
   for entry in indexingListAST do
     indexNameSet ++= entry.mIndexName.string
   end
@@ -379,7 +379,7 @@ override proc Galgas3SyntaxComponentAST.semanticAnalysis
 //--------------------------------------------------------------------------------------------------
 
 func buildPredefinedTypes (?let UnifiedTypeMap inTypeMap) -> PredefinedTypes {
-  result = @(
+  result = .(
     inTypeMap.typeMapEntryForLKey ("Location".here),
     inTypeMap.typeMapEntryForLKey ("Bool".here),
     inTypeMap.typeMapEntryForLKey ("Char".here),
@@ -478,9 +478,9 @@ proc enterNonterminalNonTerminalInMapAndCheck
     end
     if (missingLabelSet.count == 0) & (newLabelSet.count == 0) then
       for aLabel in entry.mLabelMap, newLabel in inNonterminalLabelMap do
-        var newSignature : [FormalParameterSignatureElement] = @()
+        var newSignature : [FormalParameterSignatureElement] = .()
         for formal in newLabel.mSignature do
-          newSignature ++= @(formal.mFormalSelector, formal.mFormalArgumentType, formal.mFormalArgumentPassingMode, formal.mFormalArgumentName)
+          newSignature ++= .(formal.mFormalSelector, formal.mFormalArgumentType, formal.mFormalArgumentPassingMode, formal.mFormalArgumentName)
         end
         checkMethodSignatures (
           aLabel.mSignatureForGeneration,
@@ -511,8 +511,8 @@ proc buildNonterminalDeclarationsMap
       var signature = [FormalParameterSignatureElement] ()
       for formal in aLabel.mFormalArgumentList do
         let t = ioTypeMap.typeMapEntryForLKey (formal.mFormalArgumentTypeName)
-        signatureForGeneration ++= @(formal.mFormalSelector, formal.mFormalArgumentPassingMode, t, formal.mFormalArgumentName, formal.mFormalArgumentName.string)
-        signature ++= @(formal.mFormalSelector, t, formal.mFormalArgumentPassingMode, formal.mFormalArgumentName.string)
+        signatureForGeneration ++= .(formal.mFormalSelector, formal.mFormalArgumentPassingMode, t, formal.mFormalArgumentName, formal.mFormalArgumentName.string)
+        signature ++= .(formal.mFormalSelector, t, formal.mFormalArgumentPassingMode, formal.mFormalArgumentName.string)
       end
       !?nonterminalLabelMap.insertKey (aLabel.mLabelName, signatureForGeneration, signature, aLabel.mEndOfArgumentLocation)
     end
@@ -588,7 +588,7 @@ override proc InputParameterVariable.analyzeInputParameter
     : "the '" + self.mActualParameterName + "' parameter has the '@" + type.identifierRepresentation
     + ", bit an '@" + expectedType.identifierRepresentation + "' parameter is required here"
   end
-  ioTerminalCheckAssignementList ++= @(
+  ioTerminalCheckAssignementList ++= .(
     "", // Do not declare variable
     cppName,
     inLexicalAttributeName)
@@ -633,7 +633,7 @@ override proc InputParameterDeclaredVariable.analyzeInputParameter
     cppName,
     cppName
   )
-  ioTerminalCheckAssignementList ++= @(
+  ioTerminalCheckAssignementList ++= .(
     expectedType.definition.typeName.string,
     cppName,
     inLexicalAttributeName)
@@ -672,7 +672,7 @@ override proc InputParameterDeclaredConstant.analyzeInputParameter (let inAnalys
   let cppName = "var_" + self.mActualParameterName.string.identifierRepresentation + "_" + self.mActualParameterName.location.startLocationIndex
   !?ioVariableMap.insertInitializedLocalConstant (self.mActualParameterName, expectedType, cppName, cppName)
 //---
-  ioTerminalCheckAssignementList ++= @(
+  ioTerminalCheckAssignementList ++= .(
     expectedType.definition.typeName.string,
     cppName,
     inLexicalAttributeName)
@@ -900,7 +900,7 @@ proc semanticAnalysisOfRuleLabel
 //---
   outSignature = [FormalParameterSignatureElement] ()
   for formal in outSignatureForGeneration do
-    outSignature ++= @(formal.mFormalSelector, formal.mFormalArgumentType, formal.mFormalArgumentPassingMode, formal.mFormalArgumentName.string)
+    outSignature ++= .(formal.mFormalSelector, formal.mFormalArgumentType, formal.mFormalArgumentPassingMode, formal.mFormalArgumentName.string)
   end
 //--- Semantic analysis of instruction list
   outInstructionListForGeneration = [SemanticInstructionForGeneration] ()
@@ -956,19 +956,19 @@ private proc semanticAnalysisOfSyntaxComponent
   )
 //----------- Build nonterminal map from rule headers
   for aRule in inRuleList do
-    var nonterminalLabelMap : NonterminalLabelMap = @()
+    var nonterminalLabelMap : NonterminalLabelMap = .()
     for aLabel in aRule.mLabelList do
-      var signatureForGeneration : [FormalParameterForGeneration] = @()
-      var signature : [FormalParameterSignatureElement] = @()
+      var signatureForGeneration : [FormalParameterForGeneration] = .()
+      var signature : [FormalParameterSignatureElement] = .()
       for formal in aLabel.mFormalArguments do
         let type = ioTypeMap.typeMapEntryForLKey (formal.mFormalArgumentTypeName)
-        signatureForGeneration ++= @(
+        signatureForGeneration ++= .(
           formal.mFormalSelector,
           formal.mFormalArgumentPassingMode,
           type,
           formal.mFormalArgumentName,
           "argument_" + formal.mFormalArgumentName)
-        signature ++= @(formal.mFormalSelector, type, formal.mFormalArgumentPassingMode, formal.mFormalArgumentName.string)
+        signature ++= .(formal.mFormalSelector, type, formal.mFormalArgumentPassingMode, formal.mFormalArgumentName.string)
       end
       !?nonterminalLabelMap.insertKey (aLabel.mLabelName, signatureForGeneration, signature, aLabel.mEndOfArgumentLocation)
     end
@@ -984,11 +984,11 @@ private proc semanticAnalysisOfSyntaxComponent
   )
 //--- Rule list
   var selectMethodCount : U32 = 0
-  var ruleDeclarationList : [RuleDeclarationAST] = @()
+  var ruleDeclarationList : [RuleDeclarationAST] = .()
   var newRuleIndex : U32 = 0
   for aRule in inRuleList do
   //---
-    var ruleLabelImplementationList : [RuleLabelImplementationAST] = @()
+    var ruleLabelImplementationList : [RuleLabelImplementationAST] = .()
     var localSelectMethodCount : U32 = selectMethodCount
     nonterminalMap.searchKey (aRule.mNonterminalName, ?_)
     for aLabel in aRule.mLabelList do
@@ -1012,7 +1012,7 @@ private proc semanticAnalysisOfSyntaxComponent
         ?let signature,
         ?let instructionListForGeneration
       )
-      ruleLabelImplementationList ++= @(
+      ruleLabelImplementationList ++= .(
         aLabel.mLabelName,
         signatureForGeneration,
         signature,
@@ -1021,7 +1021,7 @@ private proc semanticAnalysisOfSyntaxComponent
     end
     selectMethodCount = localSelectMethodCount
     nonterminalMap.searchKey (aRule.mNonterminalName, ?_)
-    ruleDeclarationList ++= @(
+    ruleDeclarationList ++= .(
       aRule.mNonterminalName.string,
       newRuleIndex,
       ruleLabelImplementationList)

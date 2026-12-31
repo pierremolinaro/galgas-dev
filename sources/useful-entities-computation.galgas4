@@ -37,7 +37,7 @@ map UselessEntityLocationMap {
 //--------------------------------------------------------------------------------------------------
 
 func stringSetFrom (?lstringArray: [LocatedString] inArray) -> StringSet {
-  result = @()
+  result = .()
   for e in inArray do
     result ++= e.string
   end
@@ -59,11 +59,11 @@ proc checkUsefulEntities (let inUsefulEntitiesGraph : UsefulEntitiesGraph,
       error .nowhere : s
     else
     //--- No undefined node, compute usefull entities
-      let usefullEntityList = inUsefulEntitiesGraph.accessibleNodesFrom (inRootEntities, @())
+      let usefullEntityList = inUsefulEntitiesGraph.accessibleNodesFrom (inRootEntities, .())
       let usefullEntitySet = stringSetFrom (!lstringArray: usefullEntityList)
       let allEntitySet = StringSet (!array: inUsefulEntitiesGraph.keyList)
       let unusedEntities = allEntitySet - usefullEntitySet
-      var uselessEntityLocationMap : UselessEntityLocationMap = @()
+      var uselessEntityLocationMap : UselessEntityLocationMap = .()
       for key in unusedEntities do
         let loc = inUsefulEntitiesGraph.locationForKey (key)
         if loc == .nowhere then
@@ -84,74 +84,74 @@ proc checkUsefulEntities (let inUsefulEntitiesGraph : UsefulEntitiesGraph,
 //--------------------------------------------------------------------------------------------------
 
 func getterNameForUsefulEntitiesGraph (?let String inTypeName, ?let LocatedString inGetterName) -> LocatedString {
-  result = @("func @" + inTypeName + " " + inGetterName, inGetterName.location)
+  result = .("func @" + inTypeName + " " + inGetterName, inGetterName.location)
 }
 
 //--------------------------------------------------------------------------------------------------
 
 func setterNameForUsefulEntitiesGraph (?let String inTypeName, ?let LocatedString inSetterName) -> LocatedString {
-  result = @("mutatingproc  @" + inTypeName + " " + inSetterName, inSetterName.location)
+  result = .("mutatingproc  @" + inTypeName + " " + inSetterName, inSetterName.location)
 }
 
 //--------------------------------------------------------------------------------------------------
 
 func methodNameForUsefulEntitiesGraph (?let String inTypeName, ?let LocatedString inMethodName) -> LocatedString {
-  result = @("proc @" + inTypeName + " " + inMethodName, inMethodName.location)
+  result = .("proc @" + inTypeName + " " + inMethodName, inMethodName.location)
 }
 
 //--------------------------------------------------------------------------------------------------
 
 func initializerNameForUsefulEntitiesGraph (?let LocatedString inTypeName,
                                ?let String inParameterSignature) -> LocatedString {
-  result = @("@" + inTypeName + "." + inParameterSignature, inTypeName.location)
+  result = .("@" + inTypeName + "." + inParameterSignature, inTypeName.location)
 }
 
 //--------------------------------------------------------------------------------------------------
 
 func equatableNameForUsefulEntitiesGraph (?let LocatedString inTypeName) -> LocatedString {
-  result = @("@" + inTypeName + " equatable", inTypeName.location)
+  result = .("@" + inTypeName + " equatable", inTypeName.location)
 }
 
 //--------------------------------------------------------------------------------------------------
 
 func lexiqueNameForUsefulEntitiesGraph (?let LocatedString inLexiqueName) -> LocatedString {
-  result = @("lexique " + inLexiqueName, inLexiqueName.location)
+  result = .("lexique " + inLexiqueName, inLexiqueName.location)
 }
 
 //--------------------------------------------------------------------------------------------------
 
 func grammarNameForUsefulEntitiesGraph (?let LocatedString inGrammarName) -> LocatedString {
-  result = @("grammar " + inGrammarName, inGrammarName.location)
+  result = .("grammar " + inGrammarName, inGrammarName.location)
 }
 
 //--------------------------------------------------------------------------------------------------
 
 func syntaxNameForUsefulEntitiesGraph (?let LocatedString inSyntaxName) -> LocatedString {
-  result = @("syntax " + inSyntaxName, inSyntaxName.location)
+  result = .("syntax " + inSyntaxName, inSyntaxName.location)
 }
 
 //--------------------------------------------------------------------------------------------------
 
 func functionNameForUsefulEntitiesGraph (?let LocatedString inFunctionName) -> LocatedString {
-  result = @("function " + inFunctionName, inFunctionName.location)
+  result = .("function " + inFunctionName, inFunctionName.location)
 }
 
 //--------------------------------------------------------------------------------------------------
 
 func procedureNameForUsefulEntitiesGraph (?let LocatedString inProcName) -> LocatedString {
-  result = @("procedure " + inProcName, inProcName.location)
+  result = .("procedure " + inProcName, inProcName.location)
 }
 
 //--------------------------------------------------------------------------------------------------
 
 func typeNameForUsefulEntitiesGraph (?let LocatedString inTypeName) -> LocatedString {
-  result = @("type @" + inTypeName, inTypeName.location)
+  result = .("type @" + inTypeName, inTypeName.location)
 }
 
 //--------------------------------------------------------------------------------------------------
 
 func beforeNameForUsefulEntitiesGraph (?let Location inLocation) -> LocatedString {
-  result = @("before", inLocation)
+  result = .("before", inLocation)
 }
 
 //--------------------------------------------------------------------------------------------------

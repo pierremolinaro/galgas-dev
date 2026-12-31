@@ -37,7 +37,7 @@ syntax extension galgas4Syntax {
         ascending = false
       end
       <template_for_instruction_enumerated_object> (!?ioDeclarations, ?let AbstractTemplateStringEnumeratedCollectionAST enumeratedObject)
-      enumeratedObjectList ++= @(ascending, enumeratedObject)
+      enumeratedObjectList ++= .(ascending, enumeratedObject)
     while
       $,$
     end
@@ -120,11 +120,11 @@ syntax extension galgas4Syntax {
     end
     select
       $_$
-      ioElementList ++= @(typeName, true, "".here)
+      ioElementList ++= .(typeName, true, "".here)
     or
       $identifier$ (?let constantName : LocatedString)
       let isUnused = constantName.string.hasPrefix ("_")
-      ioElementList ++= @(typeName, isUnused, constantName)
+      ioElementList ++= .(typeName, isUnused, constantName)
     end
   }
 
@@ -253,7 +253,7 @@ final class TemplateStringEnumeratedCollectionVarInExpAST : AbstractTemplateStri
     if enumeratedElementType == .null then
       error self.mEndOfEnumerationExpression : "an '@" + outEnumerationExpression.mResultType.definition.typeName.string + "' object cannot be enumerated"
     elsif self.mEnumerationVariable.string != "" then
-      ioLocalConstantListForDoBranch ++= @(enumeratedElementType, self.mEnumerationVariable, false, outEnumeratorCppName + ".current (HERE)")
+      ioLocalConstantListForDoBranch ++= .(enumeratedElementType, self.mEnumerationVariable, false, outEnumeratorCppName + ".current (HERE)")
     end
   //--- Check enumeration type
     if self.mEnumerationOptionalTypeName.string != "" then
@@ -341,7 +341,7 @@ final class TemplateStringEnumeratedCollectionCstListInExpAST : AbstractTemplate
               error element.mOptionalTypeName : "incorrect '@" + foundType.definition.typeName.string + "' type: '@" + descriptor.mEnumeratedType.definition.typeName.string + "' type required here"
             end
           end
-          ioLocalConstantListForDoBranch ++= @(
+          ioLocalConstantListForDoBranch ++= .(
             descriptor.mEnumeratedType,
             element.mOptionalConstantName,
             element.mDeclaredAsUnused, // No warning if unused
@@ -418,7 +418,7 @@ final class TemplateStringForInstructionAST : TemplateStringAbstractInstructionA
       !?ioUsefulEntitiesGraph,
       inAnalysisContext,
       !?ioTypeMap,
-      !localConstantList: @(),
+      !localConstantList: .(),
       self.mBeforeInstructionList,
       !?ioVariableMap,
       ?let before_instructionList
@@ -431,7 +431,7 @@ final class TemplateStringForInstructionAST : TemplateStringAbstractInstructionA
       !?ioUsefulEntitiesGraph,
       inAnalysisContext,
       !?ioTypeMap,
-      !localConstantList: @(),
+      !localConstantList: .(),
       self.mBetweenInstructionList,
       !?ioVariableMap,
       ?let between_instructionList
@@ -444,15 +444,15 @@ final class TemplateStringForInstructionAST : TemplateStringAbstractInstructionA
       !?ioUsefulEntitiesGraph,
       inAnalysisContext,
       !?ioTypeMap,
-      !localConstantList: @(),
+      !localConstantList: .(),
       self.mAfterInstructionList,
       !?ioVariableMap,
       ?let [TemplateStringInstructionForGeneration] after_instructionList
     )
     !?ioVariableMap.closeOverride (self.mEndOf_after_branch)
   //--- Analyze enumerated objects
-    var localConstantListForDoBranch : [LocalConstant] = @()
-    var enumerationList : [TemplateStringForInstructionEnumeratedObjectForGeneration] = @()
+    var localConstantListForDoBranch : [LocalConstant] = .()
+    var enumerationList : [TemplateStringForInstructionEnumeratedObjectForGeneration] = .()
     for object in self.mEnumeratedObjectList do
       object.mEnumeratedCollection.analyzeEnumeration (
         inUsefulnessCallerEntityName,
@@ -465,7 +465,7 @@ final class TemplateStringForInstructionAST : TemplateStringAbstractInstructionA
         ?let SemanticExpressionForGeneration enumerationExpression
       )
     //---
-      enumerationList ++= @(
+      enumerationList ++= .(
         if object.mAscending then "Up" else "Down" end,
         enumerationExpression,
         enumeratorCppName)
@@ -506,7 +506,7 @@ final class TemplateStringForInstructionAST : TemplateStringAbstractInstructionA
     var indexCppName : String = ""
     if self.mIndexVariableName.string != "" then
       indexCppName = "index_" + self.mInstructionLocation.startLocationIndex
-      localConstantListForDoBranch ++= @(
+      localConstantListForDoBranch ++= .(
         inAnalysisContext.predefinedTypes.mUIntType,
         self.mIndexVariableName,
         false, // Warns if unused
@@ -580,7 +580,7 @@ final class TemplateStringForInstructionForGeneration : TemplateStringInstructio
                                         ?!ioTemporaryVariableIndex : U32,
                                         ?!ioUnusedVariableCppNameSet : StringSet,
                                         ?!ioUseColumnMarker : Bool) {
-    var enumerationVarCppNameList : [String] = @()
+    var enumerationVarCppNameList : [String] = .()
     for entry in self.mEnumeratedObjectList do
       entry.mEnumeratedExpression.generateExpression (
         !?ioGeneratedCode,
