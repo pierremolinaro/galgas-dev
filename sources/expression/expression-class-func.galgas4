@@ -82,7 +82,7 @@ final class ClassFuncExpressionAST : SemanticExpressionAST {
 
   override proc enterExpressionInSemanticContext (?!ioTypeMap : UnifiedTypeMap) {
     if self.typeName.string != "" then
-      !?ioTypeMap.makeEntry (self.typeName, ?*)
+      !?ioTypeMap.makeEntry (self.typeName, ?_)
     end
     self.expressions.enterInSemanticContext (!?ioTypeMap)
   }

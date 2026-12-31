@@ -91,7 +91,7 @@ final class LexicalSendTerminalByDefaultAST : LexicalSendDefaultActionAST {
 
   override proc checkLexicalDefaultAction
     (?!ioLexiqueAnalysisContext : LexiqueAnalysisContext ) {
-    ioLexiqueAnalysisContext.mTerminalMap.searchKey (self.mDefaultSentTerminal, ?*)
+    ioLexiqueAnalysisContext.mTerminalMap.searchKey (self.mDefaultSentTerminal, ?_)
   }
 
 }

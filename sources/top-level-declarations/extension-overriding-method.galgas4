@@ -171,10 +171,10 @@ override proc OverridingExtensionMethodAST.semanticAnalysis (
     if superType.definition.instanceMethodMap.contains (self.mOverridingExtensionMethodName.string) then
       superType.definition.instanceMethodMap.searchKey (
         self.mOverridingExtensionMethodName,
-        ?*,
+        ?_,
         ?inheritedSignature,
         ?inheritedDeclarationLocation,
-        ?*,
+        ?_,
         ?let qualifier
       )
       if qualifier <= MethodQualifier.isBasicFinal then

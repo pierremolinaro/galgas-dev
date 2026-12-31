@@ -7177,36 +7177,36 @@ void cPtr_InputActualSelfPropertyParameterAST::method_checkAgainstFormalArgument
         }
       }
       GGS_PropertyMap var_propertyMap_28232 = extensionGetter_definition (unwrapped_selfAvailable_27987.readProperty_type (), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 592)).readProperty_propertyMap () ;
-      GGS_UnifiedTypeMapEntry var_parameterType_28362 ;
+      GGS_UnifiedTypeMapEntry var_parameterType_28361 ;
       const GGS_InputActualSelfPropertyParameterAST temp_13 = this ;
       GGS_AccessControl joker_28352_2 ; // Joker input parameter
       GGS_Bool joker_28352_1 ; // Joker input parameter
-      var_propertyMap_28232.method_searchKey (temp_13.readProperty_mInputActualSelfPropertyName (), joker_28352_2, joker_28352_1, var_parameterType_28362, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 593)) ;
+      var_propertyMap_28232.method_searchKey (temp_13.readProperty_mInputActualSelfPropertyName (), joker_28352_2, joker_28352_1, var_parameterType_28361, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 593)) ;
       const GGS_InputActualSelfPropertyParameterAST temp_14 = this ;
-      GGS_String var_targetVariableCppName_28387 = constinArgument_inAnalysisContext.readProperty_selfObjectCppPrefixForAccessingProperty ().add_operation (GGS_String ("mProperty_"), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 594)).add_operation (temp_14.readProperty_mInputActualSelfPropertyName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("actual-parameters.galgas4", 595)), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 595)) ;
+      GGS_String var_targetVariableCppName_28386 = constinArgument_inAnalysisContext.readProperty_selfObjectCppPrefixForAccessingProperty ().add_operation (GGS_String ("mProperty_"), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 594)).add_operation (temp_14.readProperty_mInputActualSelfPropertyName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("actual-parameters.galgas4", 595)), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 595)) ;
       GalgasBool test_15 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_15) {
-        test_15 = GGS_Bool (ComparisonKind::notEqual, constinArgument_inFormalArgumentType.objectCompare (var_parameterType_28362)).boolEnum () ;
+        test_15 = GGS_Bool (ComparisonKind::notEqual, constinArgument_inFormalArgumentType.objectCompare (var_parameterType_28361)).boolEnum () ;
         if (GalgasBool::boolTrue == test_15) {
           const GGS_InputActualSelfPropertyParameterAST temp_16 = this ;
           GenericArray <FixItDescription> fixItArray17 ;
-          inCompiler->emitSemanticError (temp_16.readProperty_mInputActualSelfPropertyName ().readProperty_location (), GGS_String ("the parameter object has the '@").add_operation (extensionGetter_definition (var_parameterType_28362, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 599)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 599)).add_operation (GGS_String ("', it should be the same as the corresponding formal argument: '@"), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 599)).add_operation (extensionGetter_definition (constinArgument_inFormalArgumentType, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 600)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 600)).add_operation (GGS_String ("'"), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 600)), fixItArray17  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 598)) ;
+          inCompiler->emitSemanticError (temp_16.readProperty_mInputActualSelfPropertyName ().readProperty_location (), GGS_String ("the parameter object has the '@").add_operation (extensionGetter_definition (var_parameterType_28361, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 599)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 599)).add_operation (GGS_String ("', it should be the same as the corresponding formal argument: '@"), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 599)).add_operation (extensionGetter_definition (constinArgument_inFormalArgumentType, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 600)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 600)).add_operation (GGS_String ("'"), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 600)), fixItArray17  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 598)) ;
         }
       }
-      GGS__5B_StringString_5D_ var_poisonedVarCppNameList_28955 = GGS__5B_StringString_5D_::init (HERE) ;
+      GGS__5B_StringString_5D_ var_poisonedVarCppNameList_28954 = GGS__5B_StringString_5D_::init (HERE) ;
       const GGS_InputActualSelfPropertyParameterAST temp_18 = this ;
-      UpEnumerator__5B_LocatedString_5D_ enumerator_29027 (temp_18.readProperty_mPoisonedVarNameList ()) ;
-      while (enumerator_29027.hasCurrentObject ()) {
-        GGS_String var_targetVariableCppName_29146 ;
-        GGS_String var_nameForCheckingFormalParameterUsing_29184 ;
+      UpEnumerator__5B_LocatedString_5D_ enumerator_29026 (temp_18.readProperty_mPoisonedVarNameList ()) ;
+      while (enumerator_29026.hasCurrentObject ()) {
+        GGS_String var_targetVariableCppName_29145 ;
+        GGS_String var_nameForCheckingFormalParameterUsing_29183 ;
         {
-        GGS_UnifiedTypeMapEntry joker_29127 ; // Joker input parameter
-        extensionSetter_searchForWriteAccess (ioArgument_ioVariableMap, enumerator_29027.current (HERE), joker_29127, var_targetVariableCppName_29146, var_nameForCheckingFormalParameterUsing_29184, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 605)) ;
+        GGS_UnifiedTypeMapEntry joker_29126 ; // Joker input parameter
+        extensionSetter_searchForWriteAccess (ioArgument_ioVariableMap, enumerator_29026.current (HERE), joker_29126, var_targetVariableCppName_29145, var_nameForCheckingFormalParameterUsing_29183, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 605)) ;
         }
-        var_poisonedVarCppNameList_28955.plusPlusAssignOperation (GGS_StringString::init_21__21_ (var_targetVariableCppName_29146, var_nameForCheckingFormalParameterUsing_29184, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 611)) ;
-        enumerator_29027.gotoNextObject () ;
+        var_poisonedVarCppNameList_28954.plusPlusAssignOperation (GGS_StringString::init_21__21_ (var_targetVariableCppName_29145, var_nameForCheckingFormalParameterUsing_29183, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 611)) ;
+        enumerator_29026.gotoNextObject () ;
       }
-      ioArgument_ioActualParameterListForGeneration.plusPlusAssignOperation (GGS_InputActualParameterForGeneration::init_21__21__21_ (var_parameterType_28362, var_targetVariableCppName_28387, var_poisonedVarCppNameList_28955, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 613)) ;
+      ioArgument_ioActualParameterListForGeneration.plusPlusAssignOperation (GGS_InputActualParameterForGeneration::init_21__21__21_ (var_parameterType_28361, var_targetVariableCppName_28386, var_poisonedVarCppNameList_28954, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 613)) ;
     }
   }
   if (GalgasBool::boolFalse == test_9) {
@@ -7299,55 +7299,55 @@ void cPtr_InputActualSelfParameterAST::method_checkAgainstFormalArgument (const 
         }else if (GalgasBool::boolFalse == test_6) {
           temp_5 = GGS_String::makeEmptyString () ;
         }
-        GGS_String var_s_32064 = GGS_String ("\?").add_operation (temp_5, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 674)) ;
+        GGS_String var_s_32063 = GGS_String ("\?").add_operation (temp_5, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 674)) ;
         const GGS_InputActualSelfParameterAST temp_7 = this ;
         GenericArray <FixItDescription> fixItArray8 ;
-        appendFixItActions (fixItArray8, EnumFixItKind::fixItReplace, var_s_32064) ;
-        inCompiler->emitSemanticError (temp_7.readProperty_mActualSelector ().readProperty_location (), GGS_String ("the selector should be '").add_operation (var_s_32064, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 675)).add_operation (GGS_String ("'"), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 675)), fixItArray8  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 675)) ;
+        appendFixItActions (fixItArray8, EnumFixItKind::fixItReplace, var_s_32063) ;
+        inCompiler->emitSemanticError (temp_7.readProperty_mActualSelector ().readProperty_location (), GGS_String ("the selector should be '").add_operation (var_s_32063, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 675)).add_operation (GGS_String ("'"), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 675)), fixItArray8  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 675)) ;
       }
     }
   }
   GalgasBool test_9 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_9) {
-    const GGS_SelfAvailability_5F_available_3F_ wrapped_selfAvailable_32275 = constinArgument_inAnalysisContext.readProperty_selfAvailability ().getOptional_available () ;
-    const GGS_SelfAvailability_5F_available unwrapped_selfAvailable_32275 = wrapped_selfAvailable_32275.unwrappedValue () ;
-    if (!wrapped_selfAvailable_32275.isValuated ()) {
+    const GGS_SelfAvailability_5F_available_3F_ wrapped_selfAvailable_32274 = constinArgument_inAnalysisContext.readProperty_selfAvailability ().getOptional_available () ;
+    const GGS_SelfAvailability_5F_available unwrapped_selfAvailable_32274 = wrapped_selfAvailable_32274.unwrappedValue () ;
+    if (!wrapped_selfAvailable_32274.isValuated ()) {
       test_9 = GalgasBool::boolFalse ;
     }
     if (GalgasBool::boolTrue == test_9) {
       GalgasBool test_10 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_10) {
-        test_10 = extensionGetter_selfIsMutable (unwrapped_selfAvailable_32275.readProperty_selfMutability (), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 679)).operator_not (SOURCE_FILE ("actual-parameters.galgas4", 679)).boolEnum () ;
+        test_10 = extensionGetter_selfIsMutable (unwrapped_selfAvailable_32274.readProperty_selfMutability (), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 679)).operator_not (SOURCE_FILE ("actual-parameters.galgas4", 679)).boolEnum () ;
         if (GalgasBool::boolTrue == test_10) {
           const GGS_InputActualSelfParameterAST temp_11 = this ;
           GenericArray <FixItDescription> fixItArray12 ;
           inCompiler->emitSemanticError (temp_11.readProperty_mSelfLocation (), GGS_String ("'self' not mutable in this context"), fixItArray12  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 680)) ;
         }
       }
-      GGS_String var_targetVariableCppName_32498 = constinArgument_inAnalysisContext.readProperty_selfObjectCppName () ;
+      GGS_String var_targetVariableCppName_32497 = constinArgument_inAnalysisContext.readProperty_selfObjectCppName () ;
       GalgasBool test_13 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_13) {
-        test_13 = GGS_Bool (ComparisonKind::notEqual, constinArgument_inFormalArgumentType.objectCompare (unwrapped_selfAvailable_32275.readProperty_type ())).boolEnum () ;
+        test_13 = GGS_Bool (ComparisonKind::notEqual, constinArgument_inFormalArgumentType.objectCompare (unwrapped_selfAvailable_32274.readProperty_type ())).boolEnum () ;
         if (GalgasBool::boolTrue == test_13) {
           const GGS_InputActualSelfParameterAST temp_14 = this ;
           GenericArray <FixItDescription> fixItArray15 ;
-          inCompiler->emitSemanticError (temp_14.readProperty_mSelfLocation (), GGS_String ("the parameter object has the '@").add_operation (extensionGetter_definition (unwrapped_selfAvailable_32275.readProperty_type (), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 686)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 686)).add_operation (GGS_String ("', it should be the same as the corresponding formal argument: '@"), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 686)).add_operation (extensionGetter_definition (constinArgument_inFormalArgumentType, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 688)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 687)).add_operation (GGS_String ("'"), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 688)), fixItArray15  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 685)) ;
+          inCompiler->emitSemanticError (temp_14.readProperty_mSelfLocation (), GGS_String ("the parameter object has the '@").add_operation (extensionGetter_definition (unwrapped_selfAvailable_32274.readProperty_type (), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 686)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 686)).add_operation (GGS_String ("', it should be the same as the corresponding formal argument: '@"), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 686)).add_operation (extensionGetter_definition (constinArgument_inFormalArgumentType, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 688)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 687)).add_operation (GGS_String ("'"), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 688)), fixItArray15  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 685)) ;
         }
       }
-      GGS__5B_StringString_5D_ var_poisonedVarCppNameList_32958 = GGS__5B_StringString_5D_::init (HERE) ;
+      GGS__5B_StringString_5D_ var_poisonedVarCppNameList_32957 = GGS__5B_StringString_5D_::init (HERE) ;
       const GGS_InputActualSelfParameterAST temp_16 = this ;
-      UpEnumerator__5B_LocatedString_5D_ enumerator_33030 (temp_16.readProperty_mPoisonedVarNameList ()) ;
-      while (enumerator_33030.hasCurrentObject ()) {
-        GGS_String var_targetVariableCppName_33149 ;
-        GGS_String var_nameForCheckingFormalParameterUsing_33187 ;
+      UpEnumerator__5B_LocatedString_5D_ enumerator_33029 (temp_16.readProperty_mPoisonedVarNameList ()) ;
+      while (enumerator_33029.hasCurrentObject ()) {
+        GGS_String var_targetVariableCppName_33148 ;
+        GGS_String var_nameForCheckingFormalParameterUsing_33186 ;
         {
-        GGS_UnifiedTypeMapEntry joker_33130 ; // Joker input parameter
-        extensionSetter_searchForWriteAccess (ioArgument_ioVariableMap, enumerator_33030.current (HERE), joker_33130, var_targetVariableCppName_33149, var_nameForCheckingFormalParameterUsing_33187, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 693)) ;
+        GGS_UnifiedTypeMapEntry joker_33129 ; // Joker input parameter
+        extensionSetter_searchForWriteAccess (ioArgument_ioVariableMap, enumerator_33029.current (HERE), joker_33129, var_targetVariableCppName_33148, var_nameForCheckingFormalParameterUsing_33186, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 693)) ;
         }
-        var_poisonedVarCppNameList_32958.plusPlusAssignOperation (GGS_StringString::init_21__21_ (var_targetVariableCppName_33149, var_nameForCheckingFormalParameterUsing_33187, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 699)) ;
-        enumerator_33030.gotoNextObject () ;
+        var_poisonedVarCppNameList_32957.plusPlusAssignOperation (GGS_StringString::init_21__21_ (var_targetVariableCppName_33148, var_nameForCheckingFormalParameterUsing_33186, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 699)) ;
+        enumerator_33029.gotoNextObject () ;
       }
-      ioArgument_ioActualParameterListForGeneration.plusPlusAssignOperation (GGS_InputActualParameterForGeneration::init_21__21__21_ (unwrapped_selfAvailable_32275.readProperty_type (), var_targetVariableCppName_32498, var_poisonedVarCppNameList_32958, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 701)) ;
+      ioArgument_ioActualParameterListForGeneration.plusPlusAssignOperation (GGS_InputActualParameterForGeneration::init_21__21__21_ (unwrapped_selfAvailable_32274.readProperty_type (), var_targetVariableCppName_32497, var_poisonedVarCppNameList_32957, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 701)) ;
     }
   }
   if (GalgasBool::boolFalse == test_9) {
@@ -7440,11 +7440,11 @@ void cPtr_InputActualNewVariableParameterAST::method_checkAgainstFormalArgument 
         }else if (GalgasBool::boolFalse == test_6) {
           temp_5 = GGS_String::makeEmptyString () ;
         }
-        GGS_String var_s_36170 = GGS_String ("\?").add_operation (temp_5, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 765)) ;
+        GGS_String var_s_36169 = GGS_String ("\?").add_operation (temp_5, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 765)) ;
         const GGS_InputActualNewVariableParameterAST temp_7 = this ;
         GenericArray <FixItDescription> fixItArray8 ;
-        appendFixItActions (fixItArray8, EnumFixItKind::fixItReplace, var_s_36170) ;
-        inCompiler->emitSemanticError (temp_7.readProperty_mActualSelector ().readProperty_location (), GGS_String ("the selector should be '").add_operation (var_s_36170, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 766)).add_operation (GGS_String ("'"), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 766)), fixItArray8  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 766)) ;
+        appendFixItActions (fixItArray8, EnumFixItKind::fixItReplace, var_s_36169) ;
+        inCompiler->emitSemanticError (temp_7.readProperty_mActualSelector ().readProperty_location (), GGS_String ("the selector should be '").add_operation (var_s_36169, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 766)).add_operation (GGS_String ("'"), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 766)), fixItArray8  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 766)) ;
       }
     }
   }
@@ -7454,26 +7454,26 @@ void cPtr_InputActualNewVariableParameterAST::method_checkAgainstFormalArgument 
     test_9 = GGS_Bool (ComparisonKind::notEqual, temp_10.readProperty_mInputOptionalActualTypeName ().readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
     if (GalgasBool::boolTrue == test_9) {
       const GGS_InputActualNewVariableParameterAST temp_11 = this ;
-      GGS_UnifiedTypeMapEntry var_parameterType_36468 = extensionGetter_typeMapEntryForLKey (ioArgument_ioTypeMap, temp_11.readProperty_mInputOptionalActualTypeName (), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 770)) ;
+      GGS_UnifiedTypeMapEntry var_parameterType_36467 = extensionGetter_typeMapEntryForLKey (ioArgument_ioTypeMap, temp_11.readProperty_mInputOptionalActualTypeName (), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 770)) ;
       GalgasBool test_12 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_12) {
-        test_12 = GGS_Bool (ComparisonKind::notEqual, constinArgument_inFormalArgumentType.objectCompare (var_parameterType_36468)).boolEnum () ;
+        test_12 = GGS_Bool (ComparisonKind::notEqual, constinArgument_inFormalArgumentType.objectCompare (var_parameterType_36467)).boolEnum () ;
         if (GalgasBool::boolTrue == test_12) {
           const GGS_InputActualNewVariableParameterAST temp_13 = this ;
           GenericArray <FixItDescription> fixItArray14 ;
-          inCompiler->emitSemanticError (temp_13.readProperty_mInputActualParameterName ().readProperty_location (), GGS_String ("the parameter object has the '@").add_operation (extensionGetter_definition (var_parameterType_36468, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 773)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 773)).add_operation (GGS_String ("', it should be the same as the corresponding formal argument: '@"), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 773)).add_operation (extensionGetter_definition (constinArgument_inFormalArgumentType, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 775)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 774)).add_operation (GGS_String ("'"), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 775)), fixItArray14  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 772)) ;
+          inCompiler->emitSemanticError (temp_13.readProperty_mInputActualParameterName ().readProperty_location (), GGS_String ("the parameter object has the '@").add_operation (extensionGetter_definition (var_parameterType_36467, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 773)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 773)).add_operation (GGS_String ("', it should be the same as the corresponding formal argument: '@"), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 773)).add_operation (extensionGetter_definition (constinArgument_inFormalArgumentType, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 775)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 774)).add_operation (GGS_String ("'"), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 775)), fixItArray14  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 772)) ;
         }
       }
     }
   }
   const GGS_InputActualNewVariableParameterAST temp_15 = this ;
   const GGS_InputActualNewVariableParameterAST temp_16 = this ;
-  GGS_String var_targetVariableCppName_36932 = GGS_String ("var_").add_operation (temp_15.readProperty_mInputActualParameterName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("actual-parameters.galgas4", 779)), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 779)).add_operation (GGS_String ("_"), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 779)).add_operation (temp_16.readProperty_mInputActualParameterName ().readProperty_location ().getter_startLocationIndex (inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 779)).getter_string (SOURCE_FILE ("actual-parameters.galgas4", 779)), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 779)) ;
+  GGS_String var_targetVariableCppName_36931 = GGS_String ("var_").add_operation (temp_15.readProperty_mInputActualParameterName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("actual-parameters.galgas4", 779)), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 779)).add_operation (GGS_String ("_"), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 779)).add_operation (temp_16.readProperty_mInputActualParameterName ().readProperty_location ().getter_startLocationIndex (inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 779)).getter_string (SOURCE_FILE ("actual-parameters.galgas4", 779)), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 779)) ;
   {
   const GGS_InputActualNewVariableParameterAST temp_17 = this ;
-  extensionSetter_insertInitializedLocalVariable (ioArgument_ioVariableMap, temp_17.readProperty_mInputActualParameterName (), GGS_Bool (true), constinArgument_inFormalArgumentType, var_targetVariableCppName_36932, var_targetVariableCppName_36932, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 780)) ;
+  extensionSetter_insertInitializedLocalVariable (ioArgument_ioVariableMap, temp_17.readProperty_mInputActualParameterName (), GGS_Bool (true), constinArgument_inFormalArgumentType, var_targetVariableCppName_36931, var_targetVariableCppName_36931, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 780)) ;
   }
-  ioArgument_ioInstructionListForGeneration.plusPlusAssignOperation (GGS_LocalVariableDeclarationForGeneration::init_21__21_ (constinArgument_inFormalArgumentType, var_targetVariableCppName_36932, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 788)) ;
+  ioArgument_ioInstructionListForGeneration.plusPlusAssignOperation (GGS_LocalVariableDeclarationForGeneration::init_21__21_ (constinArgument_inFormalArgumentType, var_targetVariableCppName_36931, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 788)) ;
   GalgasBool test_18 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_18) {
     const GGS_InputActualNewVariableParameterAST temp_19 = this ;
@@ -7486,20 +7486,20 @@ void cPtr_InputActualNewVariableParameterAST::method_checkAgainstFormalArgument 
   }
   const GGS_InputActualNewVariableParameterAST temp_22 = this ;
   ioArgument_ioExclusiveVariableSet.plusPlusAssignOperation (temp_22.readProperty_mInputActualParameterName ().readProperty_string ()  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 797)) ;
-  GGS__5B_StringString_5D_ var_poisonedVarCppNameList_37860 = GGS__5B_StringString_5D_::init (HERE) ;
+  GGS__5B_StringString_5D_ var_poisonedVarCppNameList_37859 = GGS__5B_StringString_5D_::init (HERE) ;
   const GGS_InputActualNewVariableParameterAST temp_23 = this ;
-  UpEnumerator__5B_LocatedString_5D_ enumerator_37930 (temp_23.readProperty_mPoisonedVarNameList ()) ;
-  while (enumerator_37930.hasCurrentObject ()) {
-    GGS_String var_targetVariableCppName_38041 ;
-    GGS_String var_nameForCheckingFormalParameterUsing_38077 ;
+  UpEnumerator__5B_LocatedString_5D_ enumerator_37929 (temp_23.readProperty_mPoisonedVarNameList ()) ;
+  while (enumerator_37929.hasCurrentObject ()) {
+    GGS_String var_targetVariableCppName_38040 ;
+    GGS_String var_nameForCheckingFormalParameterUsing_38076 ;
     {
-    GGS_UnifiedTypeMapEntry joker_38024 ; // Joker input parameter
-    extensionSetter_searchForWriteAccess (ioArgument_ioVariableMap, enumerator_37930.current (HERE), joker_38024, var_targetVariableCppName_38041, var_nameForCheckingFormalParameterUsing_38077, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 801)) ;
+    GGS_UnifiedTypeMapEntry joker_38023 ; // Joker input parameter
+    extensionSetter_searchForWriteAccess (ioArgument_ioVariableMap, enumerator_37929.current (HERE), joker_38023, var_targetVariableCppName_38040, var_nameForCheckingFormalParameterUsing_38076, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 801)) ;
     }
-    var_poisonedVarCppNameList_37860.plusPlusAssignOperation (GGS_StringString::init_21__21_ (var_targetVariableCppName_38041, var_nameForCheckingFormalParameterUsing_38077, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 807)) ;
-    enumerator_37930.gotoNextObject () ;
+    var_poisonedVarCppNameList_37859.plusPlusAssignOperation (GGS_StringString::init_21__21_ (var_targetVariableCppName_38040, var_nameForCheckingFormalParameterUsing_38076, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 807)) ;
+    enumerator_37929.gotoNextObject () ;
   }
-  ioArgument_ioActualParameterListForGeneration.plusPlusAssignOperation (GGS_InputActualParameterForGeneration::init_21__21__21_ (constinArgument_inFormalArgumentType, var_targetVariableCppName_36932, var_poisonedVarCppNameList_37860, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 809)) ;
+  ioArgument_ioActualParameterListForGeneration.plusPlusAssignOperation (GGS_InputActualParameterForGeneration::init_21__21__21_ (constinArgument_inFormalArgumentType, var_targetVariableCppName_36931, var_poisonedVarCppNameList_37859, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 809)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7585,11 +7585,11 @@ void cPtr_InputActualNewConstantParameterAST::method_checkAgainstFormalArgument 
         }else if (GalgasBool::boolFalse == test_6) {
           temp_5 = GGS_String::makeEmptyString () ;
         }
-        GGS_String var_s_41024 = GGS_String ("\?").add_operation (temp_5, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 871)) ;
+        GGS_String var_s_41023 = GGS_String ("\?").add_operation (temp_5, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 871)) ;
         const GGS_InputActualNewConstantParameterAST temp_7 = this ;
         GenericArray <FixItDescription> fixItArray8 ;
-        appendFixItActions (fixItArray8, EnumFixItKind::fixItReplace, var_s_41024) ;
-        inCompiler->emitSemanticError (temp_7.readProperty_mActualSelector ().readProperty_location (), GGS_String ("the selector should be '").add_operation (var_s_41024, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 872)).add_operation (GGS_String ("'"), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 872)), fixItArray8  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 872)) ;
+        appendFixItActions (fixItArray8, EnumFixItKind::fixItReplace, var_s_41023) ;
+        inCompiler->emitSemanticError (temp_7.readProperty_mActualSelector ().readProperty_location (), GGS_String ("the selector should be '").add_operation (var_s_41023, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 872)).add_operation (GGS_String ("'"), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 872)), fixItArray8  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 872)) ;
       }
     }
   }
@@ -7599,21 +7599,21 @@ void cPtr_InputActualNewConstantParameterAST::method_checkAgainstFormalArgument 
     test_9 = GGS_Bool (ComparisonKind::notEqual, temp_10.readProperty_mInputOptionalActualTypeName ().readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
     if (GalgasBool::boolTrue == test_9) {
       const GGS_InputActualNewConstantParameterAST temp_11 = this ;
-      GGS_UnifiedTypeMapEntry var_parameterType_41322 = extensionGetter_typeMapEntryForLKey (ioArgument_ioTypeMap, temp_11.readProperty_mInputOptionalActualTypeName (), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 876)) ;
+      GGS_UnifiedTypeMapEntry var_parameterType_41321 = extensionGetter_typeMapEntryForLKey (ioArgument_ioTypeMap, temp_11.readProperty_mInputOptionalActualTypeName (), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 876)) ;
       GalgasBool test_12 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_12) {
-        test_12 = GGS_Bool (ComparisonKind::notEqual, constinArgument_inFormalArgumentType.objectCompare (var_parameterType_41322)).boolEnum () ;
+        test_12 = GGS_Bool (ComparisonKind::notEqual, constinArgument_inFormalArgumentType.objectCompare (var_parameterType_41321)).boolEnum () ;
         if (GalgasBool::boolTrue == test_12) {
           const GGS_InputActualNewConstantParameterAST temp_13 = this ;
           GenericArray <FixItDescription> fixItArray14 ;
-          inCompiler->emitSemanticError (temp_13.readProperty_mInputActualParameterName ().readProperty_location (), GGS_String ("the parameter object has the '@").add_operation (extensionGetter_definition (var_parameterType_41322, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 879)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 879)).add_operation (GGS_String ("', it should be the same as the corresponding formal argument: '@"), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 879)).add_operation (extensionGetter_definition (constinArgument_inFormalArgumentType, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 880)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 880)).add_operation (GGS_String ("'"), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 880)), fixItArray14  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 878)) ;
+          inCompiler->emitSemanticError (temp_13.readProperty_mInputActualParameterName ().readProperty_location (), GGS_String ("the parameter object has the '@").add_operation (extensionGetter_definition (var_parameterType_41321, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 879)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 879)).add_operation (GGS_String ("', it should be the same as the corresponding formal argument: '@"), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 879)).add_operation (extensionGetter_definition (constinArgument_inFormalArgumentType, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 880)).readProperty_typeName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 880)).add_operation (GGS_String ("'"), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 880)), fixItArray14  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 878)) ;
         }
       }
     }
   }
   const GGS_InputActualNewConstantParameterAST temp_15 = this ;
   const GGS_InputActualNewConstantParameterAST temp_16 = this ;
-  GGS_String var_targetVariableCppName_41778 = GGS_String ("var_").add_operation (temp_15.readProperty_mInputActualParameterName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("actual-parameters.galgas4", 884)), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 884)).add_operation (GGS_String ("_"), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 884)).add_operation (temp_16.readProperty_mInputActualParameterName ().readProperty_location ().getter_startLocationIndex (inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 884)).getter_string (SOURCE_FILE ("actual-parameters.galgas4", 884)), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 884)) ;
+  GGS_String var_targetVariableCppName_41777 = GGS_String ("var_").add_operation (temp_15.readProperty_mInputActualParameterName ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("actual-parameters.galgas4", 884)), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 884)).add_operation (GGS_String ("_"), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 884)).add_operation (temp_16.readProperty_mInputActualParameterName ().readProperty_location ().getter_startLocationIndex (inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 884)).getter_string (SOURCE_FILE ("actual-parameters.galgas4", 884)), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 884)) ;
   GalgasBool test_17 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_17) {
     const GGS_InputActualNewConstantParameterAST temp_18 = this ;
@@ -7621,17 +7621,17 @@ void cPtr_InputActualNewConstantParameterAST::method_checkAgainstFormalArgument 
     if (GalgasBool::boolTrue == test_17) {
       {
       const GGS_InputActualNewConstantParameterAST temp_19 = this ;
-      extensionSetter_insertUsedLocalConstant (ioArgument_ioVariableMap, temp_19.readProperty_mInputActualParameterName (), constinArgument_inFormalArgumentType, var_targetVariableCppName_41778, var_targetVariableCppName_41778, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 886)) ;
+      extensionSetter_insertUsedLocalConstant (ioArgument_ioVariableMap, temp_19.readProperty_mInputActualParameterName (), constinArgument_inFormalArgumentType, var_targetVariableCppName_41777, var_targetVariableCppName_41777, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 886)) ;
       }
     }
   }
   if (GalgasBool::boolFalse == test_17) {
     {
     const GGS_InputActualNewConstantParameterAST temp_20 = this ;
-    extensionSetter_insertInitializedLocalConstant (ioArgument_ioVariableMap, temp_20.readProperty_mInputActualParameterName (), constinArgument_inFormalArgumentType, var_targetVariableCppName_41778, var_targetVariableCppName_41778, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 893)) ;
+    extensionSetter_insertInitializedLocalConstant (ioArgument_ioVariableMap, temp_20.readProperty_mInputActualParameterName (), constinArgument_inFormalArgumentType, var_targetVariableCppName_41777, var_targetVariableCppName_41777, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 893)) ;
     }
   }
-  ioArgument_ioInstructionListForGeneration.plusPlusAssignOperation (GGS_LocalVariableDeclarationForGeneration::init_21__21_ (constinArgument_inFormalArgumentType, var_targetVariableCppName_41778, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 901)) ;
+  ioArgument_ioInstructionListForGeneration.plusPlusAssignOperation (GGS_LocalVariableDeclarationForGeneration::init_21__21_ (constinArgument_inFormalArgumentType, var_targetVariableCppName_41777, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 901)) ;
   GalgasBool test_21 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_21) {
     const GGS_InputActualNewConstantParameterAST temp_22 = this ;
@@ -7644,20 +7644,20 @@ void cPtr_InputActualNewConstantParameterAST::method_checkAgainstFormalArgument 
   }
   const GGS_InputActualNewConstantParameterAST temp_25 = this ;
   ioArgument_ioExclusiveVariableSet.plusPlusAssignOperation (temp_25.readProperty_mInputActualParameterName ().readProperty_string ()  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 910)) ;
-  GGS__5B_StringString_5D_ var_poisonedVarCppNameList_42959 = GGS__5B_StringString_5D_::init (HERE) ;
+  GGS__5B_StringString_5D_ var_poisonedVarCppNameList_42958 = GGS__5B_StringString_5D_::init (HERE) ;
   const GGS_InputActualNewConstantParameterAST temp_26 = this ;
-  UpEnumerator__5B_LocatedString_5D_ enumerator_43029 (temp_26.readProperty_mPoisonedVarNameList ()) ;
-  while (enumerator_43029.hasCurrentObject ()) {
-    GGS_String var_targetVariableCppName_43140 ;
-    GGS_String var_nameForCheckingFormalParameterUsing_43176 ;
+  UpEnumerator__5B_LocatedString_5D_ enumerator_43028 (temp_26.readProperty_mPoisonedVarNameList ()) ;
+  while (enumerator_43028.hasCurrentObject ()) {
+    GGS_String var_targetVariableCppName_43139 ;
+    GGS_String var_nameForCheckingFormalParameterUsing_43175 ;
     {
-    GGS_UnifiedTypeMapEntry joker_43123 ; // Joker input parameter
-    extensionSetter_searchForWriteAccess (ioArgument_ioVariableMap, enumerator_43029.current (HERE), joker_43123, var_targetVariableCppName_43140, var_nameForCheckingFormalParameterUsing_43176, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 914)) ;
+    GGS_UnifiedTypeMapEntry joker_43122 ; // Joker input parameter
+    extensionSetter_searchForWriteAccess (ioArgument_ioVariableMap, enumerator_43028.current (HERE), joker_43122, var_targetVariableCppName_43139, var_nameForCheckingFormalParameterUsing_43175, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 914)) ;
     }
-    var_poisonedVarCppNameList_42959.plusPlusAssignOperation (GGS_StringString::init_21__21_ (var_targetVariableCppName_43140, var_nameForCheckingFormalParameterUsing_43176, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 920)) ;
-    enumerator_43029.gotoNextObject () ;
+    var_poisonedVarCppNameList_42958.plusPlusAssignOperation (GGS_StringString::init_21__21_ (var_targetVariableCppName_43139, var_nameForCheckingFormalParameterUsing_43175, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 920)) ;
+    enumerator_43028.gotoNextObject () ;
   }
-  ioArgument_ioActualParameterListForGeneration.plusPlusAssignOperation (GGS_InputActualParameterForGeneration::init_21__21__21_ (constinArgument_inFormalArgumentType, var_targetVariableCppName_41778, var_poisonedVarCppNameList_42959, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 922)) ;
+  ioArgument_ioActualParameterListForGeneration.plusPlusAssignOperation (GGS_InputActualParameterForGeneration::init_21__21__21_ (constinArgument_inFormalArgumentType, var_targetVariableCppName_41777, var_poisonedVarCppNameList_42958, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 922)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7743,30 +7743,30 @@ void cPtr_InputSingleJokerActualParameterAST::method_checkAgainstFormalArgument 
         }else if (GalgasBool::boolFalse == test_6) {
           temp_5 = GGS_String::makeEmptyString () ;
         }
-        GGS_String var_s_46250 = GGS_String ("\?").add_operation (temp_5, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 980)) ;
+        GGS_String var_s_46249 = GGS_String ("\?").add_operation (temp_5, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 980)) ;
         const GGS_InputSingleJokerActualParameterAST temp_7 = this ;
         GenericArray <FixItDescription> fixItArray8 ;
-        appendFixItActions (fixItArray8, EnumFixItKind::fixItReplace, var_s_46250) ;
-        inCompiler->emitSemanticError (temp_7.readProperty_mActualSelector ().readProperty_location (), GGS_String ("the selector should be '").add_operation (var_s_46250, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 981)).add_operation (GGS_String ("'"), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 981)), fixItArray8  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 981)) ;
+        appendFixItActions (fixItArray8, EnumFixItKind::fixItReplace, var_s_46249) ;
+        inCompiler->emitSemanticError (temp_7.readProperty_mActualSelector ().readProperty_location (), GGS_String ("the selector should be '").add_operation (var_s_46249, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 981)).add_operation (GGS_String ("'"), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 981)), fixItArray8  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 981)) ;
       }
     }
     if (GalgasBool::boolFalse == test_3) {
       const GGS_InputSingleJokerActualParameterAST temp_9 = this ;
-      GGS_String var_cppVarName_46460 = GGS_String ("joker_").add_operation (temp_9.readProperty_mActualSelector ().readProperty_location ().getter_startLocationIndex (inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 983)).getter_string (SOURCE_FILE ("actual-parameters.galgas4", 983)), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 983)) ;
-      GGS__5B_StringString_5D_ var_poisonedVarCppNameList_46579 = GGS__5B_StringString_5D_::init (HERE) ;
+      GGS_String var_cppVarName_46459 = GGS_String ("joker_").add_operation (temp_9.readProperty_mActualSelector ().readProperty_location ().getter_startLocationIndex (inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 983)).getter_string (SOURCE_FILE ("actual-parameters.galgas4", 983)), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 983)) ;
+      GGS__5B_StringString_5D_ var_poisonedVarCppNameList_46578 = GGS__5B_StringString_5D_::init (HERE) ;
       const GGS_InputSingleJokerActualParameterAST temp_10 = this ;
-      UpEnumerator__5B_LocatedString_5D_ enumerator_46651 (temp_10.readProperty_mPoisonedVarNameList ()) ;
-      while (enumerator_46651.hasCurrentObject ()) {
-        GGS_String var_targetVariableCppName_46770 ;
-        GGS_String var_nameForCheckingFormalParameterUsing_46808 ;
+      UpEnumerator__5B_LocatedString_5D_ enumerator_46650 (temp_10.readProperty_mPoisonedVarNameList ()) ;
+      while (enumerator_46650.hasCurrentObject ()) {
+        GGS_String var_targetVariableCppName_46769 ;
+        GGS_String var_nameForCheckingFormalParameterUsing_46807 ;
         {
-        GGS_UnifiedTypeMapEntry joker_46751 ; // Joker input parameter
-        extensionSetter_searchForWriteAccess (ioArgument_ioVariableMap, enumerator_46651.current (HERE), joker_46751, var_targetVariableCppName_46770, var_nameForCheckingFormalParameterUsing_46808, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 987)) ;
+        GGS_UnifiedTypeMapEntry joker_46750 ; // Joker input parameter
+        extensionSetter_searchForWriteAccess (ioArgument_ioVariableMap, enumerator_46650.current (HERE), joker_46750, var_targetVariableCppName_46769, var_nameForCheckingFormalParameterUsing_46807, inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 987)) ;
         }
-        var_poisonedVarCppNameList_46579.plusPlusAssignOperation (GGS_StringString::init_21__21_ (var_targetVariableCppName_46770, var_nameForCheckingFormalParameterUsing_46808, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 993)) ;
-        enumerator_46651.gotoNextObject () ;
+        var_poisonedVarCppNameList_46578.plusPlusAssignOperation (GGS_StringString::init_21__21_ (var_targetVariableCppName_46769, var_nameForCheckingFormalParameterUsing_46807, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 993)) ;
+        enumerator_46650.gotoNextObject () ;
       }
-      ioArgument_ioActualParameterListForGeneration.plusPlusAssignOperation (GGS_InputJokerParameterForGeneration::init_21__21__21_ (constinArgument_inFormalArgumentType, var_cppVarName_46460, var_poisonedVarCppNameList_46579, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 995)) ;
+      ioArgument_ioActualParameterListForGeneration.plusPlusAssignOperation (GGS_InputJokerParameterForGeneration::init_21__21__21_ (constinArgument_inFormalArgumentType, var_cppVarName_46459, var_poisonedVarCppNameList_46578, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 995)) ;
     }
   }
 }
@@ -7836,8 +7836,8 @@ void cPtr_InputJokerActualParameterAST::method_checkAgainstFormalArgument (const
   if (GalgasBool::boolFalse == test_0) {
     const GGS_InputJokerActualParameterAST temp_3 = this ;
     const GGS_InputJokerActualParameterAST temp_4 = this ;
-    GGS_String var_cppVarName_49708 = GGS_String ("joker_").add_operation (temp_3.readProperty_mQualifierLocation ().getter_startLocationIndex (inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 1049)).getter_string (SOURCE_FILE ("actual-parameters.galgas4", 1049)), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 1049)).add_operation (GGS_String ("_"), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 1049)).add_operation (temp_4.readProperty_mJokerIndex ().getter_string (SOURCE_FILE ("actual-parameters.galgas4", 1049)), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 1049)) ;
-    ioArgument_ioActualParameterListForGeneration.plusPlusAssignOperation (GGS_InputJokerParameterForGeneration::init_21__21__21_ (constinArgument_inFormalArgumentType, var_cppVarName_49708, GGS__5B_StringString_5D_::init (HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 1051)) ;
+    GGS_String var_cppVarName_49707 = GGS_String ("joker_").add_operation (temp_3.readProperty_mQualifierLocation ().getter_startLocationIndex (inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 1049)).getter_string (SOURCE_FILE ("actual-parameters.galgas4", 1049)), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 1049)).add_operation (GGS_String ("_"), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 1049)).add_operation (temp_4.readProperty_mJokerIndex ().getter_string (SOURCE_FILE ("actual-parameters.galgas4", 1049)), inCompiler COMMA_SOURCE_FILE ("actual-parameters.galgas4", 1049)) ;
+    ioArgument_ioActualParameterListForGeneration.plusPlusAssignOperation (GGS_InputJokerParameterForGeneration::init_21__21__21_ (constinArgument_inFormalArgumentType, var_cppVarName_49707, GGS__5B_StringString_5D_::init (HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("actual-parameters.galgas4", 1051)) ;
   }
 }
 
@@ -7938,103 +7938,103 @@ void routine_guiComponentSemanticAnalysis_3F__3F__26_ (const GGS_GalgasGUICompon
     GGS__5B_IndexingAST_5D_ joker_11076_3 ; // Joker input parameter
     GGS__5B_TerminalDeclarationAST_5D_ joker_11076_2 ; // Joker input parameter
     GGS__5B_LexicalAttributeAST_5D_ joker_11076_1 ; // Joker input parameter
-    GGS__5B_LexicalListDeclarationAST_5D_ joker_11087 ; // Joker input parameter
-    constinArgument_inSemanticContext.readProperty_mLexiqueComponentMapForSemanticAnalysis ().method_searchKey (enumerator_10871.current (HERE).readProperty_mLexiqueFileName (), var_terminalMap_11057, joker_11076_3, joker_11076_2, joker_11076_1, joker_11087, inCompiler COMMA_SOURCE_FILE ("guiCompilation.galgas4", 299)) ;
-    GGS_StringSet var_terminalSymbolSet_11138 = var_terminalMap_11057.getter_keySet (inCompiler COMMA_SOURCE_FILE ("guiCompilation.galgas4", 306)) ;
-    UpEnumerator__5B_GuiLabelAST_5D_ enumerator_11233 (enumerator_10871.current (HERE).readProperty_mLabels ()) ;
-    while (enumerator_11233.hasCurrentObject ()) {
-      UpEnumerator__5B_TerminalLabelAST_5D_ enumerator_11274 (enumerator_11233.current (HERE).readProperty_mTerminalList ()) ;
-      while (enumerator_11274.hasCurrentObject ()) {
+    GGS__5B_LexicalListDeclarationAST_5D_ joker_11086 ; // Joker input parameter
+    constinArgument_inSemanticContext.readProperty_mLexiqueComponentMapForSemanticAnalysis ().method_searchKey (enumerator_10871.current (HERE).readProperty_mLexiqueFileName (), var_terminalMap_11057, joker_11076_3, joker_11076_2, joker_11076_1, joker_11086, inCompiler COMMA_SOURCE_FILE ("guiCompilation.galgas4", 299)) ;
+    GGS_StringSet var_terminalSymbolSet_11137 = var_terminalMap_11057.getter_keySet (inCompiler COMMA_SOURCE_FILE ("guiCompilation.galgas4", 306)) ;
+    UpEnumerator__5B_GuiLabelAST_5D_ enumerator_11232 (enumerator_10871.current (HERE).readProperty_mLabels ()) ;
+    while (enumerator_11232.hasCurrentObject ()) {
+      UpEnumerator__5B_TerminalLabelAST_5D_ enumerator_11273 (enumerator_11232.current (HERE).readProperty_mTerminalList ()) ;
+      while (enumerator_11273.hasCurrentObject ()) {
         GalgasBool test_9 = GalgasBool::boolTrue ;
         if (GalgasBool::boolTrue == test_9) {
-          test_9 = var_terminalSymbolSet_11138.getter_contains (enumerator_11274.current (HERE).readProperty_mTerminal ().readProperty_string () COMMA_SOURCE_FILE ("guiCompilation.galgas4", 310)).operator_not (SOURCE_FILE ("guiCompilation.galgas4", 310)).boolEnum () ;
+          test_9 = var_terminalSymbolSet_11137.getter_contains (enumerator_11273.current (HERE).readProperty_mTerminal ().readProperty_string () COMMA_SOURCE_FILE ("guiCompilation.galgas4", 310)).operator_not (SOURCE_FILE ("guiCompilation.galgas4", 310)).boolEnum () ;
           if (GalgasBool::boolTrue == test_9) {
             GenericArray <FixItDescription> fixItArray10 ;
-            inCompiler->emitSemanticError (enumerator_11274.current (HERE).readProperty_mTerminal ().readProperty_location (), GGS_String ("the '$").add_operation (enumerator_11274.current (HERE).readProperty_mTerminal ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("guiCompilation.galgas4", 311)).add_operation (GGS_String ("$' terminal symbol is not declared by the '"), inCompiler COMMA_SOURCE_FILE ("guiCompilation.galgas4", 312)).add_operation (enumerator_10871.current (HERE).readProperty_mLexiqueFileName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("guiCompilation.galgas4", 313)).add_operation (GGS_String ("' lexique"), inCompiler COMMA_SOURCE_FILE ("guiCompilation.galgas4", 314)), fixItArray10  COMMA_SOURCE_FILE ("guiCompilation.galgas4", 311)) ;
+            inCompiler->emitSemanticError (enumerator_11273.current (HERE).readProperty_mTerminal ().readProperty_location (), GGS_String ("the '$").add_operation (enumerator_11273.current (HERE).readProperty_mTerminal ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("guiCompilation.galgas4", 311)).add_operation (GGS_String ("$' terminal symbol is not declared by the '"), inCompiler COMMA_SOURCE_FILE ("guiCompilation.galgas4", 312)).add_operation (enumerator_10871.current (HERE).readProperty_mLexiqueFileName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("guiCompilation.galgas4", 313)).add_operation (GGS_String ("' lexique"), inCompiler COMMA_SOURCE_FILE ("guiCompilation.galgas4", 314)), fixItArray10  COMMA_SOURCE_FILE ("guiCompilation.galgas4", 311)) ;
           }
         }
-        enumerator_11274.gotoNextObject () ;
+        enumerator_11273.gotoNextObject () ;
       }
-      enumerator_11233.gotoNextObject () ;
+      enumerator_11232.gotoNextObject () ;
     }
-    GGS__5B_TextMacroAST_5D_ var_textMacroList_11658 = GGS__5B_TextMacroAST_5D_::init (HERE) ;
-    UpEnumerator__5B_GuiCompoundAttributeAST_5D_ enumerator_11741 (enumerator_10871.current (HERE).readProperty_mCompoundAttributes ()) ;
-    while (enumerator_11741.hasCurrentObject ()) {
+    GGS__5B_TextMacroAST_5D_ var_textMacroList_11657 = GGS__5B_TextMacroAST_5D_::init (HERE) ;
+    UpEnumerator__5B_GuiCompoundAttributeAST_5D_ enumerator_11740 (enumerator_10871.current (HERE).readProperty_mCompoundAttributes ()) ;
+    while (enumerator_11740.hasCurrentObject ()) {
       GalgasBool test_11 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_11) {
-        test_11 = GGS_Bool (ComparisonKind::notEqual, enumerator_11741.current (HERE).readProperty_mKey ().readProperty_string ().objectCompare (GGS_String ("textMacro"))).boolEnum () ;
+        test_11 = GGS_Bool (ComparisonKind::notEqual, enumerator_11740.current (HERE).readProperty_mKey ().readProperty_string ().objectCompare (GGS_String ("textMacro"))).boolEnum () ;
         if (GalgasBool::boolTrue == test_11) {
           GenericArray <FixItDescription> fixItArray12 ;
-          inCompiler->emitSemanticError (enumerator_11741.current (HERE).readProperty_mKey ().readProperty_location (), GGS_String ("for a compound attribute, only the 'textMacro' key is valid"), fixItArray12  COMMA_SOURCE_FILE ("guiCompilation.galgas4", 324)) ;
+          inCompiler->emitSemanticError (enumerator_11740.current (HERE).readProperty_mKey ().readProperty_location (), GGS_String ("for a compound attribute, only the 'textMacro' key is valid"), fixItArray12  COMMA_SOURCE_FILE ("guiCompilation.galgas4", 324)) ;
         }
       }
       if (GalgasBool::boolFalse == test_11) {
-        var_textMacroList_11658.plusPlusAssignOperation (GGS_TextMacroAST::init_21__21_ (enumerator_11741.current (HERE).readProperty_mAttributeName ().readProperty_string (), enumerator_11741.current (HERE).readProperty_mValue ().readProperty_string (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("guiCompilation.galgas4", 326)) ;
+        var_textMacroList_11657.plusPlusAssignOperation (GGS_TextMacroAST::init_21__21_ (enumerator_11740.current (HERE).readProperty_mAttributeName ().readProperty_string (), enumerator_11740.current (HERE).readProperty_mValue ().readProperty_string (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("guiCompilation.galgas4", 326)) ;
       }
-      enumerator_11741.gotoNextObject () ;
+      enumerator_11740.gotoNextObject () ;
     }
-    GGS_Bool var_hasAssociatedExtension_12088 = GGS_Bool (false) ;
-    GGS_Bool var_hasTabViewTitle_12134 = GGS_Bool (false) ;
-    GGS_Bool var_hasBlockComment_12173 = GGS_Bool (false) ;
-    GGS_String var_tabViewTitle_12212 = GGS_String::makeEmptyString () ;
-    GGS_String var_blockComment_12247 = GGS_String::makeEmptyString () ;
-    UpEnumerator__5B_GuiSimpleAttributeAST_5D_ enumerator_12313 (enumerator_10871.current (HERE).readProperty_mSimpleAttributes ()) ;
-    while (enumerator_12313.hasCurrentObject ()) {
+    GGS_Bool var_hasAssociatedExtension_12087 = GGS_Bool (false) ;
+    GGS_Bool var_hasTabViewTitle_12133 = GGS_Bool (false) ;
+    GGS_Bool var_hasBlockComment_12172 = GGS_Bool (false) ;
+    GGS_String var_tabViewTitle_12211 = GGS_String::makeEmptyString () ;
+    GGS_String var_blockComment_12246 = GGS_String::makeEmptyString () ;
+    UpEnumerator__5B_GuiSimpleAttributeAST_5D_ enumerator_12312 (enumerator_10871.current (HERE).readProperty_mSimpleAttributes ()) ;
+    while (enumerator_12312.hasCurrentObject ()) {
       GalgasBool test_13 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_13) {
-        test_13 = GGS_Bool (ComparisonKind::equal, enumerator_12313.current (HERE).readProperty_mKey ().readProperty_string ().objectCompare (GGS_String ("fileExtension"))).boolEnum () ;
+        test_13 = GGS_Bool (ComparisonKind::equal, enumerator_12312.current (HERE).readProperty_mKey ().readProperty_string ().objectCompare (GGS_String ("fileExtension"))).boolEnum () ;
         if (GalgasBool::boolTrue == test_13) {
           {
-          var_context_9645.mProperty_mExtensionMap.setter_insertKey (enumerator_12313.current (HERE).readProperty_mValue (), enumerator_10871.current (HERE).readProperty_mLexiqueFileName ().readProperty_string (), index_10829, inCompiler COMMA_SOURCE_FILE ("guiCompilation.galgas4", 337)) ;
+          var_context_9645.mProperty_mExtensionMap.setter_insertKey (enumerator_12312.current (HERE).readProperty_mValue (), enumerator_10871.current (HERE).readProperty_mLexiqueFileName ().readProperty_string (), index_10829, inCompiler COMMA_SOURCE_FILE ("guiCompilation.galgas4", 337)) ;
           }
-          var_hasAssociatedExtension_12088 = GGS_Bool (true) ;
+          var_hasAssociatedExtension_12087 = GGS_Bool (true) ;
         }
       }
       if (GalgasBool::boolFalse == test_13) {
         GalgasBool test_14 = GalgasBool::boolTrue ;
         if (GalgasBool::boolTrue == test_14) {
-          test_14 = GGS_Bool (ComparisonKind::equal, enumerator_12313.current (HERE).readProperty_mKey ().readProperty_string ().objectCompare (GGS_String ("title"))).boolEnum () ;
+          test_14 = GGS_Bool (ComparisonKind::equal, enumerator_12312.current (HERE).readProperty_mKey ().readProperty_string ().objectCompare (GGS_String ("title"))).boolEnum () ;
           if (GalgasBool::boolTrue == test_14) {
             GalgasBool test_15 = GalgasBool::boolTrue ;
             if (GalgasBool::boolTrue == test_15) {
-              test_15 = var_hasTabViewTitle_12134.boolEnum () ;
+              test_15 = var_hasTabViewTitle_12133.boolEnum () ;
               if (GalgasBool::boolTrue == test_15) {
                 GenericArray <FixItDescription> fixItArray16 ;
-                inCompiler->emitSemanticError (enumerator_12313.current (HERE).readProperty_mKey ().readProperty_location (), GGS_String ("the '").add_operation (enumerator_12313.current (HERE).readProperty_mKey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("guiCompilation.galgas4", 341)).add_operation (GGS_String ("' key should be defined once"), inCompiler COMMA_SOURCE_FILE ("guiCompilation.galgas4", 341)), fixItArray16  COMMA_SOURCE_FILE ("guiCompilation.galgas4", 341)) ;
+                inCompiler->emitSemanticError (enumerator_12312.current (HERE).readProperty_mKey ().readProperty_location (), GGS_String ("the '").add_operation (enumerator_12312.current (HERE).readProperty_mKey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("guiCompilation.galgas4", 341)).add_operation (GGS_String ("' key should be defined once"), inCompiler COMMA_SOURCE_FILE ("guiCompilation.galgas4", 341)), fixItArray16  COMMA_SOURCE_FILE ("guiCompilation.galgas4", 341)) ;
               }
             }
-            var_hasTabViewTitle_12134 = GGS_Bool (true) ;
-            var_tabViewTitle_12212 = enumerator_12313.current (HERE).readProperty_mValue ().readProperty_string () ;
+            var_hasTabViewTitle_12133 = GGS_Bool (true) ;
+            var_tabViewTitle_12211 = enumerator_12312.current (HERE).readProperty_mValue ().readProperty_string () ;
           }
         }
         if (GalgasBool::boolFalse == test_14) {
           GalgasBool test_17 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_17) {
-            test_17 = GGS_Bool (ComparisonKind::equal, enumerator_12313.current (HERE).readProperty_mKey ().readProperty_string ().objectCompare (GGS_String ("blockComment"))).boolEnum () ;
+            test_17 = GGS_Bool (ComparisonKind::equal, enumerator_12312.current (HERE).readProperty_mKey ().readProperty_string ().objectCompare (GGS_String ("blockComment"))).boolEnum () ;
             if (GalgasBool::boolTrue == test_17) {
               GalgasBool test_18 = GalgasBool::boolTrue ;
               if (GalgasBool::boolTrue == test_18) {
-                test_18 = var_hasBlockComment_12173.boolEnum () ;
+                test_18 = var_hasBlockComment_12172.boolEnum () ;
                 if (GalgasBool::boolTrue == test_18) {
                   GenericArray <FixItDescription> fixItArray19 ;
-                  inCompiler->emitSemanticError (enumerator_12313.current (HERE).readProperty_mKey ().readProperty_location (), GGS_String ("the '").add_operation (enumerator_12313.current (HERE).readProperty_mKey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("guiCompilation.galgas4", 347)).add_operation (GGS_String ("' key should be defined once"), inCompiler COMMA_SOURCE_FILE ("guiCompilation.galgas4", 347)), fixItArray19  COMMA_SOURCE_FILE ("guiCompilation.galgas4", 347)) ;
+                  inCompiler->emitSemanticError (enumerator_12312.current (HERE).readProperty_mKey ().readProperty_location (), GGS_String ("the '").add_operation (enumerator_12312.current (HERE).readProperty_mKey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("guiCompilation.galgas4", 347)).add_operation (GGS_String ("' key should be defined once"), inCompiler COMMA_SOURCE_FILE ("guiCompilation.galgas4", 347)), fixItArray19  COMMA_SOURCE_FILE ("guiCompilation.galgas4", 347)) ;
                 }
               }
-              var_hasBlockComment_12173 = GGS_Bool (true) ;
-              var_blockComment_12247 = enumerator_12313.current (HERE).readProperty_mValue ().readProperty_string () ;
+              var_hasBlockComment_12172 = GGS_Bool (true) ;
+              var_blockComment_12246 = enumerator_12312.current (HERE).readProperty_mValue ().readProperty_string () ;
             }
           }
           if (GalgasBool::boolFalse == test_17) {
             GenericArray <FixItDescription> fixItArray20 ;
-            inCompiler->emitSemanticError (enumerator_12313.current (HERE).readProperty_mKey ().readProperty_location (), GGS_String ("the '").add_operation (enumerator_12313.current (HERE).readProperty_mKey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("guiCompilation.galgas4", 352)).add_operation (GGS_String ("' key is not valid (valid keys: 'blockComment,', 'fileExtension', 'title')"), inCompiler COMMA_SOURCE_FILE ("guiCompilation.galgas4", 352)), fixItArray20  COMMA_SOURCE_FILE ("guiCompilation.galgas4", 352)) ;
+            inCompiler->emitSemanticError (enumerator_12312.current (HERE).readProperty_mKey ().readProperty_location (), GGS_String ("the '").add_operation (enumerator_12312.current (HERE).readProperty_mKey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("guiCompilation.galgas4", 352)).add_operation (GGS_String ("' key is not valid (valid keys: 'blockComment,', 'fileExtension', 'title')"), inCompiler COMMA_SOURCE_FILE ("guiCompilation.galgas4", 352)), fixItArray20  COMMA_SOURCE_FILE ("guiCompilation.galgas4", 352)) ;
           }
         }
       }
-      enumerator_12313.gotoNextObject () ;
+      enumerator_12312.gotoNextObject () ;
     }
     GalgasBool test_21 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_21) {
-      test_21 = var_hasAssociatedExtension_12088.operator_not (SOURCE_FILE ("guiCompilation.galgas4", 356)).boolEnum () ;
+      test_21 = var_hasAssociatedExtension_12087.operator_not (SOURCE_FILE ("guiCompilation.galgas4", 356)).boolEnum () ;
       if (GalgasBool::boolTrue == test_21) {
         GenericArray <FixItDescription> fixItArray22 ;
         inCompiler->emitSemanticError (enumerator_10871.current (HERE).readProperty_mLexiqueFileName ().readProperty_location (), GGS_String ("one or more file extensions should be associated with a lexique (fileExtension : \"...\")"), fixItArray22  COMMA_SOURCE_FILE ("guiCompilation.galgas4", 357)) ;
@@ -8042,13 +8042,13 @@ void routine_guiComponentSemanticAnalysis_3F__3F__26_ (const GGS_GalgasGUICompon
     }
     GalgasBool test_23 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_23) {
-      test_23 = var_hasTabViewTitle_12134.operator_not (SOURCE_FILE ("guiCompilation.galgas4", 360)).boolEnum () ;
+      test_23 = var_hasTabViewTitle_12133.operator_not (SOURCE_FILE ("guiCompilation.galgas4", 360)).boolEnum () ;
       if (GalgasBool::boolTrue == test_23) {
         GenericArray <FixItDescription> fixItArray24 ;
         inCompiler->emitSemanticError (enumerator_10871.current (HERE).readProperty_mLexiqueFileName ().readProperty_location (), GGS_String ("the 'title' key should be defined once (it is not defined)"), fixItArray24  COMMA_SOURCE_FILE ("guiCompilation.galgas4", 361)) ;
       }
     }
-    var_context_9645.mProperty_mWithLexiqueList.plusPlusAssignOperation (GGS_ImportedLexiqueAST::init_21__21__21__21__21__21_ (enumerator_10871.current (HERE).readProperty_mLexiqueFileName ().readProperty_string (), index_10829, var_blockComment_12247, var_tabViewTitle_12212, var_textMacroList_11658, enumerator_10871.current (HERE).readProperty_mLabels (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("guiCompilation.galgas4", 364)) ;
+    var_context_9645.mProperty_mWithLexiqueList.plusPlusAssignOperation (GGS_ImportedLexiqueAST::init_21__21__21__21__21__21_ (enumerator_10871.current (HERE).readProperty_mLexiqueFileName ().readProperty_string (), index_10829, var_blockComment_12246, var_tabViewTitle_12211, var_textMacroList_11657, enumerator_10871.current (HERE).readProperty_mLabels (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("guiCompilation.galgas4", 364)) ;
     enumerator_10871.gotoNextObject () ;
     index_10829.plusAssignOperation (GGS_U_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("guiCompilation.galgas4", 297)) ;
   }
@@ -8067,15 +8067,15 @@ void routine_generateAllGuiComponentsGalgas_33__3F__3F__26_swift (const GGS_Opti
                                                                   GGS__5B_String_5D_ & ioArgument_ioSwiftAllProductFileList,
                                                                   Compiler * inCompiler
                                                                   COMMA_UNUSED_LOCATION_ARGS) {
-  UpEnumerator_OptionComponentMapForGeneration enumerator_14451 (constinArgument_inOptionComponentMapForGeneration) ;
-  while (enumerator_14451.hasCurrentObject ()) {
-    GGS_String var_swiftuiFileName_14496 = GGS_String ("SettingsView.swift") ;
-    ioArgument_ioSwiftAllProductFileList.plusPlusAssignOperation (var_swiftuiFileName_14496  COMMA_SOURCE_FILE ("guiCompilation.galgas4", 386)) ;
-    GGS_String var_swiftui_5F_string_14593 = function_swiftui_5F_gui_5F_implementation (enumerator_14451.current (HERE).readProperty_mGuiComponentContext (), inCompiler COMMA_SOURCE_FILE ("guiCompilation.galgas4", 387)) ;
+  UpEnumerator_OptionComponentMapForGeneration enumerator_14450 (constinArgument_inOptionComponentMapForGeneration) ;
+  while (enumerator_14450.hasCurrentObject ()) {
+    GGS_String var_swiftuiFileName_14495 = GGS_String ("SettingsView.swift") ;
+    ioArgument_ioSwiftAllProductFileList.plusPlusAssignOperation (var_swiftuiFileName_14495  COMMA_SOURCE_FILE ("guiCompilation.galgas4", 386)) ;
+    GGS_String var_swiftui_5F_string_14592 = function_swiftui_5F_gui_5F_implementation (enumerator_14450.current (HERE).readProperty_mGuiComponentContext (), inCompiler COMMA_SOURCE_FILE ("guiCompilation.galgas4", 387)) ;
     {
-    GGS_String::class_method_generateFileWithPattern (constinArgument_inOutputDirectory, var_swiftuiFileName_14496, GGS_String ("//"), GGS_String::makeEmptyString (), GGS_String ("\n\n"), var_swiftui_5F_string_14593, GGS_String ("\n\n"), GGS_String ("\n\n"), GGS_Bool (false), inCompiler COMMA_SOURCE_FILE ("guiCompilation.galgas4", 390)) ;
+    GGS_String::class_method_generateFileWithPattern (constinArgument_inOutputDirectory, var_swiftuiFileName_14495, GGS_String ("//"), GGS_String::makeEmptyString (), GGS_String ("\n\n"), var_swiftui_5F_string_14592, GGS_String ("\n\n"), GGS_String ("\n\n"), GGS_Bool (false), inCompiler COMMA_SOURCE_FILE ("guiCompilation.galgas4", 390)) ;
     }
-    enumerator_14451.gotoNextObject () ;
+    enumerator_14450.gotoNextObject () ;
   }
 }
 
@@ -8089,102 +8089,102 @@ GGS_String function_swiftui_5F_gui_5F_implementation (const GGS_GuiAnalysisConte
                                                       COMMA_UNUSED_LOCATION_ARGS) {
   GGS_String result ; // Returned variable
   GGS_String str0 ("\nimport SwiftUI\nimport UniformTypeIdentifiers\n\n//--------------------------------------------------------------------------------------------------\n\nextension UTType {\n") ;
-  UpEnumerator_ExtensionMap enumerator_15401 (constinArgument_gui_5F_context.readProperty_mExtensionMap ()) ;
-  while (enumerator_15401.hasCurrentObject ()) {
+  UpEnumerator_ExtensionMap enumerator_15400 (constinArgument_gui_5F_context.readProperty_mExtensionMap ()) ;
+  while (enumerator_15400.hasCurrentObject ()) {
   str0.appendCString ("  nonisolated static let ") ;
-  str0.plusAssignOperation (enumerator_15401.current_lkey (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("guiCompilation.galgas4", 416)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_15400.current_lkey (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("guiCompilation.galgas4", 416)), inCompiler COMMA_HERE) ;
   str0.appendCString (" = UTType (exportedAs: Bundle.main.bundleIdentifier! + \".") ;
-  str0.plusAssignOperation (enumerator_15401.current_lkey (HERE).readProperty_string ().getter_lowercased (SOURCE_FILE ("guiCompilation.galgas4", 416)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_15400.current_lkey (HERE).readProperty_string ().getter_lowercased (SOURCE_FILE ("guiCompilation.galgas4", 416)), inCompiler COMMA_HERE) ;
   str0.appendCString ("\")\n") ;
-    enumerator_15401.gotoNextObject () ;
+    enumerator_15400.gotoNextObject () ;
   }
   str0.appendCString ("}\n\n//--------------------------------------------------------------------------------------------------\n\nextension ProjectDocument {\n  static let readableContentTypes : [UTType] = [") ;
-  UpEnumerator_ExtensionMap enumerator_15799 (constinArgument_gui_5F_context.readProperty_mExtensionMap ()) ;
-  while (enumerator_15799.hasCurrentObject ()) {
+  UpEnumerator_ExtensionMap enumerator_15798 (constinArgument_gui_5F_context.readProperty_mExtensionMap ()) ;
+  while (enumerator_15798.hasCurrentObject ()) {
   str0.appendCString (".") ;
-  str0.plusAssignOperation (enumerator_15799.current_lkey (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("guiCompilation.galgas4", 425)), inCompiler COMMA_HERE) ;
-    enumerator_15799.gotoNextObject () ;
-    if (enumerator_15799.hasCurrentObject ()) {
+  str0.plusAssignOperation (enumerator_15798.current_lkey (HERE).readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("guiCompilation.galgas4", 425)), inCompiler COMMA_HERE) ;
+    enumerator_15798.gotoNextObject () ;
+    if (enumerator_15798.hasCurrentObject ()) {
     str0.appendCString (", ") ;
     }
   }
   str0.appendCString ("]\n}\n\n//--------------------------------------------------------------------------------------------------\n//    Project file extensions\n//--------------------------------------------------------------------------------------------------\n\nlet projectFileExtensions = Set ([") ;
-  UpEnumerator_ExtensionMap enumerator_16191 (constinArgument_gui_5F_context.readProperty_mExtensionMap ()) ;
-  while (enumerator_16191.hasCurrentObject ()) {
-  str0.plusAssignOperation (enumerator_16191.current_lkey (HERE).readProperty_string ().getter_lowercased (SOURCE_FILE ("guiCompilation.galgas4", 437)).getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("guiCompilation.galgas4", 437)), inCompiler COMMA_HERE) ;
-    enumerator_16191.gotoNextObject () ;
-    if (enumerator_16191.hasCurrentObject ()) {
+  UpEnumerator_ExtensionMap enumerator_16190 (constinArgument_gui_5F_context.readProperty_mExtensionMap ()) ;
+  while (enumerator_16190.hasCurrentObject ()) {
+  str0.plusAssignOperation (enumerator_16190.current_lkey (HERE).readProperty_string ().getter_lowercased (SOURCE_FILE ("guiCompilation.galgas4", 437)).getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("guiCompilation.galgas4", 437)), inCompiler COMMA_HERE) ;
+    enumerator_16190.gotoNextObject () ;
+    if (enumerator_16190.hasCurrentObject ()) {
     str0.appendCString (", ") ;
     }
   }
   str0.appendCString ("])\n\n//--------------------------------------------------------------------------------------------------\n//   Scanner for a given extension\n//--------------------------------------------------------------------------------------------------\n\n@MainActor func scannerFor (extension inExtension : String) -> AbstractScanner? {\n  var result : AbstractScanner? = nil\n  let fileExtension = inExtension.lowercased ()\n") ;
-  UpEnumerator_ExtensionMap enumerator_16753 (constinArgument_gui_5F_context.readProperty_mExtensionMap ()) ;
+  UpEnumerator_ExtensionMap enumerator_16752 (constinArgument_gui_5F_context.readProperty_mExtensionMap ()) ;
   const bool bool_1 = true ;
-  if (enumerator_16753.hasCurrentObject () && bool_1) {
+  if (enumerator_16752.hasCurrentObject () && bool_1) {
   str0.appendCString ("  if") ;
-    while (enumerator_16753.hasCurrentObject () && bool_1) {
+    while (enumerator_16752.hasCurrentObject () && bool_1) {
     str0.appendCString (" fileExtension == ") ;
-    str0.plusAssignOperation (enumerator_16753.current_lkey (HERE).readProperty_string ().getter_lowercased (SOURCE_FILE ("guiCompilation.galgas4", 451)).getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("guiCompilation.galgas4", 451)), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (enumerator_16752.current_lkey (HERE).readProperty_string ().getter_lowercased (SOURCE_FILE ("guiCompilation.galgas4", 451)).getter_utf_38_RepresentationEscapingQuestionMark (SOURCE_FILE ("guiCompilation.galgas4", 451)), inCompiler COMMA_HERE) ;
     str0.appendCString (" {\n") ;
     str0.appendCString ("    result = ScannerFor_") ;
-    str0.plusAssignOperation (enumerator_16753.current_mLexiqueName (HERE), inCompiler COMMA_HERE) ;
+    str0.plusAssignOperation (enumerator_16752.current_mLexiqueName (HERE), inCompiler COMMA_HERE) ;
     str0.appendCString (" ()\n") ;
-      enumerator_16753.gotoNextObject () ;
-      if (enumerator_16753.hasCurrentObject () && bool_1) {
+      enumerator_16752.gotoNextObject () ;
+      if (enumerator_16752.hasCurrentObject () && bool_1) {
       str0.appendCString ("  }else if") ;
       }
     }
   str0.appendCString ("  }\n") ;
   }
   str0.appendCString ("  return result\n}\n\n//--------------------------------------------------------------------------------------------------\n// Setting View\n//--------------------------------------------------------------------------------------------------\n\nstruct SettingsView : View {\n\n  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n\n  enum SidebarItem {\n    case commandLineOptions\n    case editorSettings\n    case allocationDebugView\n  }\n\n  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n\n  @State private var mSelection : SidebarItem = .commandLineOptions\n\n  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n\n  @ViewBuilder var body : some View {\n    NavigationSplitView {\n      List(selection: self.$mSelection) {\n        Text (\"Options\").tag (SidebarItem.commandLineOptions)\n        Text (\"Editor Settings\").tag (SidebarItem.editorSettings)\n        Text (\"Allocation Debug\").tag (SidebarItem.allocationDebugView)\n      }\n      .toolbar (removing: .sidebarToggle)\n    } detail: {\n      switch self.mSelection {\n        case .commandLineOptions : OptionView ()\n        case .editorSettings : EditorSettingView ()\n        case .allocationDebugView : AllocationDebugView ()\n      }\n    }\n  }\n\n  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\n\n}\n\n\n") ;
-  UpEnumerator__5B_ImportedLexiqueAST_5D_ enumerator_18474 (constinArgument_gui_5F_context.readProperty_mWithLexiqueList ()) ;
-  while (enumerator_18474.hasCurrentObject ()) {
+  UpEnumerator__5B_ImportedLexiqueAST_5D_ enumerator_18473 (constinArgument_gui_5F_context.readProperty_mWithLexiqueList ()) ;
+  while (enumerator_18473.hasCurrentObject ()) {
   str0.appendCString ("//--------------------------------------------------------------------------------------------------\n//   Popup list data for '") ;
-  str0.plusAssignOperation (enumerator_18474.current (HERE).readProperty_mLexiqueClassName (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_18473.current (HERE).readProperty_mLexiqueClassName (), inCompiler COMMA_HERE) ;
   str0.appendCString ("' lexique\n//--------------------------------------------------------------------------------------------------\n\nlet gPopUpData_") ;
-  str0.plusAssignOperation (enumerator_18474.current (HERE).readProperty_mLexiqueClassName (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_18473.current (HERE).readProperty_mLexiqueClassName (), inCompiler COMMA_HERE) ;
   str0.appendCString (" : [[UInt16]] = [\n") ;
-  UpEnumerator__5B_GuiLabelAST_5D_ enumerator_18857 (enumerator_18474.current (HERE).readProperty_mLabels ()) ;
-  while (enumerator_18857.hasCurrentObject ()) {
+  UpEnumerator__5B_GuiLabelAST_5D_ enumerator_18856 (enumerator_18473.current (HERE).readProperty_mLabels ()) ;
+  while (enumerator_18856.hasCurrentObject ()) {
   str0.appendCString ("  [") ;
-  str0.plusAssignOperation (enumerator_18857.current (HERE).readProperty_mLeadingCharacterStrippedCount ().getter_string (SOURCE_FILE ("guiCompilation.galgas4", 508)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_18856.current (HERE).readProperty_mLeadingCharacterStrippedCount ().getter_string (SOURCE_FILE ("guiCompilation.galgas4", 508)), inCompiler COMMA_HERE) ;
   str0.appendCString (", // Leading character count to strip\n") ;
-  UpEnumerator__5B_TerminalLabelAST_5D_ enumerator_18990 (enumerator_18857.current (HERE).readProperty_mTerminalList ()) ;
-  while (enumerator_18990.hasCurrentObject ()) {
+  UpEnumerator__5B_TerminalLabelAST_5D_ enumerator_18989 (enumerator_18856.current (HERE).readProperty_mTerminalList ()) ;
+  while (enumerator_18989.hasCurrentObject ()) {
   str0.appendCString ("    ") ;
-  str0.plusAssignOperation (enumerator_18474.current (HERE).readProperty_mLexiqueClassName (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_18473.current (HERE).readProperty_mLexiqueClassName (), inCompiler COMMA_HERE) ;
   str0.appendCString ("_1_") ;
-  str0.plusAssignOperation (enumerator_18990.current (HERE).readProperty_mTerminal ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("guiCompilation.galgas4", 510)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_18989.current (HERE).readProperty_mTerminal ().readProperty_string ().getter_identifierRepresentation (SOURCE_FILE ("guiCompilation.galgas4", 510)), inCompiler COMMA_HERE) ;
   str0.appendCString (", ") ;
-  str0.plusAssignOperation (enumerator_18990.current (HERE).readProperty_mDisplayFlags ().getter_string (SOURCE_FILE ("guiCompilation.galgas4", 510)), inCompiler COMMA_HERE) ;
-    enumerator_18990.gotoNextObject () ;
-    if (enumerator_18990.hasCurrentObject ()) {
+  str0.plusAssignOperation (enumerator_18989.current (HERE).readProperty_mDisplayFlags ().getter_string (SOURCE_FILE ("guiCompilation.galgas4", 510)), inCompiler COMMA_HERE) ;
+    enumerator_18989.gotoNextObject () ;
+    if (enumerator_18989.hasCurrentObject ()) {
     str0.appendCString (",\n") ;
     }
   }
   str0.appendCString ("\n  ]") ;
-    enumerator_18857.gotoNextObject () ;
-    if (enumerator_18857.hasCurrentObject ()) {
+    enumerator_18856.gotoNextObject () ;
+    if (enumerator_18856.hasCurrentObject ()) {
     str0.appendCString (",\n") ;
     }
   }
   str0.appendCString ("\n]\n\n//--------------------------------------------------------------------------------------------------\n//   Block Comment for '") ;
-  str0.plusAssignOperation (enumerator_18474.current (HERE).readProperty_mLexiqueClassName (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_18473.current (HERE).readProperty_mLexiqueClassName (), inCompiler COMMA_HERE) ;
   str0.appendCString ("' lexique\n//--------------------------------------------------------------------------------------------------\n\nlet gLineComment_") ;
-  str0.plusAssignOperation (enumerator_18474.current (HERE).readProperty_mLexiqueClassName (), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_18473.current (HERE).readProperty_mLexiqueClassName (), inCompiler COMMA_HERE) ;
   str0.appendCString (" : String? = ") ;
   GalgasBool test_2 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_2) {
-    test_2 = GGS_Bool (ComparisonKind::equal, enumerator_18474.current (HERE).readProperty_mBlockComment ().getter_count (SOURCE_FILE ("guiCompilation.galgas4", 523)).objectCompare (GGS_U_33__32_ (uint32_t (0U)))).boolEnum () ;
+    test_2 = GGS_Bool (ComparisonKind::equal, enumerator_18473.current (HERE).readProperty_mBlockComment ().getter_count (SOURCE_FILE ("guiCompilation.galgas4", 523)).objectCompare (GGS_U_33__32_ (uint32_t (0U)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_2) {
     str0.appendCString ("nil") ;
     }
   }
   if (GalgasBool::boolFalse == test_2) {
-  str0.plusAssignOperation (enumerator_18474.current (HERE).readProperty_mBlockComment ().getter_utf_38_Representation (SOURCE_FILE ("guiCompilation.galgas4", 523)), inCompiler COMMA_HERE) ;
+  str0.plusAssignOperation (enumerator_18473.current (HERE).readProperty_mBlockComment ().getter_utf_38_Representation (SOURCE_FILE ("guiCompilation.galgas4", 523)), inCompiler COMMA_HERE) ;
   }
   str0.appendCString ("\n\n") ;
-    enumerator_18474.gotoNextObject () ;
+    enumerator_18473.gotoNextObject () ;
   }
   str0.appendCString ("\n//--------------------------------------------------------------------------------------------------\n\n") ;
   result = str0 ;

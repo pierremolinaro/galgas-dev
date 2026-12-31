@@ -16,8 +16,8 @@ proc buildProject (declarationListAST : [DeclarationAST],
   //--- Topologic sort
     inheritanceGraph.topologicalSort
       (?let [DeclarationAST] sortedDeclarationListAST,
-      ?*,
-      ?*,
+      ?_,
+      ?_,
       ?let circularDefinitionClassNameList
     )
     if circularDefinitionClassNameList.count > 0 then

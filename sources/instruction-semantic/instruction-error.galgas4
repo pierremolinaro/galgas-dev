@@ -131,11 +131,11 @@ proc [FixitElementAST].enterFixItListInSemanticContext (?!ioTypeMap : UnifiedTyp
   for entry in self do
     switch entry
     case fixItRemove :
-    case fixItReplace (let exp : SemanticExpressionAST, *) :
+    case fixItReplace (let exp : SemanticExpressionAST, _) :
       exp.enterExpressionInSemanticContext (!?ioTypeMap)
-    case fixItInsertBefore (let exp : SemanticExpressionAST, *) :
+    case fixItInsertBefore (let exp : SemanticExpressionAST, _) :
       exp.enterExpressionInSemanticContext (!?ioTypeMap)
-    case fixItInsertAfter (let exp : SemanticExpressionAST, *) :
+    case fixItInsertAfter (let exp : SemanticExpressionAST, _) :
       exp.enterExpressionInSemanticContext (!?ioTypeMap)
     end
   end
@@ -296,7 +296,7 @@ override proc ErrorInstructionAST.analyzeSemanticInstruction (
 //--- Handle dropped variables
   var builtVariableCppNameList = [String] ()
   for entry in self.mBuiltVariableList do
-    !?ioVariableMap.searchForWriteAccess (entry, ?*, ?let varCppName, ?*)
+    !?ioVariableMap.searchForWriteAccess (entry, ?_, ?let varCppName, ?_)
     builtVariableCppNameList ++= varCppName
   end
 //--- Generate instruction

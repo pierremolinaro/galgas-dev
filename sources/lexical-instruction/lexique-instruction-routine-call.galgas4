@@ -189,7 +189,7 @@ final class LexicalRoutineCallInstructionAST : LexicalInstructionAST {
       self.mRoutineName,
       ?let lexicalRoutineFormalArgumentList,
       ?let routineErrorMessageList,
-      ?tokenArgument: *
+      ?tokenArgument: _
     )
   //--- Check actual argument count
     if lexicalRoutineFormalArgumentList.count != self.mActualArgumentList.count then
@@ -245,8 +245,8 @@ final class LexicalRoutineCallInstructionAST : LexicalInstructionAST {
                                                 ?let LexiqueAnalysisContext inLexiqueAnalysisContext) -> String {
     inLexiqueAnalysisContext.mLexicalRoutineMap.searchKey (
       self.mRoutineName,
-      ?*,
-      ?*,
+      ?_,
+      ?_,
       ?tokenArgument: let hasTokenArgument
     )
     result = "proc_" + self.mRoutineName + " ("

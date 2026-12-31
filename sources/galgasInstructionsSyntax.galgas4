@@ -82,7 +82,7 @@ syntax extension galgas4Syntax {
     $($
     $?$
     select
-      $*$
+      $_$
       result = GrammarInstructionSyntaxDirectedTranslationDropResult (Location.here)
     or
       <type_definition> (!?ioDeclarations, ?let LocatedString actualParameterTypeName)
@@ -112,11 +112,11 @@ syntax extension galgas4Syntax {
         select
           $?$
           let selector = "".here
-          $*$
+          $_$
           outActualInputParameterList ++= @(selector, InputParameterAnonymousVariable ())
         or
           $?selector:$ (?let selector)
-          $*$
+          $_$
           outActualInputParameterList ++= @(selector, InputParameterAnonymousVariable ())
         or
           $?selector:$ (?let selector)

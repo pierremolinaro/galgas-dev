@@ -249,7 +249,7 @@ final class MapDeclarationAST : SemanticDeclarationAST {
       !isUsefullStruct: true
     )
   //--- Add optional element
-    !?ioDeclarations.getOptionalTypeName (?*, !forTypeNamed: elementTypeName, !isPredefined: false)
+    !?ioDeclarations.getOptionalTypeName (?_, !forTypeNamed: elementTypeName, !isPredefined: false)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -731,7 +731,7 @@ final class MapDeclarationAST : SemanticDeclarationAST {
 proc check_K_escapeCharacters (let inString : LocatedString) {  //--- Check escape sequences : only %K or %%
   for components in inString.string.componentsSeparatedByString ("%%") do
     var explodedArray : [String] = components.componentsSeparatedByString ("%")
-    !?explodedArray.removeFirst (?*)
+    !?explodedArray.removeFirst (?_)
     for value in explodedArray do
       if value.count > 0 then
         let c : Char = value.characterAtIndex (0)
@@ -748,7 +748,7 @@ proc check_K_escapeCharacters (let inString : LocatedString) {  //--- Check esca
 proc check_K_L_escapeCharacters (let inString : LocatedString) {  //--- Check escape sequences : only %K, %L or %%
   for components in inString.string.componentsSeparatedByString ("%%") do
     var explodedArray : [String] = components.componentsSeparatedByString ("%")
-    !?explodedArray.removeFirst (?*)
+    !?explodedArray.removeFirst (?_)
     for value in explodedArray do
       if value.count > 0 then
         let c : Char = value.characterAtIndex (0)
@@ -1291,7 +1291,7 @@ end
 )#,\n #(!^)#Compiler * inCompiler
   #(!^)#COMMA_LOCATION_ARGS) {
   const GGS_#(!element_type_identifier)# element (inLKey#(
-  for * in property_list do (idx) )#, inArgument#(!idx.string end)#) ;
+  for _ in property_list do (idx) )#, inArgument#(!idx.string end)#) ;
   const char * kInsertErrorMessage = #(!entry.mErrorMessage.string.utf8RepresentationEscapingQuestionMark)# ;
 #(
 if entry.mShadowErrorMessage.string.count == 0 then
@@ -1325,7 +1325,7 @@ void GGS_#(!type_identifier)#::method_#(!entry.mName.string.identifierRepresenta
     }
   }
   if (info.isNil ()) {
-#(for * in property_list do (idx)
+#(for _ in property_list do (idx)
     )#    outArgument#(!idx.string)#.drop () ;\n#(
   end
 )#  }else{
@@ -1358,7 +1358,7 @@ for entry in remove_setter_list do
     }
   }
   if (info.isNil ()) {
-#(for * in property_list do (idx)
+#(for _ in property_list do (idx)
     )#    outArgument#(!idx.string)#.drop () ;\n#(
   end
 )#  }else{
@@ -1407,7 +1407,7 @@ if has_insert_or_replace then
   end
   )#\n #(!^)#COMMA_LOCATION_ARGS) {
   const GGS_#(!element_type_identifier)# element (inLKey#(
-  for * in property_list do (idx) )#, inArgument#(!idx.string end)#) ;
+  for _ in property_list do (idx) )#, inArgument#(!idx.string end)#) ;
   OptionalSharedRef <GenericMapNode <GGS_#(!element_type_identifier)#>> unusedExistingNode ;
   const bool allowReplacing = true ;
   mSharedRoot.insulate (THERE) ;

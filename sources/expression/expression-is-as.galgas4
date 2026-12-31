@@ -242,7 +242,7 @@ final class IsInstanceOfEnumInExpressionAST : SemanticExpressionAST {
       if not enumConstantMap.contains (self.mEnumConstantName.string) then
         var s = "the @" + expression.mResultType.typeName + " enumeration type does not define the '"
         + self.mEnumConstantName + "' constant ; defined constants:"
-        for (lkey, *, *) in enumConstantMap do
+        for (lkey, _, _) in enumConstantMap do
           s += "\n  - " + lkey
         end
         error self.mEnumConstantName.location : s 

@@ -129,7 +129,7 @@ override proc LocalVariableDeclarationWithAssignmentAST.analyzeSemanticInstructi
 //--------------------------------------------------------------------------------------------------
 
 override proc LocalVariableDeclarationNoAssignmentAST.enterInstructionInSemanticContext (?!ioTypeMap : UnifiedTypeMap) {
-  !?ioTypeMap.makeEntry (self.mTypeName, ?*)
+  !?ioTypeMap.makeEntry (self.mTypeName, ?_)
 }
 
 //--------------------------------------------------------------------------------------------------

@@ -110,7 +110,7 @@ final class StructPropertyAccessExpressionAST : SemanticExpressionAST {
       if exprGeneration is SelfInExpressionForGeneration then
         !?ioVariableMap.searchForReadAccess
           (@("self." + self.propertyName, self.propertyName),
-          ?3*
+          ?3
         )
       end
       prop.mAccessControl.checkGetAccess (inAnalysisContext.selfAvailability, self.propertyName)

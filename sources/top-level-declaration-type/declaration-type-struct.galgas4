@@ -279,7 +279,7 @@ final class StructDeclarationAST : SemanticDeclarationAST {
           property.initialization,
           !hasSetter: not (property.mutability is constantProperty),
           !hasSelector: property.hasSelector)
-      case some (*) :
+      case some (_) :
       end
       typedPropertyList ++= @(
         t,

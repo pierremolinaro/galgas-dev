@@ -44,7 +44,7 @@ final class StringTypeDeclarationAST : SemanticDeclarationAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override proc addAssociatedElement (?!ioDeclarations : GalgasDeclarationAST) {
-    !?ioDeclarations.getOptionalTypeName (?*, !forTypeNamed: "BigInt".nowhere, !isPredefined: true)
+    !?ioDeclarations.getOptionalTypeName (?_, !forTypeNamed: "BigInt".nowhere, !isPredefined: true)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

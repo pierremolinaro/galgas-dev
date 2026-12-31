@@ -280,7 +280,7 @@ final class OpAssignExpressionInstructionAST : SemanticInstructionAST {
           error self.mInstructionLocation : "property not mutable in this context"
         end
         let propertyMap = selfAvailable.type.definition.propertyMap
-        propertyMap.searchKey (self.mReceiverName, ?*, ?let isConstant, ?targetType)
+        propertyMap.searchKey (self.mReceiverName, ?_, ?let isConstant, ?targetType)
         nameForCheckingFormalParameterUsing = inAnalysisContext.selfObjectCppName
         targetVariableCppName = inAnalysisContext.selfObjectCppPrefixForAccessingProperty
           + "mProperty_"+ self.mReceiverName.string.identifierRepresentation
@@ -376,7 +376,7 @@ final class PlusPlusEqualElementInstructionAST : SemanticInstructionAST {
     if self.mPrefixedBySelf then
       if let selfAvailable = inAnalysisContext.selfAvailability as? available then
         let propertyMap = selfAvailable.type.definition.propertyMap
-        propertyMap.searchKey (self.mReceiverName, ?*, ?let isConstant, ?targetType)
+        propertyMap.searchKey (self.mReceiverName, ?_, ?let isConstant, ?targetType)
         nameForCheckingFormalParameterUsing = inAnalysisContext.selfObjectCppName
         targetVariableCppName = inAnalysisContext.selfObjectCppPrefixForAccessingProperty
           + "mProperty_"+ self.mReceiverName.string.identifierRepresentation

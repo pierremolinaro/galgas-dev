@@ -180,10 +180,10 @@ override proc OverridingExtensionGetterAST.semanticAnalysis (
     if superType.definition.getterMap.contains (self.mOverridingExtensionGetterName.string) then
        superType.definition.getterMap.searchKey (
         self.mOverridingExtensionGetterName,
-        ?*,
+        ?_,
         ?inheritedSignature,
         ?inheritedDeclarationLocation,
-        ?*,
+        ?_,
         ?inheritedReturnType,
         ?let MethodQualifier qualifier
       )

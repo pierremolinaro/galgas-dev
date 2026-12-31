@@ -136,7 +136,7 @@ final class IfInstructionAST : SemanticInstructionAST {
       ?let then_instructionList
     )
     var expressions = self.mExpressions
-    !?expressions.removeLast (?*)
+    !?expressions.removeLast (?_)
     for _ in expressions do
       !?ioVariableMap.closeBranch (self.mEndOf_then_branch)
       !?ioVariableMap.closeOverride (self.mEndOf_then_branch)

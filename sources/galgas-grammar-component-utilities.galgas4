@@ -82,7 +82,7 @@ proc buildRuleList (let inNonTerminalMapForGrammarAnalysis : NonTerminalSymbolMa
                     ?!ioAddedNonTerminalCount : U32) {
   var productionRulesList = [ProductionRuleForGrammarAnalysis] ()
   for aRule in inRuleList do
-    inNonTerminalMapForGrammarAnalysis.searchKey (aRule.mNonterminalName, ?let nonTerminalIndex, ?*)
+    inNonTerminalMapForGrammarAnalysis.searchKey (aRule.mNonterminalName, ?let nonTerminalIndex, ?_)
   //--- Retrieve instruction list from first label
     let parsedSyntaxInstructionList : [SyntaxInstructionAST] = aRule.mLabelList.first.mSyntaxInstructionList
   //--- Transform instruction list

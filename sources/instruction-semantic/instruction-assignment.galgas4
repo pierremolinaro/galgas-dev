@@ -123,7 +123,7 @@ final class AssignmentInstructionAST : SemanticInstructionAST {
                         ?!ioInstructionListForGeneration : [SemanticInstructionForGeneration],
                         ?!ioVariableMap : LocalVarManager) {
   //--- Get target variable type
-    !?ioVariableMap.neutralAccess (self.mTargetVariableName, ?let receiverType, ?*, ?*)
+    !?ioVariableMap.neutralAccess (self.mTargetVariableName, ?let receiverType, ?_, ?_)
     var targetType = receiverType
     let supplementIR : AssignmentSupplementIR
     switch self.mSupplement
@@ -192,21 +192,21 @@ final class AssignmentInstructionAST : SemanticInstructionAST {
     case none :
       !?ioVariableMap.searchForWriteAccess (
         self.mTargetVariableName,
-        ?*,
+        ?_,
         ?targetVariableCppName,
         ?nameForCheckingFormalParameterUsing
       )
-    case property (*) :
+    case property (_) :
       !?ioVariableMap.searchForReadWriteAccess (
         self.mTargetVariableName,
-        ?*,
+        ?_,
         ?targetVariableCppName,
         ?nameForCheckingFormalParameterUsing
       )
-    case subcript (*, *) :
+    case subcript (_, _) :
       !?ioVariableMap.searchForReadWriteAccess (
         self.mTargetVariableName,
-        ?*,
+        ?_,
         ?targetVariableCppName,
         ?nameForCheckingFormalParameterUsing
       )
@@ -256,7 +256,7 @@ final class SelfPropertyAssignmentInstructionAST : SemanticInstructionAST {
         error self.mInstructionLocation : "'self' property not mutable in this context"
       end
       let propertyMap = selfAvailable.type.definition.propertyMap
-      propertyMap.searchKey (self.mTargetSelfPropertyName, ?*, ?let isConstant, ?var targetType)
+      propertyMap.searchKey (self.mTargetSelfPropertyName, ?_, ?let isConstant, ?var targetType)
       if isConstant & not (selfAvailable.selfMutability is initializer) then
         error self.mTargetSelfPropertyName : "a constant property cannot be modified"
       end
@@ -318,7 +318,7 @@ final class SelfPropertyAssignmentInstructionAST : SemanticInstructionAST {
       )
     //---
       !?ioVariableMap.searchForWriteAccess
-        (@("self." + self.mTargetSelfPropertyName, self.mTargetSelfPropertyName), ?3*
+        (@("self." + self.mTargetSelfPropertyName, self.mTargetSelfPropertyName), ?3
       )
     //--- Check assignment type compatibility
       checkAssignmentTypeWithImplicitGetterCall (!targetType: targetType, !sourceType: expression.mResultType, self.mInstructionLocation, !?expression)

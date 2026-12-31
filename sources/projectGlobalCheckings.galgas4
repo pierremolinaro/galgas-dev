@@ -304,28 +304,28 @@ proc performGalgas3ProjectGlobalCheckings (?!ioTypeMap : UnifiedTypeMap,
 //----- Check Extension
   if Application.errorCount == 0 then
   //--- A given abstract extension mutating proc is defined only once for a class
-    for (*, setterList) in abstractExtensionSetterListMap.dictionary do
+    for (_, setterList) in abstractExtensionSetterListMap.dictionary do
       var extensionSetterMap : ExtensionSetterMapForGlobalCheckings = @()
       for value in setterList do
         !?extensionSetterMap.insertKey (value)
       end
     end
   //--- A given base extension mutating proc is defined only once for a class
-    for (*, setterList) in extensionSetterListMap.dictionary do
+    for (_, setterList) in extensionSetterListMap.dictionary do
       var extensionSetterMap : ExtensionSetterMapForGlobalCheckings = @()
       for value in setterList do
         !?extensionSetterMap.insertKey (value)
       end
     end
   //--- A given overriding extension mutating proc is defined only once for a class
-    for (*, setterList) in overridingExtensionSetterListMap.dictionary do
+    for (_, setterList) in overridingExtensionSetterListMap.dictionary do
       var extensionSetterMap : ExtensionSetterMapForGlobalCheckings = @()
       for value in setterList do
         !?extensionSetterMap.insertKey (value)
       end
     end
   //--- A given overriding abstract extension mutating proc is defined only once for a class
-    for (*, setterList) in overridingAbstractExtensionMethodListMap.dictionary do
+    for (_, setterList) in overridingAbstractExtensionMethodListMap.dictionary do
       var extensionSetterMap : ExtensionSetterMapForGlobalCheckings = @()
       for value in setterList do
         !?extensionSetterMap.insertKey (value)
@@ -358,28 +358,28 @@ proc performGalgas3ProjectGlobalCheckings (?!ioTypeMap : UnifiedTypeMap,
       end
     end
   //--- A given abstract extension proc is defined only once for a class
-    for (*, procList) in abstractExtensionMethodListMap.dictionary do
+    for (_, procList) in abstractExtensionMethodListMap.dictionary do
       var extensionMethodMap : ExtensionMethodMapForGlobalCheckings = @()
       for value in procList do
         !?extensionMethodMap.insertKey (value)
       end
     end
   //--- A given base extension proc is defined only once for a class
-    for (*, procList) in extensionMethodListMap.dictionary do
+    for (_, procList) in extensionMethodListMap.dictionary do
       var extensionMethodMap : ExtensionMethodMapForGlobalCheckings = @()
       for value in procList do
         !?extensionMethodMap.insertKey (value)
       end
     end
   //--- A given overriding extension proc is defined only once for a class
-    for (*, procList) in overridingExtensionMethodListMap.dictionary do
+    for (_, procList) in overridingExtensionMethodListMap.dictionary do
       var extensionMethodMap : ExtensionMethodMapForGlobalCheckings = @()
       for value in procList do
         !?extensionMethodMap.insertKey (value)
       end
     end
   //--- A given overriding abstract extension proc is defined only once for a class
-    for (*, procList) in overridingAbstractExtensionMethodListMap.dictionary do
+    for (_, procList) in overridingAbstractExtensionMethodListMap.dictionary do
       var extensionMethodMap : ExtensionMethodMapForGlobalCheckings = @()
       for value in procList do
         !?extensionMethodMap.insertKey (value)
@@ -414,21 +414,21 @@ proc performGalgas3ProjectGlobalCheckings (?!ioTypeMap : UnifiedTypeMap,
   //----- Check Extension getters
   //--- Check that for every abstract extension func, an overridden extension func defined in an concrete subclass
   //--- A given abstract extension func is defined only once for a class
-    for (*, getterList) in abstractExtensionGetterListMap.dictionary do
+    for (_, getterList) in abstractExtensionGetterListMap.dictionary do
       var extensiongettermap : ExtensionGetterMapForGlobalCheckings = @()
       for value in getterList do
         !?extensiongettermap.insertKey (value)
       end
     end
   //--- A given base extension func is defined only once for a class
-    for (*, getterList) in extensionReaderListMap.dictionary do
+    for (_, getterList) in extensionReaderListMap.dictionary do
       var extensiongettermap : ExtensionGetterMapForGlobalCheckings = @()
       for value in getterList do
         !?extensiongettermap.insertKey (value)
       end
     end
   //--- A given overriding extension func is defined only once for a class
-    for (*, getterList) in overridingExtensionGetterListMap.dictionary do
+    for (_, getterList) in overridingExtensionGetterListMap.dictionary do
       var extensiongettermap : ExtensionGetterMapForGlobalCheckings = @()
       for value in getterList do
         !?extensiongettermap.insertKey (value)

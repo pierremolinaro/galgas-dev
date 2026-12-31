@@ -340,7 +340,7 @@ override proc Galgas3SyntaxComponentAST.semanticAnalysis
     self.mLexiqueName,
     ?let TerminalMap terminalMap,
     ?let [IndexingAST] indexingListAST,
-    ?3*
+    ?3
   )
 //-------------------------------------- Build "indexing" set
   var indexNameSet : StringSet = @()
@@ -571,7 +571,7 @@ override proc InputParameterVariable.analyzeInputParameter
   let inLexicalAttributeName : String,
   ?!ioTerminalCheckAssignementList : [TerminalCheckAssignement],
   ?!ioVariableMap : LocalVarManager ) {
-  !?ioVariableMap.searchForWriteAccess (self.mActualParameterName, ?let UnifiedTypeMapEntry type, ?let String cppName, ?*)
+  !?ioVariableMap.searchForWriteAccess (self.mActualParameterName, ?let UnifiedTypeMapEntry type, ?let String cppName, ?_)
   let expectedType : UnifiedTypeMapEntry
   switch inRequiredLexicalType
   case lexicalType_string : expectedType = inAnalysisContext.predefinedTypes.mLStringType
@@ -709,7 +709,7 @@ override proc GrammarInstructionSyntaxDirectedTranslationResultInVar.analyzeSDT
   if not inHasTranslateFeature then
     error self.mActualParameterName : "the ':>' construct requires the syntax component to be declared with 'translate' feature"
   end
-  !?ioVariableMap.searchForWriteAccess (self.mActualParameterName, ?let UnifiedTypeMapEntry type, ?*, ?*)
+  !?ioVariableMap.searchForWriteAccess (self.mActualParameterName, ?let UnifiedTypeMapEntry type, ?_, ?_)
   let expectedType = inAnalysisContext.predefinedTypes.mStringType
   if expectedType != type then
     error self.mActualParameterName
@@ -990,7 +990,7 @@ private proc semanticAnalysisOfSyntaxComponent
   //---
     var ruleLabelImplementationList : [RuleLabelImplementationAST] = @()
     var localSelectMethodCount : U32 = selectMethodCount
-    nonterminalMap.searchKey (aRule.mNonterminalName, ?*)
+    nonterminalMap.searchKey (aRule.mNonterminalName, ?_)
     for aLabel in aRule.mLabelList do
       localSelectMethodCount = selectMethodCount
       semanticAnalysisOfRuleLabel (
@@ -1020,7 +1020,7 @@ private proc semanticAnalysisOfSyntaxComponent
         instructionListForGeneration)
     end
     selectMethodCount = localSelectMethodCount
-    nonterminalMap.searchKey (aRule.mNonterminalName, ?*)
+    nonterminalMap.searchKey (aRule.mNonterminalName, ?_)
     ruleDeclarationList ++= @(
       aRule.mNonterminalName.string,
       newRuleIndex,

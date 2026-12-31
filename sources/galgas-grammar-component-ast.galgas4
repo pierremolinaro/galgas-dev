@@ -375,7 +375,7 @@ final class Galgas3GrammarComponentAST : SemanticDeclarationAST {
   //--------------------------------------------------------- Unused Non Terminal Symbols
     var unusedNonTerminalSymbolsForGrammar : UnusedNonTerminalSymbolMapForGrammarAnalysis = @()
     for unusedNonterminal in self.mUnusedNonterminalList do
-      nonTerminalMapForGrammarAnalysis.searchKey (unusedNonterminal, ?let U32 nonterminalIndex, ?*)
+      nonTerminalMapForGrammarAnalysis.searchKey (unusedNonterminal, ?let U32 nonterminalIndex, ?_)
       !?unusedNonTerminalSymbolsForGrammar.insertKey (unusedNonterminal, nonterminalIndex)
     end
   //--------------------------------------------------------- Non terminal symbols, sorted by index
@@ -442,7 +442,7 @@ final class Galgas3GrammarComponentAST : SemanticDeclarationAST {
   //--------------------------------------------------------- Generate HTML grammar helper file
     if BuildOptionValue.outputHTMLgrammarFile then
       htmlfilepath.deletingLastPathComponent.makeDirectory ()
-      grammarHTMLHelperContents.writeToFileWhenDifferentContents (htmlfilepath, ?*)
+      grammarHTMLHelperContents.writeToFileWhenDifferentContents (htmlfilepath, ?_)
     else
       String.deleteFileIfExists (htmlfilepath)
     end
@@ -450,7 +450,7 @@ final class Galgas3GrammarComponentAST : SemanticDeclarationAST {
     let swiftFilePath = inProductDirectory + "/../helpers/" + self.mGrammarComponentName + ".swift"
     if BuildOptionValue.outputGrammarSwiftDescriptionFile then
       swiftFilePath.deletingLastPathComponent.makeDirectory ()
-      swiftGrammarDescription.writeToFileWhenDifferentContents (swiftFilePath, ?*)
+      swiftGrammarDescription.writeToFileWhenDifferentContents (swiftFilePath, ?_)
     else
       String.deleteFileIfExists (swiftFilePath)
     end
@@ -502,7 +502,7 @@ private proc emitClassGraphFile (let inDotDocumentFilePath : String,
     end
   end
   document += "}\n"
-  document.writeToFileWhenDifferentContents (inDotDocumentFilePath, ?*)
+  document.writeToFileWhenDifferentContents (inDotDocumentFilePath, ?_)
 }
 
 //--------------------------------------------------------------------------------------------------

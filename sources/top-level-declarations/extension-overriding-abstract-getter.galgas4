@@ -165,10 +165,10 @@ override proc OverridingAbstractExtensionGetterAST.semanticAnalysis (
     if superType.definition.getterMap.contains (self.mAbstractExtensionGetterName.string) then
        superType.definition.getterMap.searchKey
         (self.mAbstractExtensionGetterName,
-        ?*,
+        ?_,
         ?inheritedSignature,
         ?inheritedDeclarationLocation,
-        ?*,
+        ?_,
         ?inheritedReturnType,
         ?let qualifier
       )

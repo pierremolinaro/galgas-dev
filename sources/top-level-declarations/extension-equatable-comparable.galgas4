@@ -64,7 +64,7 @@ proc handleEquatableComparableExtension (?!ioEquatableExtensionMap : EquatableEx
                                          ?acceptComparable: let inAcceptComparable : Bool) {
   if let node = ioEquatableExtensionMap [inTypeName] then
     let location = ioEquatableExtensionMap.locationForKey (inTypeName)
-    !?ioEquatableExtensionMap.removeKey (inTypeName, ?*)
+    !?ioEquatableExtensionMap.removeKey (inTypeName, ?_)
     let currentlyEquatable = ioFeatures.contains (.equatable)
     let currentlyComparable = ioFeatures.contains (.comparable)
     switch node.mExtension

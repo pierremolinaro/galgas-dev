@@ -137,7 +137,7 @@ final class InitializerCallAST : SemanticExpressionAST {
 
   override proc enterExpressionInSemanticContext (?!ioTypeMap : UnifiedTypeMap) {
     if self.mTypeName.string != "" then
-      !?ioTypeMap.makeEntry (self.mTypeName, ?*)
+      !?ioTypeMap.makeEntry (self.mTypeName, ?_)
     end
     self.mExpressions.enterInSemanticContext (!?ioTypeMap)
   }

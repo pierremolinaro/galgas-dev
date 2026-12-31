@@ -144,7 +144,7 @@ final class GraphDeclarationAST : SemanticDeclarationAST {
   //--- lstring type Entry
     !?ioTypeMap.makeEntryFromString ("LocatedString", ?let UnifiedTypeMapEntry lstringTypeEntry)
   //--- Graph type Entry
-    !?ioTypeMap.makeEntry (self.mGraphTypeName, ?*)
+    !?ioTypeMap.makeEntry (self.mGraphTypeName, ?_)
   //--- Associated array type Entry
     !?ioTypeMap.makeEntry (self.mAssociatedArrayTypeName, ?let UnifiedTypeMapEntry associatedArrayType)
   //--- Associated element type Entry

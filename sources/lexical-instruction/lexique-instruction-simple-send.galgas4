@@ -44,7 +44,7 @@ final class LexicalSimpleSendInstructionAST : LexicalInstructionAST {
 
   override proc checkLexicalInstruction (?!ioLexiqueAnalysisContext : LexiqueAnalysisContext,
                                          ?!_ioTagMap : LexicalTagMap)  {
-    ioLexiqueAnalysisContext.mTerminalMap.searchKey (self.mSentTerminal, ?*)
+    ioLexiqueAnalysisContext.mTerminalMap.searchKey (self.mSentTerminal, ?_)
   }
   
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

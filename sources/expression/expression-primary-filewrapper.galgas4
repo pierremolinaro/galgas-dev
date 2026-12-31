@@ -76,8 +76,8 @@ final class FilewrapperInExpressionAST : SemanticExpressionAST {
   //--- Get filewrapper features
     inAnalysisContext.semanticContext.mFilewrapperMap.searchKey (
       self.mFilewrapperName,
-      ?*,
-      ?*,
+      ?_,
+      ?_,
       ?var WrapperFileMap filewrapperFileMap,
       ?var WrapperDirectoryMap filewrapperDirectoryMap,
       ?let Bool isInternal
@@ -99,7 +99,7 @@ final class FilewrapperInExpressionAST : SemanticExpressionAST {
           directoryName.here,
           ?filewrapperFileMap,
           ?filewrapperDirectoryMap,
-          ?*
+          ?_
         )
       else
         error self.mFilewrapperPath : "the '" + builtPath + "' path does not exists for the '" + self.mFilewrapperName + "' filewrapper" spoil filewrapperFileMap
@@ -109,7 +109,7 @@ final class FilewrapperInExpressionAST : SemanticExpressionAST {
     let fileIndex : U32
     let isTextFile : Bool
     if filewrapperFileMap.contains (fileName) then
-      filewrapperFileMap.searchKey (LocatedString (fileName, Location.here), ?*, ?isTextFile, ?*, ?fileIndex)
+      filewrapperFileMap.searchKey (LocatedString (fileName, Location.here), ?_, ?isTextFile, ?_, ?fileIndex)
     else
       error self.mFilewrapperPath
       : "the '" + fileName + "' file does not exist in the '" + builtPath + "' directory of '" + self.mFilewrapperName + "' filewrapper"

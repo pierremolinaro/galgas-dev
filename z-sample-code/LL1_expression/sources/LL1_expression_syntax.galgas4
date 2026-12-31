@@ -48,9 +48,9 @@ rule <Terme>
 rule <Facteur> (!outExpressionTree : CExpression,
                 !outValue : U32) {
   select
-    $($ :> (?*) (?*)
+    $($ :> (?_) (?_)
     <Expression> (?outExpressionTree, ?outValue)
-    $)$ :> (?*) (?*)
+    $)$ :> (?_) (?_)
   or
     <Constant> (?outExpressionTree, ?outValue)
   end

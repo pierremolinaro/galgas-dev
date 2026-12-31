@@ -107,7 +107,7 @@ override proc LocalConstantDeclarationWithAssignmentAST.enterInstructionInSemant
 
 override proc LocalVariableOrConstantDeclarationWithAssignmentAST.enterInstructionInSemanticContext (?!ioTypeMap : UnifiedTypeMap) {
   if self.mOptionalTypeName.string != "" then
-    !?ioTypeMap.makeEntry (self.mOptionalTypeName, ?*)
+    !?ioTypeMap.makeEntry (self.mOptionalTypeName, ?_)
   end
   self.mSourceExpression.enterExpressionInSemanticContext (!?ioTypeMap)
 }

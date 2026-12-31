@@ -27,17 +27,17 @@ proc generateMakefileMacTarget (let inProjectDirectory : String,
   let dir : String = inProjectDirectory + "/makefile-macosx"
   dir.makeDirectory ()
   let s1 = build_macosx (inProjectName, inBuildDirectoryName)
-  s1.writeToExecutableFileWhenDifferentContents (dir +"/build.py", ?*)
+  s1.writeToExecutableFileWhenDifferentContents (dir +"/build.py", ?_)
   let s2 = build_release_macosx ()
-  s2.writeToExecutableFileWhenDifferentContents (dir +"/build+release.py", ?*)
+  s2.writeToExecutableFileWhenDifferentContents (dir +"/build+release.py", ?_)
   let s3 = build_lto_macosx ()
-  s3.writeToExecutableFileWhenDifferentContents (dir +"/build+lto.py", ?*)
+  s3.writeToExecutableFileWhenDifferentContents (dir +"/build+lto.py", ?_)
   let s4 = build_debug_macosx ()
-  s4.writeToExecutableFileWhenDifferentContents (dir +"/build+debug.py", ?*)
+  s4.writeToExecutableFileWhenDifferentContents (dir +"/build+debug.py", ?_)
   let s5 = build_verbose_macosx ()
-  s5.writeToExecutableFileWhenDifferentContents (dir +"/verbose-build.py", ?*)
+  s5.writeToExecutableFileWhenDifferentContents (dir +"/verbose-build.py", ?_)
   let s6 = clean_macosx ()
-  s6.writeToExecutableFileWhenDifferentContents (dir +"/clean.py", ?*)
+  s6.writeToExecutableFileWhenDifferentContents (dir +"/clean.py", ?_)
   String.deleteFileIfExists (dir + "/makefile")
 }
 

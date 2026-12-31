@@ -67,7 +67,7 @@ final class DictionaryDeclarationAST : SemanticDeclarationAST {
 
   override proc addAssociatedElement (?!ioDeclarations : GalgasDeclarationAST) {
   //--- Add optional element
-    !?ioDeclarations.getOptionalTypeName (?*, !forTypeNamed: self.valueTypeName, !isPredefined: false)
+    !?ioDeclarations.getOptionalTypeName (?_, !forTypeNamed: self.valueTypeName, !isPredefined: false)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

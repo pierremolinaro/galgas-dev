@@ -49,7 +49,7 @@ proc updateGalgasTargets (?absoluteBuildDir: let inAbsoluteBuildDirectory : Stri
   let s1 = project_header (versionString)
   s1.writeToFileWhenDifferentContents (
     inAbsoluteBuildDirectory + "/output/project_header.h",
-    ?*
+    ?_
   )
   ioAllProductFileSet ++= "project_header.h"
 //---------------------------------------------------------- macCodeSign
@@ -161,7 +161,7 @@ proc updateGalgasTargets (?absoluteBuildDir: let inAbsoluteBuildDirectory : Stri
     inBuildDirectoryName
   )
   let jsonFileListPath = inAbsoluteBuildDirectory + "/output/file-list.json"
-  jsonFileListContents.writeToFileWhenDifferentContents (jsonFileListPath, ?*)
+  jsonFileListContents.writeToFileWhenDifferentContents (jsonFileListPath, ?_)
   ioAllProductFileSet ++= "file-list.json"
 //--- Generate Swift lexical styles file
   var sortedLexicalStyleArray : SortedLexicalStyleArray = @()
@@ -170,7 +170,7 @@ proc updateGalgasTargets (?absoluteBuildDir: let inAbsoluteBuildDirectory : Stri
   end
   let contents = swiftUILexicalStyles (sortedLexicalStyleArray)
   let filePath = inAbsoluteBuildDirectory + "/output/" + gSwiftLexicalStyleFileName
-  contents.writeToFileWhenDifferentContents (filePath, ?*)
+  contents.writeToFileWhenDifferentContents (filePath, ?_)
   ioAllProductFileSet ++= gSwiftLexicalStyleFileName
 //--------------------- update Xcode project
   switch xcodeProject
@@ -192,7 +192,7 @@ proc updateGalgasTargets (?absoluteBuildDir: let inAbsoluteBuildDirectory : Stri
       inHandledExtensionSet,
       macosx_deployment_target
     )
-    infoplistcontents.writeToFileWhenDifferentContents (dir +"/Info.plist", ?*)
+    infoplistcontents.writeToFileWhenDifferentContents (dir +"/Info.plist", ?_)
   //--- Build.command
     if not (dir + "/build.command").fileExists then
       let s = """
@@ -205,7 +205,7 @@ proc updateGalgasTargets (?absoluteBuildDir: let inAbsoluteBuildDirectory : Stri
     let d = dir + "/Base.lproj" ; d.makeDirectory ()
     let infoplist_strings_path = dir + "/Base.lproj/InfoPlist.strings"
     let s2 = "/* Localized versions of Info.plist keys */\n"
-    s2.writeToFileWhenDifferentContents (infoplist_strings_path, ?*)
+    s2.writeToFileWhenDifferentContents (infoplist_strings_path, ?_)
     let credits_rtf_path = dir + "/Base.lproj/Credits.rtf"
     if not credits_rtf_path.fileExists then
       let s = """
@@ -832,7 +832,7 @@ proc updateGalgasTargets (?absoluteBuildDir: let inAbsoluteBuildDirectory : Stri
       !buildConfigurationSettingList: cocoaConfigurationSettingList,
       !dependantTargetList: [releaseTargetRef, debugTargetRef],
       !productCopyList: [@(releaseProductFileRef, inTargetName), @(debugProductFileRef, inTargetName + "-debug")],
-      ?productFileRef:*
+      ?productFileRef:_
     )
   //--- Generate project
     xcodeProject.generateAtPath (

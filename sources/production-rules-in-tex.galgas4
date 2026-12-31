@@ -152,10 +152,10 @@ proc emitProductionRulesInTexFile
     inGrammarComponentName,
     escapeForTex (inGrammarComponentName)
   )
-  document.writeToFileWhenDifferentContents (texDocumentFilePath, ?*)
+  document.writeToFileWhenDifferentContents (texDocumentFilePath, ?_)
   let texFilePath = inProductDirectory + "/../tex/" + inGrammarComponentName + ".tex"
   var s = ""
-  inNonTerminalMapForGrammarAnalysis.searchKey (inStartSymbol, ?let startSymbolIndex, ?*)
+  inNonTerminalMapForGrammarAnalysis.searchKey (inStartSymbol, ?let startSymbolIndex, ?_)
   s += "\\startSymbol{" + escapeForTex (inStartSymbol) + "}{" + startSymbolIndex + "}\n\n"
   s += "\\nonTerminalSummaryStart "
   for nonterminal in inNonTerminalMapForGrammarAnalysis
@@ -177,7 +177,7 @@ proc emitProductionRulesInTexFile
       end
     end
   end
-  s.writeToFileWhenDifferentContents (texFilePath, ?*)
+  s.writeToFileWhenDifferentContents (texFilePath, ?_)
 }
 
 //--------------------------------------------------------------------------------------------------

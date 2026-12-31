@@ -78,12 +78,14 @@ syntax extension galgas4Syntax {
       repeat
         select
           $literalInt$ (?let n)
-          $*$
+          if n.bigint == 0 then
+            error n : "wildcard count should be > 0"
+          end
           for _ in 0 ..< n.bigint do
             outAssociatedValuesExtraction ++= @("".here, "".here, false)
           end
          or
-          $*$
+          $_$
           outAssociatedValuesExtraction ++= @("".here, "".here, false)
         or
           $let$
@@ -182,7 +184,7 @@ final class SwitchInstructionAST : SemanticInstructionAST {
               
             end
             constantsNamedInSwitchInstruction ++= constantName.string
-            enumConstantMap.searchKey (constantName, ?*, ?let associatedTypeList)
+            enumConstantMap.searchKey (constantName, ?_, ?let associatedTypeList)
             if (associatedTypeList.count > 0) & (branch.mAssociatedValuesExtraction.count == 0) then
               error constantName
                 :"the associated values of '" + constantName + "' constant should be extracted"

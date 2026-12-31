@@ -236,7 +236,7 @@ final class OutputInputActualParameterAST : ActualParameterAST {
       self.mOutputInputActualParameterName,
       ?var UnifiedTypeMapEntry parameterType,
       ?let variableCppName,
-      ?*
+      ?_
     )
     var typeList = [UnifiedTypeMapEntry] [parameterType]
     for value in self.mStructAttributeList do
@@ -497,7 +497,7 @@ final class InputActualExistingVariableParameterAST : ActualParameterAST {
       self.mInputActualParameterName,
       ?let parameterType,
       ?let targetVariableCppName,
-      ?*
+      ?_
     )
   //--- Check type
     if inFormalArgumentType != parameterType then
@@ -516,7 +516,7 @@ final class InputActualExistingVariableParameterAST : ActualParameterAST {
     for varName in self.mPoisonedVarNameList do
       !?ioVariableMap.searchForWriteAccess (
         varName,
-        ?*,
+        ?_,
         ?let targetVariableCppName,
         ?let nameForCheckingFormalParameterUsing
       )
@@ -590,7 +590,7 @@ final class InputActualSelfPropertyParameterAST : ActualParameterAST {
         error self.mInputActualSelfPropertyName : "'self' not mutable in this context"
       end
       let propertyMap = selfAvailable.type.definition.propertyMap
-      propertyMap.searchKey (self.mInputActualSelfPropertyName, ?2*, ?let parameterType)
+      propertyMap.searchKey (self.mInputActualSelfPropertyName, ?2, ?let parameterType)
       let targetVariableCppName = inAnalysisContext.selfObjectCppPrefixForAccessingProperty
        + "mProperty_"+ self.mInputActualSelfPropertyName.string.identifierRepresentation
     //--- Check type
@@ -604,7 +604,7 @@ final class InputActualSelfPropertyParameterAST : ActualParameterAST {
       for varName in self.mPoisonedVarNameList do
         !?ioVariableMap.searchForWriteAccess (
           varName,
-          ?*,
+          ?_,
           ?let targetVariableCppName,
           ?let nameForCheckingFormalParameterUsing
         )
@@ -692,7 +692,7 @@ final class InputActualSelfParameterAST : ActualParameterAST {
       for varName in self.mPoisonedVarNameList do
         !?ioVariableMap.searchForWriteAccess (
           varName,
-          ?*,
+          ?_,
           ?let targetVariableCppName,
           ?let nameForCheckingFormalParameterUsing
         )
@@ -800,7 +800,7 @@ final class InputActualNewVariableParameterAST : ActualParameterAST {
     for varName in self.mPoisonedVarNameList do
       !?ioVariableMap.searchForWriteAccess (
         varName,
-        ?*,
+        ?_,
         ?let targetVariableCppName,
         ?let nameForCheckingFormalParameterUsing
       )
@@ -913,7 +913,7 @@ final class InputActualNewConstantParameterAST : ActualParameterAST {
     for varName in self.mPoisonedVarNameList do
       !?ioVariableMap.searchForWriteAccess (
         varName,
-        ?*,
+        ?_,
         ?let targetVariableCppName,
         ?let nameForCheckingFormalParameterUsing
       )
@@ -986,7 +986,7 @@ final class InputSingleJokerActualParameterAST : ActualParameterAST {
       for varName in self.mPoisonedVarNameList do
         !?ioVariableMap.searchForWriteAccess (
           varName,
-          ?*,
+          ?_,
           ?let targetVariableCppName,
           ?let nameForCheckingFormalParameterUsing
         )

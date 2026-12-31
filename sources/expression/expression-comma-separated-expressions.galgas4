@@ -40,7 +40,7 @@ syntax extension galgas4Syntax {
           select
             $identifier$ (?varName)
            or
-             $*$
+             $_$
              varName = "".here
           end
         end
@@ -117,12 +117,12 @@ enum CommaSeparatedExpressionElement {
 proc [CommaSeparatedExpressionElement].enterExpressionListInSemanticContext (?!ioTypeMap : UnifiedTypeMap) {
   for entry in self do
     switch entry
-    case regularExpression (let expression, *) :
+    case regularExpression (let expression, _) :
       expression.enterExpressionInSemanticContext (!?ioTypeMap)
-    case letVarExpClassCast (2*, let expression, *, let typeName : LocatedString) :
+    case letVarExpClassCast (2, let expression, _, let typeName : LocatedString) :
       expression.enterExpressionInSemanticContext (!?ioTypeMap)
-      !?ioTypeMap.makeEntry (typeName, ?*)
-    case letVarExpEnumCast (2*, let expression, 2*) :
+      !?ioTypeMap.makeEntry (typeName, ?_)
+    case letVarExpEnumCast (2, let expression, 2) :
       expression.enterExpressionInSemanticContext (!?ioTypeMap)
     end
   end
@@ -216,7 +216,7 @@ proc [CommaSeparatedExpressionElement].analyzeSemanticExpressionList (let inUsef
         else
           var s = "the @" + analyzedExpression.mResultType.typeName + " enumeration type does not define the '"
           + enumConstantName + "' constant ; defined constants:"
-          for (lkey, *, associatedTypeList) in enumConstantMap do
+          for (lkey, _, associatedTypeList) in enumConstantMap do
             s += "\n  - " + lkey
             if associatedTypeList.count == 0 then
               s += " (no associated value, not available for 'as': use 'is'"
@@ -227,7 +227,7 @@ proc [CommaSeparatedExpressionElement].analyzeSemanticExpressionList (let inUsef
       else
         error endOfExpression : "expression should be an instance of an enum type" spoil outTestListForGeneration
       end
-    case letVarExpClassCast (let varName, let isConstant, let exp, *, let typeName : LocatedString) :
+    case letVarExpClassCast (let varName, let isConstant, let exp, _, let typeName : LocatedString) :
       exp.analyzeSemanticExpression (
         !usefulnessCallerEntityName: inUsefulnessCallerEntityName,
         !?ioUsefulEntitiesGraph,

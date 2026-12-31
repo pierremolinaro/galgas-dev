@@ -175,7 +175,7 @@ final class GlobalConstantDeclarationAST : SemanticDeclarationAST {
       self.mFunctionInstructionList,
       self.mResultTypeName,
       self.mEndOfFunctionInstructionList,
-      ?signatureIR: *,
+      ?signatureIR: _,
       ?let returnType,
       ?let resultVariableCppName,
       ?let semanticInstructionListForGeneration

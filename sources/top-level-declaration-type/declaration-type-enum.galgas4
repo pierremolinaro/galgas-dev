@@ -178,7 +178,7 @@ final class EnumDeclarationAST : SemanticDeclarationAST {
         )
         ioDeclarations.mDeclarationList ++= s
         !?ioDeclarations.getOptionalTypeName (
-          ?*,
+          ?_,
           !forTypeNamed: associatedTypeName,
           !isPredefined: false
         )
@@ -706,7 +706,7 @@ class AssociatedValues_#(!type_identifier)#_#(!cst.name.identifierRepresentation
 )#) :
   SharedObject (THERE),
   mValue (GGS_#(!makeEmbeddedTypeName (!outer:type_name, !inner: cst.name).identifierRepresentation)# (#(
-    for * in cst.associatedValueTypeList
+    for _ in cst.associatedValueTypeList
     do (idx) )#inAssociatedValue#(!idx.string
     between )#, #(
     end
@@ -776,7 +776,7 @@ for cst in constant_list do
   GGS_#(!type_identifier)# result ;
   result.mEnumerationValue = Enumeration::enum_#(!cst.name.identifierRepresentation)# ;
   macroMyNew (result.mAssociatedValuesPtr, AssociatedValues_#(!type_identifier)#_#(!cst.name.identifierRepresentation)# (#(
-    for * in cst.associatedValueTypeList
+    for _ in cst.associatedValueTypeList
     do (idx) )#inAssociatedValue#(!idx.string
     between )#, #(
     end

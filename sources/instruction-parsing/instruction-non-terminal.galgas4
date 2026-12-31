@@ -61,7 +61,7 @@ final class NonterminalCallInstruction : SyntaxInstructionAST {
                     ?nonTerminalSymbolMap:let inNonTerminalSymbolMap : NonTerminalSymbolMapForGrammarAnalysis,
                     ?!addedTerminalIndex:_ioAddedNonTerminalIndex : U32,
                     ?!ioSyntaxInstructionList : [AbstractSyntaxInstructionForGrammarAnalysis] ) {
-    inNonTerminalSymbolMap.searchKey (self.mNonterminalName, ?let nonTerminalSymbolIndex, ?*)
+    inNonTerminalSymbolMap.searchKey (self.mNonterminalName, ?let nonTerminalSymbolIndex, ?_)
     ioSyntaxInstructionList ++= NonTerminalInstructionForGrammarAnalysis (
       self.mInstructionLocation,
       self.mNonterminalName,
@@ -86,7 +86,7 @@ final class NonterminalCallInstruction : SyntaxInstructionAST {
                                             ?!_ioSelectMethodCount : U32 ) {
     inNonterminalMap.searchKey (self.mNonterminalName, ?let NonterminalLabelMap labelMap)
     let signature : [FormalParameterSignatureElement]
-    labelMap.searchKey ("".nowhere, ?*, ?signature, ?*)
+    labelMap.searchKey ("".nowhere, ?_, ?signature, ?_)
   //--- call arguments
     self.mActualParameterList.analyzeRoutineArguments
       (inUsefulnessCallerEntityName,

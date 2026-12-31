@@ -49,7 +49,7 @@ proc compileBeforeClauseGalgas3
       prologue.mInstructionList,
       prologue.mEndOfInstructionList,
       ?let [SemanticInstructionForGeneration] blockSemanticInstructionListForGeneration,
-      ?*
+      ?_
     )
     semanticInstructionListForGeneration ++= SemanticBlockInstructionForGeneration (
       blockSemanticInstructionListForGeneration
@@ -122,7 +122,7 @@ proc compileProgramComponentGalgas3 (?!ioUsefulnessRootEntities : [LocatedString
       sourceExtensions ++= src.mSourceExtension.string
     //--- Check grammar
       var formalParameterList : [FormalParameterSignatureElement] = []
-      inSemanticContext.mGrammarMap.searchKey (src.mGrammar, ?let labelMap, ?*, ?let Bool hasTranslateFeature)
+      inSemanticContext.mGrammarMap.searchKey (src.mGrammar, ?let labelMap, ?_, ?let Bool hasTranslateFeature)
       labelMap.searchKey ("".nowhere, ?let startSymbolFormalArgumentList)
       if src.mPerformParsing then
         for startSymbolFormalArgument in startSymbolFormalArgumentList do
@@ -144,7 +144,7 @@ proc compileProgramComponentGalgas3 (?!ioUsefulnessRootEntities : [LocatedString
       inSemanticContext.mRoutineMap.searchForFormalParameters (
         src.mProcedureName,
         !formalParameters: formalParameterList,
-        ?*,
+        ?_,
         ?isFilePrivate: let fileIsPrivate,
         ?routineMangledName: let routineMangledName
       )
@@ -251,10 +251,10 @@ static void buildRule_#(!buildRule.mSourceFileExtension.identifierRepresentation
     )#    cGrammar_#(!buildRule.mGrammarName.identifierRepresentation)#::performSourceFileParsing_ (inCompiler#(
     if buildRule.mGrammarHasTranslateFeature then )#, syntaxDirectedResultString#( end
     )#, inSourceFilePath#(
-    for * in buildRule.mStartSymbolFormalArguments do (idx))#, parameter#(!idx.string end
+    for _ in buildRule.mStartSymbolFormalArguments do (idx))#, parameter#(!idx.string end
     )# COMMA_THERE) ;
     routine_#(!buildRule.mRoutineMangledName.identifierRepresentation)# (#(
-    for * in buildRule.mStartSymbolFormalArguments do (idx))#parameter#(!idx.string)#, #(end
+    for _ in buildRule.mStartSymbolFormalArguments do (idx))#parameter#(!idx.string)#, #(end
     )#inSourceFilePath.mProperty_string, inCompiler COMMA_HERE) ;
     }break ;
   case kExecutionModeLexicalAnalysisOnly :

@@ -69,7 +69,7 @@ final class LexicalStructuredSendInstructionAST : LexicalInstructionAST {
                                          ?!_ioTagMap : LexicalTagMap) {
     for lexicalSendSearch in self.mLexicalSendSearchList do
       !?ioLexiqueAnalysisContext.mLexicalTokenListMap.setMShouldBeGeneratedForKey (true, lexicalSendSearch.mSearchListName.string)
-      ioLexiqueAnalysisContext.mLexicalAttributeMap.searchKey (lexicalSendSearch.mAttributeName, ?*)
+      ioLexiqueAnalysisContext.mLexicalAttributeMap.searchKey (lexicalSendSearch.mAttributeName, ?_)
     end
     self.mLexicalSendDefaultAction.checkLexicalDefaultAction (!?ioLexiqueAnalysisContext)
   }

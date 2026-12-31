@@ -435,7 +435,7 @@ proc XcodeProjectDescriptor.generateAtPath (
   )
   let projectCoreFile = inPath + "/project.pbxproj"
   if (not projectCoreFile.fileExists) || (not inCacheFilePath.fileExists) || (String. stringWithContentsOfFile (inCacheFilePath) != contents) then
-    contents.writeToFileWhenDifferentContents (inCacheFilePath, ?*)
+    contents.writeToFileWhenDifferentContents (inCacheFilePath, ?_)
     contents.makeDirectoryAndWriteToFile (projectCoreFile)
   end
 }

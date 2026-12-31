@@ -229,7 +229,7 @@ override proc GrammarInFileInstructionAST.analyzeSemanticInstruction (
   inAnalysisContext.semanticContext.mGrammarMap.searchKey
     (self.mGrammarComponentName,
     ?let GrammarLabelMap grammarLabelMap,
-    ?*,
+    ?_,
     ?let Bool hasTranslateFeature
   )
 //--- Search label
@@ -306,7 +306,7 @@ override proc GrammarInStringInstructionAST.analyzeSemanticInstruction (
   inAnalysisContext.semanticContext.mGrammarMap.searchKey (
     self.mGrammarComponentName,
     ?let GrammarLabelMap grammarLabelMap,
-    ?*,
+    ?_,
     ?let Bool hasTranslateFeature
   )
 //--- Search label

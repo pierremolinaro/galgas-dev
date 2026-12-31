@@ -27,17 +27,17 @@ proc generateMakefileLinux64OnMacOSXTarget (let inProjectDirectory : String,
   let dir : String = inProjectDirectory + "/makefile-x86linux64-on-macosx"
   dir.makeDirectory ()
   let s1 = build_x86linux64_on_mac (inProjectName, inBuildDirectoryName)
-  s1.writeToExecutableFileWhenDifferentContents (dir +"/build.py", ?*)
+  s1.writeToExecutableFileWhenDifferentContents (dir +"/build.py", ?_)
   let s2 = build_release_x86linux64_on_mac ()
-  s2.writeToExecutableFileWhenDifferentContents (dir +"/build+release.py", ?*)
+  s2.writeToExecutableFileWhenDifferentContents (dir +"/build+release.py", ?_)
   let s3 = build_lto_x86linux64_on_mac ()
-  s3.writeToExecutableFileWhenDifferentContents (dir +"/build+lto.py", ?*)
+  s3.writeToExecutableFileWhenDifferentContents (dir +"/build+lto.py", ?_)
   let s4 = build_debug_x86linux64_on_mac ()
-  s4.writeToExecutableFileWhenDifferentContents (dir +"/build+debug.py", ?*)
+  s4.writeToExecutableFileWhenDifferentContents (dir +"/build+debug.py", ?_)
   let s5 = build_verbose_x86linux64_on_mac ()
-  s5.writeToExecutableFileWhenDifferentContents (dir +"/verbose-build.py", ?*)
+  s5.writeToExecutableFileWhenDifferentContents (dir +"/verbose-build.py", ?_)
   let s6 = clean_x86linux64_on_mac ()
-  s6.writeToExecutableFileWhenDifferentContents (dir +"/clean.py", ?*)
+  s6.writeToExecutableFileWhenDifferentContents (dir +"/clean.py", ?_)
   String.deleteFileIfExists (dir + "/makefile")
 }
 

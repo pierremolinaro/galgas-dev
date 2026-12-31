@@ -59,9 +59,9 @@ final class MethodCallInstructionAST : SemanticInstructionAST {
       (self.mMethodName,
       ?let kind,
       ?let routineSignature,
-      ?*,
+      ?_,
       ?let hasCompilerArgument,
-      ?*
+      ?_
     )
   //--- Check effective parameters
     self.mActualParameterList.analyzeRoutineArguments (

@@ -30,7 +30,7 @@ final class LexicalImplicitRuleAST : AbstractLexicalRuleAST {
 
   override func generateLexicalRuleCode (?let String inScannerClassName,
                                          ?let LexiqueAnalysisContext inLexiqueAnalysisContext) -> String {
-    inLexiqueAnalysisContext.mLexicalTokenListMap.searchKey (self.mListName, ?*, ?let tokenSortedList, ?*)
+    inLexiqueAnalysisContext.mLexicalTokenListMap.searchKey (self.mListName, ?_, ?let tokenSortedList, ?_)
     result = ""
     for > token in tokenSortedList do
       result += "if (testForInputUTF32String (kUnicodeString_" + inScannerClassName + "_"
@@ -52,7 +52,7 @@ final class LexicalImplicitRuleAST : AbstractLexicalRuleAST {
   
   override func generateSwiftCocoaCode (?let String inScannerClassName,
                                         ?let LexiqueAnalysisContext inLexiqueAnalysisContext) -> String {
-    inLexiqueAnalysisContext.mLexicalTokenListMap.searchKey (self.mListName, ?*, ?let tokenSortedList, ?*)
+    inLexiqueAnalysisContext.mLexicalTokenListMap.searchKey (self.mListName, ?_, ?let tokenSortedList, ?_)
     result = ""
     for > token in tokenSortedList do
       result += "if scanningOk && self.testForInputString ("
@@ -66,7 +66,7 @@ final class LexicalImplicitRuleAST : AbstractLexicalRuleAST {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   
   override proc checkLexicalRule (?!ioLexiqueAnalysisContext : LexiqueAnalysisContext) {
-    ioLexiqueAnalysisContext.mLexicalTokenListMap.searchKey (self.mListName, ?*, ?*, ?*)
+    ioLexiqueAnalysisContext.mLexicalTokenListMap.searchKey (self.mListName, ?_, ?_, ?_)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

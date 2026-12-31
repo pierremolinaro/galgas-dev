@@ -131,7 +131,7 @@ override proc SetterCallInstructionAST.analyzeSemanticInstruction (
         error self.mSetterName : "'self' not mutable in this context"
       end
       let propertyMap = selfAvailability.type.definition.propertyMap
-      propertyMap.searchKey (self.mReceiverName, ?*, ?let isConstant, ?receiverType)
+      propertyMap.searchKey (self.mReceiverName, ?_, ?let isConstant, ?receiverType)
       if isConstant then
         error self.mReceiverName: "a constant property cannot be modified"
       end
@@ -174,7 +174,7 @@ override proc SetterCallInstructionAST.analyzeSemanticInstruction (
     ?let kind,
     ?let routineSignature,
     ?let hasCompilerArgument,
-    ?*
+    ?_
   )
 //--- Check effective parameters
   self.mActualParameterList.analyzeRoutineArguments (
@@ -237,7 +237,7 @@ override proc SelfSetterCallInstructionAST.analyzeSemanticInstruction (
   //--- Check self is not invoked before full initialization
     ioVariableMap.checkSelfObjectIsFullyInitialized (self.mSetterName.location)
   //--- Get mutating proc signature
-    selfAvailable.type.definition.setterMap.searchKey (self.mSetterName, ?let kind, ?let routineSignature, ?let hasCompilerArgument, ?*)
+    selfAvailable.type.definition.setterMap.searchKey (self.mSetterName, ?let kind, ?let routineSignature, ?let hasCompilerArgument, ?_)
   //--- Check effective parameters
     self.mActualParameterList.analyzeRoutineArguments
       (inUsefulnessCallerEntityName,

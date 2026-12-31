@@ -314,7 +314,7 @@ final class SortedArrayTypeDeclarationAST : SemanticDeclarationAST {
   //--- Enumeration description
     var typedSortPropertyList : [SortedArraySortProperty] = @()
     for property in self.sortDescriptorList do
-      elementType.definition.propertyMap.searchKey (property.mSortedAttributeName, ?*, ?*, ?let UnifiedTypeMapEntry propertyType)
+      elementType.definition.propertyMap.searchKey (property.mSortedAttributeName, ?_, ?_, ?let UnifiedTypeMapEntry propertyType)
       if not propertyType.definition.features.contains (.comparable) then
         error property.mSortedAttributeName : "this property should be comparable"
       end   

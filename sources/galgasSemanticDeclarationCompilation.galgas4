@@ -119,9 +119,9 @@ private proc buildGalgasSemanticContext (let inDeclarations : GalgasDeclarationA
   else
     semanticTypePrecedenceGraph.topologicalSort (
       ?outSortedSemanticDeclarationListAST,
-      ?*,
+      ?_,
       ?let [SemanticDeclarationAST] unsortedSemanticDeclarationListAST,
-      ?*
+      ?_
     )
     if unsortedSemanticDeclarationListAST.count > 0 then
       var s = "semantic analysis not performed, " + unsortedSemanticDeclarationListAST.count.string + " declarations are involved in circular definition:"

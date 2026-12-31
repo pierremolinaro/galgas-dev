@@ -114,7 +114,7 @@ struct UnifiedTypeMap {
   mutating proc insertType (let inTypeName : LocatedString, let inTypeDefinition : UnifiedTypeDefinition) {
     if let node = self.mMapEx [inTypeName] then
       switch node.mElement.mDefinition
-      case solved (*) :
+      case solved (_) :
         error inTypeName : "type already defined"
       case unsolved :
         var e = node.mElement
@@ -149,7 +149,7 @@ struct UnifiedTypeMap {
 //    for t in missingTypes do
 //      println (" - " + t)
 //    end
-    for (*, entry) in self.mMapEx do
+    for (_, entry) in self.mMapEx do
       entry.clear ()
     end
   }

@@ -119,7 +119,7 @@ proc checkExpressionIsBoolean
       expressionType.definition.propertyMap.searchKey (
         @("bool", inErrorLocation),
         ?let accessControl,
-        ?*,
+        ?_,
         ?let UnifiedTypeMapEntry attributeType
       )
       accessControl.checkSetAccess (inAnalysisContext.selfAvailability, inErrorLocation)
@@ -211,7 +211,7 @@ override proc GrammarInstructionSyntaxDirectedTranslationResultInVar.analyzeGram
   if not inHasTranslateFeature then
     error self.mActualParameterName : "the ':>' construct requires the grammar to be declared with 'translate' feature"
   end
-  !?ioVariableMap.searchForWriteAccess (self.mActualParameterName, ?let UnifiedTypeMapEntry type, ?let String cppName, ?*)
+  !?ioVariableMap.searchForWriteAccess (self.mActualParameterName, ?let UnifiedTypeMapEntry type, ?let String cppName, ?_)
   let expectedType = inAnalysisContext.predefinedTypes.mStringType
   if expectedType != type then
     error self.mActualParameterName

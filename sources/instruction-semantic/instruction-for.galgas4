@@ -32,7 +32,7 @@ syntax extension galgas4Syntax {
       <type_definition> (!?ioDeclarations, ?typeName)
     end
     select
-      $*$
+      $_$ // §§
       ioElementList ++= @(typeName, true, "".here)
     or
       $identifier$ (?let constantName : LocatedString)

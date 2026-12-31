@@ -513,7 +513,7 @@ mutating proc LocalVarManager.searchForDropAccess (let inVarName : LocatedString
 mutating proc CurrentVarManager.searchForDropAccess (let inVarName : LocatedString) {
   if let varDescriptor = self.mLocalVarMap [inVarName] then
     varDescriptor.mState.checkFinalState (inVarName, varDescriptor.mAttributes)
-    !?self.mLocalVarMap.removeKey (inVarName, ?5*)
+    !?self.mLocalVarMap.removeKey (inVarName, ?5)
   else
     var found = false
     for aMap in self.mSubMaps while not found do
@@ -598,7 +598,7 @@ mutating proc LocalVarValuation.writeTransition (let inVarName : LocatedString,
                                           let inAttributes : LocalVariableAttributes) {
   switch self
   case invalid : //--- Error state, for disabled further error messages
-  case declared (*) : // The variable has no value
+  case declared (_) : // The variable has no value
     self = .initialized
   case initialized : // The variable has been written once
     if inAttributes.contains (.warnsOnAnyAcces) then
@@ -689,7 +689,7 @@ mutating proc LocalVarValuation.readTransition (let inVarName : LocatedString,
                                          let inAttributes : LocalVariableAttributes) {
   switch self
   case invalid :
-  case declared (*) : // The variable has no value
+  case declared (_) : // The variable has no value
     error inVarName : "variable '" + inVarName + "' used before being initialized"
     self = .invalid
   case initialized: // The variable has been written once
@@ -906,7 +906,7 @@ proc LocalVarValuation.combineValuationWith (let inOther : LocalVarValuation,
     switch inOther
     case invalid :
       outResult = inOther
-    case declared (*) :
+    case declared (_) :
       outResult = .declared (!usedInSubscope: true)
     case initialized :
       outResult = self
@@ -917,7 +917,7 @@ proc LocalVarValuation.combineValuationWith (let inOther : LocalVarValuation,
     switch inOther
     case invalid :
       outResult = inOther
-    case declared (*) :
+    case declared (_) :
       outResult = .declared (!usedInSubscope: true)
     case initialized, read, mutated :
       outResult = self

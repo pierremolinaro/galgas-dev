@@ -40,7 +40,7 @@ proc generateGalgasCodeBlocksWindowsTarget (let inProjectDirectory : String,
     !platform:"Windows",
     !buildDirName: inBuildDirectoryName
   )
-  s.writeToFileWhenDifferentContents (dir + "/" + inProjectName + ".cbp", ?*)
+  s.writeToFileWhenDifferentContents (dir + "/" + inProjectName + ".cbp", ?_)
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -64,7 +64,7 @@ proc generateGalgasCodeBlocksLinuxI686Target (let inProjectDirectory : String,
     !platform:"Unix",
     !buildDirName: inBuildDirectoryName
   )
-  s.writeToFileWhenDifferentContents (dir + "/" + inProjectName + ".cbp", ?*)
+  s.writeToFileWhenDifferentContents (dir + "/" + inProjectName + ".cbp", ?_)
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -88,7 +88,7 @@ proc generateGalgasCodeBlocksLinuxX86_64Target (inProjectDirectory : String,
     !platform:"Unix",
     !buildDirName: inBuildDirectoryName
   )
-  s.writeToFileWhenDifferentContents (dir + "/" + inProjectName + ".cbp", ?*)
+  s.writeToFileWhenDifferentContents (dir + "/" + inProjectName + ".cbp", ?_)
 }
 
 //--------------------------------------------------------------------------------------------------

@@ -505,7 +505,7 @@ final class LexiqueComponentAST : SemanticDeclarationAST {
     for terminal in self.mTerminalDeclarationListAST do
       var terminalStyleIndex : U32 = 0
       if terminal.mStyle.string.count > 0 then
-        inSemanticContext.projectSettings.lexicalStyleMap.search (terminal.mStyle, ?*, ?terminalStyleIndex)
+        inSemanticContext.projectSettings.lexicalStyleMap.search (terminal.mStyle, ?_, ?terminalStyleIndex)
       end
       var argumentTypeList = [LexicalSentValue] ()
       for attribute in terminal.mSentAttributeList do
@@ -524,7 +524,7 @@ final class LexiqueComponentAST : SemanticDeclarationAST {
     for property in self.mLexicalListDeclarationListAST do
       var terminalStyleIndex : U32 = 0
       if property.mStyle.string.count > 0 then
-        inSemanticContext.projectSettings.lexicalStyleMap.search (property.mStyle, ?*, ?terminalStyleIndex)
+        inSemanticContext.projectSettings.lexicalStyleMap.search (property.mStyle, ?_, ?terminalStyleIndex)
       end
       var argumentTypeList = [LexicalSentValue] ()
       for attribute in property.mSentAttributeList do

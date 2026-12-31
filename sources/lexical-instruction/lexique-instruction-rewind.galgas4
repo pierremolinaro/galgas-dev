@@ -49,7 +49,7 @@ final class LexicalRewindInstructionAST : LexicalInstructionAST {
   override proc checkLexicalInstruction (?!ioLexiqueAnalysisContext : LexiqueAnalysisContext,
                                          ?!ioTagMap : LexicalTagMap) {
     ioTagMap.searchKey (self.mLexicalTagName)
-    ioLexiqueAnalysisContext.mTerminalMap.searchKey (self.mTerminalName, ?*)
+    ioLexiqueAnalysisContext.mTerminalMap.searchKey (self.mTerminalName, ?_)
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

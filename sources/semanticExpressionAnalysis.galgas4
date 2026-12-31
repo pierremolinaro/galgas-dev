@@ -126,10 +126,10 @@ proc checkAssignmentTypeWithImplicitGetterCall (?targetType: inTargetType : Unif
         targetTypeDef.typeName.string.lowercased.nowhere,
         ?let kind,
         ?let [FunctionSignatureElement] argumentTypeList,
-        ?*,
+        ?_,
         ?let hasCompilerArgument,
         ?let returnedType,
-        ?*
+        ?_
       )
       ok = (argumentTypeList.count == 0) & (returnedType == inTargetType)
    //--- Add conversion expression
@@ -199,10 +199,10 @@ proc checkDiadicOperator (?operatorIsHandled: let inOperandIsHandled : Bool,
         @(leftResultType.definition.typeName.string.lowercased, leftResultType.definition.typeName.location),
         ?let kind,
         ?let [FunctionSignatureElement] argumentTypeList,
-        ?*,
+        ?_,
         ?let hasCompilerArgument,
         ?let returnedType,
-        ?*
+        ?_
       )
       ok = (argumentTypeList.count == 0) & (returnedType == leftResultType)
    //--- Add conversion expression

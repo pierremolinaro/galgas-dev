@@ -162,7 +162,7 @@ syntax extension galgas4Syntax {
     end
     let enumerationVariable : LocatedString
     select
-      $*$
+      $_$
       enumerationVariable = "".here
     or
       $identifier$ (?enumerationVariable)
