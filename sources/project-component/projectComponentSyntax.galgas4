@@ -154,7 +154,7 @@ syntax projectComponentSyntax : projectComponentScanner {
 //      generateFeatureList ++= "quietOutputByDefault".here
     while
       $#u32-build-option$
-      $identifier$ (?let LocatedString optionIdentifier)
+      $identifier$ (?let optionIdentifier : LocatedString)
       if optionIdentifierSet.contains (optionIdentifier.string) then
         error optionIdentifier : "duplicated option identifier"
       end 
@@ -173,7 +173,7 @@ syntax projectComponentSyntax : projectComponentScanner {
         invocationString = "".here
       end
       $->$
-      $literal-string$ (?let LocatedString explanationString)
+      $literal-string$ (?let explanationString : LocatedString)
       u32BuildOptionArray ++= @(optionIdentifier, invocationChar, invocationString, explanationString)
       if invocationString.string != "" then
         if optionInvocationStringSet.contains (invocationString.string) then
@@ -192,7 +192,7 @@ syntax projectComponentSyntax : projectComponentScanner {
       end
     while
       $#string-build-option$
-      $identifier$ (?let LocatedString optionIdentifier)
+      $identifier$ (?let optionIdentifier : LocatedString)
       if optionIdentifierSet.contains (optionIdentifier.string) then
         error optionIdentifier : "duplicated option identifier"
       end 
@@ -211,7 +211,7 @@ syntax projectComponentSyntax : projectComponentScanner {
         invocationString = "".here
       end
       $->$
-      $literal-string$ (?let LocatedString explanationString)
+      $literal-string$ (?let explanationString : LocatedString)
       stringBuildOptionArray ++= @(optionIdentifier, invocationChar, invocationString, explanationString)
       if invocationString.string != "" then
         if optionInvocationStringSet.contains (invocationString.string) then
@@ -230,7 +230,7 @@ syntax projectComponentSyntax : projectComponentScanner {
       end
     while
       $#bool-build-option$
-      $identifier$ (?let LocatedString optionIdentifier)
+      $identifier$ (?let optionIdentifier : LocatedString)
       if optionIdentifierSet.contains (optionIdentifier.string) then
         error optionIdentifier : "duplicated option identifier"
       end 
@@ -249,7 +249,7 @@ syntax projectComponentSyntax : projectComponentScanner {
         invocationString = "".here
       end
       $->$
-      $literal-string$ (?let LocatedString explanationString)
+      $literal-string$ (?let explanationString : LocatedString)
       boolBuildOptionArray ++= @(optionIdentifier, invocationChar, invocationString, explanationString)
       if invocationString.string != "" then
         if optionInvocationStringSet.contains (invocationString.string) then
@@ -268,14 +268,14 @@ syntax projectComponentSyntax : projectComponentScanner {
       end
     while
       $#lexical-style$
-      $identifier$ (?let LocatedString styleName)
+      $identifier$ (?let styleName : LocatedString)
       $:$
-      $literal-string$ (?let LocatedString styleComment)
+      $literal-string$ (?let styleComment : LocatedString)
       !?lexicalStyleMap.insert (styleName, styleComment, lexicalStyleMap.count + 1)
     while
       $#productName$
       $:$
-      $literal-string$ (?let LocatedString featureValue)
+      $literal-string$ (?let featureValue : LocatedString)
       if productNameDefined then
         error featureValue : "duplicated attribute"
       end
@@ -359,7 +359,7 @@ syntax projectComponentSyntax : projectComponentScanner {
     while
       $#macAppBundleBaseName$
       $:$
-      $literal-string$ (?let LocatedString featureValue)
+      $literal-string$ (?let featureValue : LocatedString)
       if macAppBundleBaseNameDefined then
         error featureValue : "duplicated attribute"
       end
@@ -368,7 +368,7 @@ syntax projectComponentSyntax : projectComponentScanner {
     while
       $#libpmCustomPath$
       $:$
-      $literal-string$ (?let LocatedString featureValue)
+      $literal-string$ (?let featureValue : LocatedString)
       if libpmCustomPathDefined then
         error featureValue : "duplicated attribute"
       end
@@ -377,7 +377,7 @@ syntax projectComponentSyntax : projectComponentScanner {
     while
       $#macCodeSign$
       $:$
-      $literal-string$ (?let LocatedString featureValue)
+      $literal-string$ (?let featureValue : LocatedString)
       if macAppCodeSignDefined then
         error featureValue : "duplicated attribute"
       end

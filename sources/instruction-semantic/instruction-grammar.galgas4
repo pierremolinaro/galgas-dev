@@ -111,7 +111,7 @@ syntax extension galgas4Syntax {
                                !outInstruction : SemanticInstructionAST) {
     $grammar$
     let instructionLocation = Location.here
-    $identifier$ (?let LocatedString grammarComponentName) indexing (grammarComponentReference)
+    $identifier$ (?let grammarComponentName : LocatedString) indexing (grammarComponentReference)
     let labelName : LocatedString
     select
       labelName = "".here

@@ -45,7 +45,7 @@ syntax extension galgas4Syntax {
       typeName = makeEmbeddedTypeLName (!outer: typeName, !inner: t)
       $.$
     end
-    $identifier$ (?let LocatedString methodName) indexing (overrideAbstractExtensionMethodDefinition)
+    $identifier$ (?let methodName : LocatedString) indexing (overrideAbstractExtensionMethodDefinition)
     <formal_parameter_list>(!?ioDeclarations, ?let [FormalParameterAST] formalParameterList)
     ioDeclarations.mDeclarationList ++= OverridingAbstractExtensionMethodAST (
       !isPredefined: false,
@@ -69,7 +69,7 @@ syntax extension galgas4Syntax {
       typeName = makeEmbeddedTypeLName (!outer: typeName, !inner: t)
       $.$
     end
-    $identifier$ (?let LocatedString methodName) indexing (overrideAbstractExtensionMethodDefinition)
+    $identifier$ (?let methodName : LocatedString) indexing (overrideAbstractExtensionMethodDefinition)
     <formal_parameter_list> (!?ioDeclarations, ?let [FormalParameterAST] formalParameterList)
     ioDeclarations.mDeclarationList ++= OverridingAbstractExtensionMethodAST (
       !isPredefined: false,

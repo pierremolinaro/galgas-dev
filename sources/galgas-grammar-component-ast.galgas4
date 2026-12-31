@@ -35,8 +35,8 @@ syntax extension galgas4Syntax {
       $indexing$
     end
     $grammar$
-    $identifier$ (?let LocatedString mGrammarName) indexing (grammarComponentDefinition)
-    $literal-string$ (?let LocatedString mGrammarClass)
+    $identifier$ (?let mGrammarName : LocatedString) indexing (grammarComponentDefinition)
+    $literal-string$ (?let mGrammarClass : LocatedString)
   //--- Feature translate
     let hasTranslateFeature : Bool
     select
@@ -52,21 +52,21 @@ syntax extension galgas4Syntax {
     repeat
     while
       $#unused$
-      $<non_terminal>$ (?let LocatedString nonterminalSymbolName)
+      $<non_terminal>$ (?let nonterminalSymbolName : LocatedString)
       unusedNonterminalList ++= nonterminalSymbolName
     while
       $syntax$
-      $identifier$ (?let LocatedString syntaxComponent)
+      $identifier$ (?let syntaxComponent : LocatedString)
       syntaxComponents ++= syntaxComponent
     end
   //--- Root symbol
-    $<non_terminal>$ (?let LocatedString startSymbol) indexing (ruleReference)
+    $<non_terminal>$ (?let startSymbol : LocatedString) indexing (ruleReference)
     var mLabelList = [NonTerminalLabelAST] ()
     <grammar_start_symbol_label> (!?ioDeclarations, "".here, !?mLabelList)
     repeat
     while
       $label$
-      $identifier$ (?let LocatedString labelName)
+      $identifier$ (?let labelName : LocatedString)
       <grammar_start_symbol_label> (!?ioDeclarations, labelName, !?mLabelList)
      end
   //---

@@ -25,7 +25,7 @@ syntax extension galgas4Syntax {
 
   rule <declaration> (?!ioDeclarations : GalgasDeclarationAST) {
     $map$
-    $@type$ (?let LocatedString mapTypeName) indexing (mapDefinition, structDefinition ".element")
+    $@type$ (?let mapTypeName : LocatedString) indexing (mapDefinition, structDefinition ".element")
     let isEquatable : Bool
     select
       isEquatable = false
@@ -86,9 +86,9 @@ syntax extension galgas4Syntax {
 
   rule <search_method_declaration> (?!ioMapSearchMethodListAST : [MapAccessorAST]) {
     $#searchMethod$
-    $identifier$ (?let LocatedString methodName)
+    $identifier$ (?let methodName : LocatedString)
     $#errorMessage$
-    $literal-string$ (?let LocatedString errorMessage)
+    $literal-string$ (?let errorMessage : LocatedString)
     ioMapSearchMethodListAST ++= @(methodName, errorMessage)
   }
 
@@ -96,9 +96,9 @@ syntax extension galgas4Syntax {
 
   rule <search_subcript_declaration> (?!ioMapSearchSubcriptListAST : [MapAccessorAST]) {
     $#searchSubscript$
-    $identifier$ (?let LocatedString methodName)
+    $identifier$ (?let methodName : LocatedString)
     $#errorMessage$
-    $literal-string$ (?let LocatedString errorMessage)
+    $literal-string$ (?let errorMessage : LocatedString)
     ioMapSearchSubcriptListAST ++= @(methodName, errorMessage)
   }
 
@@ -106,9 +106,9 @@ syntax extension galgas4Syntax {
 
   rule <remove_setter_declaration> (?!ioMapRemoveMethodListAST : [MapAccessorAST]) {
     $#removeSetter$
-    $identifier$ (?let LocatedString mMethodName)
+    $identifier$ (?let mMethodName : LocatedString)
     $#errorMessage$
-    $literal-string$ (?let LocatedString mErrorMessage)
+    $literal-string$ (?let mErrorMessage : LocatedString)
     ioMapRemoveMethodListAST ++= @(mMethodName, mErrorMessage)
   }
 
@@ -116,9 +116,9 @@ syntax extension galgas4Syntax {
 
   rule <replace_setter_declaration> (?!ioMapReplaceMethodListAST : [MapAccessorAST]) {
     $#replaceSetter$
-    $identifier$ (?let LocatedString mMethodName)
+    $identifier$ (?let mMethodName : LocatedString)
     $#errorMessage$
-    $literal-string$ (?let LocatedString mErrorMessage)
+    $literal-string$ (?let mErrorMessage : LocatedString)
     ioMapReplaceMethodListAST ++= @(mMethodName, mErrorMessage)
   }
 
@@ -133,9 +133,9 @@ syntax extension galgas4Syntax {
 
   rule <map_insert_setter_declaration> (?!ioMapMethodList : [InsertSetterAST]) {
     $#insertSetter$
-    $identifier$ (?let LocatedString mMethodName)
+    $identifier$ (?let mMethodName : LocatedString)
     $#errorMessage$
-    $literal-string$ (?let LocatedString mErrorMessage)
+    $literal-string$ (?let mErrorMessage : LocatedString)
     let mShadowErrorMessage : LocatedString
     select
       mShadowErrorMessage = LocatedString ("", Location.here)

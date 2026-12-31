@@ -42,7 +42,7 @@ syntax extension galgas4Syntax {
   rule <semantic_instruction_beginning_with_identifier> (?!ioDeclarations : GalgasDeclarationAST,
                                                          ?prefixedBySelf: let inHasSelfPrefix : Bool,
                                                          !outInstruction : SemanticInstructionAST) {
-    $identifier$ (?let LocatedString receiverName)
+    $identifier$ (?let receiverName : LocatedString)
     let instructionLocation = Location.here
     var propertyList : [LocatedString] = @()
     repeat

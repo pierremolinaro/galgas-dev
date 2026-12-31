@@ -33,7 +33,7 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <sorted_array_sort_descriptor> (?!ioSortedListSortDescriptorList : [SortedArraySortDescriptorAST]) {
-    $identifier$ (?let LocatedString propertyName)
+    $identifier$ (?let propertyName : LocatedString)
     let ascending : Bool
     select
       $<$

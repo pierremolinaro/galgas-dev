@@ -23,7 +23,7 @@ syntax extension galgas4Syntax {
 
   rule <syntax_instruction> (?!ioDeclarations : GalgasDeclarationAST,
                             !outInstruction : SyntaxInstructionAST ) {
-    $<non_terminal>$ (?let LocatedString mNonterminalName) indexing (ruleReference)
+    $<non_terminal>$ (?let mNonterminalName : LocatedString) indexing (ruleReference)
     <actual_parameter_list_with_parenthesis> (!?ioDeclarations, ?let [ActualParameterAST] mActualParameterList)
   //--- Get syntax directed translation result string
     let grammarInstructionSyntaxDirectedTranslationResult : AbstractGrammarInstructionSyntaxDirectedTranslationResult

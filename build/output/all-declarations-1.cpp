@@ -10371,305 +10371,305 @@ void cParser_projectComponentSyntax::rule_projectComponentSyntax_project_5F_comp
     switch (select_projectComponentSyntax_0 (inCompiler)) {
     case 2: {
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_u_33__32__2D_build_2D_option COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 156)) ;
-      GGS_LocatedString var_optionIdentifier_5852 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_LocatedString var_optionIdentifier_5838 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_identifier COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 157)) ;
       GalgasBool test_2 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_2) {
-        test_2 = var_optionIdentifierSet_5093.getter_contains (var_optionIdentifier_5852.readProperty_string () COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 158)).boolEnum () ;
+        test_2 = var_optionIdentifierSet_5093.getter_contains (var_optionIdentifier_5838.readProperty_string () COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 158)).boolEnum () ;
         if (GalgasBool::boolTrue == test_2) {
           GenericArray <FixItDescription> fixItArray3 ;
-          inCompiler->emitSemanticError (var_optionIdentifier_5852.readProperty_location (), GGS_String ("duplicated option identifier"), fixItArray3  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 159)) ;
+          inCompiler->emitSemanticError (var_optionIdentifier_5838.readProperty_location (), GGS_String ("duplicated option identifier"), fixItArray3  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 159)) ;
         }
       }
-      var_optionIdentifierSet_5093.plusPlusAssignOperation (var_optionIdentifier_5852.readProperty_string ()  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 161)) ;
+      var_optionIdentifierSet_5093.plusPlusAssignOperation (var_optionIdentifier_5838.readProperty_string ()  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 161)) ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__3A_ COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 162)) ;
-      GGS_LocatedChar var_invocationChar_6088 ;
+      GGS_LocatedChar var_invocationChar_6090 ;
       switch (select_projectComponentSyntax_1 (inCompiler)) {
       case 1: {
-        var_invocationChar_6088 = inCompiler->synthetizedAttribute_charValue () ;
+        var_invocationChar_6090 = inCompiler->synthetizedAttribute_charValue () ;
         inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__27_char_27_ COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 165)) ;
       } break ;
       case 2: {
-        var_invocationChar_6088 = GGS_LocatedChar::init_21__21_ (GGS_Char (utf32 (0)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 167)), inCompiler COMMA_HERE) ;
+        var_invocationChar_6090 = GGS_LocatedChar::init_21__21_ (GGS_Char (utf32 (0)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 167)), inCompiler COMMA_HERE) ;
       } break ;
       default:
         break ;
       }
-      GGS_LocatedString var_invocationString_6245 ;
+      GGS_LocatedString var_invocationString_6247 ;
       switch (select_projectComponentSyntax_2 (inCompiler)) {
       case 1: {
-        var_invocationString_6245 = inCompiler->synthetizedAttribute_tokenString () ;
+        var_invocationString_6247 = inCompiler->synthetizedAttribute_tokenString () ;
         inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_literal_2D_string COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 171)) ;
       } break ;
       case 2: {
-        var_invocationString_6245 = GGS_String::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 173)) ;
+        var_invocationString_6247 = GGS_String::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 173)) ;
       } break ;
       default:
         break ;
       }
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__2D__3E_ COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 175)) ;
-      GGS_LocatedString var_explanationString_6444 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_LocatedString var_explanationString_6432 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_literal_2D_string COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 176)) ;
-      var_u_33__32_BuildOptionArray_2245.plusPlusAssignOperation (GGS_ProjectBuildOption::init_21__21__21__21_ (var_optionIdentifier_5852, var_invocationChar_6088, var_invocationString_6245, var_explanationString_6444, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 177)) ;
+      var_u_33__32_BuildOptionArray_2245.plusPlusAssignOperation (GGS_ProjectBuildOption::init_21__21__21__21_ (var_optionIdentifier_5838, var_invocationChar_6090, var_invocationString_6247, var_explanationString_6432, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 177)) ;
       GalgasBool test_4 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_4) {
-        test_4 = GGS_Bool (ComparisonKind::notEqual, var_invocationString_6245.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
+        test_4 = GGS_Bool (ComparisonKind::notEqual, var_invocationString_6247.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
         if (GalgasBool::boolTrue == test_4) {
           GalgasBool test_5 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_5) {
-            test_5 = var_optionInvocationStringSet_4991.getter_contains (var_invocationString_6245.readProperty_string () COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 179)).boolEnum () ;
+            test_5 = var_optionInvocationStringSet_4991.getter_contains (var_invocationString_6247.readProperty_string () COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 179)).boolEnum () ;
             if (GalgasBool::boolTrue == test_5) {
               GenericArray <FixItDescription> fixItArray6 ;
-              inCompiler->emitSemanticError (var_invocationString_6245.readProperty_location (), GGS_String ("Duplicated invocation string"), fixItArray6  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 180)) ;
+              inCompiler->emitSemanticError (var_invocationString_6247.readProperty_location (), GGS_String ("Duplicated invocation string"), fixItArray6  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 180)) ;
             }
           }
         }
       }
-      var_optionInvocationStringSet_4991.plusPlusAssignOperation (var_invocationString_6245.readProperty_string ()  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 183)) ;
+      var_optionInvocationStringSet_4991.plusPlusAssignOperation (var_invocationString_6247.readProperty_string ()  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 183)) ;
       GalgasBool test_7 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_7) {
-        test_7 = GGS_Bool (ComparisonKind::notEqual, var_invocationChar_6088.readProperty_char ().objectCompare (GGS_Char (utf32 (0)))).boolEnum () ;
+        test_7 = GGS_Bool (ComparisonKind::notEqual, var_invocationChar_6090.readProperty_char ().objectCompare (GGS_Char (utf32 (0)))).boolEnum () ;
         if (GalgasBool::boolTrue == test_7) {
           GalgasBool test_8 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_8) {
-            test_8 = var_optionInvocationCharSet_5043.getter_contains (var_invocationChar_6088.readProperty_char ().getter_string (SOURCE_FILE ("projectComponentSyntax.galgas4", 185)) COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 185)).boolEnum () ;
+            test_8 = var_optionInvocationCharSet_5043.getter_contains (var_invocationChar_6090.readProperty_char ().getter_string (SOURCE_FILE ("projectComponentSyntax.galgas4", 185)) COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 185)).boolEnum () ;
             if (GalgasBool::boolTrue == test_8) {
               GenericArray <FixItDescription> fixItArray9 ;
-              inCompiler->emitSemanticError (var_invocationChar_6088.readProperty_location (), GGS_String ("Duplicated invocation character"), fixItArray9  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 186)) ;
+              inCompiler->emitSemanticError (var_invocationChar_6090.readProperty_location (), GGS_String ("Duplicated invocation character"), fixItArray9  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 186)) ;
             }
           }
-          var_optionInvocationCharSet_5043.plusPlusAssignOperation (var_invocationChar_6088.readProperty_char ().getter_string (SOURCE_FILE ("projectComponentSyntax.galgas4", 188))  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 188)) ;
+          var_optionInvocationCharSet_5043.plusPlusAssignOperation (var_invocationChar_6090.readProperty_char ().getter_string (SOURCE_FILE ("projectComponentSyntax.galgas4", 188))  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 188)) ;
         }
       }
       GalgasBool test_10 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_10) {
-        test_10 = GGS_Bool (ComparisonKind::equal, var_invocationString_6245.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
+        test_10 = GGS_Bool (ComparisonKind::equal, var_invocationString_6247.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
         if (GalgasBool::boolTrue == test_10) {
-          test_10 = GGS_Bool (ComparisonKind::equal, var_invocationChar_6088.readProperty_char ().objectCompare (GGS_Char (utf32 (0)))).boolEnum () ;
+          test_10 = GGS_Bool (ComparisonKind::equal, var_invocationChar_6090.readProperty_char ().objectCompare (GGS_Char (utf32 (0)))).boolEnum () ;
           if (GalgasBool::boolTrue == test_10) {
             GenericArray <FixItDescription> fixItArray11 ;
-            inCompiler->emitSemanticError (var_optionIdentifier_5852.readProperty_location (), GGS_String ("both the invocation character and the invocation string must not be empty"), fixItArray11  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 191)) ;
+            inCompiler->emitSemanticError (var_optionIdentifier_5838.readProperty_location (), GGS_String ("both the invocation character and the invocation string must not be empty"), fixItArray11  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 191)) ;
           }
         }
       }
     } break ;
     case 3: {
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_string_2D_build_2D_option COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 194)) ;
-      GGS_LocatedString var_optionIdentifier_7377 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_LocatedString var_optionIdentifier_7367 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_identifier COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 195)) ;
       GalgasBool test_12 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_12) {
-        test_12 = var_optionIdentifierSet_5093.getter_contains (var_optionIdentifier_7377.readProperty_string () COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 196)).boolEnum () ;
+        test_12 = var_optionIdentifierSet_5093.getter_contains (var_optionIdentifier_7367.readProperty_string () COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 196)).boolEnum () ;
         if (GalgasBool::boolTrue == test_12) {
           GenericArray <FixItDescription> fixItArray13 ;
-          inCompiler->emitSemanticError (var_optionIdentifier_7377.readProperty_location (), GGS_String ("duplicated option identifier"), fixItArray13  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 197)) ;
+          inCompiler->emitSemanticError (var_optionIdentifier_7367.readProperty_location (), GGS_String ("duplicated option identifier"), fixItArray13  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 197)) ;
         }
       }
-      var_optionIdentifierSet_5093.plusPlusAssignOperation (var_optionIdentifier_7377.readProperty_string ()  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 199)) ;
+      var_optionIdentifierSet_5093.plusPlusAssignOperation (var_optionIdentifier_7367.readProperty_string ()  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 199)) ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__3A_ COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 200)) ;
-      GGS_LocatedChar var_invocationChar_7613 ;
+      GGS_LocatedChar var_invocationChar_7619 ;
       switch (select_projectComponentSyntax_3 (inCompiler)) {
       case 1: {
-        var_invocationChar_7613 = inCompiler->synthetizedAttribute_charValue () ;
+        var_invocationChar_7619 = inCompiler->synthetizedAttribute_charValue () ;
         inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__27_char_27_ COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 203)) ;
       } break ;
       case 2: {
-        var_invocationChar_7613 = GGS_LocatedChar::init_21__21_ (GGS_Char (utf32 (0)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 205)), inCompiler COMMA_HERE) ;
+        var_invocationChar_7619 = GGS_LocatedChar::init_21__21_ (GGS_Char (utf32 (0)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 205)), inCompiler COMMA_HERE) ;
       } break ;
       default:
         break ;
       }
-      GGS_LocatedString var_invocationString_7770 ;
+      GGS_LocatedString var_invocationString_7776 ;
       switch (select_projectComponentSyntax_4 (inCompiler)) {
       case 1: {
-        var_invocationString_7770 = inCompiler->synthetizedAttribute_tokenString () ;
+        var_invocationString_7776 = inCompiler->synthetizedAttribute_tokenString () ;
         inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_literal_2D_string COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 209)) ;
       } break ;
       case 2: {
-        var_invocationString_7770 = GGS_String::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 211)) ;
+        var_invocationString_7776 = GGS_String::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 211)) ;
       } break ;
       default:
         break ;
       }
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__2D__3E_ COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 213)) ;
-      GGS_LocatedString var_explanationString_7969 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_LocatedString var_explanationString_7961 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_literal_2D_string COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 214)) ;
-      var_stringBuildOptionArray_2185.plusPlusAssignOperation (GGS_ProjectBuildOption::init_21__21__21__21_ (var_optionIdentifier_7377, var_invocationChar_7613, var_invocationString_7770, var_explanationString_7969, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 215)) ;
+      var_stringBuildOptionArray_2185.plusPlusAssignOperation (GGS_ProjectBuildOption::init_21__21__21__21_ (var_optionIdentifier_7367, var_invocationChar_7619, var_invocationString_7776, var_explanationString_7961, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 215)) ;
       GalgasBool test_14 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_14) {
-        test_14 = GGS_Bool (ComparisonKind::notEqual, var_invocationString_7770.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
+        test_14 = GGS_Bool (ComparisonKind::notEqual, var_invocationString_7776.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
         if (GalgasBool::boolTrue == test_14) {
           GalgasBool test_15 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_15) {
-            test_15 = var_optionInvocationStringSet_4991.getter_contains (var_invocationString_7770.readProperty_string () COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 217)).boolEnum () ;
+            test_15 = var_optionInvocationStringSet_4991.getter_contains (var_invocationString_7776.readProperty_string () COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 217)).boolEnum () ;
             if (GalgasBool::boolTrue == test_15) {
               GenericArray <FixItDescription> fixItArray16 ;
-              inCompiler->emitSemanticError (var_invocationString_7770.readProperty_location (), GGS_String ("Duplicated invocation string"), fixItArray16  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 218)) ;
+              inCompiler->emitSemanticError (var_invocationString_7776.readProperty_location (), GGS_String ("Duplicated invocation string"), fixItArray16  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 218)) ;
             }
           }
         }
       }
-      var_optionInvocationStringSet_4991.plusPlusAssignOperation (var_invocationString_7770.readProperty_string ()  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 221)) ;
+      var_optionInvocationStringSet_4991.plusPlusAssignOperation (var_invocationString_7776.readProperty_string ()  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 221)) ;
       GalgasBool test_17 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_17) {
-        test_17 = GGS_Bool (ComparisonKind::notEqual, var_invocationChar_7613.readProperty_char ().objectCompare (GGS_Char (utf32 (0)))).boolEnum () ;
+        test_17 = GGS_Bool (ComparisonKind::notEqual, var_invocationChar_7619.readProperty_char ().objectCompare (GGS_Char (utf32 (0)))).boolEnum () ;
         if (GalgasBool::boolTrue == test_17) {
           GalgasBool test_18 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_18) {
-            test_18 = var_optionInvocationCharSet_5043.getter_contains (var_invocationChar_7613.readProperty_char ().getter_string (SOURCE_FILE ("projectComponentSyntax.galgas4", 223)) COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 223)).boolEnum () ;
+            test_18 = var_optionInvocationCharSet_5043.getter_contains (var_invocationChar_7619.readProperty_char ().getter_string (SOURCE_FILE ("projectComponentSyntax.galgas4", 223)) COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 223)).boolEnum () ;
             if (GalgasBool::boolTrue == test_18) {
               GenericArray <FixItDescription> fixItArray19 ;
-              inCompiler->emitSemanticError (var_invocationChar_7613.readProperty_location (), GGS_String ("Duplicated invocation character"), fixItArray19  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 224)) ;
+              inCompiler->emitSemanticError (var_invocationChar_7619.readProperty_location (), GGS_String ("Duplicated invocation character"), fixItArray19  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 224)) ;
             }
           }
-          var_optionInvocationCharSet_5043.plusPlusAssignOperation (var_invocationChar_7613.readProperty_char ().getter_string (SOURCE_FILE ("projectComponentSyntax.galgas4", 226))  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 226)) ;
+          var_optionInvocationCharSet_5043.plusPlusAssignOperation (var_invocationChar_7619.readProperty_char ().getter_string (SOURCE_FILE ("projectComponentSyntax.galgas4", 226))  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 226)) ;
         }
       }
       GalgasBool test_20 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_20) {
-        test_20 = GGS_Bool (ComparisonKind::equal, var_invocationString_7770.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
+        test_20 = GGS_Bool (ComparisonKind::equal, var_invocationString_7776.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
         if (GalgasBool::boolTrue == test_20) {
-          test_20 = GGS_Bool (ComparisonKind::equal, var_invocationChar_7613.readProperty_char ().objectCompare (GGS_Char (utf32 (0)))).boolEnum () ;
+          test_20 = GGS_Bool (ComparisonKind::equal, var_invocationChar_7619.readProperty_char ().objectCompare (GGS_Char (utf32 (0)))).boolEnum () ;
           if (GalgasBool::boolTrue == test_20) {
             GenericArray <FixItDescription> fixItArray21 ;
-            inCompiler->emitSemanticError (var_optionIdentifier_7377.readProperty_location (), GGS_String ("both the invocation character and the invocation string must not be empty"), fixItArray21  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 229)) ;
+            inCompiler->emitSemanticError (var_optionIdentifier_7367.readProperty_location (), GGS_String ("both the invocation character and the invocation string must not be empty"), fixItArray21  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 229)) ;
           }
         }
       }
     } break ;
     case 4: {
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_bool_2D_build_2D_option COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 232)) ;
-      GGS_LocatedString var_optionIdentifier_8903 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_LocatedString var_optionIdentifier_8897 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_identifier COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 233)) ;
       GalgasBool test_22 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_22) {
-        test_22 = var_optionIdentifierSet_5093.getter_contains (var_optionIdentifier_8903.readProperty_string () COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 234)).boolEnum () ;
+        test_22 = var_optionIdentifierSet_5093.getter_contains (var_optionIdentifier_8897.readProperty_string () COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 234)).boolEnum () ;
         if (GalgasBool::boolTrue == test_22) {
           GenericArray <FixItDescription> fixItArray23 ;
-          inCompiler->emitSemanticError (var_optionIdentifier_8903.readProperty_location (), GGS_String ("duplicated option identifier"), fixItArray23  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 235)) ;
+          inCompiler->emitSemanticError (var_optionIdentifier_8897.readProperty_location (), GGS_String ("duplicated option identifier"), fixItArray23  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 235)) ;
         }
       }
-      var_optionIdentifierSet_5093.plusPlusAssignOperation (var_optionIdentifier_8903.readProperty_string ()  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 237)) ;
+      var_optionIdentifierSet_5093.plusPlusAssignOperation (var_optionIdentifier_8897.readProperty_string ()  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 237)) ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__3A_ COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 238)) ;
-      GGS_LocatedChar var_invocationChar_9139 ;
+      GGS_LocatedChar var_invocationChar_9149 ;
       switch (select_projectComponentSyntax_5 (inCompiler)) {
       case 1: {
-        var_invocationChar_9139 = inCompiler->synthetizedAttribute_charValue () ;
+        var_invocationChar_9149 = inCompiler->synthetizedAttribute_charValue () ;
         inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__27_char_27_ COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 241)) ;
       } break ;
       case 2: {
-        var_invocationChar_9139 = GGS_LocatedChar::init_21__21_ (GGS_Char (utf32 (0)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 243)), inCompiler COMMA_HERE) ;
+        var_invocationChar_9149 = GGS_LocatedChar::init_21__21_ (GGS_Char (utf32 (0)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 243)), inCompiler COMMA_HERE) ;
       } break ;
       default:
         break ;
       }
-      GGS_LocatedString var_invocationString_9296 ;
+      GGS_LocatedString var_invocationString_9306 ;
       switch (select_projectComponentSyntax_6 (inCompiler)) {
       case 1: {
-        var_invocationString_9296 = inCompiler->synthetizedAttribute_tokenString () ;
+        var_invocationString_9306 = inCompiler->synthetizedAttribute_tokenString () ;
         inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_literal_2D_string COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 247)) ;
       } break ;
       case 2: {
-        var_invocationString_9296 = GGS_String::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 249)) ;
+        var_invocationString_9306 = GGS_String::makeEmptyString ().getter_here (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 249)) ;
       } break ;
       default:
         break ;
       }
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__2D__3E_ COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 251)) ;
-      GGS_LocatedString var_explanationString_9495 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_LocatedString var_explanationString_9491 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_literal_2D_string COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 252)) ;
-      var_boolBuildOptionArray_2127.plusPlusAssignOperation (GGS_ProjectBuildOption::init_21__21__21__21_ (var_optionIdentifier_8903, var_invocationChar_9139, var_invocationString_9296, var_explanationString_9495, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 253)) ;
+      var_boolBuildOptionArray_2127.plusPlusAssignOperation (GGS_ProjectBuildOption::init_21__21__21__21_ (var_optionIdentifier_8897, var_invocationChar_9149, var_invocationString_9306, var_explanationString_9491, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 253)) ;
       GalgasBool test_24 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_24) {
-        test_24 = GGS_Bool (ComparisonKind::notEqual, var_invocationString_9296.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
+        test_24 = GGS_Bool (ComparisonKind::notEqual, var_invocationString_9306.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
         if (GalgasBool::boolTrue == test_24) {
           GalgasBool test_25 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_25) {
-            test_25 = var_optionInvocationStringSet_4991.getter_contains (var_invocationString_9296.readProperty_string () COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 255)).boolEnum () ;
+            test_25 = var_optionInvocationStringSet_4991.getter_contains (var_invocationString_9306.readProperty_string () COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 255)).boolEnum () ;
             if (GalgasBool::boolTrue == test_25) {
               GenericArray <FixItDescription> fixItArray26 ;
-              inCompiler->emitSemanticError (var_invocationString_9296.readProperty_location (), GGS_String ("Duplicated invocation string"), fixItArray26  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 256)) ;
+              inCompiler->emitSemanticError (var_invocationString_9306.readProperty_location (), GGS_String ("Duplicated invocation string"), fixItArray26  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 256)) ;
             }
           }
         }
       }
-      var_optionInvocationStringSet_4991.plusPlusAssignOperation (var_invocationString_9296.readProperty_string ()  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 259)) ;
+      var_optionInvocationStringSet_4991.plusPlusAssignOperation (var_invocationString_9306.readProperty_string ()  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 259)) ;
       GalgasBool test_27 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_27) {
-        test_27 = GGS_Bool (ComparisonKind::notEqual, var_invocationChar_9139.readProperty_char ().objectCompare (GGS_Char (utf32 (0)))).boolEnum () ;
+        test_27 = GGS_Bool (ComparisonKind::notEqual, var_invocationChar_9149.readProperty_char ().objectCompare (GGS_Char (utf32 (0)))).boolEnum () ;
         if (GalgasBool::boolTrue == test_27) {
           GalgasBool test_28 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_28) {
-            test_28 = var_optionInvocationCharSet_5043.getter_contains (var_invocationChar_9139.readProperty_char ().getter_string (SOURCE_FILE ("projectComponentSyntax.galgas4", 261)) COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 261)).boolEnum () ;
+            test_28 = var_optionInvocationCharSet_5043.getter_contains (var_invocationChar_9149.readProperty_char ().getter_string (SOURCE_FILE ("projectComponentSyntax.galgas4", 261)) COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 261)).boolEnum () ;
             if (GalgasBool::boolTrue == test_28) {
               GenericArray <FixItDescription> fixItArray29 ;
-              inCompiler->emitSemanticError (var_invocationChar_9139.readProperty_location (), GGS_String ("Duplicated invocation character"), fixItArray29  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 262)) ;
+              inCompiler->emitSemanticError (var_invocationChar_9149.readProperty_location (), GGS_String ("Duplicated invocation character"), fixItArray29  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 262)) ;
             }
           }
-          var_optionInvocationCharSet_5043.plusPlusAssignOperation (var_invocationChar_9139.readProperty_char ().getter_string (SOURCE_FILE ("projectComponentSyntax.galgas4", 264))  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 264)) ;
+          var_optionInvocationCharSet_5043.plusPlusAssignOperation (var_invocationChar_9149.readProperty_char ().getter_string (SOURCE_FILE ("projectComponentSyntax.galgas4", 264))  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 264)) ;
         }
       }
       GalgasBool test_30 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_30) {
-        test_30 = GGS_Bool (ComparisonKind::equal, var_invocationString_9296.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
+        test_30 = GGS_Bool (ComparisonKind::equal, var_invocationString_9306.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
         if (GalgasBool::boolTrue == test_30) {
-          test_30 = GGS_Bool (ComparisonKind::equal, var_invocationChar_9139.readProperty_char ().objectCompare (GGS_Char (utf32 (0)))).boolEnum () ;
+          test_30 = GGS_Bool (ComparisonKind::equal, var_invocationChar_9149.readProperty_char ().objectCompare (GGS_Char (utf32 (0)))).boolEnum () ;
           if (GalgasBool::boolTrue == test_30) {
             GenericArray <FixItDescription> fixItArray31 ;
-            inCompiler->emitSemanticError (var_optionIdentifier_8903.readProperty_location (), GGS_String ("both the invocation character and the invocation string must not be empty"), fixItArray31  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 267)) ;
+            inCompiler->emitSemanticError (var_optionIdentifier_8897.readProperty_location (), GGS_String ("both the invocation character and the invocation string must not be empty"), fixItArray31  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 267)) ;
           }
         }
       }
     } break ;
     case 5: {
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_lexical_2D_style COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 270)) ;
-      GGS_LocatedString var_styleName_10423 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_LocatedString var_styleName_10421 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_identifier COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 271)) ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__3A_ COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 272)) ;
       GGS_LocatedString var_styleComment_10487 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_literal_2D_string COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 273)) ;
       {
-      var_lexicalStyleMap_2079.setter_insert (var_styleName_10423, var_styleComment_10487, var_lexicalStyleMap_2079.getter_count (SOURCE_FILE ("projectComponentSyntax.galgas4", 274)).add_operation (GGS_U_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 274)), inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 274)) ;
+      var_lexicalStyleMap_2079.setter_insert (var_styleName_10421, var_styleComment_10487, var_lexicalStyleMap_2079.getter_count (SOURCE_FILE ("projectComponentSyntax.galgas4", 274)).add_operation (GGS_U_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 274)), inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 274)) ;
       }
     } break ;
     case 6: {
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_productName COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 276)) ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__3A_ COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 277)) ;
-      GGS_LocatedString var_featureValue_10669 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_LocatedString var_featureValue_10671 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_literal_2D_string COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 278)) ;
       GalgasBool test_32 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_32) {
         test_32 = var_productNameDefined_2044.boolEnum () ;
         if (GalgasBool::boolTrue == test_32) {
           GenericArray <FixItDescription> fixItArray33 ;
-          inCompiler->emitSemanticError (var_featureValue_10669.readProperty_location (), GGS_String ("duplicated attribute"), fixItArray33  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 280)) ;
+          inCompiler->emitSemanticError (var_featureValue_10671.readProperty_location (), GGS_String ("duplicated attribute"), fixItArray33  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 280)) ;
         }
       }
-      var_productName_2011 = var_featureValue_10669 ;
+      var_productName_2011 = var_featureValue_10671 ;
       var_productNameDefined_2044 = GGS_Bool (true) ;
     } break ;
     case 7: {
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_version COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 285)) ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__3A_ COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 286)) ;
-      GGS_LocatedBigInt var_major_10909 = inCompiler->synthetizedAttribute_bigintValue () ;
+      GGS_LocatedBigInt var_major_10927 = inCompiler->synthetizedAttribute_bigintValue () ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_literalInt COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 287)) ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__2E_ COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 288)) ;
-      GGS_LocatedBigInt var_minor_10951 = inCompiler->synthetizedAttribute_bigintValue () ;
+      GGS_LocatedBigInt var_minor_10969 = inCompiler->synthetizedAttribute_bigintValue () ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_literalInt COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 289)) ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__2E_ COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 290)) ;
-      GGS_LocatedBigInt var_rev_10993 = inCompiler->synthetizedAttribute_bigintValue () ;
+      GGS_LocatedBigInt var_rev_11011 = inCompiler->synthetizedAttribute_bigintValue () ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_literalInt COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 291)) ;
       GalgasBool test_34 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_34) {
         test_34 = var_versionDefined_1980.boolEnum () ;
         if (GalgasBool::boolTrue == test_34) {
           GenericArray <FixItDescription> fixItArray35 ;
-          inCompiler->emitSemanticError (var_rev_10993.readProperty_location ().getter_unioning (var_major_10909.readProperty_location (), inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 293)), GGS_String ("duplicated attribute"), fixItArray35  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 293)) ;
+          inCompiler->emitSemanticError (var_rev_11011.readProperty_location ().getter_unioning (var_major_10927.readProperty_location (), inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 293)), GGS_String ("duplicated attribute"), fixItArray35  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 293)) ;
         }
       }
-      var_majorVersion_1891 = var_major_10909.readProperty_bigint ().getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 295)) ;
-      var_minorVersion_1922 = var_minor_10951.readProperty_bigint ().getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 296)) ;
-      var_revision_1953 = var_rev_10993.readProperty_bigint ().getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 297)) ;
+      var_majorVersion_1891 = var_major_10927.readProperty_bigint ().getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 295)) ;
+      var_minorVersion_1922 = var_minor_10969.readProperty_bigint ().getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 296)) ;
+      var_revision_1953 = var_rev_11011.readProperty_bigint ().getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 297)) ;
       var_versionDefined_1980 = GGS_Bool (true) ;
     } break ;
     case 8: {
@@ -10795,74 +10795,74 @@ void cParser_projectComponentSyntax::rule_projectComponentSyntax_project_5F_comp
     case 18: {
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_macAppBundleBaseName COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 360)) ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__3A_ COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 361)) ;
-      GGS_LocatedString var_featureValue_13187 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_LocatedString var_featureValue_13191 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_literal_2D_string COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 362)) ;
       GalgasBool test_56 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_56) {
         test_56 = var_macAppBundleBaseNameDefined_1697.boolEnum () ;
         if (GalgasBool::boolTrue == test_56) {
           GenericArray <FixItDescription> fixItArray57 ;
-          inCompiler->emitSemanticError (var_featureValue_13187.readProperty_location (), GGS_String ("duplicated attribute"), fixItArray57  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 364)) ;
+          inCompiler->emitSemanticError (var_featureValue_13191.readProperty_location (), GGS_String ("duplicated attribute"), fixItArray57  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 364)) ;
         }
       }
-      var_macAppBundleBaseName_1655 = var_featureValue_13187 ;
+      var_macAppBundleBaseName_1655 = var_featureValue_13191 ;
       var_macAppBundleBaseNameDefined_1697 = GGS_Bool (true) ;
     } break ;
     case 19: {
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_libpmCustomPath COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 369)) ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__3A_ COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 370)) ;
-      GGS_LocatedString var_featureValue_13480 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_LocatedString var_featureValue_13486 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_literal_2D_string COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 371)) ;
       GalgasBool test_58 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_58) {
         test_58 = var_libpmCustomPathDefined_1778.boolEnum () ;
         if (GalgasBool::boolTrue == test_58) {
           GenericArray <FixItDescription> fixItArray59 ;
-          inCompiler->emitSemanticError (var_featureValue_13480.readProperty_location (), GGS_String ("duplicated attribute"), fixItArray59  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 373)) ;
+          inCompiler->emitSemanticError (var_featureValue_13486.readProperty_location (), GGS_String ("duplicated attribute"), fixItArray59  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 373)) ;
         }
       }
-      var_libpmCustomPath_1741 = var_featureValue_13480 ;
+      var_libpmCustomPath_1741 = var_featureValue_13486 ;
       var_libpmCustomPathDefined_1778 = GGS_Bool (true) ;
     } break ;
     case 20: {
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_macCodeSign COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 378)) ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__3A_ COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 379)) ;
-      GGS_LocatedString var_featureValue_13754 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_LocatedString var_featureValue_13762 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_literal_2D_string COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 380)) ;
       GalgasBool test_60 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_60) {
         test_60 = var_macAppCodeSignDefined_1853.boolEnum () ;
         if (GalgasBool::boolTrue == test_60) {
           GenericArray <FixItDescription> fixItArray61 ;
-          inCompiler->emitSemanticError (var_featureValue_13754.readProperty_location (), GGS_String ("duplicated attribute"), fixItArray61  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 382)) ;
+          inCompiler->emitSemanticError (var_featureValue_13762.readProperty_location (), GGS_String ("duplicated attribute"), fixItArray61  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 382)) ;
         }
       }
-      var_macAppCodeSign_1817 = var_featureValue_13754 ;
+      var_macAppCodeSign_1817 = var_featureValue_13762 ;
       var_macAppCodeSignDefined_1853 = GGS_Bool (true) ;
     } break ;
     case 21: {
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_build_2D_source_2D_with_2D_extension COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 387)) ;
-      GGS_LocatedString var_sourceExtension_14017 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_LocatedString var_sourceExtension_14041 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_literal_2D_string COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 388)) ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_grammar COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 389)) ;
-      GGS_LocatedString var_grammarName_14076 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_LocatedString var_grammarName_14100 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_identifier COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 390)) ;
-      GGS_Bool var_performParsing_14099 ;
+      GGS_Bool var_performParsing_14123 ;
       switch (select_projectComponentSyntax_7 (inCompiler)) {
       case 1: {
-        var_performParsing_14099 = GGS_Bool (true) ;
+        var_performParsing_14123 = GGS_Bool (true) ;
       } break ;
       case 2: {
         inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_no_2D_parsing COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 395)) ;
-        var_performParsing_14099 = GGS_Bool (false) ;
+        var_performParsing_14123 = GGS_Bool (false) ;
       } break ;
       default:
         break ;
       }
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken__23_proc COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 398)) ;
-      GGS_LocatedString var_procName_14276 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_LocatedString var_procName_14300 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_projectComponentScanner::kToken_identifier COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 399)) ;
-      var_projectBuildSourceArray_4931.plusPlusAssignOperation (GGS_ProjectBuildSource::init_21__21__21__21_ (var_sourceExtension_14017, var_grammarName_14076, var_performParsing_14099, var_procName_14276, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 400)) ;
+      var_projectBuildSourceArray_4931.plusPlusAssignOperation (GGS_ProjectBuildSource::init_21__21__21__21_ (var_sourceExtension_14041, var_grammarName_14100, var_performParsing_14123, var_procName_14300, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("projectComponentSyntax.galgas4", 400)) ;
     } break ;
     default:
       repeatFlag_1 = false ;

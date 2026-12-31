@@ -41,20 +41,20 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <filewrapper_declaration> (?private: inIsPrivate : Bool, ?!ioDeclarations : GalgasDeclarationAST) {
-    $@type$ (?let LocatedString filewrapperName) indexing (filewrapperDefinition)
+    $@type$ (?let filewrapperName : LocatedString) indexing (filewrapperDefinition)
     $:$
-    $literal-string$ (?let LocatedString filewrapperPath)
+    $literal-string$ (?let filewrapperPath : LocatedString)
     var filewrapperTextFileExtensionList : [LocatedString] = []
     var filewrapperBinaryFileExtensionList : [LocatedString] = []
     ${$
     repeat
     while
       $#textFileExtension$
-      $literal-string$ (?let LocatedString pathExtension)
+      $literal-string$ (?let pathExtension : LocatedString)
       filewrapperTextFileExtensionList ++= pathExtension
     while
       $#binaryFileExtension$
-      $literal-string$ (?let LocatedString pathExtension)
+      $literal-string$ (?let pathExtension : LocatedString)
       filewrapperBinaryFileExtensionList ++= pathExtension
     end
     $}$

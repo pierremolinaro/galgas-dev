@@ -25,7 +25,7 @@ syntax extension galgas4Syntax {
 
   rule <primary> (?!ioDeclarations : GalgasDeclarationAST,
                  !outExpression : SemanticExpressionAST ) {
-    $identifier$ (?let LocatedString functionName) indexing (functionCall)
+    $identifier$ (?let functionName : LocatedString) indexing (functionCall)
     $($
     <output_expression_list> (!?ioDeclarations, ?let [ActualOutputArgumentAST] expressionList)
     $)$

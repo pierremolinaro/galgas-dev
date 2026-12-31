@@ -23,7 +23,7 @@ syntax extension galgas4Syntax {
 
   rule <declaration> (?!ioDeclarations : GalgasDeclarationAST) {
     $struct$
-    $@type$ (?let LocatedString structTypeName) indexing (structDefinition)
+    $@type$ (?let structTypeName : LocatedString) indexing (structDefinition)
     let comparison : StructComparison
     select
       comparison = .none

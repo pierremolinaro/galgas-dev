@@ -27,7 +27,7 @@ syntax extension galgas4Syntax {
                              ?!ioDeclarations : GalgasDeclarationAST) {
     $abstract$
     $proc$
-    $identifier$ (?let LocatedString methodName) indexing (abstractExtensionMethodDefinition)
+    $identifier$ (?let methodName : LocatedString) indexing (abstractExtensionMethodDefinition)
     <formal_parameter_list> (!?ioDeclarations, ?let [FormalParameterAST] formalParameterList)
     ioDeclarations.mDeclarationList ++= AbstractExtensionMethodAST (
       !isPredefined: false,

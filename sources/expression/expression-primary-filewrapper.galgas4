@@ -28,7 +28,7 @@ syntax extension galgas4Syntax {
     $filewrapper$
     $@type$ (?let filewrapperName) indexing (filewrapperReference)
     $[$
-    $literal-string$ (?let LocatedString filePath)
+    $literal-string$ (?let filePath : LocatedString)
     $]$
     outExpression = FilewrapperInExpressionAST (
       filewrapperName,

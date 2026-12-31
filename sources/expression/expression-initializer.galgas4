@@ -35,7 +35,7 @@ syntax extension galgas4Syntax {
     or
       $.$
       select
-        $identifier$ (?let LocatedString classFuncName)
+        $identifier$ (?let classFuncName : LocatedString)
         <primary_beginning_by_type_dot_name> (typeName, classFuncName, !?ioDeclarations, ?outExpression)
       or
         <simple_type_followed_by_dot_type> (typeName, !?ioDeclarations, ?outExpression)
@@ -56,7 +56,7 @@ syntax extension galgas4Syntax {
     or
       $.$
       select
-        $identifier$ (?let LocatedString classFuncName)
+        $identifier$ (?let classFuncName : LocatedString)
         <primary_beginning_by_type_dot_name> (typeName, classFuncName, !?ioDeclarations, ?outExpression)
       or
         <simple_type_followed_by_dot_type> (typeName, !?ioDeclarations, ?outExpression)

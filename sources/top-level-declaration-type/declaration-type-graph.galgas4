@@ -25,7 +25,7 @@ syntax extension galgas4Syntax {
 
   rule <declaration> (?!ioDeclarations : GalgasDeclarationAST) {
     $graph$
-    $@type$ (?let LocatedString graphTypeName) indexing (graphDefinition)
+    $@type$ (?let graphTypeName : LocatedString) indexing (graphDefinition)
     $:$
     <type_definition> (!?ioDeclarations, ?let elementTypeName)
     let arrayTypeName = makeArrayTypeLName (elementTypeName)
@@ -54,9 +54,9 @@ syntax extension galgas4Syntax {
     repeat
     while
       $#insertSetter$
-      $identifier$ (?let LocatedString insertName)
+      $identifier$ (?let insertName : LocatedString)
       $#errorMessage$
-      $literal-string$ (?let LocatedString errorMessage)
+      $literal-string$ (?let errorMessage : LocatedString)
       graphInsertModifierList ++= @(insertName, errorMessage)
     end
     $}$

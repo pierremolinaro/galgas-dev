@@ -23,7 +23,7 @@ syntax extension galgas4Syntax {
 
   rule <syntax_instruction> (?!ioDeclarations : GalgasDeclarationAST,
                              !outInstruction : SyntaxInstructionAST) {
-    $\$terminal\$$ (?let LocatedString terminalName) indexing (terminalReference)
+    $\$terminal\$$ (?let terminalName : LocatedString) indexing (terminalReference)
     <actual_input_parameter_list> (!?ioDeclarations, ?let actualInputParameterList)
     <terminal_instruction_indexing> (?let indexNameList)
   //--- Get syntax directed translation result string
@@ -56,7 +56,7 @@ syntax extension galgas4Syntax {
       $indexing$
       $($
       repeat
-        $identifier$ (?let LocatedString indexName) indexing (indexingNameReference)
+        $identifier$ (?let indexName : LocatedString) indexing (indexingNameReference)
         let postfixName : LocatedString
         select
           postfixName = "".nowhere

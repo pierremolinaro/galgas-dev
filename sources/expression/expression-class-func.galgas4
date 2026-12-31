@@ -27,7 +27,7 @@ syntax extension galgas4Syntax {
   rule <primary_beginning_by_dot> (?!ioDeclarations : GalgasDeclarationAST,
                                   !outExpression : SemanticExpressionAST ) {
   //--- Initializer name
-    $identifier$ (?let LocatedString classFuncName)
+    $identifier$ (?let classFuncName : LocatedString)
   //--- Actual arguments
     let startOfExpression = Location.here
     let expressionList : [ActualOutputArgumentAST]

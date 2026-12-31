@@ -36,9 +36,9 @@ syntax extension galgas4Syntax {
   rule <semantic_instruction> (?!ioDeclarations : GalgasDeclarationAST,
                                !outInstruction : SemanticInstructionAST) {
     let instructionLocation = Location.here
-    $@type$ (?let LocatedString mTypeName) indexing (typeReferenceInTypeMethod)
+    $@type$ (?let mTypeName : LocatedString) indexing (typeReferenceInTypeMethod)
     $.$
-    $identifier$ (?let LocatedString mMethodName)
+    $identifier$ (?let mMethodName : LocatedString)
     <actual_parameter_list_with_parenthesis> (!?ioDeclarations, ?let [ActualParameterAST] actualParameterList)
     outInstruction = TypeMethodCallInstructionAST (
       instructionLocation,

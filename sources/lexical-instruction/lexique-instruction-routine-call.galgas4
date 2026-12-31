@@ -25,7 +25,7 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <lexical_instruction> (?!ioInstructionList : [LexicalInstructionAST]) {
-    $identifier$ (?let LocatedString actionName)
+    $identifier$ (?let actionName : LocatedString)
     var actualArgumentList : [AbstractLexicalRoutineActualArgumentAST] = @()
     $($
     repeat
@@ -37,7 +37,7 @@ syntax extension galgas4Syntax {
     while
       $!?$
       let passingModeLocation = Location.here
-      $identifier$ (?let LocatedString attributeName)
+      $identifier$ (?let attributeName : LocatedString)
       actualArgumentList ++= LexicalAttributeInputOutputArgumentAST (passingModeLocation, attributeName)
     end
     var errorMessageList : [LocatedString] = @()
@@ -45,7 +45,7 @@ syntax extension galgas4Syntax {
     or
       $error$
       repeat
-        $identifier$ (?let LocatedString errorMessageName)
+        $identifier$ (?let errorMessageName : LocatedString)
         errorMessageList ++= errorMessageName
       while
         $,$

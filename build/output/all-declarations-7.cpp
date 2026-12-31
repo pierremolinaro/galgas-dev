@@ -14314,10 +14314,10 @@ GGS_String extensionGetter_initializerSignature (const GGS__5B_TypeNameFormalPar
   GGS_String result ; // Returned variable
   result = GGS_String ("init") ;
   const GGS__5B_TypeNameFormalParameterName_5D_ temp_0 = inObject ;
-  UpEnumerator__5B_TypeNameFormalParameterName_5D_ enumerator_7627 (temp_0) ;
-  while (enumerator_7627.hasCurrentObject ()) {
-    result.plusAssignOperation(GGS_String ("!").add_operation (enumerator_7627.current (HERE).readProperty_mFormalSelector ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-type-extern.galgas4", 196)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-extern.galgas4", 196)) ;
-    enumerator_7627.gotoNextObject () ;
+  UpEnumerator__5B_TypeNameFormalParameterName_5D_ enumerator_7643 (temp_0) ;
+  while (enumerator_7643.hasCurrentObject ()) {
+    result.plusAssignOperation(GGS_String ("!").add_operation (enumerator_7643.current (HERE).readProperty_mFormalSelector ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("declaration-type-extern.galgas4", 196)), inCompiler  COMMA_SOURCE_FILE ("declaration-type-extern.galgas4", 196)) ;
+    enumerator_7643.gotoNextObject () ;
   }
 //---
   return result ;

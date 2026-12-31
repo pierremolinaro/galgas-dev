@@ -28,9 +28,9 @@ syntax extension galgas4Syntax {
     var lexicalSendSearchList : [LexicalSendSearchAST] = @()
     $#searchString$
     repeat
-      $identifier$ (?let LocatedString attributeName)
+      $identifier$ (?let attributeName : LocatedString)
       $in$
-      $identifier$ (?let LocatedString searchListName)
+      $identifier$ (?let searchListName : LocatedString)
       lexicalSendSearchList ++= @(attributeName, searchListName)
       $default$
     while
@@ -38,11 +38,11 @@ syntax extension galgas4Syntax {
     end
     let lexicalSendDefaultAction : LexicalSendDefaultActionAST
     select
-      $\$terminal\$$ (?let LocatedString defaultSentTerminal)
+      $\$terminal\$$ (?let defaultSentTerminal : LocatedString)
       lexicalSendDefaultAction = LexicalSendTerminalByDefaultAST (defaultSentTerminal)
     or
       $error$
-      $identifier$ (?let LocatedString defaultErrorMessageName)
+      $identifier$ (?let defaultErrorMessageName : LocatedString)
       lexicalSendDefaultAction = LexicalErrorByDefaultAST (defaultErrorMessageName)
     end
     outInstruction = LexicalStructuredSendInstructionAST (

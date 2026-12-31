@@ -46,7 +46,7 @@ syntax extension galgas4Syntax {
       typeName = makeEmbeddedTypeLName (!outer: typeName, !inner: t)
       $.$
     end
-    $identifier$ (?let LocatedString setterName) indexing (extensionSetterDefinition)
+    $identifier$ (?let setterName : LocatedString) indexing (extensionSetterDefinition)
     <formal_parameter_list> (!?ioDeclarations, ?let [FormalParameterAST] formalParameterList)
     ${$
     <semantic_instruction_list> (!?ioDeclarations, ?let [SemanticInstructionAST] routineInstructionList)
@@ -68,7 +68,7 @@ syntax extension galgas4Syntax {
                              ?!ioDeclarations : GalgasDeclarationAST) {
     $mutating$
     $proc$
-    $identifier$ (?let LocatedString setterName) indexing (extensionSetterDefinition)
+    $identifier$ (?let setterName : LocatedString) indexing (extensionSetterDefinition)
     <formal_parameter_list> (!?ioDeclarations, ?let [FormalParameterAST] formalParameterList)
     ${$
     <semantic_instruction_list> (!?ioDeclarations, ?let [SemanticInstructionAST] routineInstructionList)

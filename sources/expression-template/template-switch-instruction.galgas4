@@ -60,7 +60,7 @@ syntax extension galgas4Syntax {
                                !outAssociatedValuesExtraction : [SwitchExtractedValuesAST] ) {
     outConstantNameList = @()
     repeat
-      $identifier$ (?let LocatedString constantName)
+      $identifier$ (?let constantName : LocatedString)
       !?outConstantNameList.append (constantName)
     while
       $,$
@@ -81,7 +81,7 @@ syntax extension galgas4Syntax {
           outAssociatedValuesExtraction ++= @("".here, "".here, false)
          or
 //          $let$
-          $identifier$ (?let LocatedString constantName)
+          $identifier$ (?let constantName : LocatedString)
           let typeName : LocatedString
           select
             $:$

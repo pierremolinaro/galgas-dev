@@ -23,7 +23,7 @@ syntax extension galgas4Syntax {
 
   rule <primary> (?!_ioDeclarations : GalgasDeclarationAST,
                  !outExpression : SemanticExpressionAST ) {
-    $literalInt$ (?let LocatedBigInt literalInt)
+    $literalInt$ (?let literalInt : LocatedBigInt)
     outExpression = LiteralBigIntExpressionAST (literalInt)
   }
 

@@ -19,13 +19,13 @@ syntax logo_syntax : logo_lexique {
   rule <instruction> (?!ioTableRoutines : RoutineMap ,?!il : [Instruction] ) {
     select
       $FORWARD$
-      $integer$ (?let LocatedU32 param)
+      $integer$ (?let param : LocatedU32)
       let ins : Instruction = Forward (param)
       il ++= ins
       $;$
     or
       $ROTATE$
-      $integer$ (?let LocatedU32 param)
+      $integer$ (?let param : LocatedU32)
       $;$
       let ins : Instruction = Rotate (param)
       il ++= ins
@@ -35,7 +35,7 @@ syntax logo_syntax : logo_lexique {
       $;$
     or
       $CALL$
-      $identifier$ (?let LocatedString routineName )indexing (routineCall)
+      $identifier$ (?let routineName : LocatedString )indexing (routineCall)
       ioTableRoutines.searchKey (routineName, ?let routineContent)
       for i in routineContent do
         il ++= i
@@ -57,7 +57,7 @@ syntax logo_syntax : logo_lexique {
 
   rule <routine_definition> (?!ioTableRoutines : RoutineMap ) {
     $ROUTINE$
-    $identifier$ (?let LocatedString routineName )indexing (routineDefinition)
+    $identifier$ (?let routineName : LocatedString )indexing (routineDefinition)
     $BEGIN$
     var il : [Instruction] = @()
     <instruction_list> (!? ioTableRoutines, !? il)

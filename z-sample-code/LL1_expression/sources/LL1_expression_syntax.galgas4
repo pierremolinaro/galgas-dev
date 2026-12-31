@@ -9,7 +9,7 @@ rule <StartSymbol> () {
 rule <Constant>
   (!outExpressionTree : CExpression,
   !outValue : U32 ) {
-  $number$ (?let LocatedU32 cst)
+  $number$ (?let cst : LocatedU32)
   send " "
   outExpressionTree = CConst ( cst)
   outValue = cst.u32

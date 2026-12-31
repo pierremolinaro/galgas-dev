@@ -25,7 +25,7 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <lexical_send_instruction> (!outInstruction : LexicalInstructionAST) {
-    $\$terminal\$$ (?let LocatedString sentTerminal)
+    $\$terminal\$$ (?let sentTerminal : LocatedString)
     outInstruction = LexicalSimpleSendInstructionAST (sentTerminal)
   }
 

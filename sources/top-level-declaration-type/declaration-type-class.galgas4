@@ -48,7 +48,7 @@ syntax extension galgas4Syntax {
       finalClass = false
     end
     $class$
-    $@type$ (?let LocatedString className) indexing (classDefinition)
+    $@type$ (?let className : LocatedString) indexing (classDefinition)
     let superClassName : LocatedString // Empty if no super class
     select
       superClassName = "".nowhere

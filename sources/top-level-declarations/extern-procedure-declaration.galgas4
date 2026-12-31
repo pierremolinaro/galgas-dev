@@ -35,7 +35,7 @@ syntax extension galgas4Syntax {
       end
       isUsefull = true
     end
-    $identifier$ (?let LocatedString mActionName) indexing (routineDefinition)
+    $identifier$ (?let mActionName : LocatedString) indexing (routineDefinition)
     <formal_parameter_list> (!?ioDeclarations, ?let [FormalParameterAST] mFormalParameterList)
     ioDeclarations.mDeclarationList ++= ExternProcedureDeclarationAST (
       !isPredefined: false,

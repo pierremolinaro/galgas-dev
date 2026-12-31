@@ -31,7 +31,7 @@ syntax extension galgas4Syntax {
       typeName = makeEmbeddedTypeLName (!outer: typeName, !inner: t)
       $.$
     end
-    $identifier$ (?let LocatedString methodName) indexing (extensionMethodDefinition)
+    $identifier$ (?let methodName : LocatedString) indexing (extensionMethodDefinition)
     <formal_parameter_list> (!?ioDeclarations, ?let [FormalParameterAST] formalParameterList)
     ${$
     <semantic_instruction_list> (!?ioDeclarations, ?let [SemanticInstructionAST] routineInstructionList)
@@ -52,7 +52,7 @@ syntax extension galgas4Syntax {
   rule <method_declaration> (let inTypeName : LocatedString,
                              ?!ioDeclarations : GalgasDeclarationAST) {
     $proc$
-    $identifier$ (?let LocatedString methodName) indexing (extensionMethodDefinition)
+    $identifier$ (?let methodName : LocatedString) indexing (extensionMethodDefinition)
     <formal_parameter_list> (!?ioDeclarations, ?let [FormalParameterAST] formalParameterList)
     ${$
     <semantic_instruction_list> (!?ioDeclarations, ?let [SemanticInstructionAST] routineInstructionList)

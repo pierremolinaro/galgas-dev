@@ -106,7 +106,7 @@ syntax extension galgas4Syntax {
 
   rule <declaration> (?!ioDeclarations : GalgasDeclarationAST) {
     $gui$
-    $identifier$ (?let LocatedString mGUIName)
+    $identifier$ (?let mGUIName : LocatedString)
     ${$
     var simpleGlobalAttributes : [GuiSimpleAttributeAST] = @()
     var withLexiqueList : [WithLexiqueAST] = @()
@@ -139,7 +139,7 @@ syntax extension galgas4Syntax {
   rule <gui_with_lexique_declaration> (?!ioWithLexiqueList : [WithLexiqueAST] ) {
     $with$
     $lexique$
-    $identifier$ (?let LocatedString lexiqueReference)
+    $identifier$ (?let lexiqueReference : LocatedString)
     var labels : [GuiLabelAST] = @()
     var simpleAttributes : [GuiSimpleAttributeAST] = @()
     var compoundAttributes : [GuiCompoundAttributeAST] = @()
@@ -156,7 +156,7 @@ syntax extension galgas4Syntax {
       end
       var terminalList : [TerminalLabelAST] = @()
       repeat
-        $\$terminal\$$ (?let  LocatedString terminal)
+        $\$terminal\$$ (?let  terminal : LocatedString)
         let displayFlags : U32
         select
           displayFlags = 0 // Default
@@ -183,20 +183,20 @@ syntax extension galgas4Syntax {
       end
       labels ++= @(displayStyle, terminalList, Location.here)
     while
-      $identifier$ (?let LocatedString key)
-      $literal-string$ (?let LocatedString name)
+      $identifier$ (?let key : LocatedString)
+      $literal-string$ (?let name : LocatedString)
       $:$
       var value = LocatedString ("", Location.here)
       repeat
-        $literal-string$ (?let LocatedString v)
+        $literal-string$ (?let v : LocatedString)
         value = LocatedString (value.string + v.string, v.location)
       while
       end
       compoundAttributes ++= @(key, name, value)
     while
-      $identifier$ (?let LocatedString name)
+      $identifier$ (?let name : LocatedString)
       $:$
-      $literal-string$ (?let LocatedString value)
+      $literal-string$ (?let value : LocatedString)
       simpleAttributes ++= @(name, value)
     end
     $}$
@@ -206,11 +206,11 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <gui_attributes> (?!ioSimpleGlobalAttributes : [GuiSimpleAttributeAST]) {
-    $identifier$ (?let LocatedString mKey)
+    $identifier$ (?let mKey : LocatedString)
     $:$
     var mValue = LocatedString ("", .here)
     repeat
-      $literal-string$ (?let LocatedString value)
+      $literal-string$ (?let value : LocatedString)
       mValue = LocatedString (mValue.string + value.string, value.location)
     while
     end

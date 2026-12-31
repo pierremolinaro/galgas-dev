@@ -103,7 +103,7 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <actual_input_parameter_list> (?!ioDeclarations : GalgasDeclarationAST,
-                                     !outActualInputParameterList : [ActualInputParameterAST] ) {
+                                      !outActualInputParameterList : [ActualInputParameterAST] ) {
     outActualInputParameterList = [ActualInputParameterAST] ()
     select
     or
@@ -121,57 +121,74 @@ syntax extension galgas4Syntax {
         or
           $?selector:$ (?let selector)
           $var$
+          $identifier$ (?let actualParameterName)
           let actualParameterTypeName : LocatedString
           select
             actualParameterTypeName = "".nowhere
           or
-           <type_definition> (!?ioDeclarations, ?actualParameterTypeName)
+            $:$
+            <type_definition> (!?ioDeclarations, ?actualParameterTypeName)
           end
-          $identifier$ (?let actualParameterName)
           outActualInputParameterList ++= @(
             selector,
-            InputParameterDeclaredVariable (actualParameterTypeName, actualParameterName))
+            InputParameterDeclaredVariable (actualParameterTypeName, actualParameterName)
+          )
         or
           $?$
           let selector = "".here
           $var$
+          $identifier$ (?let actualParameterName)
           let actualParameterTypeName : LocatedString
           select
             actualParameterTypeName = "".nowhere
           or
-           <type_definition> (!?ioDeclarations, ?actualParameterTypeName)
+            $:$
+            <type_definition> (!?ioDeclarations, ?actualParameterTypeName)
           end
-          $identifier$ (?let actualParameterName)
           outActualInputParameterList ++= @(
             selector,
-            InputParameterDeclaredVariable (actualParameterTypeName, actualParameterName))
+            InputParameterDeclaredVariable (actualParameterTypeName, actualParameterName)
+          )
         or
           $?selector:$ (?let selector)
           $let$
+          $identifier$ (?let actualParameterName)
           let actualParameterTypeName : LocatedString
           select
             actualParameterTypeName = "".nowhere
           or
+            $:$
             <type_definition> (!?ioDeclarations, ?actualParameterTypeName)
           end
-          $identifier$ (?let actualParameterName)
           outActualInputParameterList ++= @(
             selector,
-            InputParameterDeclaredConstant (actualParameterTypeName, actualParameterName))
+            InputParameterDeclaredConstant (actualParameterTypeName, actualParameterName)
+          )
         or
           $?$
           let selector = "".here
           $let$
+            $identifier$ (?let actualParameterName)
           let actualParameterTypeName : LocatedString
           select
             actualParameterTypeName = "".nowhere
           or
+            $:$
             <type_definition> (!?ioDeclarations, ?actualParameterTypeName)
           end
-          $identifier$ (?let actualParameterName)
           outActualInputParameterList ++= @(
             selector,
-            InputParameterDeclaredConstant (actualParameterTypeName, actualParameterName))
+            InputParameterDeclaredConstant (actualParameterTypeName, actualParameterName)
+          )
+//          or
+//            <type_definition> (!?ioDeclarations, ?let actualParameterTypeName)
+//            $identifier$ (?let actualParameterName)
+//            warning actualParameterName.location.unioning (actualParameterTypeName.location) : "OLD STYLE"
+//            outActualInputParameterList ++= @(
+//              selector,
+//              InputParameterDeclaredConstant (actualParameterTypeName, actualParameterName)
+//            )
+//          end
         or
           $?selector:$ (?let selector)
           $identifier$ (?let actualParameterName)

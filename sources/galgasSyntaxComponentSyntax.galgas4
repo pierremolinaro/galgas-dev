@@ -28,7 +28,7 @@ syntax extension galgas4Syntax {
 
   rule <declaration> (?!ioDeclarations : GalgasDeclarationAST) {
     $syntax$
-    $identifier$ (?let LocatedString syntaxComponentName)
+    $identifier$ (?let syntaxComponentName : LocatedString)
   //--- Imported lexique
     $:$
     $identifier$ (?let importedLexiqueReference)
@@ -69,7 +69,7 @@ syntax extension galgas4Syntax {
   rule <declaration> (?!ioDeclarations : GalgasDeclarationAST) {
     $syntax$
     $extension$
-    $identifier$ (?let LocatedString syntaxComponentName)
+    $identifier$ (?let syntaxComponentName : LocatedString)
     ${$
   //--- Loop on declarations
     var nonterminalDeclarationList = [NonterminalDeclarationAST] ()
@@ -97,14 +97,14 @@ syntax extension galgas4Syntax {
   rule <nonterminal_declaration> (?!ioDeclarations : GalgasDeclarationAST,
                                  ?!ioNonterminalDeclarationList : [NonterminalDeclarationAST] ) {
     $rule$
-    $<non_terminal>$ (?let LocatedString mNonterminalName) indexing (ruleDefinition)
+    $<non_terminal>$ (?let mNonterminalName : LocatedString) indexing (ruleDefinition)
     var labels : [NonTerminalLabelAST] = @()
     <formal_parameter_list> (!?ioDeclarations, ?let [FormalParameterAST] firstBranchFormalParameters)
     labels ++= @(@("", .here), firstBranchFormalParameters, .here)
     repeat
     while
       $label$
-      $identifier$ (?let LocatedString labelName)
+      $identifier$ (?let labelName : LocatedString)
       <formal_parameter_list> (!?ioDeclarations, ?let [FormalParameterAST] formalParameters)
       labels ++= @(labelName, formalParameters, .here)
     end
@@ -136,7 +136,7 @@ syntax extension galgas4Syntax {
   rule <syntax_rule_declaration> (?!ioDeclarations : GalgasDeclarationAST,
                                  ?!ioRuleList : [SyntaxRuleAST] ) {
     $rule$
-    $<non_terminal>$ (?let LocatedString mNonterminalName) indexing (ruleDefinition)
+    $<non_terminal>$ (?let mNonterminalName : LocatedString) indexing (ruleDefinition)
     var labelName = LocatedString ("", Location.here)
     var mLabelList = [SyntaxRuleLabelAST] ()
     repeat
@@ -179,18 +179,6 @@ syntax extension galgas4Syntax {
       end
     end
   }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-  //   T E R M I N A L    C H E C K    I N S T R U C T I O N
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  rule <actual_input_parameter_list> (?!ioDeclarations : GalgasDeclarationAST,
-                                      !outActualInputParameterList : [ActualInputParameterAST])
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  rule <syntax_directed_translation_result> (?!ioDeclarations : GalgasDeclarationAST,
-                                            !result : AbstractGrammarInstructionSyntaxDirectedTranslationResult)
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

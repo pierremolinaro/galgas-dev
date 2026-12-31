@@ -25,7 +25,7 @@ syntax extension galgas4Syntax {
 
   rule <declaration> (?!ioDeclarations : GalgasDeclarationAST) {
     $optionset$
-    $@type$ (?let LocatedString optionSetTypeName) indexing (structDefinition)
+    $@type$ (?let optionSetTypeName : LocatedString) indexing (structDefinition)
     let isEquatable : Bool
     select
       isEquatable = false

@@ -5215,36 +5215,36 @@ GGS_String GGS_Type_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
 
 static const char * gNonTerminalNames_galgas4Grammar [324] = {
   "<actual_parameter_list_with_parenthesis>",// Index 0
-  "<actual_input_parameter_list>",// Index 1
-  "<syntax_directed_translation_result>",// Index 2
-  "<primary>",// Index 3
-  "<semantic_instruction>",// Index 4
-  "<syntax_instruction>",// Index 5
-  "<issue_fixit>",// Index 6
-  "<semantic_instruction_beginning_with_identifier>",// Index 7
-  "<grammar_instruction_core>",// Index 8
-  "<if_instruction_core>",// Index 9
-  "<for_instruction_element>",// Index 10
-  "<for_instruction_enumerated_object>",// Index 11
-  "<switch_case>",// Index 12
-  "<switch_extracted_values>",// Index 13
-  "<declaration>",// Index 14
-  "<lexical_indexing_declaration>",// Index 15
-  "<lexical_message_declaration>",// Index 16
-  "<lexical_implicit_rule>",// Index 17
-  "<lexical_routine>",// Index 18
-  "<lexical_explicit_rule>",// Index 19
-  "<lexical_instruction>",// Index 20
-  "<lexical_output_effective_argument>",// Index 21
-  "<lexical_expression>",// Index 22
-  "<lexical_term>",// Index 23
-  "<lexical_factor>",// Index 24
-  "<lexical_list_declaration>",// Index 25
-  "<lexical_list_entry>",// Index 26
-  "<lexical_property_declaration>",// Index 27
-  "<terminal_declaration>",// Index 28
-  "<start_symbol>",// Index 29
-  "<semantic_instruction_list>",// Index 30
+  "<primary>",// Index 1
+  "<semantic_instruction>",// Index 2
+  "<syntax_instruction>",// Index 3
+  "<issue_fixit>",// Index 4
+  "<semantic_instruction_beginning_with_identifier>",// Index 5
+  "<grammar_instruction_core>",// Index 6
+  "<if_instruction_core>",// Index 7
+  "<for_instruction_element>",// Index 8
+  "<for_instruction_enumerated_object>",// Index 9
+  "<switch_case>",// Index 10
+  "<switch_extracted_values>",// Index 11
+  "<declaration>",// Index 12
+  "<lexical_indexing_declaration>",// Index 13
+  "<lexical_message_declaration>",// Index 14
+  "<lexical_implicit_rule>",// Index 15
+  "<lexical_routine>",// Index 16
+  "<lexical_explicit_rule>",// Index 17
+  "<lexical_instruction>",// Index 18
+  "<lexical_output_effective_argument>",// Index 19
+  "<lexical_expression>",// Index 20
+  "<lexical_term>",// Index 21
+  "<lexical_factor>",// Index 22
+  "<lexical_list_declaration>",// Index 23
+  "<lexical_list_entry>",// Index 24
+  "<lexical_property_declaration>",// Index 25
+  "<terminal_declaration>",// Index 26
+  "<start_symbol>",// Index 27
+  "<semantic_instruction_list>",// Index 28
+  "<syntax_directed_translation_result>",// Index 29
+  "<actual_input_parameter_list>",// Index 30
   "<formal_parameter_list>",// Index 31
   "<actual_parameter>",// Index 32
   "<formal_input_parameter_list>",// Index 33
@@ -32485,47 +32485,39 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_REDUCE (363)
 , BOTTOM_UP_END
 // State S1559 (index = 49187)
-, Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (377)
-, Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (1624)
 , BOTTOM_UP_END
-// State S1560 (index = 49194)
-, Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (373)
-, Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+// State S1560 (index = 49190)
+, Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (1625)
 , BOTTOM_UP_END
-// State S1561 (index = 49201)
+// State S1561 (index = 49193)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (369)
 , Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_REDUCE (369)
 , BOTTOM_UP_END
-// State S1562 (index = 49206)
+// State S1562 (index = 49198)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (364)
 , Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_REDUCE (364)
 , BOTTOM_UP_END
-// State S1563 (index = 49211)
-, Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (375)
-, Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+// State S1563 (index = 49203)
+, Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (1626)
 , BOTTOM_UP_END
-// State S1564 (index = 49218)
-, Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (371)
-, Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
-, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+// State S1564 (index = 49206)
+, Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (1627)
 , BOTTOM_UP_END
-// State S1565 (index = 49225)
+// State S1565 (index = 49209)
 , Lexique_galgasScanner_34_::kToken__3F_, BOTTOM_UP_SHIFT (1472)
 , Lexique_galgasScanner_34_::kToken__3F_selector_3A_, BOTTOM_UP_SHIFT (1473)
 , BOTTOM_UP_END
-// State S1566 (index = 49230)
-, Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_SHIFT (1633)
+// State S1566 (index = 49214)
+, Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_SHIFT (1629)
 , BOTTOM_UP_END
-// State S1567 (index = 49233)
-, Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (1634)
+// State S1567 (index = 49217)
+, Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (1630)
 , BOTTOM_UP_END
-// State S1568 (index = 49236)
+// State S1568 (index = 49220)
 , Lexique_galgasScanner_34_::kToken__28_, BOTTOM_UP_SHIFT (1336)
 , BOTTOM_UP_END
-// State S1569 (index = 49239)
+// State S1569 (index = 49223)
 , Lexique_galgasScanner_34_::kToken_super, BOTTOM_UP_REDUCE (75)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (75)
 , Lexique_galgasScanner_34_::kToken_send, BOTTOM_UP_REDUCE (75)
@@ -32552,7 +32544,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_or, BOTTOM_UP_REDUCE (75)
 , Lexique_galgasScanner_34_::kToken_repeat, BOTTOM_UP_REDUCE (75)
 , BOTTOM_UP_END
-// State S1570 (index = 49290)
+// State S1570 (index = 49274)
 , Lexique_galgasScanner_34_::kToken_super, BOTTOM_UP_REDUCE (455)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (455)
 , Lexique_galgasScanner_34_::kToken_send, BOTTOM_UP_REDUCE (455)
@@ -32579,34 +32571,34 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_or, BOTTOM_UP_REDUCE (455)
 , Lexique_galgasScanner_34_::kToken_repeat, BOTTOM_UP_REDUCE (455)
 , BOTTOM_UP_END
-// State S1571 (index = 49341)
+// State S1571 (index = 49325)
 , Lexique_galgasScanner_34_::kToken_end, BOTTOM_UP_REDUCE (464)
-, Lexique_galgasScanner_34_::kToken_or, BOTTOM_UP_SHIFT (1636)
+, Lexique_galgasScanner_34_::kToken_or, BOTTOM_UP_SHIFT (1632)
 , BOTTOM_UP_END
-// State S1572 (index = 49346)
+// State S1572 (index = 49330)
 , Lexique_galgasScanner_34_::kToken_end, BOTTOM_UP_REDUCE (466)
-, Lexique_galgasScanner_34_::kToken_while, BOTTOM_UP_SHIFT (1638)
+, Lexique_galgasScanner_34_::kToken_while, BOTTOM_UP_SHIFT (1634)
 , BOTTOM_UP_END
-// State S1573 (index = 49351)
+// State S1573 (index = 49335)
 , Lexique_galgasScanner_34_::kToken_end, BOTTOM_UP_REDUCE (790)
 , Lexique_galgasScanner_34_::kToken_while, BOTTOM_UP_REDUCE (790)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (790)
 , Lexique_galgasScanner_34_::kToken_or, BOTTOM_UP_REDUCE (790)
 , BOTTOM_UP_END
-// State S1574 (index = 49360)
+// State S1574 (index = 49344)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (205)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (205)
 , Lexique_galgasScanner_34_::kToken_proc, BOTTOM_UP_REDUCE (205)
 , Lexique_galgasScanner_34_::kToken_func, BOTTOM_UP_REDUCE (205)
 , Lexique_galgasScanner_34_::kToken_mutating, BOTTOM_UP_REDUCE (205)
 , BOTTOM_UP_END
-// State S1575 (index = 49371)
+// State S1575 (index = 49355)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (772)
 , BOTTOM_UP_END
-// State S1576 (index = 49374)
+// State S1576 (index = 49358)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (424)
 , BOTTOM_UP_END
-// State S1577 (index = 49377)
+// State S1577 (index = 49361)
 , Lexique_galgasScanner_34_::kToken_grammar, BOTTOM_UP_REDUCE (154)
 , Lexique_galgasScanner_34_::kToken_before, BOTTOM_UP_REDUCE (154)
 , Lexique_galgasScanner_34_::kToken_let, BOTTOM_UP_REDUCE (154)
@@ -32634,13 +32626,13 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_class, BOTTOM_UP_REDUCE (154)
 , Lexique_galgasScanner_34_::kToken_, BOTTOM_UP_REDUCE (154)
 , BOTTOM_UP_END
-// State S1578 (index = 49430)
-, Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_SHIFT (1640)
+// State S1578 (index = 49414)
+, Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_SHIFT (1636)
 , BOTTOM_UP_END
-// State S1579 (index = 49433)
-, Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_SHIFT (1641)
+// State S1579 (index = 49417)
+, Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_SHIFT (1637)
 , BOTTOM_UP_END
-// State S1580 (index = 49436)
+// State S1580 (index = 49420)
 , Lexique_galgasScanner_34_::kToken_let, BOTTOM_UP_REDUCE (694)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (694)
 , Lexique_galgasScanner_34_::kToken_init, BOTTOM_UP_REDUCE (694)
@@ -32661,76 +32653,76 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__23_replaceSetter, BOTTOM_UP_REDUCE (694)
 , Lexique_galgasScanner_34_::kToken__23_insertOrReplaceSetter, BOTTOM_UP_REDUCE (694)
 , BOTTOM_UP_END
-// State S1581 (index = 49475)
+// State S1581 (index = 49459)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (703)
 , Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_SHIFT (1411)
 , BOTTOM_UP_END
-// State S1582 (index = 49480)
+// State S1582 (index = 49464)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (88)
 , Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_REDUCE (88)
 , BOTTOM_UP_END
-// State S1583 (index = 49485)
+// State S1583 (index = 49469)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (87)
 , Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_REDUCE (87)
 , BOTTOM_UP_END
-// State S1584 (index = 49490)
-, Lexique_galgasScanner_34_::kToken__3A_, BOTTOM_UP_SHIFT (1643)
+// State S1584 (index = 49474)
+, Lexique_galgasScanner_34_::kToken__3A_, BOTTOM_UP_SHIFT (1639)
 , BOTTOM_UP_END
-// State S1585 (index = 49493)
+// State S1585 (index = 49477)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (82)
 , Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_REDUCE (82)
 , BOTTOM_UP_END
-// State S1586 (index = 49498)
-, Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (1644)
+// State S1586 (index = 49482)
+, Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (1640)
 , BOTTOM_UP_END
-// State S1587 (index = 49501)
-, Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (1645)
+// State S1587 (index = 49485)
+, Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (1641)
 , BOTTOM_UP_END
-// State S1588 (index = 49504)
+// State S1588 (index = 49488)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (85)
 , Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_REDUCE (85)
 , BOTTOM_UP_END
-// State S1589 (index = 49509)
+// State S1589 (index = 49493)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (86)
 , Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_REDUCE (86)
 , BOTTOM_UP_END
-// State S1590 (index = 49514)
+// State S1590 (index = 49498)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (479)
 , Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_SHIFT (1510)
 , BOTTOM_UP_END
-// State S1591 (index = 49519)
+// State S1591 (index = 49503)
 , Lexique_galgasScanner_34_::kToken_label, BOTTOM_UP_SHIFT (1424)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (475)
 , BOTTOM_UP_END
-// State S1592 (index = 49524)
+// State S1592 (index = 49508)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (434)
 , BOTTOM_UP_END
-// State S1593 (index = 49527)
-, Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_SHIFT (1648)
+// State S1593 (index = 49511)
+, Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_SHIFT (1644)
 , BOTTOM_UP_END
-// State S1594 (index = 49530)
+// State S1594 (index = 49514)
 , Lexique_galgasScanner_34_::kToken_end, BOTTOM_UP_REDUCE (491)
-, Lexique_galgasScanner_34_::kToken_between, BOTTOM_UP_SHIFT (1649)
+, Lexique_galgasScanner_34_::kToken_between, BOTTOM_UP_SHIFT (1645)
 , Lexique_galgasScanner_34_::kToken_after, BOTTOM_UP_REDUCE (491)
 , BOTTOM_UP_END
-// State S1595 (index = 49537)
+// State S1595 (index = 49521)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (516)
 , Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_REDUCE (516)
 , BOTTOM_UP_END
-// State S1596 (index = 49542)
+// State S1596 (index = 49526)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (511)
 , Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_SHIFT (1523)
 , BOTTOM_UP_END
-// State S1597 (index = 49547)
+// State S1597 (index = 49531)
 , Lexique_galgasScanner_34_::kToken__3A_, BOTTOM_UP_REDUCE (510)
 , BOTTOM_UP_END
-// State S1598 (index = 49550)
-, Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (1652)
+// State S1598 (index = 49534)
+, Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (1648)
 , BOTTOM_UP_END
-// State S1599 (index = 49553)
+// State S1599 (index = 49537)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (356)
 , BOTTOM_UP_END
-// State S1600 (index = 49556)
+// State S1600 (index = 49540)
 , Lexique_galgasScanner_34_::kToken__28_, BOTTOM_UP_REDUCE (61)
 , Lexique_galgasScanner_34_::kToken_super, BOTTOM_UP_REDUCE (61)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (61)
@@ -32765,11 +32757,11 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_or, BOTTOM_UP_REDUCE (61)
 , Lexique_galgasScanner_34_::kToken_repeat, BOTTOM_UP_REDUCE (61)
 , BOTTOM_UP_END
-// State S1601 (index = 49623)
+// State S1601 (index = 49607)
 , Lexique_galgasScanner_34_::kToken_end, BOTTOM_UP_REDUCE (267)
 , Lexique_galgasScanner_34_::kToken_after, BOTTOM_UP_REDUCE (267)
 , BOTTOM_UP_END
-// State S1602 (index = 49628)
+// State S1602 (index = 49612)
 , Lexique_galgasScanner_34_::kToken_super, BOTTOM_UP_SHIFT (66)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (67)
 , Lexique_galgasScanner_34_::kToken_error, BOTTOM_UP_SHIFT (68)
@@ -32796,37 +32788,37 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (347)
 , Lexique_galgasScanner_34_::kToken_guard, BOTTOM_UP_REDUCE (347)
 , BOTTOM_UP_END
-// State S1603 (index = 49679)
-, Lexique_galgasScanner_34_::kToken_end, BOTTOM_UP_SHIFT (1654)
+// State S1603 (index = 49663)
+, Lexique_galgasScanner_34_::kToken_end, BOTTOM_UP_SHIFT (1650)
 , BOTTOM_UP_END
-// State S1604 (index = 49682)
+// State S1604 (index = 49666)
 , Lexique_galgasScanner_34_::kToken_end, BOTTOM_UP_REDUCE (271)
 , BOTTOM_UP_END
-// State S1605 (index = 49685)
+// State S1605 (index = 49669)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (318)
 , Lexique_galgasScanner_34_::kToken__21_, BOTTOM_UP_SHIFT (1537)
 , BOTTOM_UP_END
-// State S1606 (index = 49690)
+// State S1606 (index = 49674)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (317)
 , Lexique_galgasScanner_34_::kToken_error, BOTTOM_UP_REDUCE (317)
 , Lexique_galgasScanner_34_::kToken__21__3F_, BOTTOM_UP_REDUCE (317)
 , Lexique_galgasScanner_34_::kToken__21_, BOTTOM_UP_REDUCE (317)
 , BOTTOM_UP_END
-// State S1607 (index = 49699)
+// State S1607 (index = 49683)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (533)
 , Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_SHIFT (1539)
 , BOTTOM_UP_END
-// State S1608 (index = 49704)
-, Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (1657)
+// State S1608 (index = 49688)
+, Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (1653)
 , BOTTOM_UP_END
-// State S1609 (index = 49707)
-, Lexique_galgasScanner_34_::kToken_error, BOTTOM_UP_SHIFT (1658)
-, Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_SHIFT (1659)
+// State S1609 (index = 49691)
+, Lexique_galgasScanner_34_::kToken_error, BOTTOM_UP_SHIFT (1654)
+, Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_SHIFT (1655)
 , BOTTOM_UP_END
-// State S1610 (index = 49712)
-, Lexique_galgasScanner_34_::kToken__3A_, BOTTOM_UP_SHIFT (1661)
+// State S1610 (index = 49696)
+, Lexique_galgasScanner_34_::kToken__3A_, BOTTOM_UP_SHIFT (1657)
 , BOTTOM_UP_END
-// State S1611 (index = 49715)
+// State S1611 (index = 49699)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (890)
 , Lexique_galgasScanner_34_::kToken_send, BOTTOM_UP_SHIFT (891)
 , Lexique_galgasScanner_34_::kToken_error, BOTTOM_UP_SHIFT (892)
@@ -32838,27 +32830,27 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_tag, BOTTOM_UP_SHIFT (897)
 , Lexique_galgasScanner_34_::kToken_rewind, BOTTOM_UP_SHIFT (898)
 , BOTTOM_UP_END
-// State S1612 (index = 49736)
+// State S1612 (index = 49720)
 , Lexique_galgasScanner_34_::kToken_end, BOTTOM_UP_REDUCE (546)
 , Lexique_galgasScanner_34_::kToken_while, BOTTOM_UP_REDUCE (546)
 , BOTTOM_UP_END
-// State S1613 (index = 49741)
+// State S1613 (index = 49725)
 , Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_REDUCE (336)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (336)
 , Lexique_galgasScanner_34_::kToken__2D__3E_, BOTTOM_UP_REDUCE (336)
 , BOTTOM_UP_END
-// State S1614 (index = 49748)
-, Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_SHIFT (1664)
+// State S1614 (index = 49732)
+, Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_SHIFT (1660)
 , BOTTOM_UP_END
-// State S1615 (index = 49751)
+// State S1615 (index = 49735)
 , Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_REDUCE (56)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (56)
 , BOTTOM_UP_END
-// State S1616 (index = 49756)
+// State S1616 (index = 49740)
 , Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_SHIFT (1549)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (333)
 , BOTTOM_UP_END
-// State S1617 (index = 49761)
+// State S1617 (index = 49745)
 , Lexique_galgasScanner_34_::kToken_case, BOTTOM_UP_REDUCE (55)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (55)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (55)
@@ -32868,22 +32860,22 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_list, BOTTOM_UP_REDUCE (55)
 , Lexique_galgasScanner_34_::kToken_proc, BOTTOM_UP_REDUCE (55)
 , BOTTOM_UP_END
-// State S1618 (index = 49778)
+// State S1618 (index = 49762)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (381)
 , Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_SHIFT (1251)
 , BOTTOM_UP_END
-// State S1619 (index = 49783)
+// State S1619 (index = 49767)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (451)
 , Lexique_galgasScanner_34_::kToken_label, BOTTOM_UP_REDUCE (451)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (451)
 , BOTTOM_UP_END
-// State S1620 (index = 49790)
+// State S1620 (index = 49774)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (441)
 , BOTTOM_UP_END
-// State S1621 (index = 49793)
-, Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (1667)
+// State S1621 (index = 49777)
+, Lexique_galgasScanner_34_::kToken_literalInt, BOTTOM_UP_SHIFT (1663)
 , BOTTOM_UP_END
-// State S1622 (index = 49796)
+// State S1622 (index = 49780)
 , Lexique_galgasScanner_34_::kToken__28_, BOTTOM_UP_SHIFT (1468)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (447)
 , Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_REDUCE (447)
@@ -32891,38 +32883,34 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (447)
 , Lexique_galgasScanner_34_::kToken__2D_, BOTTOM_UP_SHIFT (1469)
 , BOTTOM_UP_END
-// State S1623 (index = 49809)
+// State S1623 (index = 49793)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (440)
 , BOTTOM_UP_END
-// State S1624 (index = 49812)
-, Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (378)
+// State S1624 (index = 49796)
+, Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (377)
+, Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_REDUCE (377)
+, Lexique_galgasScanner_34_::kToken__3A_, BOTTOM_UP_SHIFT (1665)
 , BOTTOM_UP_END
-// State S1625 (index = 49815)
-, Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (1669)
+// State S1625 (index = 49803)
+, Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (373)
+, Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_REDUCE (373)
+, Lexique_galgasScanner_34_::kToken__3A_, BOTTOM_UP_SHIFT (1667)
 , BOTTOM_UP_END
-// State S1626 (index = 49818)
-, Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (374)
+// State S1626 (index = 49810)
+, Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (375)
+, Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_REDUCE (375)
+, Lexique_galgasScanner_34_::kToken__3A_, BOTTOM_UP_SHIFT (1669)
 , BOTTOM_UP_END
-// State S1627 (index = 49821)
-, Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (1670)
+// State S1627 (index = 49817)
+, Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (371)
+, Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_REDUCE (371)
+, Lexique_galgasScanner_34_::kToken__3A_, BOTTOM_UP_SHIFT (1671)
 , BOTTOM_UP_END
 // State S1628 (index = 49824)
-, Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (376)
-, BOTTOM_UP_END
-// State S1629 (index = 49827)
-, Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (1671)
-, BOTTOM_UP_END
-// State S1630 (index = 49830)
-, Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (372)
-, BOTTOM_UP_END
-// State S1631 (index = 49833)
-, Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (1672)
-, BOTTOM_UP_END
-// State S1632 (index = 49836)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (361)
 , Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_SHIFT (1565)
 , BOTTOM_UP_END
-// State S1633 (index = 49841)
+// State S1629 (index = 49829)
 , Lexique_galgasScanner_34_::kToken_super, BOTTOM_UP_REDUCE (360)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (360)
 , Lexique_galgasScanner_34_::kToken_send, BOTTOM_UP_REDUCE (360)
@@ -32951,15 +32939,15 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_or, BOTTOM_UP_REDUCE (360)
 , Lexique_galgasScanner_34_::kToken_repeat, BOTTOM_UP_REDUCE (360)
 , BOTTOM_UP_END
-// State S1634 (index = 49896)
+// State S1630 (index = 49884)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (462)
 , Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_REDUCE (462)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (1674)
 , BOTTOM_UP_END
-// State S1635 (index = 49903)
+// State S1631 (index = 49891)
 , Lexique_galgasScanner_34_::kToken__28_, BOTTOM_UP_SHIFT (1336)
 , BOTTOM_UP_END
-// State S1636 (index = 49906)
+// State S1632 (index = 49894)
 , Lexique_galgasScanner_34_::kToken_super, BOTTOM_UP_SHIFT (66)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (67)
 , Lexique_galgasScanner_34_::kToken_send, BOTTOM_UP_SHIFT (1260)
@@ -32985,10 +32973,10 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_or, BOTTOM_UP_REDUCE (787)
 , Lexique_galgasScanner_34_::kToken_repeat, BOTTOM_UP_SHIFT (1264)
 , BOTTOM_UP_END
-// State S1637 (index = 49955)
+// State S1633 (index = 49943)
 , Lexique_galgasScanner_34_::kToken_end, BOTTOM_UP_SHIFT (1678)
 , BOTTOM_UP_END
-// State S1638 (index = 49958)
+// State S1634 (index = 49946)
 , Lexique_galgasScanner_34_::kToken_super, BOTTOM_UP_SHIFT (66)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (67)
 , Lexique_galgasScanner_34_::kToken_send, BOTTOM_UP_SHIFT (1260)
@@ -33014,10 +33002,10 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_or, BOTTOM_UP_REDUCE (787)
 , Lexique_galgasScanner_34_::kToken_repeat, BOTTOM_UP_SHIFT (1264)
 , BOTTOM_UP_END
-// State S1639 (index = 50007)
+// State S1635 (index = 49995)
 , Lexique_galgasScanner_34_::kToken_end, BOTTOM_UP_SHIFT (1680)
 , BOTTOM_UP_END
-// State S1640 (index = 50010)
+// State S1636 (index = 49998)
 , Lexique_galgasScanner_34_::kToken_case, BOTTOM_UP_REDUCE (168)
 , Lexique_galgasScanner_34_::kToken_let, BOTTOM_UP_REDUCE (168)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (168)
@@ -33039,7 +33027,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__23_replaceSetter, BOTTOM_UP_REDUCE (168)
 , Lexique_galgasScanner_34_::kToken__23_insertOrReplaceSetter, BOTTOM_UP_REDUCE (168)
 , BOTTOM_UP_END
-// State S1641 (index = 50051)
+// State S1637 (index = 50039)
 , Lexique_galgasScanner_34_::kToken_case, BOTTOM_UP_REDUCE (155)
 , Lexique_galgasScanner_34_::kToken_let, BOTTOM_UP_REDUCE (155)
 , Lexique_galgasScanner_34_::kToken_var, BOTTOM_UP_REDUCE (155)
@@ -33061,28 +33049,28 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__23_replaceSetter, BOTTOM_UP_REDUCE (155)
 , Lexique_galgasScanner_34_::kToken__23_insertOrReplaceSetter, BOTTOM_UP_REDUCE (155)
 , BOTTOM_UP_END
-// State S1642 (index = 50092)
+// State S1638 (index = 50080)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (704)
 , BOTTOM_UP_END
-// State S1643 (index = 50095)
+// State S1639 (index = 50083)
 , Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
 , Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
 , BOTTOM_UP_END
-// State S1644 (index = 50100)
+// State S1640 (index = 50088)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (83)
 , Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_REDUCE (83)
 , BOTTOM_UP_END
-// State S1645 (index = 50105)
+// State S1641 (index = 50093)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (81)
 , Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_REDUCE (81)
 , BOTTOM_UP_END
-// State S1646 (index = 50110)
+// State S1642 (index = 50098)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (480)
 , BOTTOM_UP_END
-// State S1647 (index = 50113)
+// State S1643 (index = 50101)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (476)
 , BOTTOM_UP_END
-// State S1648 (index = 50116)
+// State S1644 (index = 50104)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_REDUCE (490)
 , Lexique_galgasScanner_34_::kToken_end, BOTTOM_UP_REDUCE (490)
 , Lexique_galgasScanner_34_::kToken_for, BOTTOM_UP_REDUCE (490)
@@ -33095,7 +33083,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__3F__5E_, BOTTOM_UP_REDUCE (490)
 , Lexique_galgasScanner_34_::kToken__21__5E_, BOTTOM_UP_REDUCE (490)
 , BOTTOM_UP_END
-// State S1649 (index = 50139)
+// State S1645 (index = 50127)
 , Lexique_galgasScanner_34_::kToken_else, BOTTOM_UP_REDUCE (518)
 , Lexique_galgasScanner_34_::kToken_elsif, BOTTOM_UP_REDUCE (518)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (305)
@@ -33113,20 +33101,20 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__3F__5E_, BOTTOM_UP_SHIFT (310)
 , Lexique_galgasScanner_34_::kToken__21__5E_, BOTTOM_UP_SHIFT (311)
 , BOTTOM_UP_END
-// State S1650 (index = 50172)
+// State S1646 (index = 50160)
 , Lexique_galgasScanner_34_::kToken_end, BOTTOM_UP_REDUCE (493)
 , Lexique_galgasScanner_34_::kToken_after, BOTTOM_UP_SHIFT (1683)
 , BOTTOM_UP_END
-// State S1651 (index = 50177)
+// State S1647 (index = 50165)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (512)
 , BOTTOM_UP_END
-// State S1652 (index = 50180)
+// State S1648 (index = 50168)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (357)
 , BOTTOM_UP_END
-// State S1653 (index = 50183)
+// State S1649 (index = 50171)
 , Lexique_galgasScanner_34_::kToken_end, BOTTOM_UP_REDUCE (269)
 , BOTTOM_UP_END
-// State S1654 (index = 50186)
+// State S1650 (index = 50174)
 , Lexique_galgasScanner_34_::kToken_super, BOTTOM_UP_REDUCE (23)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (23)
 , Lexique_galgasScanner_34_::kToken_send, BOTTOM_UP_REDUCE (23)
@@ -33160,19 +33148,19 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_or, BOTTOM_UP_REDUCE (23)
 , Lexique_galgasScanner_34_::kToken_repeat, BOTTOM_UP_REDUCE (23)
 , BOTTOM_UP_END
-// State S1655 (index = 50251)
+// State S1651 (index = 50239)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (319)
 , BOTTOM_UP_END
-// State S1656 (index = 50254)
+// State S1652 (index = 50242)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (534)
 , BOTTOM_UP_END
-// State S1657 (index = 50257)
+// State S1653 (index = 50245)
 , Lexique_galgasScanner_34_::kToken_in, BOTTOM_UP_SHIFT (1685)
 , BOTTOM_UP_END
-// State S1658 (index = 50260)
+// State S1654 (index = 50248)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (1686)
 , BOTTOM_UP_END
-// State S1659 (index = 50263)
+// State S1655 (index = 50251)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (526)
 , Lexique_galgasScanner_34_::kToken_send, BOTTOM_UP_REDUCE (526)
 , Lexique_galgasScanner_34_::kToken_error, BOTTOM_UP_REDUCE (526)
@@ -33188,7 +33176,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_tag, BOTTOM_UP_REDUCE (526)
 , Lexique_galgasScanner_34_::kToken_rewind, BOTTOM_UP_REDUCE (526)
 , BOTTOM_UP_END
-// State S1660 (index = 50292)
+// State S1656 (index = 50280)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (103)
 , Lexique_galgasScanner_34_::kToken_send, BOTTOM_UP_REDUCE (103)
 , Lexique_galgasScanner_34_::kToken_error, BOTTOM_UP_REDUCE (103)
@@ -33204,7 +33192,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_tag, BOTTOM_UP_REDUCE (103)
 , Lexique_galgasScanner_34_::kToken_rewind, BOTTOM_UP_REDUCE (103)
 , BOTTOM_UP_END
-// State S1661 (index = 50321)
+// State S1657 (index = 50309)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (890)
 , Lexique_galgasScanner_34_::kToken_send, BOTTOM_UP_SHIFT (891)
 , Lexique_galgasScanner_34_::kToken_error, BOTTOM_UP_SHIFT (892)
@@ -33217,7 +33205,7 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_tag, BOTTOM_UP_SHIFT (897)
 , Lexique_galgasScanner_34_::kToken_rewind, BOTTOM_UP_SHIFT (898)
 , BOTTOM_UP_END
-// State S1662 (index = 50344)
+// State S1658 (index = 50332)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (890)
 , Lexique_galgasScanner_34_::kToken_send, BOTTOM_UP_SHIFT (891)
 , Lexique_galgasScanner_34_::kToken_error, BOTTOM_UP_SHIFT (892)
@@ -33229,56 +33217,72 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_tag, BOTTOM_UP_SHIFT (897)
 , Lexique_galgasScanner_34_::kToken_rewind, BOTTOM_UP_SHIFT (898)
 , BOTTOM_UP_END
-// State S1663 (index = 50365)
+// State S1659 (index = 50353)
 , Lexique_galgasScanner_34_::kToken_end, BOTTOM_UP_SHIFT (1689)
 , BOTTOM_UP_END
-// State S1664 (index = 50368)
+// State S1660 (index = 50356)
 , Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_REDUCE (337)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (337)
 , BOTTOM_UP_END
-// State S1665 (index = 50373)
+// State S1661 (index = 50361)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (334)
 , BOTTOM_UP_END
-// State S1666 (index = 50376)
+// State S1662 (index = 50364)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (382)
 , BOTTOM_UP_END
-// State S1667 (index = 50379)
+// State S1663 (index = 50367)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_SHIFT (1690)
 , BOTTOM_UP_END
-// State S1668 (index = 50382)
+// State S1664 (index = 50370)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (445)
 , Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_SHIFT (1555)
 , Lexique_galgasScanner_34_::kToken_label, BOTTOM_UP_REDUCE (445)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (445)
 , BOTTOM_UP_END
-// State S1669 (index = 50391)
+// State S1665 (index = 50379)
+, Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
+, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, BOTTOM_UP_END
+// State S1666 (index = 50384)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (368)
 , Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_REDUCE (368)
 , BOTTOM_UP_END
-// State S1670 (index = 50396)
+// State S1667 (index = 50389)
+, Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
+, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, BOTTOM_UP_END
+// State S1668 (index = 50394)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (366)
 , Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_REDUCE (366)
 , BOTTOM_UP_END
-// State S1671 (index = 50401)
+// State S1669 (index = 50399)
+, Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
+, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, BOTTOM_UP_END
+// State S1670 (index = 50404)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (367)
 , Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_REDUCE (367)
 , BOTTOM_UP_END
-// State S1672 (index = 50406)
+// State S1671 (index = 50409)
+, Lexique_galgasScanner_34_::kToken__5B_, BOTTOM_UP_SHIFT (32)
+, Lexique_galgasScanner_34_::kToken__40_type, BOTTOM_UP_SHIFT (33)
+, BOTTOM_UP_END
+// State S1672 (index = 50414)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (365)
 , Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_REDUCE (365)
 , BOTTOM_UP_END
-// State S1673 (index = 50411)
+// State S1673 (index = 50419)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (362)
 , BOTTOM_UP_END
-// State S1674 (index = 50414)
+// State S1674 (index = 50422)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (463)
 , Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_REDUCE (463)
 , BOTTOM_UP_END
-// State S1675 (index = 50419)
+// State S1675 (index = 50427)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (460)
-, Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_SHIFT (1692)
+, Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_SHIFT (1696)
 , BOTTOM_UP_END
-// State S1676 (index = 50424)
+// State S1676 (index = 50432)
 , Lexique_galgasScanner_34_::kToken_super, BOTTOM_UP_REDUCE (457)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (457)
 , Lexique_galgasScanner_34_::kToken_send, BOTTOM_UP_REDUCE (457)
@@ -33305,11 +33309,11 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_or, BOTTOM_UP_REDUCE (457)
 , Lexique_galgasScanner_34_::kToken_repeat, BOTTOM_UP_REDUCE (457)
 , BOTTOM_UP_END
-// State S1677 (index = 50475)
+// State S1677 (index = 50483)
 , Lexique_galgasScanner_34_::kToken_end, BOTTOM_UP_REDUCE (464)
-, Lexique_galgasScanner_34_::kToken_or, BOTTOM_UP_SHIFT (1636)
+, Lexique_galgasScanner_34_::kToken_or, BOTTOM_UP_SHIFT (1632)
 , BOTTOM_UP_END
-// State S1678 (index = 50480)
+// State S1678 (index = 50488)
 , Lexique_galgasScanner_34_::kToken_super, BOTTOM_UP_REDUCE (77)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (77)
 , Lexique_galgasScanner_34_::kToken_send, BOTTOM_UP_REDUCE (77)
@@ -33336,11 +33340,11 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_or, BOTTOM_UP_REDUCE (77)
 , Lexique_galgasScanner_34_::kToken_repeat, BOTTOM_UP_REDUCE (77)
 , BOTTOM_UP_END
-// State S1679 (index = 50531)
+// State S1679 (index = 50539)
 , Lexique_galgasScanner_34_::kToken_end, BOTTOM_UP_REDUCE (466)
-, Lexique_galgasScanner_34_::kToken_while, BOTTOM_UP_SHIFT (1638)
+, Lexique_galgasScanner_34_::kToken_while, BOTTOM_UP_SHIFT (1634)
 , BOTTOM_UP_END
-// State S1680 (index = 50536)
+// State S1680 (index = 50544)
 , Lexique_galgasScanner_34_::kToken_super, BOTTOM_UP_REDUCE (78)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (78)
 , Lexique_galgasScanner_34_::kToken_send, BOTTOM_UP_REDUCE (78)
@@ -33367,15 +33371,15 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_or, BOTTOM_UP_REDUCE (78)
 , Lexique_galgasScanner_34_::kToken_repeat, BOTTOM_UP_REDUCE (78)
 , BOTTOM_UP_END
-// State S1681 (index = 50587)
+// State S1681 (index = 50595)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (84)
 , Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_REDUCE (84)
 , BOTTOM_UP_END
-// State S1682 (index = 50592)
+// State S1682 (index = 50600)
 , Lexique_galgasScanner_34_::kToken_end, BOTTOM_UP_REDUCE (492)
 , Lexique_galgasScanner_34_::kToken_after, BOTTOM_UP_REDUCE (492)
 , BOTTOM_UP_END
-// State S1683 (index = 50597)
+// State S1683 (index = 50605)
 , Lexique_galgasScanner_34_::kToken_else, BOTTOM_UP_REDUCE (518)
 , Lexique_galgasScanner_34_::kToken_elsif, BOTTOM_UP_REDUCE (518)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_SHIFT (305)
@@ -33393,13 +33397,13 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__3F__5E_, BOTTOM_UP_SHIFT (310)
 , Lexique_galgasScanner_34_::kToken__21__5E_, BOTTOM_UP_SHIFT (311)
 , BOTTOM_UP_END
-// State S1684 (index = 50630)
-, Lexique_galgasScanner_34_::kToken_end, BOTTOM_UP_SHIFT (1697)
+// State S1684 (index = 50638)
+, Lexique_galgasScanner_34_::kToken_end, BOTTOM_UP_SHIFT (1701)
 , BOTTOM_UP_END
-// State S1685 (index = 50633)
-, Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (1698)
+// State S1685 (index = 50641)
+, Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (1702)
 , BOTTOM_UP_END
-// State S1686 (index = 50636)
+// State S1686 (index = 50644)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (527)
 , Lexique_galgasScanner_34_::kToken_send, BOTTOM_UP_REDUCE (527)
 , Lexique_galgasScanner_34_::kToken_error, BOTTOM_UP_REDUCE (527)
@@ -33415,14 +33419,14 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_tag, BOTTOM_UP_REDUCE (527)
 , Lexique_galgasScanner_34_::kToken_rewind, BOTTOM_UP_REDUCE (527)
 , BOTTOM_UP_END
-// State S1687 (index = 50665)
+// State S1687 (index = 50673)
 , Lexique_galgasScanner_34_::kToken_case, BOTTOM_UP_SHIFT (1543)
 , Lexique_galgasScanner_34_::kToken_default, BOTTOM_UP_REDUCE (535)
 , BOTTOM_UP_END
-// State S1688 (index = 50670)
+// State S1688 (index = 50678)
 , Lexique_galgasScanner_34_::kToken_end, BOTTOM_UP_REDUCE (540)
 , BOTTOM_UP_END
-// State S1689 (index = 50673)
+// State S1689 (index = 50681)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (106)
 , Lexique_galgasScanner_34_::kToken_send, BOTTOM_UP_REDUCE (106)
 , Lexique_galgasScanner_34_::kToken_error, BOTTOM_UP_REDUCE (106)
@@ -33438,33 +33442,49 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_tag, BOTTOM_UP_REDUCE (106)
 , Lexique_galgasScanner_34_::kToken_rewind, BOTTOM_UP_REDUCE (106)
 , BOTTOM_UP_END
-// State S1690 (index = 50702)
+// State S1690 (index = 50710)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (449)
 , Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_REDUCE (449)
 , Lexique_galgasScanner_34_::kToken_label, BOTTOM_UP_REDUCE (449)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (449)
 , BOTTOM_UP_END
-// State S1691 (index = 50711)
+// State S1691 (index = 50719)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (446)
 , Lexique_galgasScanner_34_::kToken_label, BOTTOM_UP_REDUCE (446)
 , Lexique_galgasScanner_34_::kToken__7D_, BOTTOM_UP_REDUCE (446)
 , BOTTOM_UP_END
-// State S1692 (index = 50718)
-, Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (1700)
+// State S1692 (index = 50726)
+, Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (378)
+, Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_REDUCE (378)
 , BOTTOM_UP_END
-// State S1693 (index = 50721)
-, Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_SHIFT (1701)
+// State S1693 (index = 50731)
+, Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (374)
+, Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_REDUCE (374)
 , BOTTOM_UP_END
-// State S1694 (index = 50724)
+// State S1694 (index = 50736)
+, Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (376)
+, Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_REDUCE (376)
+, BOTTOM_UP_END
+// State S1695 (index = 50741)
+, Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (372)
+, Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_REDUCE (372)
+, BOTTOM_UP_END
+// State S1696 (index = 50746)
+, Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_SHIFT (1704)
+, BOTTOM_UP_END
+// State S1697 (index = 50749)
+, Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_SHIFT (1705)
+, BOTTOM_UP_END
+// State S1698 (index = 50752)
 , Lexique_galgasScanner_34_::kToken_end, BOTTOM_UP_REDUCE (465)
 , BOTTOM_UP_END
-// State S1695 (index = 50727)
+// State S1699 (index = 50755)
 , Lexique_galgasScanner_34_::kToken_end, BOTTOM_UP_REDUCE (467)
 , BOTTOM_UP_END
-// State S1696 (index = 50730)
+// State S1700 (index = 50758)
 , Lexique_galgasScanner_34_::kToken_end, BOTTOM_UP_REDUCE (494)
 , BOTTOM_UP_END
-// State S1697 (index = 50733)
+// State S1701 (index = 50761)
 , Lexique_galgasScanner_34_::kToken_else, BOTTOM_UP_REDUCE (90)
 , Lexique_galgasScanner_34_::kToken_elsif, BOTTOM_UP_REDUCE (90)
 , Lexique_galgasScanner_34_::kToken_if, BOTTOM_UP_REDUCE (90)
@@ -33482,18 +33502,18 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken__3F__5E_, BOTTOM_UP_REDUCE (90)
 , Lexique_galgasScanner_34_::kToken__21__5E_, BOTTOM_UP_REDUCE (90)
 , BOTTOM_UP_END
-// State S1698 (index = 50766)
-, Lexique_galgasScanner_34_::kToken_default, BOTTOM_UP_SHIFT (1702)
+// State S1702 (index = 50794)
+, Lexique_galgasScanner_34_::kToken_default, BOTTOM_UP_SHIFT (1706)
 , BOTTOM_UP_END
-// State S1699 (index = 50769)
+// State S1703 (index = 50797)
 , Lexique_galgasScanner_34_::kToken_default, BOTTOM_UP_REDUCE (536)
 , BOTTOM_UP_END
-// State S1700 (index = 50772)
+// State S1704 (index = 50800)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (462)
 , Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_REDUCE (462)
 , Lexique_galgasScanner_34_::kToken_literal_2D_string, BOTTOM_UP_SHIFT (1674)
 , BOTTOM_UP_END
-// State S1701 (index = 50779)
+// State S1705 (index = 50807)
 , Lexique_galgasScanner_34_::kToken_super, BOTTOM_UP_REDUCE (459)
 , Lexique_galgasScanner_34_::kToken_identifier, BOTTOM_UP_REDUCE (459)
 , Lexique_galgasScanner_34_::kToken_send, BOTTOM_UP_REDUCE (459)
@@ -33521,24 +33541,24 @@ static const int32_t gActionTable_galgas4Grammar [] = {
 , Lexique_galgasScanner_34_::kToken_or, BOTTOM_UP_REDUCE (459)
 , Lexique_galgasScanner_34_::kToken_repeat, BOTTOM_UP_REDUCE (459)
 , BOTTOM_UP_END
-// State S1702 (index = 50832)
+// State S1706 (index = 50860)
 , Lexique_galgasScanner_34_::kToken_error, BOTTOM_UP_REDUCE (524)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (524)
 , Lexique_galgasScanner_34_::kToken__23_searchString, BOTTOM_UP_SHIFT (1608)
 , BOTTOM_UP_END
-// State S1703 (index = 50839)
+// State S1707 (index = 50867)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (460)
-, Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_SHIFT (1692)
+, Lexique_galgasScanner_34_::kToken__2C_, BOTTOM_UP_SHIFT (1696)
 , BOTTOM_UP_END
-// State S1704 (index = 50844)
+// State S1708 (index = 50872)
 , Lexique_galgasScanner_34_::kToken_error, BOTTOM_UP_REDUCE (525)
 , Lexique_galgasScanner_34_::kToken__24_terminal_24_, BOTTOM_UP_REDUCE (525)
 , BOTTOM_UP_END
-// State S1705 (index = 50849)
+// State S1709 (index = 50877)
 , Lexique_galgasScanner_34_::kToken__29_, BOTTOM_UP_REDUCE (461)
 , BOTTOM_UP_END} ;
 
-static const uint32_t gActionTableIndex_galgas4Grammar [1706] = {
+static const uint32_t gActionTableIndex_galgas4Grammar [1710] = {
   0  // S0
 , 53  // S1
 , 56  // S2
@@ -35099,152 +35119,156 @@ static const uint32_t gActionTableIndex_galgas4Grammar [1706] = {
 , 49177  // S1557
 , 49182  // S1558
 , 49187  // S1559
-, 49194  // S1560
-, 49201  // S1561
-, 49206  // S1562
-, 49211  // S1563
-, 49218  // S1564
-, 49225  // S1565
-, 49230  // S1566
-, 49233  // S1567
-, 49236  // S1568
-, 49239  // S1569
-, 49290  // S1570
-, 49341  // S1571
-, 49346  // S1572
-, 49351  // S1573
-, 49360  // S1574
-, 49371  // S1575
-, 49374  // S1576
-, 49377  // S1577
-, 49430  // S1578
-, 49433  // S1579
-, 49436  // S1580
-, 49475  // S1581
-, 49480  // S1582
-, 49485  // S1583
-, 49490  // S1584
-, 49493  // S1585
-, 49498  // S1586
-, 49501  // S1587
-, 49504  // S1588
-, 49509  // S1589
-, 49514  // S1590
-, 49519  // S1591
-, 49524  // S1592
-, 49527  // S1593
-, 49530  // S1594
-, 49537  // S1595
-, 49542  // S1596
-, 49547  // S1597
-, 49550  // S1598
-, 49553  // S1599
-, 49556  // S1600
-, 49623  // S1601
-, 49628  // S1602
-, 49679  // S1603
-, 49682  // S1604
-, 49685  // S1605
-, 49690  // S1606
-, 49699  // S1607
-, 49704  // S1608
-, 49707  // S1609
-, 49712  // S1610
-, 49715  // S1611
-, 49736  // S1612
-, 49741  // S1613
-, 49748  // S1614
-, 49751  // S1615
-, 49756  // S1616
-, 49761  // S1617
-, 49778  // S1618
-, 49783  // S1619
-, 49790  // S1620
-, 49793  // S1621
-, 49796  // S1622
-, 49809  // S1623
-, 49812  // S1624
-, 49815  // S1625
-, 49818  // S1626
-, 49821  // S1627
+, 49190  // S1560
+, 49193  // S1561
+, 49198  // S1562
+, 49203  // S1563
+, 49206  // S1564
+, 49209  // S1565
+, 49214  // S1566
+, 49217  // S1567
+, 49220  // S1568
+, 49223  // S1569
+, 49274  // S1570
+, 49325  // S1571
+, 49330  // S1572
+, 49335  // S1573
+, 49344  // S1574
+, 49355  // S1575
+, 49358  // S1576
+, 49361  // S1577
+, 49414  // S1578
+, 49417  // S1579
+, 49420  // S1580
+, 49459  // S1581
+, 49464  // S1582
+, 49469  // S1583
+, 49474  // S1584
+, 49477  // S1585
+, 49482  // S1586
+, 49485  // S1587
+, 49488  // S1588
+, 49493  // S1589
+, 49498  // S1590
+, 49503  // S1591
+, 49508  // S1592
+, 49511  // S1593
+, 49514  // S1594
+, 49521  // S1595
+, 49526  // S1596
+, 49531  // S1597
+, 49534  // S1598
+, 49537  // S1599
+, 49540  // S1600
+, 49607  // S1601
+, 49612  // S1602
+, 49663  // S1603
+, 49666  // S1604
+, 49669  // S1605
+, 49674  // S1606
+, 49683  // S1607
+, 49688  // S1608
+, 49691  // S1609
+, 49696  // S1610
+, 49699  // S1611
+, 49720  // S1612
+, 49725  // S1613
+, 49732  // S1614
+, 49735  // S1615
+, 49740  // S1616
+, 49745  // S1617
+, 49762  // S1618
+, 49767  // S1619
+, 49774  // S1620
+, 49777  // S1621
+, 49780  // S1622
+, 49793  // S1623
+, 49796  // S1624
+, 49803  // S1625
+, 49810  // S1626
+, 49817  // S1627
 , 49824  // S1628
-, 49827  // S1629
-, 49830  // S1630
-, 49833  // S1631
-, 49836  // S1632
-, 49841  // S1633
-, 49896  // S1634
-, 49903  // S1635
-, 49906  // S1636
-, 49955  // S1637
-, 49958  // S1638
-, 50007  // S1639
-, 50010  // S1640
-, 50051  // S1641
-, 50092  // S1642
-, 50095  // S1643
-, 50100  // S1644
-, 50105  // S1645
-, 50110  // S1646
-, 50113  // S1647
-, 50116  // S1648
-, 50139  // S1649
-, 50172  // S1650
-, 50177  // S1651
-, 50180  // S1652
-, 50183  // S1653
-, 50186  // S1654
+, 49829  // S1629
+, 49884  // S1630
+, 49891  // S1631
+, 49894  // S1632
+, 49943  // S1633
+, 49946  // S1634
+, 49995  // S1635
+, 49998  // S1636
+, 50039  // S1637
+, 50080  // S1638
+, 50083  // S1639
+, 50088  // S1640
+, 50093  // S1641
+, 50098  // S1642
+, 50101  // S1643
+, 50104  // S1644
+, 50127  // S1645
+, 50160  // S1646
+, 50165  // S1647
+, 50168  // S1648
+, 50171  // S1649
+, 50174  // S1650
+, 50239  // S1651
+, 50242  // S1652
+, 50245  // S1653
+, 50248  // S1654
 , 50251  // S1655
-, 50254  // S1656
-, 50257  // S1657
-, 50260  // S1658
-, 50263  // S1659
-, 50292  // S1660
-, 50321  // S1661
-, 50344  // S1662
-, 50365  // S1663
-, 50368  // S1664
-, 50373  // S1665
-, 50376  // S1666
-, 50379  // S1667
-, 50382  // S1668
-, 50391  // S1669
-, 50396  // S1670
-, 50401  // S1671
-, 50406  // S1672
-, 50411  // S1673
-, 50414  // S1674
-, 50419  // S1675
-, 50424  // S1676
-, 50475  // S1677
-, 50480  // S1678
-, 50531  // S1679
-, 50536  // S1680
-, 50587  // S1681
-, 50592  // S1682
-, 50597  // S1683
-, 50630  // S1684
-, 50633  // S1685
-, 50636  // S1686
-, 50665  // S1687
-, 50670  // S1688
-, 50673  // S1689
-, 50702  // S1690
-, 50711  // S1691
-, 50718  // S1692
-, 50721  // S1693
-, 50724  // S1694
-, 50727  // S1695
-, 50730  // S1696
-, 50733  // S1697
-, 50766  // S1698
-, 50769  // S1699
-, 50772  // S1700
-, 50779  // S1701
-, 50832  // S1702
-, 50839  // S1703
-, 50844  // S1704
-, 50849  // S1705
+, 50280  // S1656
+, 50309  // S1657
+, 50332  // S1658
+, 50353  // S1659
+, 50356  // S1660
+, 50361  // S1661
+, 50364  // S1662
+, 50367  // S1663
+, 50370  // S1664
+, 50379  // S1665
+, 50384  // S1666
+, 50389  // S1667
+, 50394  // S1668
+, 50399  // S1669
+, 50404  // S1670
+, 50409  // S1671
+, 50414  // S1672
+, 50419  // S1673
+, 50422  // S1674
+, 50427  // S1675
+, 50432  // S1676
+, 50483  // S1677
+, 50488  // S1678
+, 50539  // S1679
+, 50544  // S1680
+, 50595  // S1681
+, 50600  // S1682
+, 50605  // S1683
+, 50638  // S1684
+, 50641  // S1685
+, 50644  // S1686
+, 50673  // S1687
+, 50678  // S1688
+, 50681  // S1689
+, 50710  // S1690
+, 50719  // S1691
+, 50726  // S1692
+, 50731  // S1693
+, 50736  // S1694
+, 50741  // S1695
+, 50746  // S1696
+, 50749  // S1697
+, 50752  // S1698
+, 50755  // S1699
+, 50758  // S1700
+, 50761  // S1701
+, 50794  // S1702
+, 50797  // S1703
+, 50800  // S1704
+, 50807  // S1705
+, 50860  // S1706
+, 50867  // S1707
+, 50872  // S1708
+, 50877  // S1709
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -35256,8 +35280,8 @@ static const uint32_t gActionTableIndex_galgas4Grammar [1706] = {
 // Successor tables handle non terminal successors ;
 // an entry is (non_terminal_symbol, n) ; successor is state n.
 
-static const int32_t gSuccessorTable_galgas4Grammar_0 [11] = {14, 24,
-  29, 25,
+static const int32_t gSuccessorTable_galgas4Grammar_0 [11] = {12, 24,
+  27, 25,
   139, 26,
   186, 27,
   301, 28, -1} ;
@@ -35272,14 +35296,14 @@ static const int32_t gSuccessorTable_galgas4Grammar_10 [5] = {66, 46,
 
 static const int32_t gSuccessorTable_galgas4Grammar_15 [3] = {66, 56, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_24 [9] = {14, 24,
+static const int32_t gSuccessorTable_galgas4Grammar_24 [9] = {12, 24,
   139, 63,
   186, 27,
   301, 28, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_29 [9] = {4, 81,
-  7, 82,
-  30, 83,
+static const int32_t gSuccessorTable_galgas4Grammar_29 [9] = {2, 81,
+  5, 82,
+  28, 83,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_32 [5] = {65, 87,
@@ -35323,7 +35347,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_61 [3] = {294, 128, -1} ;
 static const int32_t gSuccessorTable_galgas4Grammar_67 [5] = {90, 135,
   121, 136, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_68 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_68 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 162,
@@ -35335,7 +35359,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_68 [19] = {3, 159,
 
 static const int32_t gSuccessorTable_galgas4Grammar_69 [3] = {120, 175, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_70 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_70 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 176,
@@ -35345,8 +35369,8 @@ static const int32_t gSuccessorTable_galgas4Grammar_70 [19] = {3, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_72 [27] = {3, 159,
-  9, 180,
+static const int32_t gSuccessorTable_galgas4Grammar_72 [27] = {1, 159,
+  7, 180,
   48, 181,
   54, 160,
   56, 161,
@@ -35359,14 +35383,14 @@ static const int32_t gSuccessorTable_galgas4Grammar_72 [27] = {3, 159,
   224, 183,
   225, 184, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_73 [9] = {4, 81,
-  7, 82,
-  30, 185,
+static const int32_t gSuccessorTable_galgas4Grammar_73 [9] = {2, 81,
+  5, 82,
+  28, 185,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_74 [3] = {102, 187, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_75 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_75 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 188,
@@ -35386,14 +35410,14 @@ static const int32_t gSuccessorTable_galgas4Grammar_84 [3] = {143, 200, -1} ;
 static const int32_t gSuccessorTable_galgas4Grammar_85 [5] = {65, 201,
   66, 88, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_86 [19] = {15, 209,
-  16, 210,
-  17, 211,
-  18, 212,
-  19, 213,
-  25, 214,
-  27, 215,
-  28, 216,
+static const int32_t gSuccessorTable_galgas4Grammar_86 [19] = {13, 209,
+  14, 210,
+  15, 211,
+  16, 212,
+  17, 213,
+  23, 214,
+  25, 215,
+  26, 216,
   123, 217, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_87 [3] = {293, 219, -1} ;
@@ -35449,7 +35473,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_134 [5] = {53, 278,
 static const int32_t gSuccessorTable_galgas4Grammar_135 [5] = {0, 289,
   91, 290, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_137 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_137 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 293,
@@ -35461,7 +35485,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_137 [19] = {3, 159,
 
 static const int32_t gSuccessorTable_galgas4Grammar_138 [3] = {49, 295, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_141 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_141 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 297,
@@ -35471,7 +35495,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_141 [19] = {3, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_143 [23] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_143 [23] = {1, 159,
   54, 160,
   56, 161,
   57, 298,
@@ -35485,21 +35509,21 @@ static const int32_t gSuccessorTable_galgas4Grammar_143 [23] = {3, 159,
 
 static const int32_t gSuccessorTable_galgas4Grammar_144 [3] = {240, 302, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_146 [7] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_146 [7] = {1, 159,
   54, 303,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_147 [7] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_147 [7] = {1, 159,
   54, 304,
   66, 167, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_148 [3] = {40, 312, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_150 [7] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_150 [7] = {1, 159,
   54, 313,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_151 [7] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_151 [7] = {1, 159,
   54, 314,
   66, 167, -1} ;
 
@@ -35507,7 +35531,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_153 [7] = {52, 317,
   235, 318,
   237, 319, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_156 [7] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_156 [7] = {1, 159,
   54, 320,
   66, 167, -1} ;
 
@@ -35528,9 +35552,9 @@ static const int32_t gSuccessorTable_galgas4Grammar_166 [3] = {249, 358, -1} ;
 static const int32_t gSuccessorTable_galgas4Grammar_167 [5] = {51, 362,
   241, 363, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_168 [3] = {7, 365, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_168 [3] = {5, 365, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_169 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_169 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 366,
@@ -35540,7 +35564,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_169 [19] = {3, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_170 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_170 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 367,
@@ -35550,7 +35574,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_170 [19] = {3, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_171 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_171 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 368,
@@ -35560,7 +35584,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_171 [19] = {3, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_172 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_172 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 369,
@@ -35570,7 +35594,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_172 [19] = {3, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_173 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_173 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 370,
@@ -35589,17 +35613,17 @@ static const int32_t gSuccessorTable_galgas4Grammar_178 [3] = {226, 378, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_183 [3] = {223, 383, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_187 [9] = {11, 387,
+static const int32_t gSuccessorTable_galgas4Grammar_187 [9] = {9, 387,
   65, 388,
   66, 88,
   99, 389, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_192 [3] = {118, 396, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_197 [5] = {4, 400,
-  7, 82, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_197 [5] = {2, 400,
+  5, 82, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_199 [25] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_199 [25] = {1, 159,
   48, 401,
   54, 160,
   56, 161,
@@ -35612,88 +35636,88 @@ static const int32_t gSuccessorTable_galgas4Grammar_199 [25] = {3, 159,
   224, 183,
   225, 184, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_206 [7] = {22, 412,
-  23, 413,
-  24, 414, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_206 [7] = {20, 412,
+  21, 413,
+  22, 414, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_209 [19] = {15, 209,
-  16, 210,
-  17, 211,
-  18, 212,
-  19, 213,
-  25, 214,
-  27, 215,
-  28, 216,
+static const int32_t gSuccessorTable_galgas4Grammar_209 [19] = {13, 209,
+  14, 210,
+  15, 211,
+  16, 212,
+  17, 213,
+  23, 214,
+  25, 215,
+  26, 216,
   123, 417, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_210 [19] = {15, 209,
-  16, 210,
-  17, 211,
-  18, 212,
-  19, 213,
-  25, 214,
-  27, 215,
-  28, 216,
+static const int32_t gSuccessorTable_galgas4Grammar_210 [19] = {13, 209,
+  14, 210,
+  15, 211,
+  16, 212,
+  17, 213,
+  23, 214,
+  25, 215,
+  26, 216,
   123, 418, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_211 [19] = {15, 209,
-  16, 210,
-  17, 211,
-  18, 212,
-  19, 213,
-  25, 214,
-  27, 215,
-  28, 216,
+static const int32_t gSuccessorTable_galgas4Grammar_211 [19] = {13, 209,
+  14, 210,
+  15, 211,
+  16, 212,
+  17, 213,
+  23, 214,
+  25, 215,
+  26, 216,
   123, 419, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_212 [19] = {15, 209,
-  16, 210,
-  17, 211,
-  18, 212,
-  19, 213,
-  25, 214,
-  27, 215,
-  28, 216,
+static const int32_t gSuccessorTable_galgas4Grammar_212 [19] = {13, 209,
+  14, 210,
+  15, 211,
+  16, 212,
+  17, 213,
+  23, 214,
+  25, 215,
+  26, 216,
   123, 420, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_213 [19] = {15, 209,
-  16, 210,
-  17, 211,
-  18, 212,
-  19, 213,
-  25, 214,
-  27, 215,
-  28, 216,
+static const int32_t gSuccessorTable_galgas4Grammar_213 [19] = {13, 209,
+  14, 210,
+  15, 211,
+  16, 212,
+  17, 213,
+  23, 214,
+  25, 215,
+  26, 216,
   123, 421, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_214 [19] = {15, 209,
-  16, 210,
-  17, 211,
-  18, 212,
-  19, 213,
-  25, 214,
-  27, 215,
-  28, 216,
+static const int32_t gSuccessorTable_galgas4Grammar_214 [19] = {13, 209,
+  14, 210,
+  15, 211,
+  16, 212,
+  17, 213,
+  23, 214,
+  25, 215,
+  26, 216,
   123, 422, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_215 [19] = {15, 209,
-  16, 210,
-  17, 211,
-  18, 212,
-  19, 213,
-  25, 214,
-  27, 215,
-  28, 216,
+static const int32_t gSuccessorTable_galgas4Grammar_215 [19] = {13, 209,
+  14, 210,
+  15, 211,
+  16, 212,
+  17, 213,
+  23, 214,
+  25, 215,
+  26, 216,
   123, 423, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_216 [19] = {15, 209,
-  16, 210,
-  17, 211,
-  18, 212,
-  19, 213,
-  25, 214,
-  27, 215,
-  28, 216,
+static const int32_t gSuccessorTable_galgas4Grammar_216 [19] = {13, 209,
+  14, 210,
+  15, 211,
+  16, 212,
+  17, 213,
+  23, 214,
+  25, 215,
+  26, 216,
   123, 424, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_218 [5] = {65, 426,
@@ -35770,7 +35794,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_274 [3] = {0, 513, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_276 [3] = {90, 516, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_279 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_279 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 518,
@@ -35786,7 +35810,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_280 [11] = {32, 524,
   162, 527,
   165, 528, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_281 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_281 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 529,
@@ -35796,7 +35820,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_281 [19] = {3, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_282 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_282 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 530,
@@ -35806,7 +35830,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_282 [19] = {3, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_283 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_283 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 531,
@@ -35816,7 +35840,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_283 [19] = {3, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_284 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_284 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 532,
@@ -35826,7 +35850,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_284 [19] = {3, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_285 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_285 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 533,
@@ -35836,7 +35860,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_285 [19] = {3, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_286 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_286 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 534,
@@ -35846,7 +35870,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_286 [19] = {3, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_287 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_287 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 535,
@@ -35856,7 +35880,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_287 [19] = {3, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_288 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_288 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 536,
@@ -35866,7 +35890,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_288 [19] = {3, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_291 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_291 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 537,
@@ -35890,7 +35914,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_299 [7] = {51, 362,
 
 static const int32_t gSuccessorTable_galgas4Grammar_301 [3] = {240, 547, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_305 [27] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_305 [27] = {1, 159,
   45, 548,
   48, 549,
   54, 160,
@@ -35906,7 +35930,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_305 [27] = {3, 159,
 
 static const int32_t gSuccessorTable_galgas4Grammar_306 [3] = {193, 551, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_307 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_307 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 552,
@@ -35916,7 +35940,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_307 [19] = {3, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_308 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_308 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 553,
@@ -35926,7 +35950,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_308 [19] = {3, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_309 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_309 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 554,
@@ -35940,7 +35964,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_312 [7] = {40, 556,
   44, 557,
   210, 558, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_319 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_319 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 561,
@@ -35953,57 +35977,57 @@ static const int32_t gSuccessorTable_galgas4Grammar_319 [19] = {3, 159,
 static const int32_t gSuccessorTable_galgas4Grammar_322 [5] = {53, 563,
   239, 279, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_324 [7] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_324 [7] = {1, 159,
   54, 564,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_325 [7] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_325 [7] = {1, 159,
   54, 565,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_326 [7] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_326 [7] = {1, 159,
   54, 566,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_327 [7] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_327 [7] = {1, 159,
   54, 567,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_328 [7] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_328 [7] = {1, 159,
   54, 568,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_330 [9] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_330 [9] = {1, 159,
   54, 160,
   56, 569,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_331 [9] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_331 [9] = {1, 159,
   54, 160,
   56, 570,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_332 [9] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_332 [9] = {1, 159,
   54, 160,
   56, 571,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_333 [9] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_333 [9] = {1, 159,
   54, 160,
   56, 572,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_334 [9] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_334 [9] = {1, 159,
   54, 160,
   56, 573,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_335 [9] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_335 [9] = {1, 159,
   54, 160,
   56, 574,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_337 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_337 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 575,
@@ -36013,49 +36037,49 @@ static const int32_t gSuccessorTable_galgas4Grammar_337 [19] = {3, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_338 [11] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_338 [11] = {1, 159,
   54, 160,
   56, 161,
   58, 576,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_339 [11] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_339 [11] = {1, 159,
   54, 160,
   56, 161,
   58, 577,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_340 [11] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_340 [11] = {1, 159,
   54, 160,
   56, 161,
   58, 578,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_341 [11] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_341 [11] = {1, 159,
   54, 160,
   56, 161,
   58, 579,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_342 [11] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_342 [11] = {1, 159,
   54, 160,
   56, 161,
   58, 580,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_343 [11] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_343 [11] = {1, 159,
   54, 160,
   56, 161,
   58, 581,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_344 [11] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_344 [11] = {1, 159,
   54, 160,
   56, 161,
   58, 582,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_345 [11] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_345 [11] = {1, 159,
   54, 160,
   56, 161,
   58, 583,
@@ -36063,21 +36087,21 @@ static const int32_t gSuccessorTable_galgas4Grammar_345 [11] = {3, 159,
 
 static const int32_t gSuccessorTable_galgas4Grammar_348 [3] = {247, 587, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_350 [13] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_350 [13] = {1, 159,
   54, 160,
   56, 161,
   58, 163,
   60, 588,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_351 [13] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_351 [13] = {1, 159,
   54, 160,
   56, 161,
   58, 163,
   60, 589,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_353 [15] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_353 [15] = {1, 159,
   54, 160,
   56, 161,
   58, 163,
@@ -36085,7 +36109,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_353 [15] = {3, 159,
   61, 590,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_354 [15] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_354 [15] = {1, 159,
   54, 160,
   56, 161,
   58, 163,
@@ -36093,7 +36117,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_354 [15] = {3, 159,
   61, 591,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_355 [15] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_355 [15] = {1, 159,
   54, 160,
   56, 161,
   58, 163,
@@ -36101,7 +36125,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_355 [15] = {3, 159,
   61, 592,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_356 [15] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_356 [15] = {1, 159,
   54, 160,
   56, 161,
   58, 163,
@@ -36109,7 +36133,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_356 [15] = {3, 159,
   61, 593,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_357 [15] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_357 [15] = {1, 159,
   54, 160,
   56, 161,
   58, 163,
@@ -36125,7 +36149,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_360 [7] = {55, 597,
   66, 598,
   242, 599, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_361 [21] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_361 [21] = {1, 159,
   54, 160,
   56, 161,
   57, 600,
@@ -36139,7 +36163,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_361 [21] = {3, 159,
 static const int32_t gSuccessorTable_galgas4Grammar_364 [5] = {90, 135,
   122, 604, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_372 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_372 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 606,
@@ -36149,7 +36173,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_372 [19] = {3, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_373 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_373 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 607,
@@ -36161,12 +36185,12 @@ static const int32_t gSuccessorTable_galgas4Grammar_373 [19] = {3, 159,
 
 static const int32_t gSuccessorTable_galgas4Grammar_375 [3] = {0, 609, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_381 [9] = {4, 81,
-  7, 82,
-  30, 610,
+static const int32_t gSuccessorTable_galgas4Grammar_381 [9] = {2, 81,
+  5, 82,
+  28, 610,
   140, 84, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_382 [23] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_382 [23] = {1, 159,
   54, 160,
   56, 161,
   57, 182,
@@ -36178,7 +36202,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_382 [23] = {3, 159,
   224, 611,
   225, 184, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_384 [17] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_384 [17] = {1, 159,
   54, 160,
   56, 161,
   58, 163,
@@ -36187,7 +36211,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_384 [17] = {3, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_385 [25] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_385 [25] = {1, 159,
   48, 613,
   54, 160,
   56, 161,
@@ -36200,7 +36224,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_385 [25] = {3, 159,
   224, 183,
   225, 184, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_386 [9] = {10, 614,
+static const int32_t gSuccessorTable_galgas4Grammar_386 [9] = {8, 614,
   65, 615,
   66, 88,
   96, 616, -1} ;
@@ -36209,7 +36233,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_387 [3] = {101, 618, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_389 [3] = {100, 621, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_390 [3] = {12, 623, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_390 [3] = {10, 623, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_392 [5] = {0, 625,
   115, 626, -1} ;
@@ -36217,7 +36241,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_392 [5] = {0, 625,
 static const int32_t gSuccessorTable_galgas4Grammar_393 [5] = {65, 627,
   66, 88, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_394 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_394 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 628,
@@ -36230,7 +36254,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_394 [19] = {3, 159,
 static const int32_t gSuccessorTable_galgas4Grammar_397 [5] = {65, 630,
   66, 88, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_398 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_398 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 631,
@@ -36245,7 +36269,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_399 [3] = {0, 632, -1} ;
 static const int32_t gSuccessorTable_galgas4Grammar_400 [5] = {141, 633,
   142, 197, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_402 [21] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_402 [21] = {1, 159,
   54, 160,
   56, 161,
   57, 636,
@@ -36275,9 +36299,9 @@ static const int32_t gSuccessorTable_galgas4Grammar_433 [3] = {31, 659, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_438 [3] = {155, 662, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_443 [9] = {4, 81,
-  7, 82,
-  30, 665,
+static const int32_t gSuccessorTable_galgas4Grammar_443 [9] = {2, 81,
+  5, 82,
+  28, 665,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_453 [7] = {81, 453,
@@ -36314,7 +36338,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_475 [5] = {66, 701,
 static const int32_t gSuccessorTable_galgas4Grammar_476 [5] = {66, 703,
   267, 704, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_477 [21] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_477 [21] = {1, 159,
   54, 160,
   56, 161,
   57, 706,
@@ -36389,7 +36413,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_526 [7] = {65, 776,
 
 static const int32_t gSuccessorTable_galgas4Grammar_527 [3] = {163, 781, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_528 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_528 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 782,
@@ -36403,7 +36427,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_539 [7] = {52, 783,
   235, 318,
   237, 319, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_542 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_542 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 785,
@@ -36413,7 +36437,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_542 [19] = {3, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_543 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_543 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 786,
@@ -36509,10 +36533,10 @@ static const int32_t gSuccessorTable_galgas4Grammar_600 [3] = {234, 843, -1} ;
 static const int32_t gSuccessorTable_galgas4Grammar_603 [5] = {53, 846,
   239, 279, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_607 [5] = {6, 849,
+static const int32_t gSuccessorTable_galgas4Grammar_607 [5] = {4, 849,
   85, 850, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_609 [3] = {8, 853, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_609 [3] = {6, 853, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_610 [3] = {95, 856, -1} ;
 
@@ -36536,26 +36560,26 @@ static const int32_t gSuccessorTable_galgas4Grammar_629 [3] = {118, 876, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_630 [3] = {119, 878, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_634 [9] = {4, 81,
-  7, 82,
-  30, 879,
+static const int32_t gSuccessorTable_galgas4Grammar_634 [9] = {2, 81,
+  5, 82,
+  28, 879,
   140, 84, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_635 [9] = {4, 81,
-  7, 82,
-  30, 880,
+static const int32_t gSuccessorTable_galgas4Grammar_635 [9] = {2, 81,
+  5, 82,
+  28, 880,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_640 [3] = {138, 885, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_648 [5] = {20, 899,
+static const int32_t gSuccessorTable_galgas4Grammar_648 [5] = {18, 899,
   125, 900, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_649 [3] = {24, 901, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_649 [3] = {22, 901, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_653 [3] = {133, 905, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_654 [5] = {20, 906,
+static const int32_t gSuccessorTable_galgas4Grammar_654 [5] = {18, 906,
   124, 907, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_656 [5] = {65, 908,
@@ -36611,14 +36635,14 @@ static const int32_t gSuccessorTable_galgas4Grammar_699 [5] = {66, 473,
 
 static const int32_t gSuccessorTable_galgas4Grammar_700 [3] = {33, 943, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_705 [9] = {4, 81,
-  7, 82,
-  30, 948,
+static const int32_t gSuccessorTable_galgas4Grammar_705 [9] = {2, 81,
+  5, 82,
+  28, 948,
   140, 84, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_708 [9] = {4, 81,
-  7, 82,
-  30, 949,
+static const int32_t gSuccessorTable_galgas4Grammar_708 [9] = {2, 81,
+  5, 82,
+  28, 949,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_709 [5] = {65, 950,
@@ -36769,7 +36793,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_775 [7] = {65, 1009,
 
 static const int32_t gSuccessorTable_galgas4Grammar_778 [3] = {164, 1013, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_780 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_780 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 1014,
@@ -36814,7 +36838,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_804 [3] = {250, 1035, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_805 [3] = {250, 1036, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_818 [5] = {6, 1038,
+static const int32_t gSuccessorTable_galgas4Grammar_818 [5] = {4, 1038,
   85, 850, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_836 [7] = {52, 1039,
@@ -36825,7 +36849,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_839 [7] = {55, 1041,
   66, 598,
   244, 1042, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_842 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_842 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 1043,
@@ -36837,7 +36861,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_842 [19] = {3, 159,
 
 static const int32_t gSuccessorTable_galgas4Grammar_845 [3] = {90, 516, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_847 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_847 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 1045,
@@ -36849,7 +36873,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_847 [19] = {3, 159,
 
 static const int32_t gSuccessorTable_galgas4Grammar_848 [3] = {87, 1050, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_851 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_851 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 1051,
@@ -36859,7 +36883,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_851 [19] = {3, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_852 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_852 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 1052,
@@ -36869,13 +36893,13 @@ static const int32_t gSuccessorTable_galgas4Grammar_852 [19] = {3, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_854 [9] = {4, 81,
-  7, 82,
-  30, 1053,
+static const int32_t gSuccessorTable_galgas4Grammar_854 [9] = {2, 81,
+  5, 82,
+  28, 1053,
   140, 84, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_855 [27] = {3, 159,
-  9, 1054,
+static const int32_t gSuccessorTable_galgas4Grammar_855 [27] = {1, 159,
+  7, 1054,
   48, 181,
   54, 160,
   56, 161,
@@ -36888,22 +36912,22 @@ static const int32_t gSuccessorTable_galgas4Grammar_855 [27] = {3, 159,
   224, 183,
   225, 184, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_860 [9] = {4, 81,
-  7, 82,
-  30, 1056,
+static const int32_t gSuccessorTable_galgas4Grammar_860 [9] = {2, 81,
+  5, 82,
+  28, 1056,
   140, 84, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_861 [9] = {10, 1057,
+static const int32_t gSuccessorTable_galgas4Grammar_861 [9] = {8, 1057,
   65, 615,
   66, 88,
   96, 616, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_866 [9] = {11, 1059,
+static const int32_t gSuccessorTable_galgas4Grammar_866 [9] = {9, 1059,
   65, 388,
   66, 88,
   99, 389, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_867 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_867 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 1060,
@@ -36915,7 +36939,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_867 [19] = {3, 159,
 
 static const int32_t gSuccessorTable_galgas4Grammar_868 [3] = {104, 1062, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_869 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_869 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 1063,
@@ -36925,17 +36949,17 @@ static const int32_t gSuccessorTable_galgas4Grammar_869 [19] = {3, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_871 [5] = {13, 1066,
+static const int32_t gSuccessorTable_galgas4Grammar_871 [5] = {11, 1066,
   110, 1067, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_872 [9] = {4, 81,
-  7, 82,
-  30, 1068,
+static const int32_t gSuccessorTable_galgas4Grammar_872 [9] = {2, 81,
+  5, 82,
+  28, 1068,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_873 [3] = {116, 1070, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_874 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_874 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 1071,
@@ -36945,7 +36969,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_874 [19] = {3, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_877 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_877 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 1072,
@@ -36965,10 +36989,10 @@ static const int32_t gSuccessorTable_galgas4Grammar_889 [3] = {129, 1081, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_891 [3] = {46, 1085, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_896 [5] = {20, 1090,
+static const int32_t gSuccessorTable_galgas4Grammar_896 [5] = {18, 1090,
   220, 1091, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_899 [5] = {20, 899,
+static const int32_t gSuccessorTable_galgas4Grammar_899 [5] = {18, 899,
   125, 1094, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_901 [3] = {128, 1096, -1} ;
@@ -36977,16 +37001,16 @@ static const int32_t gSuccessorTable_galgas4Grammar_902 [3] = {132, 1097, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_903 [3] = {132, 1098, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_906 [5] = {20, 906,
+static const int32_t gSuccessorTable_galgas4Grammar_906 [5] = {18, 906,
   124, 1101, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_908 [3] = {291, 1103, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_909 [3] = {290, 1104, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_910 [9] = {4, 81,
-  7, 82,
-  30, 1105,
+static const int32_t gSuccessorTable_galgas4Grammar_910 [9] = {2, 81,
+  5, 82,
+  28, 1105,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_911 [5] = {65, 1106,
@@ -37024,9 +37048,9 @@ static const int32_t gSuccessorTable_galgas4Grammar_935 [5] = {65, 1129,
 
 static const int32_t gSuccessorTable_galgas4Grammar_938 [3] = {167, 1133, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_939 [9] = {4, 81,
-  7, 82,
-  30, 1134,
+static const int32_t gSuccessorTable_galgas4Grammar_939 [9] = {2, 81,
+  5, 82,
+  28, 1134,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_944 [5] = {66, 701,
@@ -37039,9 +37063,9 @@ static const int32_t gSuccessorTable_galgas4Grammar_946 [5] = {66, 703,
 
 static const int32_t gSuccessorTable_galgas4Grammar_947 [3] = {33, 1140, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_953 [9] = {4, 81,
-  7, 82,
-  30, 1145,
+static const int32_t gSuccessorTable_galgas4Grammar_953 [9] = {2, 81,
+  5, 82,
+  28, 1145,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_955 [5] = {66, 714,
@@ -37082,7 +37106,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_996 [11] = {62, 995,
   274, 497,
   304, 1175, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_999 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_999 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 1177,
@@ -37096,7 +37120,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_1000 [3] = {157, 1178, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1011 [3] = {34, 1183, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1016 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_1016 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 1185,
@@ -37122,7 +37146,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_1024 [3] = {194, 1196, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1028 [3] = {205, 1199, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1033 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_1033 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 1202,
@@ -37139,7 +37163,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_1040 [5] = {50, 1207,
 
 static const int32_t gSuccessorTable_galgas4Grammar_1043 [3] = {234, 1208, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1047 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_1047 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 1209,
@@ -37149,7 +37173,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_1047 [19] = {3, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1048 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_1048 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 1210,
@@ -37159,7 +37183,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_1048 [19] = {3, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1049 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_1049 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 1211,
@@ -37181,9 +37205,9 @@ static const int32_t gSuccessorTable_galgas4Grammar_1057 [3] = {98, 1221, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1059 [3] = {101, 1223, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1061 [9] = {4, 81,
-  7, 82,
-  30, 1224,
+static const int32_t gSuccessorTable_galgas4Grammar_1061 [9] = {2, 81,
+  5, 82,
+  28, 1224,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1064 [3] = {109, 1226, -1} ;
@@ -37194,20 +37218,20 @@ static const int32_t gSuccessorTable_galgas4Grammar_1068 [3] = {108, 1232, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1070 [3] = {0, 1234, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1073 [9] = {4, 81,
-  7, 82,
-  30, 1235,
+static const int32_t gSuccessorTable_galgas4Grammar_1073 [9] = {2, 81,
+  5, 82,
+  28, 1235,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1077 [3] = {138, 1236, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1082 [3] = {214, 1242, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1089 [7] = {22, 1244,
-  23, 413,
-  24, 414, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1089 [7] = {20, 1244,
+  21, 413,
+  22, 414, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1090 [5] = {20, 1090,
+static const int32_t gSuccessorTable_galgas4Grammar_1090 [5] = {18, 1090,
   220, 1245, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1091 [3] = {47, 1247, -1} ;
@@ -37220,9 +37244,9 @@ static const int32_t gSuccessorTable_galgas4Grammar_1108 [7] = {35, 230,
 
 static const int32_t gSuccessorTable_galgas4Grammar_1110 [3] = {174, 1257, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1116 [13] = {4, 1265,
-  5, 1266,
-  7, 82,
+static const int32_t gSuccessorTable_galgas4Grammar_1116 [13] = {2, 1265,
+  3, 1266,
+  5, 82,
   84, 1267,
   319, 1268,
   321, 1269, -1} ;
@@ -37244,27 +37268,27 @@ static const int32_t gSuccessorTable_galgas4Grammar_1130 [5] = {65, 1282,
 
 static const int32_t gSuccessorTable_galgas4Grammar_1132 [3] = {168, 1283, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1135 [9] = {4, 81,
-  7, 82,
-  30, 1285,
+static const int32_t gSuccessorTable_galgas4Grammar_1135 [9] = {2, 81,
+  5, 82,
+  28, 1285,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1136 [5] = {65, 1286,
   66, 88, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1143 [9] = {4, 81,
-  7, 82,
-  30, 1288,
+static const int32_t gSuccessorTable_galgas4Grammar_1143 [9] = {2, 81,
+  5, 82,
+  28, 1288,
   140, 84, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1144 [9] = {4, 81,
-  7, 82,
-  30, 1289,
+static const int32_t gSuccessorTable_galgas4Grammar_1144 [9] = {2, 81,
+  5, 82,
+  28, 1289,
   140, 84, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1146 [9] = {4, 81,
-  7, 82,
-  30, 1291,
+static const int32_t gSuccessorTable_galgas4Grammar_1146 [9] = {2, 81,
+  5, 82,
+  28, 1291,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1153 [3] = {33, 1297, -1} ;
@@ -37294,7 +37318,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_1186 [7] = {40, 556,
   44, 1320,
   210, 558, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1187 [27] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_1187 [27] = {1, 159,
   45, 1321,
   48, 549,
   54, 160,
@@ -37318,7 +37342,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_1194 [9] = {42, 1324,
   66, 88,
   202, 793, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1195 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_1195 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 1325,
@@ -37330,7 +37354,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_1195 [19] = {3, 159,
 
 static const int32_t gSuccessorTable_galgas4Grammar_1196 [3] = {195, 1327, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1197 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_1197 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 1328,
@@ -37350,9 +37374,9 @@ static const int32_t gSuccessorTable_galgas4Grammar_1202 [3] = {236, 1333, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1212 [3] = {87, 1335, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1214 [3] = {2, 1337, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1214 [3] = {29, 1337, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1216 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_1216 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 1338,
@@ -37362,7 +37386,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_1216 [19] = {3, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1222 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_1222 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 1339,
@@ -37378,7 +37402,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_1227 [3] = {113, 1343, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1230 [3] = {111, 1346, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1231 [3] = {12, 1347, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1231 [3] = {10, 1347, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1233 [3] = {116, 1349, -1} ;
 
@@ -37386,13 +37410,13 @@ static const int32_t gSuccessorTable_galgas4Grammar_1238 [3] = {129, 1350, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1239 [3] = {130, 1352, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1241 [3] = {21, 1358, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1241 [3] = {19, 1358, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1242 [3] = {215, 1360, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1246 [7] = {22, 1363,
-  23, 413,
-  24, 414, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1246 [7] = {20, 1363,
+  21, 413,
+  22, 414, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1247 [5] = {47, 1364,
   221, 1365, -1} ;
@@ -37401,7 +37425,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_1251 [3] = {154, 1368, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1259 [3] = {31, 1372, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1260 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_1260 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 1373,
@@ -37411,21 +37435,21 @@ static const int32_t gSuccessorTable_galgas4Grammar_1260 [19] = {3, 159,
   61, 166,
   66, 167, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1261 [5] = {1, 1375,
+static const int32_t gSuccessorTable_galgas4Grammar_1261 [5] = {30, 1375,
   145, 1376, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1262 [3] = {0, 1377, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1263 [13] = {4, 1265,
-  5, 1266,
-  7, 82,
+static const int32_t gSuccessorTable_galgas4Grammar_1263 [13] = {2, 1265,
+  3, 1266,
+  5, 82,
   84, 1378,
   319, 1268,
   321, 1269, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1264 [13] = {4, 1265,
-  5, 1266,
-  7, 82,
+static const int32_t gSuccessorTable_galgas4Grammar_1264 [13] = {2, 1265,
+  3, 1266,
+  5, 82,
   84, 1379,
   319, 1268,
   321, 1269, -1} ;
@@ -37445,9 +37469,9 @@ static const int32_t gSuccessorTable_galgas4Grammar_1276 [5] = {65, 1388,
 
 static const int32_t gSuccessorTable_galgas4Grammar_1279 [3] = {312, 1392, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1281 [9] = {4, 81,
-  7, 82,
-  30, 1393,
+static const int32_t gSuccessorTable_galgas4Grammar_1281 [9] = {2, 81,
+  5, 82,
+  28, 1393,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1283 [3] = {169, 1394, -1} ;
@@ -37458,9 +37482,9 @@ static const int32_t gSuccessorTable_galgas4Grammar_1287 [5] = {65, 1397,
 static const int32_t gSuccessorTable_galgas4Grammar_1292 [5] = {65, 1401,
   66, 88, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1293 [9] = {4, 81,
-  7, 82,
-  30, 1402,
+static const int32_t gSuccessorTable_galgas4Grammar_1293 [9] = {2, 81,
+  5, 82,
+  28, 1402,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1294 [5] = {65, 1403,
@@ -37474,9 +37498,9 @@ static const int32_t gSuccessorTable_galgas4Grammar_1296 [3] = {31, 1405, -1} ;
 static const int32_t gSuccessorTable_galgas4Grammar_1298 [5] = {65, 1407,
   66, 88, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1299 [9] = {4, 81,
-  7, 82,
-  30, 1408,
+static const int32_t gSuccessorTable_galgas4Grammar_1299 [9] = {2, 81,
+  5, 82,
+  28, 1408,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1300 [3] = {281, 1410, -1} ;
@@ -37514,9 +37538,9 @@ static const int32_t gSuccessorTable_galgas4Grammar_1335 [3] = {86, 1440, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1338 [3] = {94, 1443, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1341 [9] = {4, 81,
-  7, 82,
-  30, 1445,
+static const int32_t gSuccessorTable_galgas4Grammar_1341 [9] = {2, 81,
+  5, 82,
+  28, 1445,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1342 [5] = {65, 1446,
@@ -37530,13 +37554,13 @@ static const int32_t gSuccessorTable_galgas4Grammar_1354 [3] = {126, 1453, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1358 [3] = {214, 1454, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1362 [5] = {20, 1458,
+static const int32_t gSuccessorTable_galgas4Grammar_1362 [5] = {18, 1458,
   218, 1459, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1364 [5] = {47, 1364,
   221, 1461, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1367 [3] = {26, 1464, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1367 [3] = {24, 1464, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1369 [3] = {173, 1466, -1} ;
 
@@ -37551,9 +37575,9 @@ static const int32_t gSuccessorTable_galgas4Grammar_1375 [5] = {37, 1476,
 
 static const int32_t gSuccessorTable_galgas4Grammar_1377 [3] = {179, 1479, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1383 [9] = {4, 1265,
-  5, 1266,
-  7, 82,
+static const int32_t gSuccessorTable_galgas4Grammar_1383 [9] = {2, 1265,
+  3, 1266,
+  5, 82,
   321, 1482, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1385 [3] = {318, 1483, -1} ;
@@ -37568,9 +37592,9 @@ static const int32_t gSuccessorTable_galgas4Grammar_1394 [7] = {65, 937,
   66, 88,
   170, 1489, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1396 [9] = {4, 81,
-  7, 82,
-  30, 1490,
+static const int32_t gSuccessorTable_galgas4Grammar_1396 [9] = {2, 81,
+  5, 82,
+  28, 1490,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1406 [5] = {65, 1494,
@@ -37600,7 +37624,7 @@ static const int32_t gSuccessorTable_galgas4Grammar_1421 [5] = {65, 1509,
 
 static const int32_t gSuccessorTable_galgas4Grammar_1422 [3] = {191, 1511, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1429 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_1429 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 1517,
@@ -37620,27 +37644,27 @@ static const int32_t gSuccessorTable_galgas4Grammar_1441 [7] = {65, 1528,
   66, 88,
   144, 1529, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1442 [3] = {2, 1530, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1442 [3] = {29, 1530, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1445 [3] = {106, 1533, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1447 [3] = {111, 1534, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1449 [9] = {4, 81,
-  7, 82,
-  30, 1535,
+static const int32_t gSuccessorTable_galgas4Grammar_1449 [9] = {2, 81,
+  5, 82,
+  28, 1535,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1452 [3] = {127, 1538, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1455 [3] = {216, 1540, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1458 [5] = {20, 1458,
+static const int32_t gSuccessorTable_galgas4Grammar_1458 [5] = {18, 1458,
   218, 1542, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1459 [3] = {217, 1544, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1460 [5] = {20, 1545,
+static const int32_t gSuccessorTable_galgas4Grammar_1460 [5] = {18, 1545,
   222, 1546, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1463 [3] = {135, 1548, -1} ;
@@ -37655,18 +37679,18 @@ static const int32_t gSuccessorTable_galgas4Grammar_1474 [3] = {146, 1566, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1476 [3] = {180, 1569, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1478 [3] = {2, 1570, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1478 [3] = {29, 1570, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1480 [13] = {4, 1265,
-  5, 1266,
-  7, 82,
+static const int32_t gSuccessorTable_galgas4Grammar_1480 [13] = {2, 1265,
+  3, 1266,
+  5, 82,
   84, 1571,
   319, 1268,
   321, 1269, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1481 [13] = {4, 1265,
-  5, 1266,
-  7, 82,
+static const int32_t gSuccessorTable_galgas4Grammar_1481 [13] = {2, 1265,
+  3, 1266,
+  5, 82,
   84, 1572,
   319, 1268,
   321, 1269, -1} ;
@@ -37681,17 +37705,17 @@ static const int32_t gSuccessorTable_galgas4Grammar_1487 [3] = {312, 1575, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1489 [3] = {167, 1576, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1491 [9] = {4, 81,
-  7, 82,
-  30, 1578,
+static const int32_t gSuccessorTable_galgas4Grammar_1491 [9] = {2, 81,
+  5, 82,
+  28, 1578,
   140, 84, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1493 [9] = {4, 81,
-  7, 82,
-  30, 1579,
+static const int32_t gSuccessorTable_galgas4Grammar_1493 [9] = {2, 81,
+  5, 82,
+  28, 1579,
   140, 84, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1497 [19] = {3, 159,
+static const int32_t gSuccessorTable_galgas4Grammar_1497 [19] = {1, 159,
   54, 160,
   56, 161,
   57, 1580,
@@ -37725,31 +37749,31 @@ static const int32_t gSuccessorTable_galgas4Grammar_1523 [3] = {208, 1596, -1} ;
 static const int32_t gSuccessorTable_galgas4Grammar_1527 [5] = {65, 1598,
   66, 88, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1532 [9] = {4, 81,
-  7, 82,
-  30, 1601,
+static const int32_t gSuccessorTable_galgas4Grammar_1532 [9] = {2, 81,
+  5, 82,
+  28, 1601,
   140, 84, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1533 [3] = {107, 1603, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1535 [3] = {108, 1604, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1537 [3] = {21, 1605, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1537 [3] = {19, 1605, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1541 [3] = {212, 1609, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1543 [7] = {22, 1610,
-  23, 413,
-  24, 414, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1543 [7] = {20, 1610,
+  21, 413,
+  22, 414, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1545 [5] = {20, 1545,
+static const int32_t gSuccessorTable_galgas4Grammar_1545 [5] = {18, 1545,
   222, 1612, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1547 [3] = {135, 1613, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1548 [3] = {136, 1615, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1549 [3] = {26, 1616, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1549 [3] = {24, 1616, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1551 [5] = {65, 1618,
   66, 88, -1} ;
@@ -37760,116 +37784,120 @@ static const int32_t gSuccessorTable_galgas4Grammar_1553 [3] = {173, 1620, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1556 [3] = {173, 1623, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1559 [7] = {65, 1624,
-  66, 88,
-  151, 1625, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1565 [3] = {147, 1628, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1560 [7] = {65, 1626,
-  66, 88,
-  149, 1627, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1568 [3] = {29, 1631, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1563 [7] = {65, 1628,
-  66, 88,
-  150, 1629, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1571 [3] = {184, 1633, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1564 [7] = {65, 1630,
-  66, 88,
-  148, 1631, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1572 [3] = {185, 1635, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1565 [3] = {147, 1632, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1581 [3] = {286, 1638, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1568 [3] = {2, 1635, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1590 [3] = {191, 1642, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1571 [3] = {184, 1637, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1591 [3] = {189, 1643, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1572 [3] = {185, 1639, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1594 [3] = {197, 1646, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1581 [3] = {286, 1642, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1596 [3] = {207, 1647, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1590 [3] = {191, 1646, -1} ;
-
-static const int32_t gSuccessorTable_galgas4Grammar_1591 [3] = {189, 1647, -1} ;
-
-static const int32_t gSuccessorTable_galgas4Grammar_1594 [3] = {197, 1650, -1} ;
-
-static const int32_t gSuccessorTable_galgas4Grammar_1596 [3] = {207, 1651, -1} ;
-
-static const int32_t gSuccessorTable_galgas4Grammar_1602 [9] = {4, 81,
-  7, 82,
-  30, 1653,
+static const int32_t gSuccessorTable_galgas4Grammar_1602 [9] = {2, 81,
+  5, 82,
+  28, 1649,
   140, 84, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1605 [3] = {127, 1655, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1605 [3] = {127, 1651, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1607 [3] = {216, 1656, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1607 [3] = {216, 1652, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1609 [3] = {213, 1660, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1609 [3] = {213, 1656, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1611 [5] = {20, 1662,
-  219, 1663, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1611 [5] = {18, 1658,
+  219, 1659, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1616 [3] = {134, 1665, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1616 [3] = {134, 1661, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1618 [3] = {153, 1666, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1618 [3] = {153, 1662, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1622 [3] = {176, 1668, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1622 [3] = {176, 1664, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1632 [3] = {146, 1673, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1624 [3] = {151, 1666, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1634 [3] = {183, 1675, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1625 [3] = {149, 1668, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1635 [3] = {2, 1676, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1626 [3] = {150, 1670, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1636 [13] = {4, 1265,
-  5, 1266,
-  7, 82,
+static const int32_t gSuccessorTable_galgas4Grammar_1627 [3] = {148, 1672, -1} ;
+
+static const int32_t gSuccessorTable_galgas4Grammar_1628 [3] = {146, 1673, -1} ;
+
+static const int32_t gSuccessorTable_galgas4Grammar_1630 [3] = {183, 1675, -1} ;
+
+static const int32_t gSuccessorTable_galgas4Grammar_1631 [3] = {29, 1676, -1} ;
+
+static const int32_t gSuccessorTable_galgas4Grammar_1632 [13] = {2, 1265,
+  3, 1266,
+  5, 82,
   84, 1677,
   319, 1268,
   321, 1269, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1638 [13] = {4, 1265,
-  5, 1266,
-  7, 82,
+static const int32_t gSuccessorTable_galgas4Grammar_1634 [13] = {2, 1265,
+  3, 1266,
+  5, 82,
   84, 1679,
   319, 1268,
   321, 1269, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1643 [5] = {65, 1681,
+static const int32_t gSuccessorTable_galgas4Grammar_1639 [5] = {65, 1681,
   66, 88, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1649 [7] = {40, 556,
+static const int32_t gSuccessorTable_galgas4Grammar_1645 [7] = {40, 556,
   44, 1682,
   210, 558, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1650 [3] = {198, 1684, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1646 [3] = {198, 1684, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1661 [5] = {20, 1458,
+static const int32_t gSuccessorTable_galgas4Grammar_1657 [5] = {18, 1458,
   218, 1687, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1662 [5] = {20, 1662,
+static const int32_t gSuccessorTable_galgas4Grammar_1658 [5] = {18, 1658,
   219, 1688, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1668 [3] = {175, 1691, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1664 [3] = {175, 1691, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1675 [3] = {182, 1693, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1665 [5] = {65, 1692,
+  66, 88, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1677 [3] = {184, 1694, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1667 [5] = {65, 1693,
+  66, 88, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1679 [3] = {185, 1695, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1669 [5] = {65, 1694,
+  66, 88, -1} ;
+
+static const int32_t gSuccessorTable_galgas4Grammar_1671 [5] = {65, 1695,
+  66, 88, -1} ;
+
+static const int32_t gSuccessorTable_galgas4Grammar_1675 [3] = {182, 1697, -1} ;
+
+static const int32_t gSuccessorTable_galgas4Grammar_1677 [3] = {184, 1698, -1} ;
+
+static const int32_t gSuccessorTable_galgas4Grammar_1679 [3] = {185, 1699, -1} ;
 
 static const int32_t gSuccessorTable_galgas4Grammar_1683 [7] = {40, 556,
-  44, 1696,
+  44, 1700,
   210, 558, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1687 [3] = {217, 1699, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1687 [3] = {217, 1703, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1700 [3] = {183, 1703, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1704 [3] = {183, 1707, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1702 [3] = {212, 1704, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1706 [3] = {212, 1708, -1} ;
 
-static const int32_t gSuccessorTable_galgas4Grammar_1703 [3] = {182, 1705, -1} ;
+static const int32_t gSuccessorTable_galgas4Grammar_1707 [3] = {182, 1709, -1} ;
 
-static const int32_t * gSuccessorTable_galgas4Grammar [1706] = {
+static const int32_t * gSuccessorTable_galgas4Grammar [1710] = {
 gSuccessorTable_galgas4Grammar_0, nullptr, nullptr, nullptr, 
   nullptr, gSuccessorTable_galgas4Grammar_5, nullptr, nullptr, 
   gSuccessorTable_galgas4Grammar_8, nullptr, gSuccessorTable_galgas4Grammar_10, nullptr, 
@@ -38259,9 +38287,9 @@ gSuccessorTable_galgas4Grammar_0, nullptr, nullptr, nullptr,
   nullptr, gSuccessorTable_galgas4Grammar_1545, nullptr, gSuccessorTable_galgas4Grammar_1547, 
   gSuccessorTable_galgas4Grammar_1548, gSuccessorTable_galgas4Grammar_1549, nullptr, gSuccessorTable_galgas4Grammar_1551, 
   gSuccessorTable_galgas4Grammar_1552, gSuccessorTable_galgas4Grammar_1553, nullptr, nullptr, 
-  gSuccessorTable_galgas4Grammar_1556, nullptr, nullptr, gSuccessorTable_galgas4Grammar_1559, 
-  gSuccessorTable_galgas4Grammar_1560, nullptr, nullptr, gSuccessorTable_galgas4Grammar_1563, 
-  gSuccessorTable_galgas4Grammar_1564, gSuccessorTable_galgas4Grammar_1565, nullptr, nullptr, 
+  gSuccessorTable_galgas4Grammar_1556, nullptr, nullptr, nullptr, 
+  nullptr, nullptr, nullptr, nullptr, 
+  nullptr, gSuccessorTable_galgas4Grammar_1565, nullptr, nullptr, 
   gSuccessorTable_galgas4Grammar_1568, nullptr, nullptr, gSuccessorTable_galgas4Grammar_1571, 
   gSuccessorTable_galgas4Grammar_1572, nullptr, nullptr, nullptr, 
   nullptr, nullptr, nullptr, nullptr, 
@@ -38276,18 +38304,18 @@ gSuccessorTable_galgas4Grammar_0, nullptr, nullptr, nullptr,
   nullptr, nullptr, nullptr, nullptr, 
   gSuccessorTable_galgas4Grammar_1616, nullptr, gSuccessorTable_galgas4Grammar_1618, nullptr, 
   nullptr, nullptr, gSuccessorTable_galgas4Grammar_1622, nullptr, 
+  gSuccessorTable_galgas4Grammar_1624, gSuccessorTable_galgas4Grammar_1625, gSuccessorTable_galgas4Grammar_1626, gSuccessorTable_galgas4Grammar_1627, 
+  gSuccessorTable_galgas4Grammar_1628, nullptr, gSuccessorTable_galgas4Grammar_1630, gSuccessorTable_galgas4Grammar_1631, 
+  gSuccessorTable_galgas4Grammar_1632, nullptr, gSuccessorTable_galgas4Grammar_1634, nullptr, 
+  nullptr, nullptr, nullptr, gSuccessorTable_galgas4Grammar_1639, 
+  nullptr, nullptr, nullptr, nullptr, 
+  nullptr, gSuccessorTable_galgas4Grammar_1645, gSuccessorTable_galgas4Grammar_1646, nullptr, 
   nullptr, nullptr, nullptr, nullptr, 
   nullptr, nullptr, nullptr, nullptr, 
-  gSuccessorTable_galgas4Grammar_1632, nullptr, gSuccessorTable_galgas4Grammar_1634, gSuccessorTable_galgas4Grammar_1635, 
-  gSuccessorTable_galgas4Grammar_1636, nullptr, gSuccessorTable_galgas4Grammar_1638, nullptr, 
-  nullptr, nullptr, nullptr, gSuccessorTable_galgas4Grammar_1643, 
+  nullptr, gSuccessorTable_galgas4Grammar_1657, gSuccessorTable_galgas4Grammar_1658, nullptr, 
   nullptr, nullptr, nullptr, nullptr, 
-  nullptr, gSuccessorTable_galgas4Grammar_1649, gSuccessorTable_galgas4Grammar_1650, nullptr, 
-  nullptr, nullptr, nullptr, nullptr, 
-  nullptr, nullptr, nullptr, nullptr, 
-  nullptr, gSuccessorTable_galgas4Grammar_1661, gSuccessorTable_galgas4Grammar_1662, nullptr, 
-  nullptr, nullptr, nullptr, nullptr, 
-  gSuccessorTable_galgas4Grammar_1668, nullptr, nullptr, nullptr, 
+  gSuccessorTable_galgas4Grammar_1664, gSuccessorTable_galgas4Grammar_1665, nullptr, gSuccessorTable_galgas4Grammar_1667, 
+  nullptr, gSuccessorTable_galgas4Grammar_1669, nullptr, gSuccessorTable_galgas4Grammar_1671, 
   nullptr, nullptr, nullptr, gSuccessorTable_galgas4Grammar_1675, 
   nullptr, gSuccessorTable_galgas4Grammar_1677, nullptr, gSuccessorTable_galgas4Grammar_1679, 
   nullptr, nullptr, nullptr, gSuccessorTable_galgas4Grammar_1683, 
@@ -38295,7 +38323,8 @@ gSuccessorTable_galgas4Grammar_0, nullptr, nullptr, nullptr,
   nullptr, nullptr, nullptr, nullptr, 
   nullptr, nullptr, nullptr, nullptr, 
   nullptr, nullptr, nullptr, nullptr, 
-  gSuccessorTable_galgas4Grammar_1700, nullptr, gSuccessorTable_galgas4Grammar_1702, gSuccessorTable_galgas4Grammar_1703, 
+  nullptr, nullptr, nullptr, nullptr, 
+  gSuccessorTable_galgas4Grammar_1704, nullptr, gSuccessorTable_galgas4Grammar_1706, gSuccessorTable_galgas4Grammar_1707, 
   nullptr, nullptr} ;
 
 //--------------------------------------------------------------------------------------------------
@@ -38305,69 +38334,69 @@ gSuccessorTable_galgas4Grammar_0, nullptr, nullptr, nullptr,
 //--------------------------------------------------------------------------------------------------
 
 static const int32_t gProductionsTable_galgas4Grammar [796 * 2] = {
-  3, 3,
-  4, 4,
-  5, 2,
-  6, 1,
-  4, 6,
-  4, 3,
-  4, 3,
-  4, 3,
-  4, 3,
-  4, 3,
+  1, 3,
+  2, 4,
+  3, 2,
   4, 1,
-  4, 3,
-  7, 3,
-  4, 5,
-  4, 5,
-  8, 3,
-  8, 5,
+  2, 6,
+  2, 3,
+  2, 3,
+  2, 3,
+  2, 3,
+  2, 3,
+  2, 1,
+  2, 3,
+  5, 3,
+  2, 5,
+  2, 5,
+  6, 3,
+  6, 5,
+  7, 4,
+  2, 3,
+  2, 7,
+  8, 2,
+  9, 6,
   9, 4,
-  4, 3,
-  4, 7,
-  10, 2,
-  11, 6,
-  11, 4,
-  4, 12,
-  4, 8,
-  12, 3,
-  13, 1,
-  4, 4,
-  4, 4,
-  4, 5,
-  4, 3,
-  4, 4,
-  4, 5,
-  4, 4,
-  4, 6,
-  4, 4,
-  4, 4,
-  4, 6,
-  14, 5,
-  15, 4,
-  16, 4,
-  17, 3,
-  18, 5,
-  19, 5,
-  20, 2,
-  21, 1,
-  21, 1,
-  21, 1,
+  2, 12,
+  2, 8,
+  10, 3,
+  11, 1,
+  2, 4,
+  2, 4,
+  2, 5,
+  2, 3,
+  2, 4,
+  2, 5,
+  2, 4,
+  2, 6,
+  2, 4,
+  2, 4,
+  2, 6,
+  12, 5,
+  13, 4,
+  14, 4,
+  15, 3,
+  16, 5,
+  17, 5,
+  18, 2,
+  19, 1,
+  19, 1,
+  19, 1,
+  19, 2,
+  20, 1,
   21, 2,
   22, 1,
-  23, 2,
-  24, 1,
-  24, 8,
-  24, 2,
-  24, 1,
-  25, 10,
-  26, 3,
-  27, 3,
-  28, 6,
-  29, 1,
-  30, 2,
-  2, 4,
-  1, 1,
+  22, 8,
+  22, 2,
+  22, 1,
+  23, 10,
+  24, 3,
+  25, 3,
+  26, 6,
+  27, 1,
+  28, 2,
+  29, 4,
+  30, 1,
   31, 3,
   0, 3,
   32, 2,
@@ -38376,15 +38405,15 @@ static const int32_t gProductionsTable_galgas4Grammar [796 * 2] = {
   33, 3,
   34, 0,
   34, 5,
-  14, 5,
+  12, 5,
   35, 6,
   36, 4,
-  5, 3,
-  5, 4,
+  3, 3,
+  3, 4,
   37, 1,
-  5, 6,
-  5, 6,
-  14, 11,
+  3, 6,
+  3, 6,
+  12, 11,
   38, 3,
   39, 4,
   39, 3,
@@ -38402,50 +38431,50 @@ static const int32_t gProductionsTable_galgas4Grammar [796 * 2] = {
   40, 4,
   43, 3,
   40, 2,
-  3, 4,
+  1, 4,
   44, 1,
   40, 1,
   40, 1,
   40, 3,
   45, 4,
   46, 7,
-  20, 5,
-  20, 2,
-  20, 9,
+  18, 5,
+  18, 2,
+  18, 9,
   46, 1,
-  20, 4,
-  20, 5,
+  18, 4,
+  18, 5,
   47, 4,
-  20, 2,
-  20, 2,
-  20, 2,
-  14, 4,
+  18, 2,
+  18, 2,
+  18, 2,
+  12, 4,
   48, 2,
   49, 2,
   50, 1,
-  3, 3,
+  1, 3,
   51, 3,
-  3, 1,
+  1, 1,
   52, 1,
   53, 3,
-  3, 1,
-  3, 1,
-  3, 1,
-  3, 2,
+  1, 1,
+  1, 1,
+  1, 1,
+  1, 2,
   54, 2,
   54, 2,
   54, 2,
-  3, 5,
-  3, 2,
+  1, 5,
+  1, 2,
   55, 2,
-  3, 3,
-  3, 2,
+  1, 3,
+  1, 2,
   51, 3,
-  3, 2,
+  1, 2,
   56, 2,
-  3, 1,
-  3, 1,
-  3, 1,
+  1, 1,
+  1, 1,
+  1, 1,
   54, 2,
   57, 2,
   58, 2,
@@ -38453,68 +38482,68 @@ static const int32_t gProductionsTable_galgas4Grammar [796 * 2] = {
   54, 2,
   54, 2,
   60, 2,
-  3, 1,
-  3, 4,
+  1, 1,
+  1, 4,
   61, 2,
-  3, 7,
-  3, 1,
-  14, 7,
-  14, 12,
+  1, 7,
+  1, 1,
+  12, 7,
+  12, 12,
   62, 9,
-  14, 6,
-  14, 6,
+  12, 6,
+  12, 6,
   62, 4,
-  14, 8,
+  12, 8,
   62, 6,
-  14, 10,
+  12, 10,
   62, 7,
-  14, 5,
-  14, 9,
-  14, 10,
+  12, 5,
+  12, 9,
+  12, 10,
   62, 5,
-  14, 11,
+  12, 11,
   62, 9,
-  14, 10,
+  12, 10,
   62, 7,
   62, 6,
-  14, 10,
+  12, 10,
   62, 7,
-  14, 7,
-  14, 8,
-  14, 6,
-  14, 9,
+  12, 7,
+  12, 8,
+  12, 6,
+  12, 9,
   62, 6,
   63, 1,
-  14, 6,
+  12, 6,
   64, 7,
-  14, 6,
-  14, 6,
-  14, 7,
+  12, 6,
+  12, 6,
+  12, 7,
   65, 3,
   66, 1,
   66, 4,
-  14, 7,
+  12, 7,
   67, 4,
   68, 4,
   69, 4,
   70, 4,
   71, 1,
   72, 5,
-  14, 2,
-  14, 3,
+  12, 2,
+  12, 3,
   73, 6,
-  14, 8,
+  12, 8,
   74, 2,
-  14, 8,
-  14, 7,
+  12, 8,
+  12, 7,
   75, 3,
   76, 3,
   77, 4,
   78, 7,
   79, 4,
   80, 3,
-  14, 8,
-  14, 6,
+  12, 8,
+  12, 6,
   81, 4,
   82, 4,
   83, 4,
@@ -38677,13 +38706,13 @@ static const int32_t gProductionsTable_galgas4Grammar [796 * 2] = {
   147, 2,
   147, 2,
   148, 0,
-  148, 1,
+  148, 2,
   149, 0,
-  149, 1,
+  149, 2,
   150, 0,
-  150, 1,
+  150, 2,
   151, 0,
-  151, 1,
+  151, 2,
   152, 0,
   152, 5,
   153, 0,
@@ -39122,54 +39151,6 @@ void cGrammar_galgas_34_Grammar::nt_actual_5F_parameter_5F_list_5F_with_5F_paren
                                 Lexique_galgasScanner_34_ * inLexique) {
   if (inLexique->nextProductionIndex () == 64) {
   rule_galgas_34_Syntax_actual_5F_parameter_5F_list_5F_with_5F_parenthesis_i64_(parameter_1, parameter_2, inLexique) ;
-  }else{
-    inLexique->internalBottomUpParserError (HERE) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//
-//                   'actual_input_parameter_list' non terminal implementation                      
-//
-//--------------------------------------------------------------------------------------------------
-
-void cGrammar_galgas_34_Grammar::nt_actual_5F_input_5F_parameter_5F_list_indexing (Lexique_galgasScanner_34_ * inLexique) {
-  if (inLexique->nextProductionIndex () == 62) {
-  rule_galgas_34_Syntax_actual_5F_input_5F_parameter_5F_list_i62_indexing(inLexique) ;
-  }else{
-    inLexique->internalBottomUpParserError (HERE) ;
-  }
-}
-
-void cGrammar_galgas_34_Grammar::nt_actual_5F_input_5F_parameter_5F_list_ (GGS_GalgasDeclarationAST &  parameter_1,
-                                GGS__5B_ActualInputParameterAST_5D_ &  parameter_2,
-                                Lexique_galgasScanner_34_ * inLexique) {
-  if (inLexique->nextProductionIndex () == 62) {
-  rule_galgas_34_Syntax_actual_5F_input_5F_parameter_5F_list_i62_(parameter_1, parameter_2, inLexique) ;
-  }else{
-    inLexique->internalBottomUpParserError (HERE) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//
-//                'syntax_directed_translation_result' non terminal implementation                  
-//
-//--------------------------------------------------------------------------------------------------
-
-void cGrammar_galgas_34_Grammar::nt_syntax_5F_directed_5F_translation_5F_result_indexing (Lexique_galgasScanner_34_ * inLexique) {
-  if (inLexique->nextProductionIndex () == 61) {
-  rule_galgas_34_Syntax_syntax_5F_directed_5F_translation_5F_result_i61_indexing(inLexique) ;
-  }else{
-    inLexique->internalBottomUpParserError (HERE) ;
-  }
-}
-
-void cGrammar_galgas_34_Grammar::nt_syntax_5F_directed_5F_translation_5F_result_ (GGS_GalgasDeclarationAST &  parameter_1,
-                                GGS_AbstractGrammarInstructionSyntaxDirectedTranslationResult &  parameter_2,
-                                Lexique_galgasScanner_34_ * inLexique) {
-  if (inLexique->nextProductionIndex () == 61) {
-  rule_galgas_34_Syntax_syntax_5F_directed_5F_translation_5F_result_i61_(parameter_1, parameter_2, inLexique) ;
   }else{
     inLexique->internalBottomUpParserError (HERE) ;
   }
@@ -40568,6 +40549,54 @@ void cGrammar_galgas_34_Grammar::nt_semantic_5F_instruction_5F_list_ (GGS_Galgas
                                 Lexique_galgasScanner_34_ * inLexique) {
   if (inLexique->nextProductionIndex () == 60) {
   rule_galgas_34_Syntax_semantic_5F_instruction_5F_list_i60_(parameter_1, parameter_2, inLexique) ;
+  }else{
+    inLexique->internalBottomUpParserError (HERE) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                'syntax_directed_translation_result' non terminal implementation                  
+//
+//--------------------------------------------------------------------------------------------------
+
+void cGrammar_galgas_34_Grammar::nt_syntax_5F_directed_5F_translation_5F_result_indexing (Lexique_galgasScanner_34_ * inLexique) {
+  if (inLexique->nextProductionIndex () == 61) {
+  rule_galgas_34_Syntax_syntax_5F_directed_5F_translation_5F_result_i61_indexing(inLexique) ;
+  }else{
+    inLexique->internalBottomUpParserError (HERE) ;
+  }
+}
+
+void cGrammar_galgas_34_Grammar::nt_syntax_5F_directed_5F_translation_5F_result_ (GGS_GalgasDeclarationAST &  parameter_1,
+                                GGS_AbstractGrammarInstructionSyntaxDirectedTranslationResult &  parameter_2,
+                                Lexique_galgasScanner_34_ * inLexique) {
+  if (inLexique->nextProductionIndex () == 61) {
+  rule_galgas_34_Syntax_syntax_5F_directed_5F_translation_5F_result_i61_(parameter_1, parameter_2, inLexique) ;
+  }else{
+    inLexique->internalBottomUpParserError (HERE) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                   'actual_input_parameter_list' non terminal implementation                      
+//
+//--------------------------------------------------------------------------------------------------
+
+void cGrammar_galgas_34_Grammar::nt_actual_5F_input_5F_parameter_5F_list_indexing (Lexique_galgasScanner_34_ * inLexique) {
+  if (inLexique->nextProductionIndex () == 62) {
+  rule_galgas_34_Syntax_actual_5F_input_5F_parameter_5F_list_i62_indexing(inLexique) ;
+  }else{
+    inLexique->internalBottomUpParserError (HERE) ;
+  }
+}
+
+void cGrammar_galgas_34_Grammar::nt_actual_5F_input_5F_parameter_5F_list_ (GGS_GalgasDeclarationAST &  parameter_1,
+                                GGS__5B_ActualInputParameterAST_5D_ &  parameter_2,
+                                Lexique_galgasScanner_34_ * inLexique) {
+  if (inLexique->nextProductionIndex () == 62) {
+  rule_galgas_34_Syntax_actual_5F_input_5F_parameter_5F_list_i62_(parameter_1, parameter_2, inLexique) ;
   }else{
     inLexique->internalBottomUpParserError (HERE) ;
   }

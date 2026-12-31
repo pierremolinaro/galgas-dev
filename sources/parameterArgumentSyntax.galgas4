@@ -84,7 +84,7 @@ syntax extension galgas4Syntax {
           selector = "".here
           formalParameterPassingMode = .argumentConstantIn
         end
-        $identifier$ (?let LocatedString formalParameterName)
+        $identifier$ (?let formalParameterName : LocatedString)
         $:$
         <type_definition> (!?ioDeclarations, ?let formalParameterTypeName)
         let isUnused = formalParameterName.string.hasPrefix ("_")
@@ -319,7 +319,7 @@ syntax extension galgas4Syntax {
           isConstant = true
         end
         select
-          $identifier$ (?let LocatedString formalParameterName)
+          $identifier$ (?let formalParameterName : LocatedString)
           $:$
           <type_definition> (!?ioDeclarations, ?let formalParameterTypeName)
           let isUnused = formalParameterName.string.hasPrefix ("_")
@@ -332,7 +332,7 @@ syntax extension galgas4Syntax {
           )
         or
           <type_definition> (!?ioDeclarations, ?let formalParameterTypeName)
-          $identifier$ (?let LocatedString formalParameterName)
+          $identifier$ (?let formalParameterName : LocatedString)
           let isUnused = formalParameterName.string.hasPrefix ("_")
           outFormalInputParameterList ++= @(
             selector,

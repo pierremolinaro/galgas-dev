@@ -28,7 +28,7 @@ syntax extension galgas4Syntax {
   rule <declaration> (?!ioDeclarations : GalgasDeclarationAST) {
     $lexique$
   //--- Lexique Component Name
-    $identifier$ (?let LocatedString lexiqueComponentName)
+    $identifier$ (?let lexiqueComponentName : LocatedString)
     ${$
   //--- Parse lexique body
     var lexicalAttributeList : [LexicalAttributeAST] = @()
@@ -74,9 +74,9 @@ syntax extension galgas4Syntax {
 
   rule <lexical_indexing_declaration> (?!ioIndexingListAST : [IndexingAST]) {
     $indexing$
-    $identifier$ (?let LocatedString indexName) indexing (indexingNameDefinition)
+    $identifier$ (?let indexName : LocatedString) indexing (indexingNameDefinition)
     $:$
-    $literal-string$ (?let LocatedString indexComment)
+    $literal-string$ (?let indexComment : LocatedString)
     ioIndexingListAST ++= @(indexName, indexComment)
   }
 
@@ -84,9 +84,9 @@ syntax extension galgas4Syntax {
 
   rule <lexical_message_declaration> (?!ioLexicalMessageDeclarationList : [LexicalMessageDeclarationAST]) {
     $#errorMessage$
-    $identifier$ (?let LocatedString messageName)
+    $identifier$ (?let messageName : LocatedString)
     $:$
-    $literal-string$ (?let LocatedString messageValue)
+    $literal-string$ (?let messageValue : LocatedString)
     ioLexicalMessageDeclarationList ++= @(messageName, messageValue)
   }
 
@@ -95,7 +95,7 @@ syntax extension galgas4Syntax {
   rule <lexical_implicit_rule> (?!ioLexicalImplicitRuleList : [AbstractLexicalRuleAST]) {
     $rule$
     $list$
-    $identifier$ (?let LocatedString listName)
+    $identifier$ (?let listName : LocatedString)
     ioLexicalImplicitRuleList ++= LexicalImplicitRuleAST (listName)
   }
 
@@ -103,7 +103,7 @@ syntax extension galgas4Syntax {
 
   rule <lexical_routine> (?!ioLexicalRoutineListAST : [LexicalRoutineAST]) {
     $proc$
-    $identifier$ (?let LocatedString routineName)
+    $identifier$ (?let routineName : LocatedString)
     ${$
     var instructionList : [LexicalInstructionAST] = @()
     repeat
@@ -245,7 +245,7 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <lexical_factor> (!outExpression : LexicalExpressionAST) {
-    $identifier$ (?let LocatedString characterSet)
+    $identifier$ (?let characterSet : LocatedString)
     outExpression = LexicalCharacterSetMatchAST (characterSet)
   }
 
@@ -274,7 +274,7 @@ syntax extension galgas4Syntax {
       theStyle = "".here
     end
     $#errorMessage$
-    $literal-string$ (?let LocatedString errorMessage)
+    $literal-string$ (?let errorMessage : LocatedString)
     ${$
     var entryList = [LexicalListEntryAST] ()
     repeat
@@ -289,7 +289,7 @@ syntax extension galgas4Syntax {
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   rule <lexical_list_entry> (?!ioLexicalListEntryList : [LexicalListEntryAST]) {
-    $literal-string$ (?let LocatedString entrySpelling)
+    $literal-string$ (?let entrySpelling : LocatedString)
     var nonAtomicSelection = false
     repeat
     while
@@ -314,8 +314,8 @@ syntax extension galgas4Syntax {
 
   rule <lexical_property_declaration> (?!ioLexicalAttributeList : [LexicalAttributeAST]) {
     $var$
-    $@type$ (?let LocatedString typeName)
-    $identifier$ (?let LocatedString name)
+    $@type$ (?let typeName : LocatedString)
+    $identifier$ (?let name : LocatedString)
     ioLexicalAttributeList ++= @(typeName, name)
   }
 
@@ -323,7 +323,7 @@ syntax extension galgas4Syntax {
 
   rule <terminal_declaration> (?!ioTerminalDeclarationList : [TerminalDeclarationAST]) {
     $case$
-    $\$terminal\$$ (?let LocatedString name) indexing (terminalDeclaration)
+    $\$terminal\$$ (?let name : LocatedString) indexing (terminalDeclaration)
     var sentAttributeList = [SentLexicalAttributeAST] ()
     repeat
     while
@@ -350,7 +350,7 @@ syntax extension galgas4Syntax {
       nonAtomicSelection = true
     end
     $#errorMessage$
-    $literal-string$ (?let LocatedString errorMessage)
+    $literal-string$ (?let errorMessage : LocatedString)
     ioTerminalDeclarationList ++= @(
       name,
       sentAttributeList,

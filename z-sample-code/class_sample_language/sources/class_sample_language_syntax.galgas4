@@ -7,12 +7,12 @@ rule <start_symbol> (!outDeclarationListAST : [DeclarationAST]
   repeat
   while
     $class$
-    $identifier$ (?let LocatedString className )indexing (classDefinition)
+    $identifier$ (?let className : LocatedString )indexing (classDefinition)
     select
       outDeclarationListAST ++= ClassWithoutSuperClassAST (className)
     or
       $:$
-      $identifier$ (?let LocatedString superClassName )indexing (superClassReference)
+      $identifier$ (?let superClassName : LocatedString )indexing (superClassReference)
       outDeclarationListAST ++= ClassWithSuperClassAST (className, superClassName)
     end
     $;$
